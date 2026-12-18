@@ -1,0 +1,12 @@
+{
+  "notThere": "Ya no está en la carpeta — guárdala de nuevo",
+  "showInFolder": "Mostrar en la carpeta",
+  "video": {
+    "controls": "Mostrar u ocultar los controles del vídeo",
+    "exitFull": "Salir de pantalla completa",
+    "full": "Pantalla completa",
+    "pause": "Pausa",
+    "play": "Reproducir"
+  },
+  "videoUnavailable": "Esta versión aún no puede reproducir vídeo. Actualiza la app."
+}

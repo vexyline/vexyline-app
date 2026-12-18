@@ -1,0 +1,12 @@
+{
+  "input": {
+    "everywhere": "Igual en todas las salas",
+    "hands": "Manos libres",
+    "handsHint": "Toca una vez; cada pausa envía lo que dijiste hasta que vuelvas a tocar",
+    "hold": "Mantener para hablar",
+    "holdHint": "Mantén pulsado el micrófono mientras hablas; desliza hacia arriba para cancelar",
+    "label": "Entrada de voz",
+    "tap": "Tocar para hablar",
+    "tapHint": "Toca para empezar y para parar; tus palabras esperan a Enviar"
+  }
+}

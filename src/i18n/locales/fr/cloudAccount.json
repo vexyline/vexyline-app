@@ -1,0 +1,11 @@
+{
+  "delete": "Supprimer mon compte",
+  "deleteBody": "Votre compte sur Vexyline Cloud est supprimé définitivement : vos projets et machines s’arrêtent, vos clés sont effacées, vous quittez tous les serveurs, tous vos appareils sont déconnectés. Ce qui n’est que sur ce téléphone y reste. Saisissez votre mot de passe pour confirmer.",
+  "deleteConfirm": "Supprimer définitivement",
+  "deleteHint": "Votre compte et ses données sur Vexyline Cloud",
+  "deleteTitle": "Supprimer votre compte ?",
+  "deleted": "Votre compte a été supprimé",
+  "web": "Votre compte sur vexyline.com",
+  "webFailed": "Le site n’a pas pu être ouvert",
+  "webHint": "Connecté là-bas en un geste — commandes et licence auto-hébergée"
+}

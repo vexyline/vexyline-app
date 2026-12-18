@@ -1,0 +1,79 @@
+{
+  "about": "Un ordenador propio en Vexyline Cloud, aislado del de los demás. Tus asistentes ejecutan comandos, compilan y guardan archivos ahí.",
+  "add": {
+    "cloud": "Vexyline Cloud",
+    "own": "Tu propio ordenador"
+  },
+  "addMachine": "Añadir una máquina",
+  "added": "Tu máquina está lista: arranca la primera vez que se usa",
+  "addedPhone": "Añadida a las máquinas de este teléfono",
+  "cores": "{{n}} núcleos",
+  "cpu": "{{n}} CPU",
+  "deleteBody": "Se elimina la máquina y todos sus archivos. No se puede deshacer.",
+  "deleteTitle": "¿Eliminar \"{{name}}\"?",
+  "disk": "{{n}} de disco",
+  "diskStays": "Su disco sigue en {{n}}.",
+  "idle": "Una máquina que nadie usa durante {{n}} minutos se duerme; sus archivos se quedan y despierta en el siguiente uso.",
+  "imageBuilding": "Preparando las máquinas del servicio por primera vez: unos minutos. Las máquinas arrancan en cuanto esté listo.",
+  "less": "Menos",
+  "make": "Crearla",
+  "mem": "{{n}} de memoria",
+  "more": "Más",
+  "namePh": "Nombre (opcional)",
+  "needsPlan": "Incluido en Plus y Pro",
+  "newTitle": "Una máquina nueva",
+  "noDisk": "Todo el disco de tu plan está asignado: elimina una máquina para crear otra.",
+  "notOffered": "Las máquinas en la nube aún no están abiertas en este servicio.",
+  "offline": "No se puede llegar a Vexyline Cloud ahora mismo",
+  "onPhone": "En este teléfono",
+  "open": "Abrir",
+  "own": {
+    "about": "Un ordenador tuyo (en casa, en el trabajo, un servidor que alquilas) ejecuta el pequeño ejecutor de comandos. Así tus asistentes ejecutan comandos, compilan y guardan archivos ahí, y puedes publicar proyectos desde él.",
+    "setUp": "Configurarlo"
+  },
+  "page": {
+    "noMachines": "Aún no hay máquinas: Ajustes → Proveedores y máquinas → Añadir una máquina.",
+    "note": "Una máquina dormida conserva sus archivos; despierta cuando tú o un asistente la usáis.",
+    "subtitle": "En Vexyline Cloud"
+  },
+  "pool": {
+    "cpu": "Procesador",
+    "disk": "Disco",
+    "mem": "Memoria",
+    "of": "{{used}} de {{total}}",
+    "title": "Tu cómputo en la nube"
+  },
+  "poolHint": "Crea tantas máquinas como quieras. El procesador y la memoria cuentan solo mientras una máquina funciona (los proyectos alojados los comparten); el disco cuenta mientras existe.",
+  "removedPhone": "Quitada de las máquinas de este teléfono",
+  "resized": "Guardado: el nuevo tamaño cuenta desde su próximo arranque",
+  "running": "encendida",
+  "runs": {
+    "hint": "Los sitios web y proyectos que publicas comparten el procesador, la memoria y el disco de tu plan con tus máquinas.",
+    "none": "Aún no hay nada publicado",
+    "noneHint": "Una app o un proyecto → ⋯ → Publicar",
+    "project": "Proyecto con contenedores",
+    "site": "Sitio web",
+    "title": "Funciona en Vexyline Cloud"
+  },
+  "seePlans": "Ver los planes",
+  "size": "Tamaño",
+  "start": "Arrancar",
+  "state": {
+    "creating": "Arrancando…",
+    "failed": "No arrancó",
+    "running": "En marcha",
+    "stopped": "Dormida"
+  },
+  "stop": "Dormir",
+  "stopped": "detenida",
+  "title": "Máquinas en la nube",
+  "usePhone": "Usar en este teléfono",
+  "why": {
+    "engine": "El motor de contenedores del servicio no responde: inténtalo de nuevo en un minuto.",
+    "image2": "Aún no se pudo crear la imagen de la máquina en el servicio: inténtalo de nuevo en unos minutos.",
+    "limits": "El servicio no pudo fijar sus límites de procesador y memoria: su dueño debe ejecutar update.sh.",
+    "port": "Arrancó sin dirección: inténtalo de nuevo.",
+    "runner": "Arrancó, pero el ejecutor de dentro no respondió.",
+    "start": "El servicio no pudo arrancarla. Su dueño ve el motivo con update.sh (la comprobación de máquinas) o en su registro."
+  }
+}

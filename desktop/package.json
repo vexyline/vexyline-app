@@ -1,0 +1,19 @@
+{
+  "name": "vexyline-desktop",
+  "private": true,
+  "version": "0.9.0",
+  "description": "Vexyline for Windows, macOS and Linux — the web app in Tauri, with llama.cpp models on the computer.",
+  "scripts": {
+    "web": "node scripts/build-web.mjs",
+    "llama": "node scripts/fetch-llama.mjs",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "node --test tests/scripts.test.mjs",
+    "tauri": "tauri",
+    "predev": "node scripts/preflight.mjs",
+    "prebuild": "node scripts/preflight.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

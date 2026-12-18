@@ -1,0 +1,26 @@
+{
+  "already": "Du hast das bereits gemeldet — es wird geprüft",
+  "notCloud": "Nur was auf Vexyline Cloud ist, kann gemeldet werden",
+  "note": "Noch etwas hinzuzufügen? (optional)",
+  "offline": "Vexyline Cloud ist gerade nicht erreichbar — versuch es gleich noch einmal",
+  "privacy": "Das Team sieht, was du gemeldet hast, und die zwei Nachrichten davor — nicht den Rest des Raums.",
+  "privacyOther": "Das Team von Vexyline Cloud sieht, was du gemeldet hast, und deine Notiz.",
+  "reason": {
+    "abuse": "Belästigung oder Hass",
+    "illegal": "Etwas Illegales",
+    "other": "Etwas anderes",
+    "sexual": "Sexuelle Inhalte",
+    "spam": "Spam oder Betrug",
+    "violence": "Gewalt oder Selbstverletzung"
+  },
+  "send": "Meldung senden",
+  "sent": "Gemeldet. Danke — das Team sieht es sich an.",
+  "title": {
+    "app": "Diese App melden",
+    "assistant": "Diesen Assistenten melden",
+    "message": "Diese Nachricht melden",
+    "other": "Melden",
+    "server": "Diesen Server melden",
+    "user": "Diese Person melden"
+  }
+}

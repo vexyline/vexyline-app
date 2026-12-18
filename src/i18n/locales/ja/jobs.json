@@ -1,0 +1,51 @@
+{
+  "all": "すべてのジョブ",
+  "allDone": "すべて完了",
+  "empty": "まだ何も実行されていません。",
+  "import": {
+    "meaning": "セマンティック検索 · {{total}} 段落中 {{done}}",
+    "page": "{{n}} ページ中 {{i}} ページ目",
+    "passages": "{{words}} 語を索引中 · {{pct}}%",
+    "preparing": "ファイルを開いています · {{pct}}%",
+    "waiting": "他の索引作成の完了を待っています"
+  },
+  "kind": {
+    "assistant": "新しいアシスタント",
+    "chat": "返信",
+    "image": "写真",
+    "import": "インポート",
+    "ingest": "インポート",
+    "maintenance": "メンテナンス",
+    "research": "調査",
+    "sync": "同期",
+    "transcribe": "文字起こし",
+    "tts": "読み上げ",
+    "workflow": "ワークフロー"
+  },
+  "maps": {
+    "entries": "ライブラリのエントリー {{total}} 件中 {{n}} 件目",
+    "mapping": "{{name}} をマッピング中",
+    "notebook": "ライブラリのマップを更新中",
+    "title": "マップを更新中",
+    "workspace": "ワークスペース {{total}} 件中 {{n}} 件目"
+  },
+  "maskEffect": "マスク付き写真: {{effect}}",
+  "noSteps": "記録されたステップはありません。",
+  "open": "開く",
+  "running": "{{length}} 件実行中",
+  "section": {
+    "recent": "最近",
+    "running": "実行中"
+  },
+  "status": {
+    "cancelled": "キャンセル済み",
+    "done": "完了",
+    "error": "失敗",
+    "interrupted": "中断",
+    "paused": "一時停止中",
+    "queued": "待機中",
+    "running": "実行中"
+  },
+  "subtitle": "返信、デザイン、インポート、音声",
+  "title": "ジョブ"
+}

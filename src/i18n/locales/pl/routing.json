@@ -1,0 +1,41 @@
+{
+  "addFallback": "Dodaj zapasowy",
+  "answers": "odpowiada",
+  "check": "Sprawdź kolejność",
+  "checking": "Sprawdzanie…",
+  "checkingStep": "Próbuję…",
+  "choice": "Wybrane",
+  "default": "Domyślne",
+  "down": "Później",
+  "emptyDevice": "Nic nie wybrano: {{what}}",
+  "emptyNone": "Jeszcze nic nie wybrano",
+  "first": "wykonuje",
+  "hint": {
+    "chat": "Odpowiada w pokojach, gdy asystent nie ma własnych modeli",
+    "embed": "Znajduje dokumenty i wpisy Biblioteki po znaczeniu — jeden model, indeks jest robiony nim",
+    "image": "Tworzy obrazy na prośbę",
+    "intent": "Pisze notatki i streszcza długie rozmowy — praca w tle, wystarczy mały model",
+    "search": "Szuka w internecie",
+    "stt": "Zapisuje wiadomości głosowe i dyktowanie",
+    "translate": "Tłumaczy wiadomości w pokojach",
+    "tts": "Czyta odpowiedzi na głos",
+    "vision": "Ogląda zdjęcia i obrazy, które ludzie wysyłają"
+  },
+  "ifBefore": "jeśli ten wyżej zawiedzie",
+  "job": {
+    "background": "Notatki i podsumowania"
+  },
+  "noAnswer": "nie odpowiedział",
+  "noneCan": "Żaden dostawca jeszcze tego nie umie — dodaj go w Dostawcach.",
+  "oneNote": "Tylko jeden: to, co tworzy, musi zawsze pochodzić z tego samego modelu.",
+  "order": "Kolejność",
+  "orderNote": "Nr 1 to wykonuje. Gdy zawiedzie lub jest niedostępny, próbowany jest nr 2, potem nr 3 — zadanie wykonuje pierwszy, który może.",
+  "own": "Własne",
+  "ownHint": "Wybierz poniżej — tylko dla tego",
+  "ownOrder": "Własna kolejność",
+  "pick": "Wybierz",
+  "pickFirst": "Wybierz pierwszy",
+  "remove": "Usuń",
+  "up": "Wcześniej",
+  "useDefault": "Użyj domyślnego"
+}

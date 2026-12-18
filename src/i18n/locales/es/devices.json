@@ -1,0 +1,9 @@
+{
+  "linkPhone": "Vincular este teléfono (enlace de emparejamiento)",
+  "linkedToHosts": "Vinculado a {{n}} host(s)",
+  "notLinked": "Funciona por su cuenta: vincúlalo para sincronizar con tus otros dispositivos",
+  "note": "Un dispositivo con la sesión cerrada pierde el acceso al instante. Tu propio host guarda todo en tu máquina; el alojado, en la nube de Vexyline.",
+  "note1": "Un dispositivo con la sesión cerrada pierde el acceso al instante.",
+  "subtitle": "Este teléfono y tus otros dispositivos, en tu propio host o en el alojado",
+  "thisPhone": "Este teléfono"
+}

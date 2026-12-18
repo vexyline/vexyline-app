@@ -1,0 +1,7 @@
+{
+  "name": "vexy-call",
+  "version": "1.0.0",
+  "description": "A call that goes on in the background: a foreground service with an ongoing notification (Mute / Leave), and WebRTC's screen-sharing service turned on.",
+  "main": "index.js",
+  "private": true
+}

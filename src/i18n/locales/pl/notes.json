@@ -1,0 +1,17 @@
+{
+  "addPlaceholder": "Dodaj notatkę samodzielnie",
+  "chipA11y": "Otwórz notatki o tobie",
+  "deleteTitle": "Usunąć tę notatkę?",
+  "empty": "Jeszcze nic. Notatki pojawiają się tu w miarę rozmowy.",
+  "genInfo": "Jak powstała ta notatka",
+  "infoGone": "Odpowiedź, z której pochodzi ta notatka, została usunięta, więc zniknęły też informacje o jej generowaniu.",
+  "intro": "Co ten asystent pamięta o tobie między pokojami. Czyta to przed odpowiedzią. Edytuj lub usuń, co chcesz.",
+  "noTracks": "Ten asystent nie prowadzi notatek. Dodaj kategorie w jego ustawieniach, aby je włączyć.",
+  "noted": "Zanotowano",
+  "openSource": "Otwórz pokój",
+  "other": "Inne",
+  "removed": "Usunięty asystent",
+  "sourceGone": "Nie znaleziono pokoju",
+  "sourceGoneBody": "Pokój, z którego pochodzi ta notatka, został usunięty.",
+  "title": "Notatki o tobie"
+}

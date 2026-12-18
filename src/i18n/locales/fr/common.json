@@ -1,0 +1,64 @@
+{
+  "add": "Ajouter",
+  "all": "Tout",
+  "askAgain": "Autoriser la caméra",
+  "back": "Retour",
+  "cancel": "Annuler",
+  "clear": "Effacer",
+  "close": "Fermer",
+  "copied": "Copié",
+  "copy": "Copier",
+  "copySelection": "Copier la sélection",
+  "delete": "Supprimer",
+  "done": "Terminé",
+  "less": "Moins",
+  "listenSelection": "Écouter la sélection",
+  "loading": "Chargement…",
+  "more": "Plus",
+  "off": "Désactivé",
+  "ok": "OK",
+  "on": "Activé",
+  "openSettings": "Ouvrir les réglages",
+  "or": "ou",
+  "pause": "Pause",
+  "remove": "Retirer",
+  "retry": "Réessayer",
+  "save": "Enregistrer",
+  "saved": "Enregistré",
+  "saving": "Enregistrement…",
+  "search": "Rechercher",
+  "send": "Envoyer",
+  "share": "Partager",
+  "showMore": "Afficher plus",
+  "stop": "Arrêter",
+  "ui": {
+    "barKit": {
+      "lockTheApp": "Verrouiller l’app"
+    },
+    "confirmDialogHost": {
+      "cancel": "Annuler",
+      "confirm": "Confirmer"
+    },
+    "languagePicker": {
+      "clearSearch": "Effacer la recherche",
+      "close": "Fermer",
+      "search": "Rechercher…",
+      "searchLanguages": "Rechercher une langue"
+    },
+    "logo": {
+      "vexyline": "Vexyline"
+    },
+    "logoLoader": {
+      "loading": "Chargement"
+    },
+    "screenErrorBoundary": {
+      "copied": "Copié",
+      "copyDetails": "Copier les détails",
+      "goBack": "Revenir",
+      "thisScreenHitAProblem": "Cet écran a rencontré un problème",
+      "tryAgain": "Réessayer"
+    }
+  },
+  "working": "En cours…",
+  "yes": "Oui"
+}

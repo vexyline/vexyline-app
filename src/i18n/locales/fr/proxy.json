@@ -1,0 +1,16 @@
+{
+  "add": "Ajouter un proxy",
+  "bypass": "L’ignorer pour mon réseau local",
+  "check": "Vérifier maintenant",
+  "edit": "Modifier le proxy",
+  "inUse": "utilisé",
+  "name": "Nom (facultatif)",
+  "noModule": "Absent de cette version — recompilez l’app pour utiliser un proxy.",
+  "notProxy": "Ce n’est pas une adresse de proxy.",
+  "note2": "Chaque requête de l’app passe par le premier proxy de la liste qui fonctionne (l’app vérifie au démarrage et à votre retour). Si aucun ne fonctionne, les requêtes échouent au lieu de passer en direct. SOCKS5 résout les adresses via le proxy. Les mots de passe sont stockés chiffrés. Désactiver « Utiliser un proxy » garde votre liste. Sur iPhone, un changement s’applique après le redémarrage de l’app.",
+  "pass": "Mot de passe",
+  "passKeep": "Mot de passe (inchangé)",
+  "title": "Proxys",
+  "use": "Utiliser un proxy",
+  "user": "Nom d’utilisateur (facultatif)"
+}

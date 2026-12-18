@@ -1,0 +1,25 @@
+{
+  "benefits": {
+    "notebookSync": "Twoja Biblioteka i projekty na każdym urządzeniu (ty wybierasz co)",
+    "own": "Twój własny host trzyma wszystko na twojej maszynie",
+    "servers": "Serwery z pokojami do dzielenia z innymi",
+    "sync": "Synchronizacja między urządzeniami"
+  },
+  "opt": {
+    "cloud2": "Zaloguj się lub utwórz konto Vexyline Cloud",
+    "cloudBody2": "Za darmo — kontakty, serwery, twoje pokoje i Biblioteka na każdym urządzeniu, modele i wyszukiwanie Cloud. Nic do uruchamiania samodzielnie.",
+    "hostBody": "Twój własny (vexyline-server na komputerze w domu — wszystko zostaje na twojej maszynie) lub prowadzony przez znajomego czy zespół. Zeskanuj jego kod QR lub wklej link.",
+    "hostOwn": "Użyj własnego hosta",
+    "invite": "Mam zaproszenie",
+    "inviteBody": "Ktoś zaprosił cię na swój serwer: link dołącza cię do niego i daje ci konto na jego hoście.",
+    "stay": "Zostań na tym urządzeniu",
+    "stayBody": "Wszystko tu nadal działa — pokoje z asystentami, Biblioteka, aplikacje. Nic nie opuszcza tego telefonu; połącz się kiedykolwiek później."
+  },
+  "reason": {
+    "contact2": "Kontakty są przypisane do konta: z darmowym kontem Vexyline Cloud dodajesz ludzi po @nazwie, a oni są na wszystkich twoich urządzeniach.",
+    "join": "Aby dołączyć do serwera, otwórz otrzymany link z zaproszeniem: połączy on też ten telefon z jego hostem.",
+    "server2": "Serwer należy do konta: utwórz darmowe konto Vexyline Cloud (lub połącz własnego hosta) i załóż serwer."
+  },
+  "subtitleCloud": "Na tym urządzeniu wszystko działa bez konta. Konto dodaje to, co wymaga więcej niż jednego urządzenia lub osoby — na start za darmo.",
+  "titleCloud": "Twoje konto Vexyline"
+}

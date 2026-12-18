@@ -1,0 +1,11 @@
+{
+  "delete": "Delete my account",
+  "deleteBody": "Your account on Vexyline Cloud is deleted for good: your projects and machines stop, your keys are erased, you leave every server, all your devices are signed out. What is only on this phone stays here. Write your password to confirm.",
+  "deleteConfirm": "Delete for good",
+  "deleteHint": "Your account and its data on Vexyline Cloud",
+  "deleteTitle": "Delete your account?",
+  "deleted": "Your account was deleted",
+  "web": "Your account on vexyline.com",
+  "webFailed": "The website could not be opened",
+  "webHint": "Signed in there with one tap — orders and the self-hosted licence"
+}

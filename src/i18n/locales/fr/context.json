@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "historique",
+    "knowledge": "connaissances",
+    "output": "réponse",
+    "system": "instructions",
+    "tools": "outils",
+    "turn": "message"
+  },
+  "strategy": {
+    "none": "Pas de mémoire",
+    "persistent": "Entre les salons",
+    "session": "Ce salon",
+    "summary": "Résumé"
+  }
+}

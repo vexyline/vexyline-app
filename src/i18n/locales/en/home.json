@@ -1,0 +1,12 @@
+{
+  "ui": {
+    "entityProfileSheet": {
+      "countReplies": "{{count}} replies"
+    },
+    "roomSearchLayer": {
+      "conversations": "Rooms",
+      "messages": "Messages",
+      "searchInMessages": "Search in messages"
+    }
+  }
+}

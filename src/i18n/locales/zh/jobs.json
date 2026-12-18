@@ -1,0 +1,51 @@
+{
+  "all": "所有任务",
+  "allDone": "全部完成",
+  "empty": "还没有运行过任何任务。",
+  "import": {
+    "meaning": "语义搜索 · {{done}} / {{total}} 段",
+    "page": "第 {{i}} / {{n}} 页",
+    "passages": "正在索引 {{words}} 个词 · {{pct}}%",
+    "preparing": "正在打开文件 · {{pct}}%",
+    "waiting": "等待其他索引完成"
+  },
+  "kind": {
+    "assistant": "新助手",
+    "chat": "回复",
+    "image": "照片",
+    "import": "导入",
+    "ingest": "导入",
+    "maintenance": "维护",
+    "research": "研究",
+    "sync": "同步",
+    "transcribe": "转写",
+    "tts": "语音",
+    "workflow": "工作流"
+  },
+  "maps": {
+    "entries": "资料库条目 {{n}} / {{total}}",
+    "mapping": "正在映射 {{name}}",
+    "notebook": "正在更新资料库映射",
+    "title": "正在更新映射",
+    "workspace": "工作区 {{n}} / {{total}}"
+  },
+  "maskEffect": "遮罩照片：{{effect}}",
+  "noSteps": "没有记录的步骤。",
+  "open": "打开",
+  "running": "{{length}} 个运行中",
+  "section": {
+    "recent": "最近",
+    "running": "运行中"
+  },
+  "status": {
+    "cancelled": "已取消",
+    "done": "已完成",
+    "error": "失败",
+    "interrupted": "已中断",
+    "paused": "已暂停",
+    "queued": "等待中",
+    "running": "运行中"
+  },
+  "subtitle": "回复、设计、导入、音频",
+  "title": "任务"
+}

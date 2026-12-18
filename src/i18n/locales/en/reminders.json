@@ -1,0 +1,8 @@
+{
+  "noModule": "This build cannot show notifications.",
+  "noPermission": "Notifications are off for Vexyline — turn them on to get reminders.",
+  "noText": "A reminder needs its text.",
+  "noTime": "Say when — a time still to come.",
+  "title": "Reminder",
+  "webRepeat": "The web app cannot repeat reminders — keep this room on a host for that."
+}

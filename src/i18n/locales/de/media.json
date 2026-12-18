@@ -1,0 +1,12 @@
+{
+  "notThere": "Nicht mehr im Ordner — speichere es erneut",
+  "showInFolder": "Im Ordner zeigen",
+  "video": {
+    "controls": "Videosteuerung ein- oder ausblenden",
+    "exitFull": "Vollbild beenden",
+    "full": "Vollbild",
+    "pause": "Pause",
+    "play": "Abspielen"
+  },
+  "videoUnavailable": "Dieser Build kann noch kein Video abspielen. Aktualisiere die App."
+}

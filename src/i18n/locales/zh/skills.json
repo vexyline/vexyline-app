@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "body": "指导内容（Markdown）",
+    "gone": "此技能已不存在。",
+    "name": "标题",
+    "noParent": "独立技能",
+    "parent": "所属（可选）",
+    "saved": "技能已保存——助手从下一轮开始使用它",
+    "summary": "一句话摘要",
+    "title": "编辑技能",
+    "when": "适用场景（词语，用逗号分隔）",
+    "whenPlaceholder": "发票, 账单, 付款"
+  }
+}

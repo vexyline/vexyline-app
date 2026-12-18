@@ -1,0 +1,7 @@
+{
+  "about": "Escribió desde una app o un sitio que usa una clave de API del host de esta sala. No es miembro, contacto ni cuenta aquí — puedes responderle en la sala.",
+  "key": "Clave de API: {{k}}",
+  "kind": "Visitante · a través de la API",
+  "name": "Visitante",
+  "user": "Id del visitante en esa app: {{u}}"
+}

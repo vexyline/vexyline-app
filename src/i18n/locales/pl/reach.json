@@ -1,0 +1,14 @@
+{
+  "calls": "Dzwonić do mnie",
+  "contacts": "Moje kontakty",
+  "everyone": "Wszyscy",
+  "failed": "Nie udało się zmienić — czy host jest osiągalny?",
+  "loading": "Sprawdzanie…",
+  "noHost": "Każdy, kto ma kod twojego pokoju, może tu do ciebie pisać. Zaloguj się do Vexyline Cloud (lub połącz hosta), aby wybrać, kto może się z tobą kontaktować.",
+  "nobody": "Nikt",
+  "note": "Osoba, której nie dopuszczasz, nie może zacząć z tobą rozmowy, zaprosić cię do pokoju ani zadzwonić; nie dowiaduje się dlaczego. Zablokowani nigdy nie mogą. Dotyczy to każdego urządzenia.",
+  "rooms": "Pisać do mnie i zapraszać do pokojów",
+  "rowValue2": "Wiadomości, zaproszenia i połączenia",
+  "sub": "Wiadomości, zaproszenia i połączenia, na każdym urządzeniu",
+  "title": "Kto może się ze mną kontaktować"
+}

@@ -1,0 +1,10 @@
+{
+  "addProvider": "Añadir un proveedor",
+  "download": "Descargar un modelo",
+  "downloading": "El modelo en el dispositivo se está descargando ({{v0}}%). Puedes crearlo ahora y ajustarlo cuando esté listo.",
+  "noModel": "Aún no hay ningún modelo listo. Descarga uno en este teléfono o añade un proveedor. Sin modelo, los asistentes se configuran solo a partir de palabras clave.",
+  "noNative": "Esta compilación no puede ejecutar modelos en el dispositivo. Añade un proveedor para diseñar y chatear con un modelo real.",
+  "onDevice": "En este dispositivo",
+  "switch": "Cambiar de modelo",
+  "switchModel": "{{label}} está en este teléfono pero no se usa. Cámbialo en Modelos o añade un proveedor."
+}

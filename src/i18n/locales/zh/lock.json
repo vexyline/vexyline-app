@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "解锁 Vexyline",
+  "biometric": "用指纹解锁",
+  "change": "更改 PIN",
+  "choose": "选择一个 6 位 PIN",
+  "enterCurrent": "输入当前 PIN",
+  "mismatch": "两次 PIN 不一致——请重新开始",
+  "newNote": "每次打开应用时都需要输入。",
+  "onNote": "应用会在打开时、你点按标题栏中的锁时，以及离开一分钟后返回时要求输入 PIN。只在手机的安全钥匙串中保存 PIN 的加扰形式。",
+  "pinSection": "PIN 码",
+  "remove": "关闭应用锁",
+  "repeat": "再输入一次",
+  "settingsSub": "用 PIN 打开应用",
+  "settingsTitle": "应用锁",
+  "sub": "Vexyline 已锁定",
+  "title": "输入你的 PIN",
+  "wait": "尝试次数过多——请等待 {{s}} 秒",
+  "waitShort": "尝试次数过多——请稍候",
+  "wrong": "PIN 错误——还剩 {{n}} 次",
+  "wrongShort": "PIN 错误"
+}

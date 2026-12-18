@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "Déverrouiller Vexyline",
+  "biometric": "Déverrouiller avec l’empreinte",
+  "change": "Changer le code PIN",
+  "choose": "Choisissez un code PIN à 6 chiffres",
+  "enterCurrent": "Saisissez votre code PIN actuel",
+  "mismatch": "Les codes PIN ne correspondent pas — recommencez",
+  "newNote": "Il vous sera demandé à chaque ouverture de l’app.",
+  "onNote": "L’app demande votre code PIN à l’ouverture, quand vous touchez le cadenas dans un en-tête, et quand vous revenez après une minute d’absence. Seule une forme brouillée du code est gardée, dans le trousseau sécurisé du téléphone.",
+  "pinSection": "Code PIN",
+  "remove": "Désactiver le verrouillage",
+  "repeat": "Saisissez-le à nouveau",
+  "settingsSub": "Un code PIN pour ouvrir l’app",
+  "settingsTitle": "Verrouillage de l’app",
+  "sub": "Vexyline est verrouillé",
+  "title": "Saisissez votre code PIN",
+  "wait": "Trop d’essais — attendez {{s}} s",
+  "waitShort": "Trop d’essais — patientez un instant",
+  "wrong": "Code PIN incorrect — {{n}} essais restants",
+  "wrongShort": "Code PIN incorrect"
+}

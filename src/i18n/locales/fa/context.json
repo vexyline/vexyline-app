@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "تاریخچه",
+    "knowledge": "دانش",
+    "output": "پاسخ",
+    "system": "دستورالعمل‌ها",
+    "tools": "ابزارها",
+    "turn": "پیام"
+  },
+  "strategy": {
+    "none": "بدون حافظه",
+    "persistent": "در همهٔ اتاق‌ها",
+    "session": "همین اتاق",
+    "summary": "خلاصه"
+  }
+}

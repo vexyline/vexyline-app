@@ -1,0 +1,14 @@
+{
+  "all": "Every assistant",
+  "allSub": "Any assistant can find and read it",
+  "assistants": "Assistants",
+  "default": "Its room",
+  "defaultSub": "The assistant that made it and the room it came from",
+  "note": "You always see everything in your Library. Forwarding an entry to an assistant also lets it see the entry.",
+  "only": "Chosen assistants",
+  "onlySub": "Also the assistants you pick below",
+  "people": "People",
+  "private": "Only its maker",
+  "privateSub": "Only the assistant that made it",
+  "title": "Who can see this"
+}

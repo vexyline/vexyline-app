@@ -1,0 +1,26 @@
+{
+  "already": "You already reported this — it is being looked at",
+  "notCloud": "Only what is on Vexyline Cloud can be reported",
+  "note": "Anything to add? (optional)",
+  "offline": "Vexyline Cloud is not reachable right now — try again in a moment",
+  "privacy": "The staff see what you reported and the two messages before it — not the rest of the room.",
+  "privacyOther": "The staff of Vexyline Cloud see what you reported and your note.",
+  "reason": {
+    "abuse": "Harassment or hate",
+    "illegal": "Something illegal",
+    "other": "Something else",
+    "sexual": "Sexual content",
+    "spam": "Spam or a scam",
+    "violence": "Violence or self-harm"
+  },
+  "send": "Send report",
+  "sent": "Reported. Thank you — the staff will look at it.",
+  "title": {
+    "app": "Report this app",
+    "assistant": "Report this assistant",
+    "message": "Report this message",
+    "other": "Report",
+    "server": "Report this server",
+    "user": "Report this person"
+  }
+}

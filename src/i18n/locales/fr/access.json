@@ -1,0 +1,14 @@
+{
+  "all": "Tous les assistants",
+  "allSub": "N’importe quel assistant peut la trouver et la lire",
+  "assistants": "Assistants",
+  "default": "Son salon",
+  "defaultSub": "L’assistant qui l’a créée et le salon d’où elle vient",
+  "note": "Vous voyez toujours tout dans votre Bibliothèque. Transférer une entrée à un assistant la lui rend aussi visible.",
+  "only": "Assistants choisis",
+  "onlySub": "Ainsi que les assistants choisis ci-dessous",
+  "people": "Personnes",
+  "private": "Seulement son créateur",
+  "privateSub": "Seulement l’assistant qui l’a créée",
+  "title": "Qui peut la voir"
+}

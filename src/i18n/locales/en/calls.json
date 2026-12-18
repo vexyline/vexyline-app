@@ -1,0 +1,31 @@
+{
+  "corner": {
+    "bottomLeft": "Bottom left",
+    "bottomRight": "Bottom right",
+    "custom": "Where you put it",
+    "topLeft": "Top left",
+    "topRight": "Top right"
+  },
+  "keyboard": "Keyboard",
+  "layout": "Layout",
+  "layoutAuto": "Two of you: the other person large, you in a corner. A few: a grid sized to the screen. Many: the ones who spoke last. A shared screen or someone you tap: on the stage.",
+  "layoutGrid": "Everyone the same size, as many as stay readable — whoever spoke last first, and “+N” for the rest.",
+  "layoutLabel": "People in a call",
+  "layoutSpeaker": "Whoever talks takes the stage (it waits a moment before switching, so a cough doesn't), everyone else in a strip beside it.",
+  "listen": "Listen",
+  "listenHint": "Off, on, someone joins, someone leaves",
+  "overlay": "Overlay",
+  "overlayCorner": "Where",
+  "overlayHint": "A small, see-through window over games and other apps: who is in the call, who speaks, who is muted",
+  "overlayLabel": "Call overlay",
+  "overlayMove": "Move it",
+  "overlayMoveDone": "Done — keep it there",
+  "overlayMoveHint": "Drag it where you want it — then Done in Settings",
+  "overlayMoveIdle": "It shows now; drag it anywhere on the screen",
+  "overlayNote": "It shows only while you are in a call, and the mouse goes through it. Turn it on or off with its shortcut, also from inside a game. On Wayland the desktop decides where new windows go.",
+  "shortcutsHint": "Mute, camera, leave, overlay… and your own combinations",
+  "sounds": "Sounds",
+  "soundsHint": "Your microphone off and on, someone joining or leaving",
+  "soundsLabel": "Call sounds",
+  "subtitle": "Sounds, layout, overlay and shortcuts"
+}

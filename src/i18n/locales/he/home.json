@@ -1,0 +1,12 @@
+{
+  "ui": {
+    "entityProfileSheet": {
+      "countReplies": "{{count}} תגובות"
+    },
+    "roomSearchLayer": {
+      "conversations": "חדרים",
+      "messages": "הודעות",
+      "searchInMessages": "חיפוש בהודעות"
+    }
+  }
+}

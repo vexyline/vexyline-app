@@ -1,0 +1,30 @@
+{
+  "binary": "Binarny",
+  "binaryHint": "Mały i szybki — zwykły wybór",
+  "encoding": "Rodzaj pliku",
+  "error": "3D: {{m}}",
+  "export": "Eksportuj",
+  "exportAs": "Eksportuj jako {{f}}",
+  "exportNow": "Eksportuj",
+  "fit": "Dopasuj",
+  "hint": {
+    "glb": "Jeden plik ze wszystkim — najlepszy dla innych aplikacji, sieci, Blendera",
+    "gltf": "To samo co GLB, jako czytelny tekst",
+    "obj": "Klasyka — otwiera się prawie wszędzie (bez animacji)",
+    "ply": "Kształty i chmury punktów, z kolorami",
+    "stl": "Do druku 3D — tylko kształt",
+    "usdz": "Na iPhone’a i iPada: zobacz w swoim pokoju (AR)"
+  },
+  "loading": "Wczytywanie…",
+  "missing": "Nie ma tu w twojej Bibliotece: {{ids}}",
+  "noFile": "Pliku modelu nie ma na tym urządzeniu",
+  "saveFailed": "Nie udało się zapisać pliku",
+  "saved": "Zapisano {{name}}",
+  "scale": "Rozmiar w pliku",
+  "scaleMm": "Większość drukarek 3D odczytuje milimetry",
+  "scaleSame": "Bez zmian (metry)",
+  "spin": "Obróć",
+  "text": "Tekst (ASCII)",
+  "textHint": "Większy; czytelny w edytorze",
+  "wire": "Siatka"
+}

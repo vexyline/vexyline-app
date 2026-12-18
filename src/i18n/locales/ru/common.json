@@ -1,0 +1,65 @@
+{
+  "add": "Добавить",
+  "all": "Все",
+  "askAgain": "Разрешить камеру",
+  "back": "Назад",
+  "cancel": "Отмена",
+  "clear": "Очистить",
+  "close": "Закрыть",
+  "comingSoon": "Скоро",
+  "copied": "Скопировано",
+  "copy": "Копировать",
+  "copySelection": "Копировать выделенное",
+  "delete": "Удалить",
+  "done": "Готово",
+  "less": "Меньше",
+  "listenSelection": "Прослушать выделенное",
+  "loading": "Загрузка…",
+  "more": "Ещё",
+  "off": "Выкл.",
+  "ok": "ОК",
+  "on": "Вкл.",
+  "openSettings": "Открыть настройки",
+  "or": "или",
+  "pause": "Пауза",
+  "remove": "Убрать",
+  "retry": "Повторить",
+  "save": "Сохранить",
+  "saved": "Сохранено",
+  "saving": "Сохранение…",
+  "search": "Поиск",
+  "send": "Отправить",
+  "share": "Поделиться",
+  "showMore": "Показать ещё",
+  "stop": "Остановить",
+  "ui": {
+    "barKit": {
+      "lockTheApp": "Заблокировать приложение"
+    },
+    "confirmDialogHost": {
+      "cancel": "Отмена",
+      "confirm": "Подтвердить"
+    },
+    "languagePicker": {
+      "clearSearch": "Очистить поиск",
+      "close": "Закрыть",
+      "search": "Поиск…",
+      "searchLanguages": "Поиск языков"
+    },
+    "logo": {
+      "vexyline": "Vexyline"
+    },
+    "logoLoader": {
+      "loading": "Загрузка"
+    },
+    "screenErrorBoundary": {
+      "copied": "Скопировано",
+      "copyDetails": "Скопировать сведения",
+      "goBack": "Назад",
+      "thisScreenHitAProblem": "На этом экране возникла проблема",
+      "tryAgain": "Повторить"
+    }
+  },
+  "working": "Работаю…",
+  "yes": "Да"
+}

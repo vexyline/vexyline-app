@@ -1,0 +1,38 @@
+{
+  "copied": "Copiado: pégalo donde quieras compartirlo",
+  "failed": "No se pudo compartir ni copiar",
+  "link": {
+    "action": "Compartir un enlace",
+    "anyone": "Cualquiera con el enlace",
+    "audience": "Quién lo abre",
+    "chosen": "Las personas que elijas",
+    "chosenHint": "Lo abren con la sesión iniciada en este host; nadie más puede, ni siquiera con el enlace.",
+    "copy": "Copiar el enlace",
+    "ends": "Termina el {{date}}",
+    "fromE2e": "Esta entrada es de una sala cifrada. Un enlace deja una copia legible en el host que elijas.",
+    "host": "Publicado por",
+    "hostAway": "{{host}} no está conectado ahora mismo: elige otro host o inténtalo cuando lo esté.",
+    "make": "Crear un enlace",
+    "noEnd": "Activo hasta que lo desactives",
+    "noPeople": "Aún no hay contactos en este host: aquí aparecen las personas con quienes hablas ahí.",
+    "off": "El enlace está desactivado",
+    "saveAudience": "Guardar quién lo abre",
+    "serverHost": "Publicado por el host de este servidor: {{host}}",
+    "turnOff": "Desactivar",
+    "who": "Cualquiera con el enlace",
+    "whoHint2": "Lo abre en Vexyline en la web, sin necesidad de cuenta. Solo tú puedes cambiarlo."
+  },
+  "open": {
+    "files": "Obteniendo sus archivos… {{n}}",
+    "gone": "Este enlace no está disponible",
+    "goneHint": "Se desactivó, terminó o nunca existió.",
+    "library": "Abrir mi Biblioteca",
+    "loading": "Abriendo lo que se compartió…",
+    "net": "No se pudo llegar al host que compartió esto",
+    "netHint": "Comprueba tu conexión y vuelve a abrir el enlace.",
+    "notForYou": "Este enlace es para otras personas",
+    "notForYouHint": "Pide a quien lo compartió que te añada.",
+    "signIn": "Esto es para personas elegidas",
+    "signInHint": "Inicia sesión con tu cuenta en el host donde está y vuelve a abrir el enlace."
+  }
+}

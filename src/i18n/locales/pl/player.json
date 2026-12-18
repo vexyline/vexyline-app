@@ -1,0 +1,17 @@
+{
+  "back15": "15 sekund wstecz",
+  "forward15": "15 sekund do przodu",
+  "next": "Następny",
+  "order": {
+    "all": "Powtarzaj wszystko",
+    "once": "Zatrzymaj po tym",
+    "one": "Powtarzaj ten",
+    "order": "Potem następny",
+    "shuffle": "Losowo"
+  },
+  "prev": "Poprzedni",
+  "sleep": {
+    "label": "Wyłącznik czasowy: {{n}} min",
+    "none": "Wyłącznik czasowy"
+  }
+}

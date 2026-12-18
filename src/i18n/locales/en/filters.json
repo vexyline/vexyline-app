@@ -1,0 +1,8 @@
+{
+  "audience": "Who it is for",
+  "audienceHint": "Servers, public assistants and apps in search",
+  "note": "Search leaves out servers, their public assistants and published apps made for an audience beyond this. Servers you are in stay yours.",
+  "rowValue2": "Applied to content: {{v}}",
+  "sub": "What search shows you",
+  "title": "Filters"
+}

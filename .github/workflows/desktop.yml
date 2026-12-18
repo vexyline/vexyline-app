@@ -1,0 +1,138 @@
+# Vexyline desktop (round 117): Windows, macOS (Apple silicon and Intel) and Linux, from one tag.
+#
+#   git tag desktop-v0.9.0 && git push origin desktop-v0.9.0
+#
+# Each platform builds the web app, takes llama.cpp's release for it (desktop/scripts/fetch-llama.mjs,
+# its SHA-256 checked) — with the GPU (round 118): Vulkan on Windows and Linux, Metal on Macs; Intel
+# Macs build llama.cpp from source (llama.cpp stopped shipping one) — and bundles: .msi + .exe (Windows), .dmg (macOS), .deb + .rpm + .AppImage
+# (Linux). They go into a DRAFT release — check it, then publish. Then "Run workflow" with
+# `aur: true` updates the AUR package (vexyline-desktop-bin) from the published .deb.
+#
+# Updates (round 118, optional): `npx tauri signer generate -w vexyline-updater.key` once, then the
+# secret TAURI_SIGNING_PRIVATE_KEY (the file's contents; TAURI_SIGNING_PRIVATE_KEY_PASSWORD if you set
+# one) and the variable TAURI_UPDATER_PUBKEY (the .pub file's contents). Builds then carry the public
+# key and each release gets signed update files + latest.json: Windows, macOS and the AppImage update
+# themselves (the .deb / .rpm / AUR say a version is out). Without them: no updates, nothing breaks.
+#
+# Signing (optional secrets): APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY,
+# APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID (macOS, notarized); without them the Mac app is signed ad hoc
+# (right-click → Open the first time). Windows builds are unsigned until a certificate is added.
+name: Desktop
+
+on:
+  push:
+    tags: ['desktop-v*']
+  workflow_dispatch:
+    inputs:
+      aur:
+        description: 'Update the AUR package from the published release (version without the "desktop-v")'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: '', llama_arch: '', llama_build: '' }
+          - { os: windows-latest, target: '', llama_arch: '', llama_build: '' }
+          - { os: macos-latest, target: aarch64-apple-darwin, llama_arch: arm64, llama_build: '' }
+          - { os: macos-latest, target: x86_64-apple-darwin, llama_arch: x64, llama_build: '1' }
+    runs-on: ${{ matrix.os }}
+    env:
+      HAS_APPLE_CERT: ${{ secrets.APPLE_CERTIFICATE != '' }}
+      HAS_UPDATER_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && vars.TAURI_UPDATER_PUBKEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: '${{ matrix.target }}' }
+      - uses: swatinem/rust-cache@v2
+        with: { workspaces: 'desktop/src-tauri -> target' }
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf libasound2-dev cmake
+      - name: The app's packages
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --no-audit --no-fund --prefix desktop
+      - name: llama.cpp for this platform
+        working-directory: desktop
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLAMA_ARCH: ${{ matrix.llama_arch }}
+          LLAMA_BUILD: ${{ matrix.llama_build }}
+        run: node scripts/fetch-llama.mjs
+      - name: Sign llama.cpp's files (macOS, with a certificate)
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'true'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          echo "$APPLE_CERTIFICATE" | base64 --decode > cert.p12
+          security create-keychain -p build build.keychain && security default-keychain -s build.keychain && security unlock-keychain -p build build.keychain
+          security import cert.p12 -k build.keychain -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k build.keychain build.keychain
+          for f in desktop/src-tauri/llama/*; do case "$f" in *.md) ;; *) codesign --force --options runtime --timestamp --sign "$APPLE_SIGNING_IDENTITY" "$f";; esac; done
+          rm cert.p12
+      - name: The updater's config (with the update key)
+        if: env.HAS_UPDATER_KEY == 'true'
+        working-directory: desktop
+        env:
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+        run: node scripts/updater-config.mjs
+      - name: The app's checks (desktop)
+        working-directory: desktop
+        run: npm test
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY || '-' }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: desktop
+          tauriScript: npx tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Vexyline Desktop ${{ github.ref_name }}'
+          releaseBody: 'Windows: .msi or .exe · macOS: .dmg (Apple silicon: aarch64, Intel: x64) · Linux: .deb, .rpm, .AppImage — Arch: `yay -S vexyline-desktop-bin`. Local models use your GPU (Vulkan / Metal) and fall back to the CPU.'
+          releaseDraft: true
+          updaterJsonPreferNsis: true
+          args: ${{ format('{0} {1}', matrix.target && format('--target {0}', matrix.target) || '', env.HAS_UPDATER_KEY == 'true' && '--config src-tauri/tauri.updater.conf.json' || '') }}
+
+  aur:
+    if: github.event_name == 'workflow_dispatch' && inputs.aur != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PKGBUILD and .SRCINFO for the published .deb
+        run: node desktop/aur/update.mjs --version "${{ inputs.aur }}" --repo "${{ github.repository }}"
+      - name: Push to the AUR
+        env:
+          AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}
+        run: |
+          test -n "$AUR_SSH_KEY" || { echo "Add the AUR_SSH_KEY secret (the key of your AUR account)"; exit 1; }
+          mkdir -p ~/.ssh && echo "$AUR_SSH_KEY" > ~/.ssh/aur && chmod 600 ~/.ssh/aur
+          ssh-keyscan aur.archlinux.org >> ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/aur"
+          git clone ssh://aur@aur.archlinux.org/vexyline-desktop-bin.git aur-repo
+          cp desktop/aur/PKGBUILD desktop/aur/.SRCINFO aur-repo/
+          cd aur-repo
+          git config user.name "Vexyline" && git config user.email "dev@vexyline.com"
+          git add PKGBUILD .SRCINFO
+          git commit -m "vexyline-desktop-bin ${{ inputs.aur }}" || echo "nothing new"
+          git push origin HEAD:master

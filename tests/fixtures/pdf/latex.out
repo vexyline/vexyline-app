@@ -1,0 +1,11 @@
+OK	1	171	0
+1 Introduction
+
+Machine learning on phones is constrained by memory. The quick brown fox
+jumps over the lazy dog: ıø ligatures like oŒce and Æower.
+
+2 Method
+
+We chunk documents into passages of about 320 tokens.
+
+1

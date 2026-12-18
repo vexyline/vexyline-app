@@ -1,0 +1,52 @@
+{
+  "all": "Todas las tareas",
+  "allDone": "Todo listo",
+  "empty": "Aún no se ha ejecutado nada.",
+  "import": {
+    "meaning": "Búsqueda semántica · {{done}} de {{total}} pasajes",
+    "page": "Página {{i}} de {{n}}",
+    "passages": "Indexando {{words}} palabras · {{pct}}%",
+    "preparing": "Abriendo el archivo · {{pct}}%",
+    "waiting": "Esperando a que termine otra indexación"
+  },
+  "kind": {
+    "assistant": "Nuevo asistente",
+    "chat": "Respuesta",
+    "image": "Foto",
+    "import": "Importación",
+    "ingest": "Importación",
+    "maintenance": "Mantenimiento",
+    "research": "Investigación",
+    "sync": "Sincronización",
+    "transcribe": "Transcripción",
+    "tts": "Voz",
+    "workflow": "Flujo de trabajo"
+  },
+  "maps": {
+    "entries": "Entrada {{n}} de {{total}} de la Biblioteca",
+    "mapping": "Mapeando {{name}}",
+    "notebook": "Actualizando el mapa de la Biblioteca",
+    "title": "Actualizando mapas",
+    "workspace": "Espacio de trabajo {{n}} de {{total}}"
+  },
+  "maskEffect": "Fotos con máscara: {{effect}}",
+  "more": "Mostrar más",
+  "noSteps": "No se registraron pasos.",
+  "open": "Abrir",
+  "running": "{{length}} en curso",
+  "section": {
+    "recent": "Recientes",
+    "running": "En curso"
+  },
+  "status": {
+    "cancelled": "Cancelada",
+    "done": "Hecha",
+    "error": "Falló",
+    "interrupted": "Interrumpida",
+    "paused": "En pausa",
+    "queued": "En espera",
+    "running": "En curso"
+  },
+  "subtitle": "Respuestas, diseños, importaciones, audio",
+  "title": "Tareas"
+}

@@ -1,0 +1,17 @@
+{
+  "back15": "Atrás 15 segundos",
+  "forward15": "Adelante 15 segundos",
+  "next": "Siguiente",
+  "order": {
+    "all": "Repetir todo",
+    "once": "Parar después de esta",
+    "one": "Repetir esta",
+    "order": "Luego la siguiente",
+    "shuffle": "Aleatorio"
+  },
+  "prev": "Anterior",
+  "sleep": {
+    "label": "Temporizador: {{n}} minutos",
+    "none": "Temporizador de apagado"
+  }
+}

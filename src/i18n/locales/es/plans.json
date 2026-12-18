@@ -1,0 +1,61 @@
+{
+  "aMonth": " al mes",
+  "aYear": " al año",
+  "addYear": "Añadir un año",
+  "addYearHint": "Tu plan dura hasta el {{date}}: un año comprado ahora empieza entonces.",
+  "addYearHintNoDate": "Un año comprado ahora empieza cuando termine tu plan.",
+  "backToFree": "Un plan de pago vuelve a Gratis cuando termina: cancélalo donde lo compraste.",
+  "bought": "Ahora tienes {{plan}}",
+  "credits": {
+    "bought": "{{n}} créditos añadidos",
+    "extra": "{{n}} extra",
+    "hint": "Los modelos se cuentan por lo que cuesta cada respuesta (sus palabras de entrada y salida), no por cuántos mensajes envías. Los créditos comprados nunca caducan, se usan cuando se acaban los del mes y abren todos los modelos.",
+    "month": "{{used}} de {{included}} este mes · quedan {{left}}",
+    "pack": "{{n}} créditos",
+    "title": "Créditos de Cloud"
+  },
+  "f": {
+    "advanced": "Modelos más potentes para documentos y código",
+    "builds": "Compila apps y juegos en la nube",
+    "compute": "Cómputo en la nube: {{cpu}} núcleos, {{mem}} de memoria, {{disk}} de disco, para tantas máquinas y proyectos como quieras",
+    "credits": "{{n}} créditos de Cloud al mes para modelos",
+    "file": "Archivos de hasta {{n}}",
+    "freeModelsAlways": "Modelos gratuitos de Cloud, sin límite diario",
+    "frontier": "Los modelos más potentes",
+    "hosting": "Publica sitios, apps y juegos para otros",
+    "links": "Enlaces para compartir de hasta {{n}} días",
+    "linksForever": "Enlaces para compartir que nunca caducan",
+    "machine": "Una máquina en la nube para tus asistentes",
+    "servers": "Ten {{n}} servidor(es) propio(s)",
+    "serversNoLimit": "Ten tantos servidores propios como quieras",
+    "space": "{{n}} de espacio",
+    "spaceNoLimit": "Sin límite de espacio"
+  },
+  "finishOnWeb": "Termina de pagar en vexyline.com: tu plan llega aquí en cuanto esté pagado",
+  "finishOnWebCredits": "Termina de pagar en vexyline.com: los créditos llegan aquí en cuanto estén pagados",
+  "free": "Gratis",
+  "get": "Obtener {{plan}}",
+  "lowerPlan": "Ahora tienes un plan mejor: este se podrá elegir cuando termine.",
+  "monthly": "Mensual",
+  "name": {
+    "free": "Gratis",
+    "plus": "Plus",
+    "pro": "Pro"
+  },
+  "notOpenYet": "Las compras aún no están abiertas en esta versión",
+  "offline": "No se pudieron cargar los planes: comprueba la conexión.",
+  "once": "Pago único: no se renueva solo; volver a comprar añade el tiempo después del actual.",
+  "pay": {
+    "googlePlay": "Google Play"
+  },
+  "perMonth": "{{price}} al mes",
+  "renews": "Se renueva hasta que lo canceles. Cancela cuando quieras donde lo compraste.",
+  "row2": "Plan y créditos",
+  "rowHint2": "Lo que tienes y lo que dan los demás planes",
+  "selfHosted": "Este es un host que gestionas tú: no tiene planes; sus límites se fijan en sus propios ajustes.",
+  "soon": "Las compras abren pronto",
+  "title": "Planes de Vexyline Cloud",
+  "until": "Tu plan dura hasta el {{date}}",
+  "yearly": "Anual",
+  "yours": "Tu plan"
+}

@@ -1,0 +1,17 @@
+{
+  "addPlaceholder": "Ajouter une note vous-même",
+  "chipA11y": "Ouvrir les notes sur vous",
+  "deleteTitle": "Supprimer cette note ?",
+  "empty": "Rien pour l’instant. Les notes apparaissent ici au fil des échanges.",
+  "genInfo": "Comment cette note a été créée",
+  "infoGone": "La réponse d’où vient cette note a été supprimée, ses infos de génération aussi.",
+  "intro": "Ce que cet assistant retient de vous d’un salon à l’autre. Il les lit avant de répondre. Modifiez ou supprimez ce que vous voulez.",
+  "noTracks": "Cet assistant ne garde aucune note. Ajoutez des catégories dans ses paramètres pour les activer.",
+  "noted": "Noté",
+  "openSource": "Ouvrir le salon",
+  "other": "Autre",
+  "removed": "Assistant supprimé",
+  "sourceGone": "Salon introuvable",
+  "sourceGoneBody": "Le salon d’où vient cette note a été supprimé.",
+  "title": "Notes sur vous"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "vexyline-core",
+  "version": "0.2.0",
+  "description": "Native code indexer (rust/vexyline-core) for project maps, with a JS fallback in src/services/core/codeIndex.",
+  "main": "index.js",
+  "private": true
+}

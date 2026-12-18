@@ -1,0 +1,5 @@
+{
+  "exit": "Salir del modo servidor",
+  "notebookEdit": "La Biblioteca de {{name}}: guardada en su host y compartida con sus miembros. Añade entradas de la tuya con +.",
+  "notebookView": "La Biblioteca de {{name}}: compartida con sus miembros. Puedes leerla."
+}

@@ -1,0 +1,38 @@
+// The current Expo module template (SDK 52+): the expo-module-gradle-plugin
+// configures the Android library (compileSdk, minSdk, Kotlin, the
+// expo-modules-core dependency). compileSdk/minSdk are ALSO set from the
+// app's own values below, so the module never depends on one mechanism only
+// — the older template (apply from ExpoModulesCorePlugin.gradle) left
+// compileSdk unset on SDK 57: "project ':vexy-proxy' does not specify compileSdk".
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.vexyproxy'
+version = '1.0.0'
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+  namespace "expo.modules.vexyproxy"
+  compileSdk safeExtGet("compileSdkVersion", 35)
+  defaultConfig {
+    minSdk safeExtGet("minSdkVersion", 24)
+    versionCode 1
+    versionName "1.0.0"
+  }
+  lint {
+    abortOnError = false
+  }
+}
+
+dependencies {
+  // React Native's OkHttpClientProvider (the networking module's client).
+  // OkHttp itself comes through react-android.
+  implementation 'com.facebook.react:react-android'
+  // The proxy password is kept encrypted (Android Keystore-backed).
+  implementation 'androidx.security:security-crypto:1.0.0'
+}

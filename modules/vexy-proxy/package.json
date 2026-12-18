@@ -1,0 +1,7 @@
+{
+  "name": "vexy-proxy",
+  "version": "1.0.0",
+  "description": "HTTP / SOCKS5 proxy for all of the app's networking (OkHttp on Android, URLSession on iOS).",
+  "main": "index.js",
+  "private": true
+}

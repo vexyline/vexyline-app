@@ -1,0 +1,11 @@
+{
+  "delete": "删除我的账户",
+  "deleteBody": "你在 Vexyline Cloud 上的账户将被永久删除：你的项目和机器会停止，密钥会被清除，你会离开所有服务器，所有设备都会退出登录。只在这部手机上的内容会保留在这里。请输入密码以确认。",
+  "deleteConfirm": "永久删除",
+  "deleteHint": "你的账户及其在 Vexyline Cloud 上的数据",
+  "deleteTitle": "删除你的账户？",
+  "deleted": "你的账户已删除",
+  "web": "你在 vexyline.com 上的账户",
+  "webFailed": "无法打开网站",
+  "webHint": "一键登录——订单和自托管许可证"
+}

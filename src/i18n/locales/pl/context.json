@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "historia",
+    "knowledge": "wiedza",
+    "output": "odpowiedź",
+    "system": "instrukcje",
+    "tools": "narzędzia",
+    "turn": "wiadomość"
+  },
+  "strategy": {
+    "none": "Bez pamięci",
+    "persistent": "We wszystkich pokojach",
+    "session": "Ten pokój",
+    "summary": "Streszczenie"
+  }
+}

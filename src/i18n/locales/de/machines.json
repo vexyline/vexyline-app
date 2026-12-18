@@ -1,0 +1,79 @@
+{
+  "about": "Ein eigener Computer auf Vexyline Cloud, abgeschottet von denen aller anderen. Deine Assistenten führen dort Befehle aus, bauen und speichern Dateien.",
+  "add": {
+    "cloud": "Vexyline Cloud",
+    "own": "Dein eigener Computer"
+  },
+  "addMachine": "Maschine hinzufügen",
+  "added": "Deine Maschine ist bereit — sie startet bei der ersten Nutzung",
+  "addedPhone": "Zu den Maschinen dieses Telefons hinzugefügt",
+  "cores": "{{n}} Kerne",
+  "cpu": "{{n}} CPU",
+  "deleteBody": "Die Maschine und alle Dateien darauf werden entfernt. Das lässt sich nicht rückgängig machen.",
+  "deleteTitle": "„{{name}}“ löschen?",
+  "disk": "{{n}} Speicherplatz",
+  "diskStays": "Ihr Speicherplatz bleibt bei {{n}}.",
+  "idle": "Eine Maschine, die {{n}} Minuten niemand nutzt, schläft ein; ihre Dateien bleiben, und sie wacht bei der nächsten Nutzung auf.",
+  "imageBuilding": "Maschinen werden auf dem Dienst zum ersten Mal vorbereitet — ein paar Minuten. Maschinen starten, sobald es fertig ist.",
+  "less": "Weniger",
+  "make": "Erstellen",
+  "mem": "{{n}} Arbeitsspeicher",
+  "more": "Mehr",
+  "namePh": "Name (optional)",
+  "needsPlan": "Teil von Plus und Pro",
+  "newTitle": "Eine neue Maschine",
+  "noDisk": "Der gesamte Speicherplatz deines Tarifs ist vergeben — lösche eine Maschine, um eine weitere zu erstellen.",
+  "notOffered": "Cloud-Maschinen sind auf diesem Dienst noch nicht verfügbar.",
+  "offline": "Vexyline Cloud ist gerade nicht erreichbar",
+  "onPhone": "Auf diesem Telefon",
+  "open": "Öffnen",
+  "own": {
+    "about": "Ein Computer von dir — zu Hause, bei der Arbeit, ein gemieteter Server — führt den kleinen Befehlsausführer aus. Deine Assistenten führen dort dann Befehle aus, bauen und speichern Dateien, und du kannst Projekte von dort online stellen.",
+    "setUp": "Einrichten"
+  },
+  "page": {
+    "noMachines": "Noch keine Maschinen — Einstellungen → Anbieter und Maschinen → Maschine hinzufügen.",
+    "note": "Eine schlafende Maschine behält ihre Dateien; sie wacht auf, wenn du oder ein Assistent sie nutzt.",
+    "subtitle": "Auf Vexyline Cloud"
+  },
+  "pool": {
+    "cpu": "Prozessor",
+    "disk": "Speicherplatz",
+    "mem": "Arbeitsspeicher",
+    "of": "{{used}} von {{total}}",
+    "title": "Deine Cloud-Rechenleistung"
+  },
+  "poolHint": "Erstelle so viele Maschinen, wie du willst. Prozessor und Arbeitsspeicher zählen nur, solange eine Maschine läuft (gehostete Projekte teilen sie); Speicherplatz zählt, solange sie existiert.",
+  "removedPhone": "Von den Maschinen dieses Telefons entfernt",
+  "resized": "Gespeichert — die neue Größe gilt ab dem nächsten Start",
+  "running": "läuft",
+  "runs": {
+    "hint": "Websites und Projekte, die du online stellst, teilen sich Prozessor, Arbeitsspeicher und Speicherplatz deines Tarifs mit deinen Maschinen.",
+    "none": "Noch nichts online",
+    "noneHint": "Eine App oder ein Projekt → ⋯ → Online stellen",
+    "project": "Projekt mit Containern",
+    "site": "Website",
+    "title": "Läuft auf Vexyline Cloud"
+  },
+  "seePlans": "Tarife ansehen",
+  "size": "Größe",
+  "start": "Starten",
+  "state": {
+    "creating": "Startet…",
+    "failed": "Nicht gestartet",
+    "running": "Läuft",
+    "stopped": "Schläft"
+  },
+  "stop": "Schlafen legen",
+  "stopped": "gestoppt",
+  "title": "Cloud-Maschinen",
+  "usePhone": "Auf diesem Telefon nutzen",
+  "why": {
+    "engine": "Die Container-Engine des Dienstes antwortet nicht — versuch es in einer Minute erneut.",
+    "image2": "Das Maschinen-Image konnte auf dem Dienst noch nicht erstellt werden — versuch es in ein paar Minuten erneut.",
+    "limits": "Der Dienst konnte seine Prozessor- und Speicherlimits nicht setzen — sein Betreiber führt update.sh aus.",
+    "port": "Sie ist ohne Adresse gestartet — versuch es erneut.",
+    "runner": "Sie ist gestartet, aber der Ausführer darin hat nicht geantwortet.",
+    "start": "Der Dienst konnte sie nicht starten. Sein Betreiber sieht den Grund mit update.sh (die Maschinenprüfung) oder in seinem Protokoll."
+  }
+}

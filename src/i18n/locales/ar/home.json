@@ -1,0 +1,12 @@
+{
+  "ui": {
+    "entityProfileSheet": {
+      "countReplies": "{{count}} ردود"
+    },
+    "roomSearchLayer": {
+      "conversations": "الغرف",
+      "messages": "الرسائل",
+      "searchInMessages": "البحث في الرسائل"
+    }
+  }
+}

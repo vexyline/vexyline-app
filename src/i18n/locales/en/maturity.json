@@ -1,0 +1,14 @@
+{
+  "adult": "18+",
+  "allow0": "Off — for everyone only",
+  "allow1": "Up to 13+",
+  "allow2": "Up to 16+",
+  "allow3": "Everything (18+)",
+  "everyone": "Everyone",
+  "mature": "16+",
+  "serverHint": "Who this server is for",
+  "serverNoRight": "Set by those who manage the server.",
+  "serverNote": "Its info and its assistants show the level. People who allow less do not find it, its public assistants or its apps in search.",
+  "serverRow": "Mature content",
+  "teen": "13+"
+}

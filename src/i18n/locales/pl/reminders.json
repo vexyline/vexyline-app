@@ -1,0 +1,8 @@
+{
+  "noModule": "Ta wersja nie może wyświetlać powiadomień.",
+  "noPermission": "Powiadomienia Vexyline są wyłączone — włącz je, aby dostawać przypomnienia.",
+  "noText": "Przypomnienie potrzebuje treści.",
+  "noTime": "Powiedz kiedy — porę, która jeszcze nie minęła.",
+  "title": "Przypomnienie",
+  "webRepeat": "Aplikacja webowa nie może powtarzać przypomnień — trzymaj ten pokój na hoście."
+}

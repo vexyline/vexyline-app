@@ -1,0 +1,51 @@
+{
+  "all": "كل المهام",
+  "allDone": "اكتمل كل شيء",
+  "empty": "لم يُشغَّل شيء بعد.",
+  "import": {
+    "meaning": "بحث دلالي · {{done}} من {{total}} مقطع",
+    "page": "الصفحة {{i}} من {{n}}",
+    "passages": "فهرسة {{words}} كلمة · {{pct}}%",
+    "preparing": "فتح الملف · {{pct}}%",
+    "waiting": "في انتظار انتهاء فهرسة أخرى"
+  },
+  "kind": {
+    "assistant": "مساعد جديد",
+    "chat": "رد",
+    "image": "صورة",
+    "import": "استيراد",
+    "ingest": "استيراد",
+    "maintenance": "صيانة",
+    "research": "بحث",
+    "sync": "مزامنة",
+    "transcribe": "تفريغ نصي",
+    "tts": "نطق",
+    "workflow": "سير عمل"
+  },
+  "maps": {
+    "entries": "إدخال المكتبة {{n}} من {{total}}",
+    "mapping": "رسم خريطة {{name}}",
+    "notebook": "تحديث خريطة المكتبة",
+    "title": "تحديث الخرائط",
+    "workspace": "مساحة العمل {{n}} من {{total}}"
+  },
+  "maskEffect": "صور مقنّعة: {{effect}}",
+  "noSteps": "لم تُسجَّل خطوات.",
+  "open": "فتح",
+  "running": "{{length}} قيد التشغيل",
+  "section": {
+    "recent": "الأخيرة",
+    "running": "قيد التشغيل"
+  },
+  "status": {
+    "cancelled": "أُلغيت",
+    "done": "اكتملت",
+    "error": "فشلت",
+    "interrupted": "انقطعت",
+    "paused": "متوقفة مؤقتًا",
+    "queued": "في الانتظار",
+    "running": "قيد التشغيل"
+  },
+  "subtitle": "الردود والتصاميم والاستيراد والصوت",
+  "title": "المهام"
+}

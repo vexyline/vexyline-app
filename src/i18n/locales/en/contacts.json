@@ -1,0 +1,11 @@
+{
+  "add": {
+    "already": "{{name}} is already a contact.",
+    "body": "Their @handle on a host you are linked to. Then you can add them to your servers there.",
+    "done": "{{name}} added",
+    "find": "Find and add",
+    "isYou": "That is you.",
+    "notFound": "Nobody with @{{handle}} on this host.",
+    "placeholder": "handle"
+  }
+}

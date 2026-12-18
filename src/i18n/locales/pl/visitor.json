@@ -1,0 +1,7 @@
+{
+  "about": "Napisał przez aplikację lub stronę, która używa klucza API hosta tego pokoju. To nie członek, kontakt ani konto tutaj — możesz odpowiedzieć w pokoju.",
+  "key": "Klucz API: {{k}}",
+  "kind": "Gość · przez API",
+  "name": "Gość",
+  "user": "Id gościa w tej aplikacji: {{u}}"
+}

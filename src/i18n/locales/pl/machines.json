@@ -1,0 +1,79 @@
+{
+  "about": "Twój własny komputer w Vexyline Cloud, odizolowany od komputerów innych. Twoi asystenci uruchamiają tam polecenia, kompilują i przechowują pliki.",
+  "add": {
+    "cloud": "Vexyline Cloud",
+    "own": "Twój własny komputer"
+  },
+  "addMachine": "Dodaj maszynę",
+  "added": "Twoja maszyna jest gotowa — uruchomi się przy pierwszym użyciu",
+  "addedPhone": "Dodano do maszyn tego telefonu",
+  "cores": "Rdzenie: {{n}}",
+  "cpu": "{{n}} CPU",
+  "deleteBody": "Maszyna i wszystkie pliki na niej zostaną usunięte. Tego nie można cofnąć.",
+  "deleteTitle": "Usunąć „{{name}}”?",
+  "disk": "{{n}} dysku",
+  "diskStays": "Jej dysk pozostaje {{n}}.",
+  "idle": "Maszyna nieużywana przez {{n}} min zasypia; jej pliki zostają, a budzi się przy następnym użyciu.",
+  "imageBuilding": "Pierwsze przygotowywanie maszyn w usłudze — kilka minut. Maszyny uruchomią się, gdy tylko będzie gotowe.",
+  "less": "Mniej",
+  "make": "Utwórz",
+  "mem": "{{n}} pamięci",
+  "more": "Więcej",
+  "namePh": "Nazwa (opcjonalnie)",
+  "needsPlan": "W planach Plus i Pro",
+  "newTitle": "Nowa maszyna",
+  "noDisk": "Cały dysk z twojego planu jest przydzielony — usuń maszynę, aby utworzyć kolejną.",
+  "notOffered": "Maszyny w chmurze nie są jeszcze dostępne w tej usłudze.",
+  "offline": "Vexyline Cloud jest teraz nieosiągalny",
+  "onPhone": "Na tym telefonie",
+  "open": "Otwórz",
+  "own": {
+    "about": "Twój komputer — w domu, w pracy, wynajęty serwer — uruchamia mały wykonawca poleceń. Twoi asystenci uruchamiają tam wtedy polecenia, kompilują i przechowują pliki, a ty możesz z niego publikować projekty.",
+    "setUp": "Skonfiguruj"
+  },
+  "page": {
+    "noMachines": "Brak maszyn — Ustawienia → Dostawcy i maszyny → Dodaj maszynę.",
+    "note": "Uśpiona maszyna zachowuje pliki; budzi się, gdy ty lub asystent jej użyjecie.",
+    "subtitle": "W Vexyline Cloud"
+  },
+  "pool": {
+    "cpu": "Procesor",
+    "disk": "Dysk",
+    "mem": "Pamięć",
+    "of": "{{used}} z {{total}}",
+    "title": "Twoja moc obliczeniowa w chmurze"
+  },
+  "poolHint": "Twórz tyle maszyn, ile chcesz. Procesor i pamięć liczą się tylko, gdy maszyna działa (hostowane projekty je współdzielą); dysk liczy się, dopóki maszyna istnieje.",
+  "removedPhone": "Usunięto z maszyn tego telefonu",
+  "resized": "Zapisano — nowy rozmiar obowiązuje od następnego uruchomienia",
+  "running": "działa",
+  "runs": {
+    "hint": "Strony i projekty, które publikujesz, współdzielą procesor, pamięć i dysk twojego planu z twoimi maszynami.",
+    "none": "Nic jeszcze nie jest online",
+    "noneHint": "Aplikacja lub projekt → ⋯ → Opublikuj",
+    "project": "Projekt z kontenerami",
+    "site": "Strona internetowa",
+    "title": "Działa w Vexyline Cloud"
+  },
+  "seePlans": "Zobacz plany",
+  "size": "Rozmiar",
+  "start": "Uruchom",
+  "state": {
+    "creating": "Uruchamianie…",
+    "failed": "Nie uruchomiła się",
+    "running": "Działa",
+    "stopped": "Uśpiona"
+  },
+  "stop": "Uśpij",
+  "stopped": "zatrzymana",
+  "title": "Maszyny w chmurze",
+  "usePhone": "Używaj na tym telefonie",
+  "why": {
+    "engine": "Silnik kontenerów usługi nie odpowiada — spróbuj ponownie za minutę.",
+    "image2": "Nie udało się jeszcze utworzyć obrazu maszyny w usłudze — spróbuj ponownie za kilka minut.",
+    "limits": "Usługa nie mogła ustawić limitów procesora i pamięci — jej właściciel uruchamia update.sh.",
+    "port": "Uruchomiła się bez adresu — spróbuj ponownie.",
+    "runner": "Uruchomiła się, ale wykonawca w środku nie odpowiedział.",
+    "start": "Usługa nie mogła jej uruchomić. Jej właściciel zobaczy przyczynę przez update.sh (sprawdzenie maszyn) lub w jej dzienniku."
+  }
+}

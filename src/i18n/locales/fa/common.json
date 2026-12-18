@@ -1,0 +1,64 @@
+{
+  "add": "افزودن",
+  "all": "همه",
+  "askAgain": "اجازه به دوربین",
+  "back": "بازگشت",
+  "cancel": "لغو",
+  "clear": "پاک کردن",
+  "close": "بستن",
+  "copied": "کپی شد",
+  "copy": "کپی",
+  "copySelection": "کپی انتخاب",
+  "delete": "حذف",
+  "done": "انجام شد",
+  "less": "کمتر",
+  "listenSelection": "شنیدن انتخاب",
+  "loading": "در حال بارگذاری…",
+  "more": "بیشتر",
+  "off": "خاموش",
+  "ok": "باشه",
+  "on": "روشن",
+  "openSettings": "باز کردن تنظیمات",
+  "or": "یا",
+  "pause": "توقف",
+  "remove": "حذف",
+  "retry": "تلاش دوباره",
+  "save": "ذخیره",
+  "saved": "ذخیره شد",
+  "saving": "در حال ذخیره…",
+  "search": "جستجو",
+  "send": "ارسال",
+  "share": "اشتراک‌گذاری",
+  "showMore": "نمایش بیشتر",
+  "stop": "توقف",
+  "ui": {
+    "barKit": {
+      "lockTheApp": "قفل کردن برنامه"
+    },
+    "confirmDialogHost": {
+      "cancel": "لغو",
+      "confirm": "تأیید"
+    },
+    "languagePicker": {
+      "clearSearch": "پاک کردن جستجو",
+      "close": "بستن",
+      "search": "جستجو…",
+      "searchLanguages": "جستجوی زبان‌ها"
+    },
+    "logo": {
+      "vexyline": "Vexyline"
+    },
+    "logoLoader": {
+      "loading": "در حال بارگذاری"
+    },
+    "screenErrorBoundary": {
+      "copied": "کپی شد",
+      "copyDetails": "کپی جزئیات",
+      "goBack": "بازگشت",
+      "thisScreenHitAProblem": "این صفحه به مشکل خورد",
+      "tryAgain": "تلاش دوباره"
+    }
+  },
+  "working": "در حال انجام…",
+  "yes": "بله"
+}

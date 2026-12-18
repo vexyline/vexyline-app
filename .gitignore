@@ -1,0 +1,28 @@
+node_modules/
+.expo/
+dist/
+dist-web/
+web-build/
+expo-env.d.ts
+/ios
+/android
+target/
+tests/node/.out/
+public/canvaskit.wasm
+google-services.json
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+.env
+.env*.local
+.DS_Store
+npm-debug.*
+# The desktop app (rounds 117–118): llama.cpp fetched at build time, Tauri's generated files, the
+# updater config written by CI.
+desktop/src-tauri/gen/
+desktop/src-tauri/llama/*
+!desktop/src-tauri/llama/README.md
+desktop/src-tauri/tauri.updater.conf.json

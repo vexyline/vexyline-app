@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vexyline</title><meta name="robots" content="noindex"></head>
+<body>
+<script>
+/*
+ * SIGNED IN TO THE WEB APP → SIGNED IN ON THE WEBSITE (round 77). vexyline.com opens this page in a
+ * hidden frame when nobody is signed in there. If this browser is signed in to the web app with an
+ * account on the website's Cloud, this page asks the Cloud for a ONE-TIME sign-in code (2 minutes,
+ * one use — the same as the app's "open my account on the website") and gives only that code to the
+ * website. Tokens never leave this page. Only Vexyline's own sites may ask.
+ */
+(function () {
+  var ALLOWED = ['https://vexyline.com', 'https://www.vexyline.com', 'https://help.vexyline.com'];
+  var norm = function (u) { return String(u || '').replace(/\/+$/, '').toLowerCase(); };
+  function readState() {
+    return new Promise(function (res) {
+      // The app's saved state: IndexedDB (round 77), or localStorage from an earlier version.
+      try { var old = localStorage.getItem('persist:root'); if (old) return res(old); } catch (e) {}
+      try {
+        var r = indexedDB.open('vexyline-state');
+        r.onerror = function () { res(null); };
+        r.onsuccess = function () {
+          var db = r.result;
+          if (!db.objectStoreNames.contains('kv')) return res(null);
+          var g = db.transaction('kv').objectStore('kv').get('persist:root');
+          g.onsuccess = function () { res(g.result || null); };
+          g.onerror = function () { res(null); };
+        };
+      } catch (e) { res(null); }
+    });
+  }
+  async function code(cloud) {
+    var root = await readState();
+    if (!root) return null;
+    var list = (JSON.parse(JSON.parse(root).instances || '{}').list) || [];
+    var inst = list.find(function (i) { return norm(i.url) === norm(cloud) && i.mode === 'hosted' && !i.signedOut; });
+    if (!inst) return null;
+    var key = 'vx.secure.vexy_server_' + String(inst.id).replace(/[^\w.-]/g, '_');
+    var t = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!t) return null;
+    var ask = function (tok) { return fetch(norm(cloud) + '/v1/me/web-link', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }); };
+    var r = t.access && Date.parse(t.accessExpiresAt) - Date.now() > 60000 ? await ask(t.access) : null;
+    if (!r || r.status === 401) {
+      // The access token ended: a new one, kept for the app too (the same storage).
+      var f = await fetch(norm(cloud) + '/v1/sessions/refresh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: t.refresh }) });
+      if (!f.ok) return null;
+      var s = (await f.json()).session;
+      localStorage.setItem(key, JSON.stringify({ access: s.accessToken, accessExpiresAt: s.accessExpiresAt, refresh: s.refreshToken }));
+      r = await ask(s.accessToken);
+    }
+    if (!r.ok) return null;
+    var j = await r.json();
+    return j.code ? { code: j.code, handle: inst.handle || null } : null;
+  }
+  addEventListener('message', function (e) {
+    if (ALLOWED.indexOf(e.origin) < 0 || !e.data || e.data.type !== 'vx-sso') return;
+    var cloud = String(e.data.cloud || '');
+    if (!/^https:\/\//.test(cloud) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(cloud)) return;
+    code(cloud).catch(function () { return null; }).then(function (r) { e.source.postMessage({ type: 'vx-sso', code: r ? r.code : null, handle: r ? r.handle : null }, e.origin); });
+  });
+  parent.postMessage({ type: 'vx-sso-ready' }, '*');
+})();
+</script>
+</body></html>

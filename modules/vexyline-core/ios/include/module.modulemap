@@ -1,0 +1,4 @@
+module VexylineCoreFFI {
+  header "vexyline_core.h"
+  export *
+}

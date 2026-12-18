@@ -1,0 +1,12 @@
+{
+  "notThere": "Il n’est plus dans le dossier — enregistrez-le à nouveau",
+  "showInFolder": "Afficher dans le dossier",
+  "video": {
+    "controls": "Afficher ou masquer les commandes vidéo",
+    "exitFull": "Quitter le plein écran",
+    "full": "Plein écran",
+    "pause": "Pause",
+    "play": "Lire"
+  },
+  "videoUnavailable": "Cette version ne peut pas encore lire de vidéo. Mettez l’app à jour."
+}

@@ -1,0 +1,12 @@
+{
+  "add": "Ajouter",
+  "addOwn": "Ajouter, avec réponses de mon fournisseur",
+  "added": "{{name}} est dans vos assistants",
+  "from": "de {{server}} · {{host}}",
+  "noHost": "Associez d’abord un hôte : les assistants publics vivent sur des hôtes (Paramètres → Appareils et connexions).",
+  "none": "Aucun assistant public trouvé.",
+  "note": "Un assistant public répond sur son hôte, avec le fournisseur de son serveur — vos messages vont à cet hôte. Certains vous laissent utiliser votre propre fournisseur : il répond alors sur ce téléphone.",
+  "offline": "{{name}} répond sur son hôte — ce salon n’y est pas connecté pour le moment",
+  "search": "Rechercher par nom ou serveur",
+  "title": "Trouver des assistants"
+}

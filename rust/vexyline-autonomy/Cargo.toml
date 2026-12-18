@@ -1,0 +1,15 @@
+[package]
+name = "vexyline-autonomy"
+description = "Vexyline's autonomy core (round 122): schedules, watches and rails — the same rules on the host and in the desktop app"
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+
+[dependencies]
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+regex = "1"
+
+# Its own root: used by the server (server/) and the desktop app (desktop/src-tauri), which go out
+# separately (the open-source app has no server/).
+[workspace]

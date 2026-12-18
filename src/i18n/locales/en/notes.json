@@ -1,0 +1,17 @@
+{
+  "addPlaceholder": "Add a note yourself",
+  "chipA11y": "Open notes about you",
+  "deleteTitle": "Delete this note?",
+  "empty": "Nothing yet. Notes appear here as you talk.",
+  "genInfo": "How this note was made",
+  "infoGone": "The reply this note came from was deleted, so its generation info is gone too.",
+  "intro": "What this assistant keeps about you between rooms. It reads these before answering. Edit or delete anything.",
+  "noTracks": "This assistant keeps no notes. Add categories in its settings to turn them on.",
+  "noted": "Noted",
+  "openSource": "Open room",
+  "other": "Other",
+  "removed": "Removed assistant",
+  "sourceGone": "Room not found",
+  "sourceGoneBody": "The room this note came from was deleted.",
+  "title": "Notes about you"
+}

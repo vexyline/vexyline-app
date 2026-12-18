@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "vor {{n}} T.",
+    "h": "vor {{n}} Std.",
+    "min": "vor {{n}} Min.",
+    "now": "gerade eben"
+  },
+  "did": {
+    "browse": "hat geöffnet:{{target}}",
+    "create": "hat das Projekt erstellt:{{target}}",
+    "delete": "hat gelöscht:{{target}}",
+    "deploy": "hat bereitgestellt:{{target}}",
+    "edit": "hat bearbeitet:{{target}}",
+    "files": "hat die Dateien eines Projekts aufgelistet",
+    "folderMove": "hat den Ordner verschoben:{{target}}",
+    "folderNew": "hat den Ordner erstellt:{{target}}",
+    "folderRename": "hat den Ordner umbenannt:{{target}}",
+    "folders": "hat sich die Ordner angesehen",
+    "host": "hat gehostet:{{target}}",
+    "hosted": "hat sich die gehosteten Projekte angesehen",
+    "libMove": "hat abgelegt:{{target}}",
+    "libRead": "hat einen Eintrag gelesen",
+    "libRename": "hat umbenannt:{{target}}",
+    "libSave": "hat gespeichert:{{target}}",
+    "list": "hat die Bibliothek durchgesehen",
+    "logs": "hat die Logs gelesen:{{target}}",
+    "move": "hat verschoben:{{target}}",
+    "other": "hat {{tool}} verwendet:{{target}}",
+    "overview": "hat sich den Server angesehen",
+    "projects": "hat sich die Projekte angesehen",
+    "read": "hat gelesen:{{target}}",
+    "room": "hat seinen Raum gelesen",
+    "run": "hat ausgeführt:{{target}}",
+    "search": "hat gesucht:{{target}}",
+    "status": "hat geprüft:{{target}}",
+    "stop": "hat angehalten:{{target}}",
+    "workflow": "hat den Workflow gespeichert:{{target}}",
+    "write": "hat geschrieben:{{target}}",
+    "writeMany": "hat geschrieben:{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} Änderungen – jeden Schritt ansehen",
+    "label": "{{agent}} in diesem Server: {{step}}",
+    "last": "{{agent}} hat hier {{ago}} gebaut",
+    "working": "{{agent}} baut gerade hier"
+  },
+  "sheet": {
+    "hint": "Agenten, die mit einem Bau-Schlüssel verbunden sind, handeln als die Person, die den Schlüssel erstellt hat, mit deren Berechtigungen. Jeder Schritt erscheint hier, sobald er passiert.",
+    "title": "Was Agenten hier getan haben"
+  }
+}

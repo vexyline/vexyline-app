@@ -1,0 +1,11 @@
+{
+  "allowDirect": "所有代理都失败时直接连接",
+  "behaviour": "代理失败时",
+  "bypassHint": "你 Wi-Fi 上的 Ollama 或 LM Studio 保持直连",
+  "bypassLocal": "本地网络不走代理",
+  "directOff": "请求会停止，而不会泄露你的地址",
+  "directOn": "请求仍可用，但你的地址可见",
+  "pin": "PIN 码",
+  "proxiesSubtitle": "让网络请求经过你自己的代理",
+  "proxyCoverage": "覆盖：模型服务商、网页搜索、维基百科、读取网页。不覆盖：下载设备端模型和实时房间，它们使用手机自身的网络。"
+}

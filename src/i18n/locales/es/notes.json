@@ -1,0 +1,17 @@
+{
+  "addPlaceholder": "Añade una nota tú mismo",
+  "chipA11y": "Abrir notas sobre ti",
+  "deleteTitle": "¿Eliminar esta nota?",
+  "empty": "Nada todavía. Las notas aparecen aquí a medida que conversas.",
+  "genInfo": "Cómo se creó esta nota",
+  "infoGone": "Se eliminó la respuesta de la que proviene esta nota, así que su información de generación también desapareció.",
+  "intro": "Lo que este asistente guarda sobre ti entre salas. Lo lee antes de responder. Edita o borra lo que quieras.",
+  "noTracks": "Este asistente no guarda notas. Añade categorías en sus ajustes para activarlas.",
+  "noted": "Anotado",
+  "openSource": "Abrir la sala",
+  "other": "Otro",
+  "removed": "Asistente eliminado",
+  "sourceGone": "Sala no encontrada",
+  "sourceGoneBody": "La sala de la que salió esta nota se eliminó.",
+  "title": "Notas sobre ti"
+}

@@ -1,0 +1,18 @@
+{
+  "fromMine": "ライブラリから",
+  "fromServer": "{{server}} から",
+  "machines": "マシン",
+  "noMachines": "マシンはまだありません",
+  "noMachinesHint": "Vexyline Cloud に追加するか、自分のコンピューターを追加してください",
+  "noMachinesServer": "追加: ランナーの入ったコンピューター",
+  "noProjects": "プロジェクトはまだありません",
+  "noProjectsHint": "docker-compose ファイルのあるワークスペース → ⋯ → 公開する → コンテナで",
+  "ownComputer": "ランナーの入ったコンピューター",
+  "projects": "プロジェクト",
+  "row": "アシスタントが作業し、アプリが動く場所",
+  "serverRow": "サーバーのマシンと、ライブラリのプロジェクト",
+  "serverSubtitle": "{{server}} が実行しているもの",
+  "sites": "ウェブサイト",
+  "subtitle": "アシスタントが作業し、アプリが動く場所",
+  "title": "マシンとプロジェクト"
+}

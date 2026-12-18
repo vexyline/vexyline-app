@@ -1,0 +1,8 @@
+{
+  "noModule": "Diese Version kann keine Benachrichtigungen anzeigen.",
+  "noPermission": "Benachrichtigungen für Vexyline sind aus – schalte sie ein, um Erinnerungen zu bekommen.",
+  "noText": "Eine Erinnerung braucht ihren Text.",
+  "noTime": "Sag wann – eine Zeit, die noch kommt.",
+  "title": "Erinnerung",
+  "webRepeat": "Die Web-App kann Erinnerungen nicht wiederholen – halte diesen Raum dafür auf einem Host."
+}

@@ -1,0 +1,34 @@
+{
+  "choose": "Ort wählen",
+  "debug": "Debug · schneller gebaut",
+  "done": "Auf {{where}} gebaut ({{mb}} MB) — das Spiel ist im Projekt",
+  "doneTooLarge": "Auf {{where}} gebaut ({{mb}} MB) — über den {{max}} MB, die auf Telefone synchronisiert werden",
+  "failed": "Der Build ist fehlgeschlagen (Exit {{code}})",
+  "missingTool": "Der Maschine fehlt {{tool}}",
+  "noMachine": "Diese Maschine ist nicht verbunden",
+  "noTarget": "Nirgends zu bauen",
+  "none": "Kein Host und keine Maschine zum Bauen. Verknüpfe einen Host (Einstellungen → Geräte und Verbindungen) oder füge einen Befehlsausführer auf einem Computer mit Rust hinzu.",
+  "notBack": "Gebaut, aber diese kamen nicht zurück: {{files}}",
+  "onHost": "Im Hintergrund · game/ kommt per Sync zurück{{max}}",
+  "onMachine": "Braucht dort cargo, das wasm32-Target und wasm-bindgen",
+  "premium": "Premium",
+  "profile": "Build",
+  "release": "Release · klein, schnell",
+  "start": "Auf {{name}} bauen",
+  "step": {
+    "bringing": "Spiel wird zurückgeholt ({{mb}} MB)",
+    "building": "Baue auf {{name}} (cargo, wasm-bindgen, wasm-opt)",
+    "sending": "Projekt wird an {{name}} gesendet",
+    "starting": "Wird gestartet…",
+    "syncing": "Synchronisiere mit {{name}}"
+  },
+  "title": "Bauen",
+  "where": "Wo",
+  "why": {
+    "noSync": "Schalte zuerst die Bibliothekssynchronisation mit diesem Host ein",
+    "noWorker": "Builds sind aus: starte den Host mit --agent-worker server/agent-worker/serve.mjs",
+    "off": "Builds sind auf diesem Host ausgeschaltet (--no-builds)",
+    "offline": "Gerade nicht verbunden",
+    "plan": "Premium — Builds sind in den Plus- und Pro-Tarifen dieses Dienstes enthalten"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "notThere": "It is no longer in the folder — save it again",
+  "showInFolder": "Show in folder",
+  "video": {
+    "controls": "Show or hide the video controls",
+    "exitFull": "Exit full screen",
+    "full": "Full screen",
+    "pause": "Pause",
+    "play": "Play"
+  },
+  "videoUnavailable": "This build cannot play video yet. Update the app."
+}

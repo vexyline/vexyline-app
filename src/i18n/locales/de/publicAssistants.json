@@ -1,0 +1,12 @@
+{
+  "add": "Hinzufügen",
+  "addOwn": "Hinzufügen, mit meinem Anbieter beantwortet",
+  "added": "{{name}} ist in deinen Assistenten",
+  "from": "von {{server}} · {{host}}",
+  "noHost": "Verknüpfe zuerst einen Host: Öffentliche Assistenten leben auf Hosts (Einstellungen → Geräte und Verbindungen).",
+  "none": "Keine öffentlichen Assistenten gefunden.",
+  "note": "Ein öffentlicher Assistent antwortet auf seinem Host, mit dem Anbieter seines Servers — deine Nachrichten an ihn gehen an diesen Host. Manche lassen dich stattdessen deinen eigenen Anbieter nutzen: Dann antwortet er auf diesem Telefon.",
+  "offline": "{{name}} antwortet auf seinem Host — dieser Raum ist gerade nicht damit verbunden",
+  "search": "Nach Name oder Server suchen",
+  "title": "Assistenten finden"
+}

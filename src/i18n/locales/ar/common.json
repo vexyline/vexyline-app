@@ -1,0 +1,64 @@
+{
+  "add": "إضافة",
+  "all": "الكل",
+  "askAgain": "السماح بالكاميرا",
+  "back": "رجوع",
+  "cancel": "إلغاء",
+  "clear": "مسح",
+  "close": "إغلاق",
+  "copied": "تم النسخ",
+  "copy": "نسخ",
+  "copySelection": "نسخ التحديد",
+  "delete": "حذف",
+  "done": "تم",
+  "less": "أقل",
+  "listenSelection": "الاستماع إلى التحديد",
+  "loading": "جارٍ التحميل…",
+  "more": "المزيد",
+  "off": "متوقف",
+  "ok": "حسنًا",
+  "on": "مفعّل",
+  "openSettings": "فتح الإعدادات",
+  "or": "أو",
+  "pause": "إيقاف مؤقت",
+  "remove": "إزالة",
+  "retry": "إعادة المحاولة",
+  "save": "حفظ",
+  "saved": "تم الحفظ",
+  "saving": "جارٍ الحفظ…",
+  "search": "بحث",
+  "send": "إرسال",
+  "share": "مشاركة",
+  "showMore": "عرض المزيد",
+  "stop": "إيقاف",
+  "ui": {
+    "barKit": {
+      "lockTheApp": "قفل التطبيق"
+    },
+    "confirmDialogHost": {
+      "cancel": "إلغاء",
+      "confirm": "تأكيد"
+    },
+    "languagePicker": {
+      "clearSearch": "مسح البحث",
+      "close": "إغلاق",
+      "search": "بحث…",
+      "searchLanguages": "البحث في اللغات"
+    },
+    "logo": {
+      "vexyline": "Vexyline"
+    },
+    "logoLoader": {
+      "loading": "جارٍ التحميل"
+    },
+    "screenErrorBoundary": {
+      "copied": "تم النسخ",
+      "copyDetails": "نسخ التفاصيل",
+      "goBack": "رجوع",
+      "thisScreenHitAProblem": "واجهت هذه الشاشة مشكلة",
+      "tryAgain": "إعادة المحاولة"
+    }
+  },
+  "working": "جارٍ العمل…",
+  "yes": "نعم"
+}

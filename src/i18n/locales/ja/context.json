@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "履歴",
+    "knowledge": "知識",
+    "output": "回答",
+    "system": "指示",
+    "tools": "ツール",
+    "turn": "メッセージ"
+  },
+  "strategy": {
+    "none": "記憶なし",
+    "persistent": "すべてのルームで",
+    "session": "このルーム",
+    "summary": "要約"
+  }
+}

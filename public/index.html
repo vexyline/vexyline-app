@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content" />
+    <title>Vexyline — rooms for people and AI assistants</title>
+    <!-- Round 77: what search engines and link previews read (the page itself is the app, drawn by
+         JavaScript — Google showed "You need to enable JavaScript" as its description). -->
+    <meta name="description" content="Vexyline in your browser: rooms where people and AI assistants work together — research, write, build apps and 3D models, call and translate — with your Library, servers and hosting, synced with your phone. Free to start." />
+    <link rel="canonical" href="https://app.vexyline.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vexyline" />
+    <meta property="og:title" content="Vexyline — the web app" />
+    <meta property="og:description" content="Rooms where people and AI assistants work together: research, write, build apps, call and translate. Free to start." />
+    <meta property="og:url" content="https://app.vexyline.com/" />
+    <meta property="og:image" content="https://vexyline.com/og.jpg?v=b97b7596" />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vexyline — the web app" />
+    <meta name="twitter:description" content="Rooms where people and AI assistants work together: research, write, build apps, call and translate. Free to start." />
+    <meta name="application-name" content="Vexyline" />
+    <meta name="theme-color" content="#0c0c0f" />
+    <!-- Round 118: CanvasKit (8 MB — Skia's drawings) downloads WHILE the app's script does, not after
+         it: the app starts once both are here (src/platform/loadSkia.web.js). -->
+    <link rel="preload" href="/canvaskit.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; }
+      /* Round 120: in Arabic (right to left) nothing off to the side may widen the page on a phone. */
+      html { overflow-x: clip; }
+      /* …and a text field with no alignment of its own (its placeholder too) starts on the right. */
+      :where(html[dir="rtl"] input[dir="auto"], html[dir="rtl"] textarea[dir="auto"]) { text-align: right; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+    <!-- Round 77: the page is dark (or the theme last used) with the logo AT ONCE, while the app loads —
+         no white page. The app removes #vx-boot once it has drawn. -->
+    <style>
+      :root { --vx-bg: #0c0c0f; --vx-mark: #E6E8EB; --vx-accent: #00E5A0; }
+      html, body { background: var(--vx-bg); }
+      #vx-boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--vx-bg); z-index: 2147483000; transition: opacity .25s ease; }
+      #vx-boot svg { width: 88px; height: 88px; animation: vxpulse 1.6s ease-in-out infinite; }
+      #vx-boot.gone { opacity: 0; pointer-events: none; }
+      @keyframes vxpulse { 0%, 100% { opacity: .55; transform: scale(.97); } 50% { opacity: 1; transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) { #vx-boot svg { animation: none; } }
+    </style>
+    <script>
+      try {
+        var b = JSON.parse(localStorage.getItem('vx.boot') || 'null');
+        if (b && b.bg) {
+          var r = document.documentElement.style;
+          r.setProperty('--vx-bg', b.bg); if (b.mark) r.setProperty('--vx-mark', b.mark); if (b.accent) r.setProperty('--vx-accent', b.accent);
+          var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', b.bg);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; color: #e6e8eb; max-width: 640px; margin: 15vh auto; padding: 0 20px; line-height: 1.5">
+        <h1>Vexyline</h1>
+        <p>Rooms where people and AI assistants work together — research, write, build apps and 3D models, host projects, call and translate — in your browser, on your phone and on your own servers.</p>
+        <p>The web app needs JavaScript. Learn more at <a href="https://vexyline.com" style="color: #9b8cff">vexyline.com</a> or in the <a href="https://help.vexyline.com" style="color: #9b8cff">Help Center</a>.</p>
+      </main>
+    </noscript>
+    <div id="vx-boot" aria-hidden="true"><svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="m1000,.32s-224.95,351.7-388.81,589.82c23.06,31.39,44.84,61.62,66.84,92.65C823.7,394.28,1000,.32,1000,.32Z" fill="var(--vx-mark)"/><path d="m559.3,664.56c-58.77,82.96-102.66,139.44-113.3,139.56-97.89,1.09-239.08-414.55-246.78-423.31L1.11,319.47s173.88,449.23,359.96,635.31c62.45,62.45,113.83,51.79,148.71,17.92,26.96-26.18,76.59-112.43,134.26-223.48-.25-.25-.51-.5-.76-.75-28.11-27.89-56.1-55.87-83.98-83.92Z" fill="var(--vx-mark)"/><path d="m24.37,28.62c223.11,249.51,454.67,493.33,694.69,731.45,80.32,79.69,161.59,158.74,243.8,237.14,0,0-58.74-86.84-128.71-187.93-70.01-101.13-123.68-177.19-196.18-273.39,0,0-215.17-285.51-402.17-466.08-.51-.5-.96-.93-.96-.93-9.22-8.83-50.53-48.37-92.51-60.94C85.84-8.96,31.72,24,24.37,28.62Z" fill="var(--vx-accent)"/></svg></div>
+    <div id="root"></div>
+  </body>
+</html>

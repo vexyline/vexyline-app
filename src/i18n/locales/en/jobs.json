@@ -1,0 +1,51 @@
+{
+  "all": "All jobs",
+  "allDone": "All done",
+  "empty": "Nothing has run yet.",
+  "import": {
+    "meaning": "Semantic search · {{done}} of {{total}} passages",
+    "page": "Page {{i}} of {{n}}",
+    "passages": "Indexing {{words}} words · {{pct}}%",
+    "preparing": "Opening the file · {{pct}}%",
+    "waiting": "Waiting for other indexing to finish"
+  },
+  "kind": {
+    "assistant": "New assistant",
+    "chat": "Reply",
+    "image": "Photo",
+    "import": "Import",
+    "ingest": "Import",
+    "maintenance": "Maintenance",
+    "research": "Research",
+    "sync": "Sync",
+    "transcribe": "Transcript",
+    "tts": "Speech",
+    "workflow": "Workflow"
+  },
+  "maps": {
+    "entries": "Library entry {{n}} of {{total}}",
+    "mapping": "Mapping {{name}}",
+    "notebook": "Updating the Library map",
+    "title": "Updating maps",
+    "workspace": "Workspace {{n}} of {{total}}"
+  },
+  "maskEffect": "Masked photos: {{effect}}",
+  "noSteps": "No steps recorded.",
+  "open": "Open",
+  "running": "{{length}} running",
+  "section": {
+    "recent": "Recent",
+    "running": "Running"
+  },
+  "status": {
+    "cancelled": "Cancelled",
+    "done": "Done",
+    "error": "Failed",
+    "interrupted": "Interrupted",
+    "paused": "Paused",
+    "queued": "Waiting",
+    "running": "Running"
+  },
+  "subtitle": "Replies, designs, imports, audio",
+  "title": "Jobs"
+}

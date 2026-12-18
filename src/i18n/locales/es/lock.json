@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "Desbloquear Vexyline",
+  "biometric": "Desbloquear con huella",
+  "change": "Cambiar PIN",
+  "choose": "Elige un PIN de 6 dígitos",
+  "enterCurrent": "Introduce tu PIN actual",
+  "mismatch": "Los PIN no coinciden — empieza de nuevo",
+  "newNote": "Lo necesitarás cada vez que se abra la app.",
+  "onNote": "La app pide tu PIN al abrirse, cuando tocas el candado de un encabezado y cuando vuelves tras un minuto fuera. Solo se guarda una versión cifrada del PIN, en el llavero seguro del teléfono.",
+  "pinSection": "Código PIN",
+  "remove": "Desactivar el bloqueo",
+  "repeat": "Introdúcelo de nuevo",
+  "settingsSub": "Un PIN para abrir la app",
+  "settingsTitle": "Bloqueo de la app",
+  "sub": "Vexyline está bloqueada",
+  "title": "Introduce tu PIN",
+  "wait": "Demasiados intentos — espera {{s}} s",
+  "waitShort": "Demasiados intentos — espera un momento",
+  "wrong": "PIN incorrecto — quedan {{n}} intentos",
+  "wrongShort": "PIN incorrecto"
+}

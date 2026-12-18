@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "body": "The guidance (Markdown)",
+    "gone": "This skill is not there any more.",
+    "name": "Title",
+    "noParent": "A skill of its own",
+    "parent": "Part of (optional)",
+    "saved": "Skill saved — assistants use it from their next turn",
+    "summary": "One-line summary",
+    "title": "Edit skill",
+    "when": "When it applies (words, separated by commas)",
+    "whenPlaceholder": "invoice, billing, payment"
+  }
+}

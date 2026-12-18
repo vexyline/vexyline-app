@@ -1,0 +1,26 @@
+{
+  "already": "你已经举报过了——正在处理中",
+  "notCloud": "只有在 Vexyline Cloud 上的内容才能举报",
+  "note": "还有要补充的吗？（可选）",
+  "offline": "当前无法连接 Vexyline Cloud——请稍后重试",
+  "privacy": "工作人员能看到你举报的内容及其之前的两条消息——看不到房间的其余部分。",
+  "privacyOther": "Vexyline Cloud 的工作人员能看到你举报的内容和你的备注。",
+  "reason": {
+    "abuse": "骚扰或仇恨",
+    "illegal": "违法内容",
+    "other": "其他",
+    "sexual": "色情内容",
+    "spam": "垃圾信息或诈骗",
+    "violence": "暴力或自残"
+  },
+  "send": "提交举报",
+  "sent": "已举报。谢谢——工作人员会处理。",
+  "title": {
+    "app": "举报此应用",
+    "assistant": "举报此助手",
+    "message": "举报此消息",
+    "other": "举报",
+    "server": "举报此服务器",
+    "user": "举报此人"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The app's own window: its commands (models, the engine), notifications, links in the system browser (http, https, mailto and tel only — allow-default-urls is the scope without which every link was refused, round 132), the file dialog for a .gguf file.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "notification:default",
+    "opener:allow-open-url",
+    "opener:allow-default-urls",
+    "dialog:allow-open"
+  ]
+}

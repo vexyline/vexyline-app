@@ -1,0 +1,17 @@
+{
+  "addPlaceholder": "Selbst eine Notiz hinzufügen",
+  "chipA11y": "Notizen über dich öffnen",
+  "deleteTitle": "Diese Notiz löschen?",
+  "empty": "Noch nichts. Notizen erscheinen hier, während ihr redet.",
+  "genInfo": "Wie diese Notiz entstand",
+  "infoGone": "Die Antwort, aus der diese Notiz stammt, wurde gelöscht, daher sind auch ihre Erzeugungsinfos weg.",
+  "intro": "Was dieser Assistent zwischen Räumen über dich behält. Er liest es, bevor er antwortet. Bearbeite oder lösche, was du willst.",
+  "noTracks": "Dieser Assistent führt keine Notizen. Füge in seinen Einstellungen Kategorien hinzu, um sie einzuschalten.",
+  "noted": "Notiert",
+  "openSource": "Raum öffnen",
+  "other": "Sonstiges",
+  "removed": "Entfernter Assistent",
+  "sourceGone": "Raum nicht gefunden",
+  "sourceGoneBody": "Der Raum, aus dem diese Notiz stammt, wurde gelöscht.",
+  "title": "Notizen über dich"
+}

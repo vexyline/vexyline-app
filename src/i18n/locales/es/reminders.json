@@ -1,0 +1,8 @@
+{
+  "noModule": "Esta versión no puede mostrar notificaciones.",
+  "noPermission": "Las notificaciones de Vexyline están desactivadas: actívalas para recibir recordatorios.",
+  "noText": "Un recordatorio necesita su texto.",
+  "noTime": "Di cuándo: una hora que aún no ha pasado.",
+  "title": "Recordatorio",
+  "webRepeat": "La app web no puede repetir recordatorios: mantén esta sala en un host para eso."
+}

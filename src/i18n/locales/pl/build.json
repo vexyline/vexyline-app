@@ -1,0 +1,34 @@
+{
+  "choose": "Wybierz miejsce",
+  "debug": "Debug · szybsza kompilacja",
+  "done": "Skompilowano na {{where}} ({{mb}} MB) — gra jest w projekcie",
+  "doneTooLarge": "Skompilowano na {{where}} ({{mb}} MB) — ponad {{max}} MB synchronizowanych na telefony",
+  "failed": "Kompilacja nie powiodła się (kod {{code}})",
+  "missingTool": "Na maszynie brakuje {{tool}}",
+  "noMachine": "Ta maszyna nie jest połączona",
+  "noTarget": "Nie ma gdzie kompilować",
+  "none": "Brak hosta lub maszyny do kompilacji. Połącz hosta (Ustawienia → Urządzenia i połączenia) lub dodaj wykonawcę poleceń na komputerze z Rustem.",
+  "notBack": "Skompilowano, ale te pliki nie wróciły: {{files}}",
+  "onHost": "W tle · game/ wraca przez synchronizację{{max}}",
+  "onMachine": "Wymaga tam cargo, celu wasm32 i wasm-bindgen",
+  "premium": "Premium",
+  "profile": "Kompilacja",
+  "release": "Release · mała, szybka",
+  "start": "Kompiluj na {{name}}",
+  "step": {
+    "bringing": "Pobieranie gry z powrotem ({{mb}} MB)",
+    "building": "Kompilowanie na {{name}} (cargo, wasm-bindgen, wasm-opt)",
+    "sending": "Wysyłanie projektu do {{name}}",
+    "starting": "Uruchamianie…",
+    "syncing": "Synchronizacja z {{name}}"
+  },
+  "title": "Kompilacja",
+  "where": "Gdzie",
+  "why": {
+    "noSync": "Najpierw włącz synchronizację Biblioteki z tym hostem",
+    "noWorker": "Kompilacje są wyłączone: uruchom hosta z --agent-worker server/agent-worker/serve.mjs",
+    "off": "Kompilacje są wyłączone na tym hoście (--no-builds)",
+    "offline": "W tej chwili brak połączenia",
+    "plan": "Premium — kompilacje są w planach Plus i Pro tej usługi"
+  }
+}

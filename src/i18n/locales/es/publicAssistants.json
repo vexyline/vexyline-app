@@ -1,0 +1,12 @@
+{
+  "add": "Añadir",
+  "addOwn": "Añadir, respondido con mi proveedor",
+  "added": "{{name}} está en tus asistentes",
+  "from": "de {{server}} · {{host}}",
+  "noHost": "Primero vincula un host: los asistentes públicos viven en hosts (Ajustes → Dispositivos y conexiones).",
+  "none": "No se encontraron asistentes públicos.",
+  "note": "Un asistente público responde en su host, con el proveedor de su servidor: tus mensajes van a ese host. Algunos te permiten usar tu propio proveedor: entonces responde en este teléfono.",
+  "offline": "{{name}} responde en su host: esta sala no está conectada a él ahora mismo",
+  "search": "Buscar por nombre o servidor",
+  "title": "Buscar asistentes"
+}

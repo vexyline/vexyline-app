@@ -1,0 +1,14 @@
+{
+  "calls": "Call me",
+  "contacts": "My contacts",
+  "everyone": "Everyone",
+  "failed": "Could not change it — is the host reachable?",
+  "loading": "Checking…",
+  "noHost": "Anyone who has your room code can write to you here. Sign in to Vexyline Cloud (or link a host) to choose who can reach you.",
+  "nobody": "Nobody",
+  "note": "Someone you do not allow cannot start a conversation with you, invite you to a room or ring you; they are not told why. People you blocked never can. It applies on every device.",
+  "rooms": "Write to me and invite me to rooms",
+  "rowValue2": "Messages, invitations and calls",
+  "sub": "Messages, invitations and calls, on every device",
+  "title": "Who can reach me"
+}

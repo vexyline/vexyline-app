@@ -1,0 +1,9 @@
+{
+  "linkPhone": "Link this phone (pairing link)",
+  "linkedToHosts": "Linked to {{n}} host(s)",
+  "notLinked": "Works on its own — link it to sync with your other devices",
+  "note": "A device signed out loses access at once. Your own host keeps everything on your machine; the hosted one, in Vexyline's cloud.",
+  "note1": "A device signed out loses access at once.",
+  "subtitle": "This phone and your other devices — on your own host or the hosted one",
+  "thisPhone": "This phone"
+}

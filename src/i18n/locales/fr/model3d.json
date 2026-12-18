@@ -1,0 +1,30 @@
+{
+  "binary": "Binaire",
+  "binaryHint": "Léger et rapide — le choix habituel",
+  "encoding": "Type de fichier",
+  "error": "3D : {{m}}",
+  "export": "Exporter",
+  "exportAs": "Exporter en {{f}}",
+  "exportNow": "Exporter",
+  "fit": "Ajuster",
+  "hint": {
+    "glb": "Un seul fichier avec tout — idéal pour d’autres apps, le web, Blender",
+    "gltf": "Comme GLB, en texte lisible",
+    "obj": "Le classique — s’ouvre presque partout (sans animations)",
+    "ply": "Formes et nuages de points, avec couleurs",
+    "stl": "Pour l’impression 3D — la forme seulement",
+    "usdz": "Pour iPhone et iPad : voyez-le dans votre pièce (RA)"
+  },
+  "loading": "Chargement…",
+  "missing": "Pas dans votre Bibliothèque ici : {{ids}}",
+  "noFile": "Le fichier du modèle n’est pas sur cet appareil",
+  "saveFailed": "Impossible d’enregistrer le fichier",
+  "saved": "{{name}} enregistré",
+  "scale": "Taille dans le fichier",
+  "scaleMm": "La plupart des imprimantes 3D lisent des millimètres",
+  "scaleSame": "Tel quel (mètres)",
+  "spin": "Tourner",
+  "text": "Texte (ASCII)",
+  "textHint": "Plus gros ; lisible dans un éditeur",
+  "wire": "Fil de fer"
+}

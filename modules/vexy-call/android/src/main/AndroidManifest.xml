@@ -1,0 +1,29 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <!-- An incoming call over the lock screen (round 50). -->
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+  <application>
+    <!-- A call going on while the app is in the background or the screen is locked. -->
+    <service
+      android:name="expo.modules.vexycall.CallService"
+      android:exported="false"
+      android:foregroundServiceType="microphone|camera" />
+    <!-- Every push comes here first (round 50): calls become an incoming call even with the app
+         closed; everything else goes on to expo-notifications, whose own service is replaced. -->
+    <service
+      android:name="expo.modules.vexycall.VexyMessagingService"
+      android:exported="false">
+      <intent-filter android:priority="10">
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+      </intent-filter>
+    </service>
+    <service android:name="expo.modules.notifications.service.ExpoFirebaseMessagingService" tools:node="remove" />
+    <!-- Decline on an incoming call's notification. -->
+    <receiver android:name="expo.modules.vexycall.CallActionReceiver" android:exported="false" />
+  </application>
+</manifest>

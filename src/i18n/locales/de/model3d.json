@@ -1,0 +1,30 @@
+{
+  "binary": "Binär",
+  "binaryHint": "Klein und schnell — die übliche Wahl",
+  "encoding": "Dateiart",
+  "error": "3D: {{m}}",
+  "export": "Exportieren",
+  "exportAs": "Als {{f}} exportieren",
+  "exportNow": "Exportieren",
+  "fit": "Einpassen",
+  "hint": {
+    "glb": "Eine Datei mit allem — am besten für andere Apps, das Web, Blender",
+    "gltf": "Dasselbe wie GLB, als lesbarer Text",
+    "obj": "Der Klassiker — öffnet sich fast überall (ohne Animationen)",
+    "ply": "Formen und Punktwolken, mit Farben",
+    "stl": "Für den 3D-Druck — nur die Form",
+    "usdz": "Für iPhone und iPad: sieh es in deinem Raum (AR)"
+  },
+  "loading": "Wird geladen…",
+  "missing": "Hier nicht in deiner Bibliothek: {{ids}}",
+  "noFile": "Die Modelldatei ist nicht auf diesem Gerät",
+  "saveFailed": "Die Datei konnte nicht gespeichert werden",
+  "saved": "{{name}} gespeichert",
+  "scale": "Größe in der Datei",
+  "scaleMm": "Die meisten 3D-Drucker lesen Millimeter",
+  "scaleSame": "Wie es ist (Meter)",
+  "spin": "Drehen",
+  "text": "Text (ASCII)",
+  "textHint": "Größer; in einem Editor lesbar",
+  "wire": "Drahtgitter"
+}

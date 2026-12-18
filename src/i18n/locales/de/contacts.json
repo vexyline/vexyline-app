@@ -1,0 +1,11 @@
+{
+  "add": {
+    "already": "{{name}} ist bereits ein Kontakt.",
+    "body": "Der @handle der Person auf einem Host, mit dem du verknüpft bist. Dann kannst du sie dort zu deinen Servern hinzufügen.",
+    "done": "{{name}} hinzugefügt",
+    "find": "Suchen und hinzufügen",
+    "isYou": "Das bist du.",
+    "notFound": "Niemand mit @{{handle}} auf diesem Host.",
+    "placeholder": "handle"
+  }
+}

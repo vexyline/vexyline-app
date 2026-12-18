@@ -1,0 +1,15 @@
+{
+  "react-native-executorch": "unavailable.js",
+  "react-native-executorch/*": "unavailable.js",
+  "react-native-executorch-expo-resource-fetcher": "unavailable.js",
+  "react-native-mlkit-translate-text": "unavailable.js",
+  "react-native-webrtc": "webrtc.js",
+  "react-native-webview": "webview.js",
+  "react-native-audio-api": "audio-api.js",
+  "expo-secure-store": "secure-store.js",
+  "expo-file-system": "file-system.js",
+  "expo-file-system/legacy": "file-system-legacy.js",
+  "expo-notifications": "notifications.js",
+  "llama.rn": "unavailable.js",
+  "expo-audio": "expo-audio.js"
+}

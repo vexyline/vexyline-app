@@ -1,0 +1,8 @@
+{
+  "audience": "Für wen es ist",
+  "audienceHint": "Server, öffentliche Assistenten und Apps in der Suche",
+  "note": "Die Suche lässt Server, ihre öffentlichen Assistenten und veröffentlichte Apps weg, die für ein Publikum darüber hinaus gemacht sind. Server, in denen du bist, bleiben deine.",
+  "rowValue2": "Auf Inhalte angewendet: {{v}}",
+  "sub": "Was dir die Suche zeigt",
+  "title": "Filter"
+}

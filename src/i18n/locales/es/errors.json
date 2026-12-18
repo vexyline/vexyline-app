@@ -1,0 +1,7 @@
+{
+  "allFieldsRequired": "Completa todos los campos",
+  "invalidCode": "Introduce un código de sala válido",
+  "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
+  "roomNotFound": "Sala no encontrada",
+  "unknown": "Algo salió mal. Inténtalo de nuevo."
+}

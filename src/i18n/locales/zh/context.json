@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "历史",
+    "knowledge": "知识",
+    "output": "回答",
+    "system": "指令",
+    "tools": "工具",
+    "turn": "消息"
+  },
+  "strategy": {
+    "none": "无记忆",
+    "persistent": "跨房间",
+    "session": "此房间",
+    "summary": "摘要"
+  }
+}

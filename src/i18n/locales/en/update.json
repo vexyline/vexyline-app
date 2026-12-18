@@ -1,0 +1,13 @@
+{
+  "check": "Check for updates",
+  "checking": "Looking for updates…",
+  "download": "Download",
+  "failed": "The update did not install",
+  "installing": "Downloading the update…",
+  "package": "Update it with your package manager, or download it.",
+  "ready": "Vexyline {{v}} is out",
+  "restart": "Restart and update",
+  "restartTo": "Restart to update to {{v}}",
+  "title": "Updates",
+  "upToDate": "Up to date"
+}

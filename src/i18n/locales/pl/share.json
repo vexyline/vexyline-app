@@ -1,0 +1,38 @@
+{
+  "copied": "Skopiowano — wklej tam, gdzie chcesz to udostępnić",
+  "failed": "Nie udało się udostępnić ani skopiować",
+  "link": {
+    "action": "Udostępnij link",
+    "anyone": "Każdy, kto ma link",
+    "audience": "Kto otwiera",
+    "chosen": "Osoby, które wybierzesz",
+    "chosenHint": "Otwierają go zalogowane na tym hoście; nikt inny nie może, nawet z linkiem.",
+    "copy": "Kopiuj link",
+    "ends": "Wygasa {{date}}",
+    "fromE2e": "Ten wpis pochodzi z zaszyfrowanego pokoju. Link zostawia czytelną kopię na wybranym hoście.",
+    "host": "Opublikowane przez",
+    "hostAway": "{{host}} nie jest teraz połączony — wybierz inny host lub spróbuj ponownie, gdy będzie.",
+    "make": "Utwórz link",
+    "noEnd": "Aktywny, dopóki go nie wyłączysz",
+    "noPeople": "Brak kontaktów na tym hoście — pojawią się tu osoby, z którymi tam rozmawiasz.",
+    "off": "Link jest wyłączony",
+    "saveAudience": "Zapisz, kto otwiera",
+    "serverHost": "Opublikowane przez host tego serwera — {{host}}",
+    "turnOff": "Wyłącz",
+    "who": "Każdy, kto ma link",
+    "whoHint2": "Otwiera go w Vexyline w przeglądarce — bez konta. Tylko ty możesz go zmienić."
+  },
+  "open": {
+    "files": "Pobieranie plików… {{n}}",
+    "gone": "Ten link jest niedostępny",
+    "goneHint": "Został wyłączony, wygasł albo nigdy nie istniał.",
+    "library": "Otwórz moją Bibliotekę",
+    "loading": "Otwieranie udostępnionej treści…",
+    "net": "Nie udało się połączyć z hostem, który to udostępnił",
+    "netHint": "Sprawdź połączenie i otwórz link ponownie.",
+    "notForYou": "Ten link jest dla innych osób",
+    "notForYouHint": "Poproś osobę, która go udostępniła, aby cię dodała.",
+    "signIn": "To jest dla wybranych osób",
+    "signInHint": "Zaloguj się swoim kontem na hoście, na którym to jest, i otwórz link ponownie."
+  }
+}

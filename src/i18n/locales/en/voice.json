@@ -1,0 +1,12 @@
+{
+  "input": {
+    "everywhere": "The same in every room",
+    "hands": "Hands-free",
+    "handsHint": "Tap once; each pause sends what you said until you tap again",
+    "hold": "Hold to talk",
+    "holdHint": "Hold the mic while you speak; slide up to cancel",
+    "label": "Voice input",
+    "tap": "Tap to talk",
+    "tapHint": "Tap to start and to stop; your words wait for Send"
+  }
+}

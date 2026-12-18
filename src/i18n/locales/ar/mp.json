@@ -1,0 +1,18 @@
+{
+  "fromMine": "من مكتبتك",
+  "fromServer": "من {{server}}",
+  "machines": "الأجهزة",
+  "noMachines": "لا أجهزة بعد",
+  "noMachinesHint": "أضف واحدًا على Vexyline Cloud، أو حاسوبًا لك",
+  "noMachinesServer": "أضف واحدًا: حاسوب يعمل عليه المنفّذ",
+  "noProjects": "لا مشاريع بعد",
+  "noProjectsHint": "مساحة عمل فيها ملف docker-compose ← ⋯ ← النشر على الإنترنت ← بالحاويات",
+  "ownComputer": "حاسوب يعمل عليه المنفّذ",
+  "projects": "المشاريع",
+  "row": "حيث يعمل المساعدون وتعمل تطبيقاتك",
+  "serverRow": "أجهزته، والمشاريع من مكتبته",
+  "serverSubtitle": "ما يشغّله {{server}}",
+  "sites": "المواقع",
+  "subtitle": "حيث يعمل مساعدوك وتعمل تطبيقاتك",
+  "title": "الأجهزة والمشاريع"
+}

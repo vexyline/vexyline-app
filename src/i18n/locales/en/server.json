@@ -1,0 +1,480 @@
+{
+  "account": {
+    "banned": "This account has been banned.",
+    "notFound": "That account does not exist any more.",
+    "ownsServers": "You own {{n}} server(s): delete them or give them to someone first.",
+    "suspended": "This account is suspended: you can read, but not send or create."
+  },
+  "api": {
+    "assistantNotOnServer": "Add this assistant to the server first — its conversations are answered there.",
+    "badKey": "That key is not valid.",
+    "buildNeedsServer": "Building works inside one server: pick the server this assistant builds in.",
+    "kind": "A key is secret (for an app's server) or widget (for a web page).",
+    "noAssistant": "That assistant does not answer on this host yet (or it is not yours).",
+    "noConversation": "That conversation is not there.",
+    "noKey": "That key is not there any more.",
+    "noSpace": "That space is not in this server.",
+    "notOnHost": "Switch the assistant to answer on this host first — apps reach it here, also while your phone is off.",
+    "origin": "This site may not use this key.",
+    "origins": "A website key needs the address of at least one site (https://…).",
+    "ownerBlocked": "This assistant's account cannot answer right now.",
+    "replyFailed": "The assistant could not answer.",
+    "scopes": "Choose what the agent token may do: talk to the assistant, call its tools, or both.",
+    "slowDown": "Too many messages — wait a moment.",
+    "toolName": "A tool name uses a–z, 0–9 and _, and starts with a letter.",
+    "toolParams": "The tool's parameters must be a JSON Schema object.",
+    "toolUrl": "The tool needs an https address."
+  },
+  "app": {
+    "notAnApp": "Only apps can be published.",
+    "notFound": "That app is not published here (any more).",
+    "notJoined": "Join the channel first.",
+    "tooLarge": "That message is {{size}} bytes; at most {{max}}."
+  },
+  "approval": {
+    "answer": "Say approve or reject.",
+    "decided": "That one was already answered.",
+    "expired": "That approval expired — nothing was done.",
+    "kind": "An approval asks for a decision, a post or a command.",
+    "tooMany": "Too many approvals are waiting — answer some first.",
+    "unknown": "That approval was not found."
+  },
+  "assistant": {
+    "answersOn": "An assistant answers on its owner's device or on the host.",
+    "baseUrl": "The address must start with https:// or http://.",
+    "baseUrlPublic": "On this host a provider must be a public https:// address.",
+    "machine": "A machine's address starts with http:// or https://.",
+    "notFound": "No such assistant in this server.",
+    "notOnHost": "This assistant has no model set up on the host.",
+    "provider": "The provider is openai (or any OpenAI-compatible service) or anthropic.",
+    "publicNeedsServed": "To be public, an assistant must answer with the server's providers.",
+    "style": "A reply style is \"work\" (its steps shown) or \"person\" (its words only).",
+    "taken": "Someone else's assistant already uses that id here."
+  },
+  "auth": {
+    "badCredentials": "That handle and password do not match.",
+    "badSession": "Sign in again: this session is not valid.",
+    "emailRequired": "Add an email address: it is how you get codes and reset your password.",
+    "expired": "The session expired: refresh it.",
+    "handleRules": "A handle is 3–32 letters, digits, dots, dashes or underscores.",
+    "handleTaken": "That handle is taken.",
+    "hashFailed": "Could not secure the password.",
+    "noDevice": "No such device on this account.",
+    "passwordRules": "A password needs at least 8 characters.",
+    "registrationClosed": "This server does not take new accounts. Ask its owner for an invite.",
+    "reused": "This sign-in was used somewhere else; sign in again.",
+    "wrongPassword": "That is not your current password."
+  },
+  "ban": {
+    "banned": "You are banned from this server."
+  },
+  "billing": {
+    "noAccount": "There is no such account.",
+    "noPlan": "There is no such plan.",
+    "noPurchase": "The store does not know that purchase.",
+    "otherAccount": "That purchase belongs to another account.",
+    "pending": "That payment is still pending — the plan starts when it completes.",
+    "providerDown": "The store could not be reached to check that purchase — try again in a moment.",
+    "providerOff": "That way to pay isn't available on this host yet.",
+    "selfHosted": "A host you run yourself has no plans to buy.",
+    "serverLimit": "Your plan lets you own {{n}} server(s) here. Upgrade to make more, or delete one.",
+    "staffOnly": "Only the service's staff can do that."
+  },
+  "blob": {
+    "badRange": "That part of the file does not exist.",
+    "notFound": "No such file (or it is not yours).",
+    "quota": "Your space on this server is full ({{used}} of {{quota}} MB).",
+    "tooLarge": "That file is {{size}} MB; this server takes files up to {{max}} MB.",
+    "unknown": "The message refers to a file that was not uploaded: {{hash}}."
+  },
+  "board": {
+    "game": "Name the app and the game (its id, the same on both sides).",
+    "opponent": "Name the other player (their account id from vexy.net) — not yourself.",
+    "outcome": "A result is win, loss or draw."
+  },
+  "build": {
+    "noWorker": "This host can't build yet: it runs without its code worker (whoever runs it starts it with --agent-worker).",
+    "notAllowed": "Builds are not part of your plan on this host."
+  },
+  "call": {
+    "badAction": "That is not something you can do to someone in a call.",
+    "full": "This call is full.",
+    "notAllowed": "Only the room's owner can do that in this call.",
+    "notIn": "You are not in this call.",
+    "tooBig": "That call message is too big."
+  },
+  "chain": {
+    "busy": "Too many wallet requests — wait a minute.",
+    "distFailed": "The node did not give the list of outputs a payment chooses from ({{reason}}). Try again in a moment — or another node in Networks.",
+    "down": "The node did not answer. Try again in a moment.",
+    "feeFailed": "The node did not give the network fee ({{reason}}). Try again in a moment.",
+    "method": "That request is not relayed.",
+    "net": "This host relays Monero and Wownero only.",
+    "node": "That node address cannot be used from this host: {{reason}}",
+    "outsFailed": "The node did not give the outputs this payment mixes with ({{reason}}). Try again in a moment — or another node in Networks.",
+    "rejected": "The network refused the payment: {{reason}}"
+  },
+  "cloud": {
+    "badRequest": "That request could not be read (a form with its fields was expected).",
+    "dailyLimit": "You've used today's model requests on your plan. They come back tomorrow.",
+    "filtered": "This request was refused: it asks for content that is never made (sexual content involving minors).",
+    "guestKeys": "Too many new devices from this network today. Try again tomorrow, or create a free account.",
+    "guestLimit": "You've used today's free questions without an account. Create a free account for more, or come back tomorrow.",
+    "noCredits": "You've used this month's Cloud credits. They come back on the 1st — or buy more in Plans.",
+    "noGuests": "This host doesn't offer its models without an account.",
+    "noModels": "This host doesn't offer its own models.",
+    "noSearch": "This host doesn't offer web search.",
+    "noSuchModel": "There is no such model on Vexyline Cloud.",
+    "planModels": "Your plan on this host doesn't include its models."
+  },
+  "color": {
+    "invalid": "A colour is written #rrggbb."
+  },
+  "compute": {
+    "cpu": "Not enough processor left in your plan's cloud compute — stop a machine or project, or make this one smaller.",
+    "disk": "Not enough disk left in your plan's cloud compute — delete a machine, or give this one less disk.",
+    "mem": "Not enough memory left in your plan's cloud compute — stop a machine or project, or make this one smaller."
+  },
+  "credits": {
+    "amount": "Give a number of credits (up to a million).",
+    "noPack": "That credit pack is not sold here."
+  },
+  "delete": {
+    "confirm": "Type the server's name to delete it.",
+    "ownerOnly": "Only the server's owner can delete it."
+  },
+  "e2e": {
+    "backup": "That recovery bundle is not valid.",
+    "body": "A message in an encrypted room carries only ciphertext.",
+    "epoch": "The room's key changed meanwhile — read it again and retry.",
+    "keys": "Those encryption keys are not valid.",
+    "meta": "That room name is too long.",
+    "noSuchKey": "That key set is not on this host — add it first.",
+    "notEncrypted": "This room is not encrypted.",
+    "rekey": "Someone left this room — a new key is made first, then the message goes.",
+    "selfFirst": "A new room key goes to its writer too.",
+    "stale": "This room has a newer key — the message is sealed again and sent.",
+    "tooManyKeys": "An account keeps up to 20 key sets on a host."
+  },
+  "email": {
+    "already": "This address is already confirmed.",
+    "badCode": "That code is wrong or expired. Ask for a new one.",
+    "changeBoth": "Your address is confirmed: change it in the app (Profile → Email and password), with a code from the old address and one from the new.",
+    "invalid": "That is not an email address.",
+    "none": "This account has no email address yet.",
+    "notVerified": "This account has no verified email address.",
+    "same": "That is already your address.",
+    "taken": "That email address belongs to another account.",
+    "tooMany": "Too many codes asked for; try again in an hour.",
+    "unavailable": "This server cannot send email."
+  },
+  "entry": {
+    "cannotRestore": "This entry was deleted before deleted entries were kept — it cannot be brought back from here (an owner can restore it from a backup: `vexyline-server restore-deleted`).",
+    "conflictCopy": "Changed on two devices at once — both versions are kept.",
+    "notFound": "No such entry.",
+    "tooLarge": "The entry is {{size}} bytes; at most {{max}}. Long text goes as a file."
+  },
+  "error": {
+    "frameTooLarge": "A frame of {{size}} bytes is too large; at most {{max}}.",
+    "internal": "Something went wrong on the server.",
+    "invalidFrame": "That was not a valid frame: {{detail}}",
+    "length": "{{field}}: 1–{{max}} characters.",
+    "needsId": "A request needs an id.",
+    "protocol": "The server speaks protocol v{{server}}; this app speaks v{{client}}.",
+    "rateLimited": "Too many requests; slow down.",
+    "requestsOnly": "Devices send requests (op: req).",
+    "required": "{{field}} is required.",
+    "resync": "{{count}} events were missed; subscribe again from your last seqs.",
+    "unknownRequest": "Unknown request: {{name}}."
+  },
+  "goal": {
+    "callFailed": "The call did not go through — see the goal's log.",
+    "callUrl": "A call needs a public http(s) address to send to.",
+    "encrypted": "Goals cannot run in an encrypted room: the host cannot read it.",
+    "notActive": "That goal is paused, stopped or done.",
+    "notFound": "That goal doesn't exist (any more).",
+    "notInRoom": "That assistant is not in this room.",
+    "notifyText": "A reminder needs the text to send.",
+    "past": "That time has already passed.",
+    "railsDomains": "Allowed sites are written as sites (example.com), up to 30.",
+    "railsSources": "A goal follows up to 5 sources, each a public web address (https://…) of a feed, a list or a page.",
+    "railsTools": "A goal may name up to 40 allowed tools.",
+    "running": "It is already checking this goal.",
+    "runsToday": "This goal has used today's checks. It goes on tomorrow — or raise its limit.",
+    "schedule": "Say how often: every so many minutes, a time each day or week, or once at a time.",
+    "thenGoal": "\"Then\" must be another goal of yours.",
+    "tokensToday": "This goal has used today's tokens. It goes on tomorrow — or raise its limit.",
+    "tooMany": "You have as many goals as your plan allows. Delete one, or upgrade.",
+    "tooOften": "Your plan checks goals less often than that — choose a longer interval. For one run at a time, use a one-time schedule (at:<time>, or in N minutes).",
+    "watchPick": "Pick a value with a JSON pointer (/price) or after:<label>, or leave it empty for the page's text.",
+    "watchUrl": "The address to watch must be a public http(s) address.",
+    "watchWhen": "Say when to act: changed, above:<number>, below:<number>, contains:<text> or missing:<text>."
+  },
+  "handle": {
+    "closed": "This server is joined by invitation only.",
+    "invalid": "A server handle is 3–32 letters, digits, - or _.",
+    "taken": "#{{handle}} is taken on this host."
+  },
+  "help": {
+    "badAnswer": "Check the field “{{field}}”.",
+    "badForm": "The form is not valid: {{problem}}",
+    "badReply": "Write a message (at most 8000 characters).",
+    "closed": "This request was closed a while ago — send a new one.",
+    "needEmail": "Add an email address so we can answer you.",
+    "noArticle": "That article is not in the help center.",
+    "noForm": "That form is not available.",
+    "noRequest": "That request was not found (check the link)."
+  },
+  "invite": {
+    "bad": "This invite is used up, expired or revoked. Ask for a new one.",
+    "needAccount": "Choose a handle and a password to make your account on this server."
+  },
+  "job": {
+    "kind": "Unknown kind of job.",
+    "notFound": "That job is not here.",
+    "tooLarge": "That job is too large."
+  },
+  "license": {
+    "full": "This server can't create new accounts until its licence is in place (without one: up to {{limit}}). Ask its administrator."
+  },
+  "machine": {
+    "failed": "The machine could not be started — try again in a moment.",
+    "failedWhy": "The machine could not be started. The container engine said: {{detail}}",
+    "notFound": "That machine is not there any more.",
+    "off": "Cloud machines are not offered on this host.",
+    "plan": "Cloud compute (machines and hosted projects) is part of Plus and Pro.",
+    "running": "Stop the machine before changing its size.",
+    "token": "That machine's token is not right."
+  },
+  "mail": {
+    "changeOld": {
+      "body": "Hello {{name}},\n\nSomeone signed in as @{{handle}} on {{app}} asked to move the account to another email address. If it was you, this is your code for THIS address:\n\n    {{code}}\n\nThe new address gets its own code; the change happens only with both. If it was not you, ignore this email and change your password — nothing changes without this code.",
+      "subject": "Changing your {{app}} email address: {{code}}"
+    },
+    "help": {
+      "body": "Hello,\n\nWe answered your request “{{title}}”:\n\n{{reply}}\n\nOpen it to reply: {{link}}",
+      "subject": "{{app}} answered: {{title}}"
+    },
+    "license": {
+      "body": "Hello {{name}},\n\nThank you. Here is the {{tier}} licence for {{org}}, for {{domain}}, valid until {{expires}}:\n\n{{line}}\n\nPut it in LICENSE= in /etc/vexyline/vexyline.conf on your server, then run: sudo ./deploy/install.sh env host\n\nIt is also on your account page: {{site}}/account",
+      "subject": "Your Vexyline licence for {{domain}}"
+    },
+    "plan": {
+      "ended": {
+        "body": "Hi {{name}},\n\nYour {{plan}} plan on {{app}} ended on {{date}}. Everything keeps working for {{grace}} more days — your Cloud machines, projects and storage. Renew any time to carry on without a break: {{renew}}",
+        "subject": "Your {{plan}} plan has ended — {{grace}} days of grace"
+      },
+      "graceOver": {
+        "body": "Hi {{name}},\n\nThe grace after your {{plan}} plan is over, so your account has the Free plan's limits: your Cloud machines are asleep and your projects are stopped. Nothing is deleted — your machines' files, your projects and your Library are kept for {{hold}} days. Renew to pick up where you left off: {{renew}}",
+        "subject": "Your account is on the Free plan now — your files are kept"
+      },
+      "holdWarn": {
+        "body": "Hi {{name}},\n\nYour {{plan}} plan ended on {{date}}. In {{days}} days your Cloud machines and the files on them will be deleted. Your Library and your projects' files stay.\n\nTo keep the machines, renew your plan: {{renew}} — or copy what you need from them first.",
+        "subject": "In {{days}} days your Cloud machines will be deleted"
+      },
+      "payment": {
+        "body": "Hi {{name}},\n\nThe store could not charge your {{app}} subscription. Please update your payment method in Google Play (Play Store → your profile → Payments & subscriptions). Your plan keeps working meanwhile; nothing is removed.",
+        "subject": "We could not charge your subscription"
+      },
+      "removed": {
+        "body": "Hi {{name}},\n\nAs announced, your Cloud machines from the {{plan}} plan that ended on {{date}} were deleted. Your Library and your projects' files are still here, and a new plan gives you new machines: {{renew}}",
+        "subject": "Your Cloud machines were deleted"
+      },
+      "soon1": {
+        "body": "Hi {{name}},\n\nYour {{plan}} plan on {{app}} ends tomorrow ({{date}}). Renew it here: {{renew}}\n\nNothing is removed tomorrow: you have {{grace}} days of grace, and your files are kept for {{hold}} days after that.",
+        "subject": "Your {{plan}} plan ends tomorrow"
+      },
+      "soon7": {
+        "body": "Hi {{name}},\n\nYour {{plan}} plan on {{app}} ends on {{date}}. It does not renew by itself — to keep it, renew it here: {{renew}}\n\nIf you let it end, nothing is removed that day: everything keeps working for {{grace}} more days, and your files are kept for {{hold}} days after that.",
+        "subject": "Your {{plan}} plan ends on {{date}}"
+      }
+    },
+    "reset": {
+      "body": "Hello {{name}},\n\nSomeone (hopefully you) asked to reset the password of @{{handle}} on {{app}}. Your code:\n\n    {{code}}\n\nIt works for 30 minutes. If it was not you, ignore this email — nothing changes.",
+      "subject": "Reset your {{app}} password: {{code}}"
+    },
+    "signature": "— {{app}}",
+    "verify": {
+      "body": "Hello {{name}},\n\nYour code to confirm this email address on {{app}} is:\n\n    {{code}}\n\nIt works for 30 minutes. If you did not ask for it, ignore this email.",
+      "subject": "Your {{app}} code: {{code}}"
+    }
+  },
+  "maturity": {
+    "invalid": "A maturity level is 0 (everyone), 1 (13+), 2 (16+) or 3 (18+)."
+  },
+  "member": {
+    "notFound": "No such member."
+  },
+  "message": {
+    "bodyObject": "The message body must be an object ({ text, … }).",
+    "notFound": "No such message.",
+    "notYours": "Only its author can change this message.",
+    "stale": "The message changed since you read it (version {{current}}). Read it again.",
+    "tooLarge": "The message is {{size}} bytes; at most {{max}}. Large content goes as an attachment."
+  },
+  "notify": {
+    "key": "Unknown notification setting."
+  },
+  "pair": {
+    "accountGone": "The account for this code is gone.",
+    "codeUsed": "This pairing code is used up or expired. Ask the server for a new one."
+  },
+  "people": {
+    "kind": "A person is a contact or blocked.",
+    "person": "Which person?",
+    "rule": "Choose everyone, contacts or nobody.",
+    "self": "That is you.",
+    "unreachable": "They can't be reached that way."
+  },
+  "plan": {
+    "ended": {
+      "body": "Your {{plan}} plan has ended — everything keeps working for {{grace}} more days."
+    },
+    "graceOver": {
+      "body": "You are on the Free plan: Cloud machines asleep, projects stopped. Your files are kept for {{hold}} days."
+    },
+    "holdWarn": {
+      "body": "In {{days}} days your Cloud machines will be deleted — renew to keep them."
+    },
+    "payment": {
+      "body": "The store could not charge your subscription — update your payment method in Google Play."
+    },
+    "removed": {
+      "body": "Your Cloud machines were deleted. Your Library and projects' files are kept."
+    },
+    "soon1": {
+      "body": "Your {{plan}} plan ends tomorrow — renew to keep it."
+    },
+    "soon7": {
+      "body": "Your {{plan}} plan ends on {{date}} — renew to keep it."
+    }
+  },
+  "project": {
+    "data": {
+      "failed": "The project's data could not be read or written right now. Nothing was changed if it was not brought in — try again.",
+      "none": "This project keeps no data yet — its compose file has no volumes, or it has not run.",
+      "notDeployed": "Run the project once first, so its volumes exist — then its data can be brought in.",
+      "tooBig": "That archive is too large to bring in."
+    },
+    "domain": "That is not a domain you can add.",
+    "domainTaken": "That domain is used by another project.",
+    "envName": "A variable's name uses letters, digits and _, and does not start with a digit.",
+    "exists": "Another member already runs this project — ask them, or make a copy of the workspace.",
+    "noDomain": "That domain is not on this project.",
+    "noWorkspace": "That workspace is not there.",
+    "notFound": "That project is not there any more.",
+    "notSynced": "Its files are not on Vexyline Cloud yet — turn on Library sync (or wait for it to finish), then try again.",
+    "off": "Projects are not offered on this host.",
+    "plan": "Hosting projects is part of Plus and Pro.",
+    "slugChars": "Use lower-case letters, digits and single dashes (not at the start or end).",
+    "slugLength": "An address name has 3 to 40 characters.",
+    "slugReserved": "That address name is kept by the service — choose another.",
+    "slugTaken": "Another project already answers at that address.",
+    "workspaceDeleted": "Its workspace was deleted from the Library, so there is nothing to run. Host another copy of the workspace.",
+    "zip": "That .zip could not be imported — it is damaged, empty or too large."
+  },
+  "reply": {
+    "empty": "The model ({{model}}) stopped without an answer. Ask again, or give this assistant another model.",
+    "notFound": "There is no record of that reply you can see."
+  },
+  "report": {
+    "cloudOnly": "Reports exist only on Vexyline Cloud — this host is run by its owner.",
+    "invalid": "That report is missing what it is about or why.",
+    "noSubject": "That report is not about an account.",
+    "noTarget": "What you reported is no longer there.",
+    "tooMany": "That's a lot of reports for one day — try again tomorrow."
+  },
+  "request": {
+    "already": "You are already a member.",
+    "gone": "That request was already answered."
+  },
+  "role": {
+    "notFound": "No such role."
+  },
+  "room": {
+    "codeUnknown": "No room has that code — check it with the person who shared it.",
+    "inviteNobody": "Only people you share a server with can be invited.",
+    "inviteOwner": "Only the room's owner can invite people.",
+    "inviteSelf": "You are already in this room.",
+    "inviteServer": "People join a server's rooms through the server.",
+    "listen": "Choose when its assistants answer: \"mention\" or \"all\".",
+    "notFound": "No such room.",
+    "onlyPersonal": "Only personal rooms for now (servers come next)."
+  },
+  "routing": {
+    "provider": "That provider is not one of this server's."
+  },
+  "seal": {
+    "failed": "Could not open the sealed value: it was sealed for another host or another use.",
+    "invalid": "The sealed value is not readable — update the app."
+  },
+  "secret": {
+    "bound": "The secret {{name}} is only sent to {{origin}}. To use it with another address, enter it again.",
+    "name": "A key's name uses letters, digits and _ (like OPENAI_KEY), up to 64.",
+    "notFound": "There is no key called {{name}} on this host.",
+    "sealed": "That key could not be opened — the host's master key changed. Add the key again.",
+    "unbound": "The secret {{name}} was not saved for {{origin}}. Enter it again for this address (only someone who knows it can).",
+    "value": "Paste the key (up to 16 KB)."
+  },
+  "share": {
+    "extra": "The link's files aren't in the right shape.",
+    "forever": "This host doesn't keep links on forever on your plan — pick how long it lasts.",
+    "gone": "This link is not available — it was turned off, it ended, or it never existed.",
+    "kind": "This kind of entry can't be shared by link yet.",
+    "notForYou": "This link is for other people — ask whoever shared it.",
+    "publishFirst": "Publish the app first — a link shows the published copy.",
+    "signIn": "This link is for chosen people — sign in to see it.",
+    "tooBig": "That's too much to share in one link.",
+    "tooLong": "That's longer than your plan allows for a link on this host.",
+    "tooManyPeople": "A link can be for up to 50 people."
+  },
+  "shop": {
+    "badDomain": "Write your organization's domain, like acme.com.",
+    "donateAmount": "A donation can be from ${{min}} to ${{max}}.",
+    "emailMissing": "Add an email address to your account first — the receipt and the licence go there.",
+    "launchFirstOnly": "The launch offer is for an organization's first licence.",
+    "launchGone": "The launch offer's places are all taken — thank you for the interest!",
+    "licenseOff": "Licences can't be bought online right now. Write to us and we'll send one.",
+    "linkExpired": "That sign-in link has expired. Open it again from the app.",
+    "lowerPlan": "You already have a better plan — this one can be bought when it ends.",
+    "noItem": "That is not sold here.",
+    "noOrder": "That order was not found.",
+    "noRate": "The exchange rate is not available right now. Try again in a few minutes.",
+    "orgMissing": "Write your organization's name.",
+    "providerDown": "The payment service did not answer. Try again in a few minutes.",
+    "renewLater": "This domain's licence can be renewed from {{date}}.",
+    "yearlyOnly": "Your plan is already active — add a year to it; it starts when the current one ends."
+  },
+  "site": {
+    "count": "You have as many sites online as your plan allows ({{count}}). Take one offline, or move to Plus or Pro.",
+    "noFiles": "There is nothing to put online.",
+    "noIndex": "A site needs an index.html — the page that opens first.",
+    "notFound": "That site is not online any more.",
+    "off": "Putting apps online is not offered on this host.",
+    "path": "One of the files has a name that cannot be served.",
+    "tooLarge": "Too large to put online here ({{mb}} MB at most).",
+    "tooMany": "Too many files to put online (2,000 at most)."
+  },
+  "space": {
+    "description": "A description is at most 400 characters.",
+    "forbidden": "You may not do that here ({{perm}}).",
+    "name": "A server name is 1–60 characters.",
+    "notFound": "No such server (or you are not in it).",
+    "ownerStays": "The owner cannot leave or be removed; hand the server over first."
+  },
+  "spaces": {
+    "name": "A space name is 1–40 characters.",
+    "notFound": "No such space in this server."
+  },
+  "staff": {
+    "adminOnly": "Only an admin can do that.",
+    "notStaff": "Staff accounts are not moderated from here.",
+    "only": "Only the service's staff can do that.",
+    "reason": "Say why — every decision is written down."
+  },
+  "task": {
+    "noModel": "Set up an assistant with a model on the host first.",
+    "noProject": "That project is not on the host yet — sync it first.",
+    "noWorker": "This host runs no coding worker (start it with --agent-worker)."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "audience": "Dla kogo",
+  "audienceHint": "Serwery, publiczni asystenci i aplikacje w wyszukiwaniu",
+  "note": "Wyszukiwanie pomija serwery, ich publicznych asystentów i opublikowane aplikacje przeznaczone dla szerszej publiczności. Serwery, w których jesteś, pozostają twoje.",
+  "rowValue2": "Zastosowano do treści: {{v}}",
+  "sub": "Co pokazuje ci wyszukiwanie",
+  "title": "Filtry"
+}

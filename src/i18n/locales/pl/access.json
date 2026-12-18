@@ -1,0 +1,14 @@
+{
+  "all": "Każdy asystent",
+  "allSub": "Każdy asystent może go znaleźć i przeczytać",
+  "assistants": "Asystenci",
+  "default": "Jego pokój",
+  "defaultSub": "Asystent, który go utworzył, i pokój, z którego pochodzi",
+  "note": "Zawsze widzisz wszystko w swojej Bibliotece. Przekazanie wpisu asystentowi również pozwala mu go zobaczyć.",
+  "only": "Wybrani asystenci",
+  "onlySub": "Również asystenci wybrani poniżej",
+  "people": "Osoby",
+  "private": "Tylko twórca",
+  "privateSub": "Tylko asystent, który go utworzył",
+  "title": "Kto może to widzieć"
+}

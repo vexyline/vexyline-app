@@ -1,0 +1,17 @@
+{
+  "back15": "Reculer de 15 secondes",
+  "forward15": "Avancer de 15 secondes",
+  "next": "Suivant",
+  "order": {
+    "all": "Tout répéter",
+    "once": "S’arrêter après celui-ci",
+    "one": "Répéter celui-ci",
+    "order": "Puis le suivant",
+    "shuffle": "Aléatoire"
+  },
+  "prev": "Précédent",
+  "sleep": {
+    "label": "Minuteur de veille : {{n}} minutes",
+    "none": "Minuteur de veille"
+  }
+}

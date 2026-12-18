@@ -1,0 +1,102 @@
+[package]
+name = "vexyline-desktop"
+version = "0.9.0"
+description = "Vexyline for Windows, macOS and Linux"
+authors = ["Vexyline"]
+license = "AGPL-3.0-only"
+repository = "https://github.com/vexyline/vexyline-app"
+edition = "2021"
+rust-version = "1.91"
+
+[lib]
+name = "vexyline_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vexyline"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dirs = "7.0.0"
+# Round 122: the host's autonomy core — the same schedule rules for goals on this computer.
+vexyline-autonomy = { path = "../../rust/vexyline-autonomy" }
+futures-util = "0.3.34"
+hex = "0.4.3"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots", "stream", "json", "http2"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10"
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+tauri = { version = "2", features = ["devtools", "tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+base64 = "0.22"
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-updater = "2"
+# Round 137: shortcuts that work with the app in the background (microphone, the call overlay).
+tauri-plugin-global-shortcut = "2"
+# Round 138: the app's own window frame resizes from its edges (ResizeDirection lives here).
+tauri-runtime = "2"
+tokio = { version = "1.54.2", features = ["process", "fs", "io-util", "time", "macros", "rt-multi-thread", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "time"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The webview's own settings: microphone / camera for calls and voice (WebKitGTK keeps them off).
+webkit2gtk = { version = "2.0", features = ["v2_40"] }
+# WebKitGTK's feature switches (2.42+), looked up at run time: an older WebKitGTK still starts.
+libc = "0.2"
+# Round 134: calls without the webview's WebRTC (distributions build WebKitGTK without it) —
+# connections (webrtc-rs), the sound devices (cpal / ALSA), Opus (libopus, built in), and WebRTC's own
+# echo cancelling, noise suppression and gain in pure Rust (sonora).
+webrtc = "0.21"
+rtc = { version = "=0.21.4", default-features = false }
+cpal = "0.18"
+opus = "0.4"
+sonora = "0.3"
+# Round 135: video too — VP8 in pure Rust (royalty-free; every browser and phone decodes it), cameras
+# (V4L2) and screens (the ScreenCast portal + PipeWire, loaded at run time; or X11), and small
+# JPEGs for showing pictures in the webview.
+kessel-video = { version = "0.1.9", default-features = false, features = ["linux", "vp8"] }
+vp8-encoder = "0.1.3"
+vp8-decoder = "0.1.3"
+jpeg-encoder = "0.7"
+bytes = "1"
+async-trait = "0.1"
+# Round 137: sound files played by the app itself (WebKitGTK's GStreamer may lack the plugins) —
+# decoded in pure Rust.
+symphonia = { version = "0.5", default-features = false, features = ["wav", "pcm", "mp3", "aac", "isomp4", "ogg", "vorbis", "flac", "adpcm"] }
+
+[target.'cfg(windows)'.dependencies]
+# llama-server goes with the app even when the app is killed (a job object that kills on close).
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# Round 137: the app is built small ("s"), but its video and sound codecs run every frame — they are
+# built for speed (HD cameras and full-HD screens encode within their frame time).
+[profile.release.package.vp8-encoder]
+opt-level = 3
+[profile.release.package.vp8-decoder]
+opt-level = 3
+[profile.release.package.jpeg-encoder]
+opt-level = 3
+[profile.release.package.sonora]
+opt-level = 3
+[profile.release.package.symphonia-codec-aac]
+opt-level = 3
+[profile.release.package.symphonia-bundle-mp3]
+opt-level = 3

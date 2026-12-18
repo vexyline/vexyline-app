@@ -1,0 +1,13 @@
+{
+  "check": "Sprawdź aktualizacje",
+  "checking": "Szukanie aktualizacji…",
+  "download": "Pobierz",
+  "failed": "Aktualizacja się nie zainstalowała",
+  "installing": "Pobieranie aktualizacji…",
+  "package": "Zaktualizuj menedżerem pakietów lub pobierz.",
+  "ready": "Vexyline {{v}} jest już dostępny",
+  "restart": "Uruchom ponownie i zaktualizuj",
+  "restartTo": "Uruchom ponownie, aby zaktualizować do {{v}}",
+  "title": "Aktualizacje",
+  "upToDate": "Aktualna wersja"
+}

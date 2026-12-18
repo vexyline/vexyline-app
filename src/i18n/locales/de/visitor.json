@@ -1,0 +1,7 @@
+{
+  "about": "Hat über eine App oder Website geschrieben, die einen API-Schlüssel des Hosts dieses Raums nutzt. Kein Mitglied, Kontakt oder Konto hier — du kannst im Raum antworten.",
+  "key": "API-Schlüssel: {{k}}",
+  "kind": "Besucher · über die API",
+  "name": "Besucher",
+  "user": "Besucher-ID in dieser App: {{u}}"
+}

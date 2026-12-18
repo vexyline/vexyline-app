@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Vexyline",
+  "mainBinaryName": "vexyline",
+  "version": "0.9.0",
+  "identifier": "com.vexyline.desktop",
+  "build": {
+    "frontendDist": "../../dist-web",
+    "devUrl": "http://localhost:8081",
+    "beforeBuildCommand": "npm run web",
+    "beforeDevCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Vexyline",
+    "homepage": "https://vexyline.com",
+    "license": "AGPL-3.0-only",
+    "copyright": "© Vexyline",
+    "category": "Productivity",
+    "shortDescription": "Rooms, assistants, your Library and models on your computer",
+    "longDescription": "Vexyline: rooms with people and assistants, translation, your Library, servers, calls — and GGUF models from Hugging Face running on this computer with llama.cpp.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "llama/": "llama/"
+    },
+    "linux": {
+      "deb": {
+        "section": "net",
+        "depends": [
+          "libvulkan1",
+          "libasound2t64 | libasound2",
+          "gstreamer1.0-plugins-good"
+        ],
+        "recommends": [
+          "libayatana-appindicator3-1"
+        ]
+      },
+      "rpm": {
+        "release": "1",
+        "depends": [
+          "vulkan-loader",
+          "alsa-lib",
+          "gstreamer1-plugins-good"
+        ],
+        "recommends": [
+          "libayatana-appindicator-gtk3"
+        ]
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.3",
+      "entitlements": "entitlements.plist"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "vexyline"
+        ]
+      }
+    },
+    "updater": {
+      "pubkey": "",
+      "endpoints": [
+        "https://github.com/vexyline/vexyline-app/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

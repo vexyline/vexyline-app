@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "hace {{n}} d",
+    "h": "hace {{n}} h",
+    "min": "hace {{n}} min",
+    "now": "ahora mismo"
+  },
+  "did": {
+    "browse": "abrió{{target}}",
+    "create": "creó el proyecto{{target}}",
+    "delete": "eliminó{{target}}",
+    "deploy": "desplegó{{target}}",
+    "edit": "editó{{target}}",
+    "files": "listó los archivos de un proyecto",
+    "folderMove": "movió la carpeta{{target}}",
+    "folderNew": "creó la carpeta{{target}}",
+    "folderRename": "renombró la carpeta{{target}}",
+    "folders": "miró las carpetas",
+    "host": "alojó{{target}}",
+    "hosted": "miró los proyectos alojados",
+    "libMove": "archivó{{target}}",
+    "libRead": "leyó una entrada",
+    "libRename": "renombró{{target}}",
+    "libSave": "guardó{{target}}",
+    "list": "revisó la Biblioteca",
+    "logs": "leyó los registros de{{target}}",
+    "move": "movió{{target}}",
+    "other": "usó {{tool}}{{target}}",
+    "overview": "revisó el servidor",
+    "projects": "miró los proyectos",
+    "read": "leyó{{target}}",
+    "room": "leyó su sala",
+    "run": "ejecutó{{target}}",
+    "search": "buscó{{target}}",
+    "status": "comprobó{{target}}",
+    "stop": "detuvo{{target}}",
+    "workflow": "guardó el flujo de trabajo{{target}}",
+    "write": "escribió{{target}}",
+    "writeMany": "escribió{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} cambios: ver cada paso",
+    "label": "{{agent}} en este servidor: {{step}}",
+    "last": "{{agent}} construyó aquí {{ago}}",
+    "working": "{{agent}} está construyendo aquí"
+  },
+  "sheet": {
+    "hint": "Los agentes conectados con una clave de construcción actúan como la persona que creó la clave, con sus permisos. Cada paso aparece aquí en cuanto ocurre.",
+    "title": "Lo que hicieron los agentes aquí"
+  }
+}

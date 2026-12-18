@@ -1,0 +1,480 @@
+{
+  "account": {
+    "banned": "Esta cuenta ha sido expulsada.",
+    "notFound": "Esa cuenta ya no existe.",
+    "ownsServers": "Eres dueño de {{n}} servidor(es): primero elimínalos o dáselos a alguien.",
+    "suspended": "Esta cuenta está suspendida: puedes leer, pero no enviar ni crear."
+  },
+  "api": {
+    "assistantNotOnServer": "Primero añade este asistente al servidor: sus conversaciones se responden ahí.",
+    "badKey": "Esa clave no es válida.",
+    "buildNeedsServer": "Construir funciona dentro de un servidor: elige el servidor en el que construye este asistente.",
+    "kind": "Una clave es secret (para el servidor de una app) o widget (para una página web).",
+    "noAssistant": "Ese asistente aún no responde en este host (o no es tuyo).",
+    "noConversation": "Esa conversación no está.",
+    "noKey": "Esa clave ya no está.",
+    "noSpace": "Ese espacio no está en este servidor.",
+    "notOnHost": "Primero cambia el asistente para que responda en este host: las apps llegan a él aquí, también con tu teléfono apagado.",
+    "origin": "Este sitio no puede usar esta clave.",
+    "origins": "Una clave de sitio web necesita la dirección de al menos un sitio (https://…).",
+    "ownerBlocked": "La cuenta de este asistente no puede responder ahora mismo.",
+    "replyFailed": "El asistente no pudo responder.",
+    "scopes": "Elige lo que puede hacer el token del agente: hablar con el asistente, llamar a sus herramientas o ambas cosas.",
+    "slowDown": "Demasiados mensajes: espera un momento.",
+    "toolName": "El nombre de una herramienta usa a–z, 0–9 y _, y empieza por una letra.",
+    "toolParams": "Los parámetros de la herramienta deben ser un objeto JSON Schema.",
+    "toolUrl": "La herramienta necesita una dirección https."
+  },
+  "app": {
+    "notAnApp": "Solo se pueden publicar apps.",
+    "notFound": "Esa app no está publicada aquí (ya no).",
+    "notJoined": "Primero únete al canal.",
+    "tooLarge": "Ese mensaje tiene {{size}} bytes; como máximo {{max}}."
+  },
+  "approval": {
+    "answer": "Di aprobar o rechazar.",
+    "decided": "Esa ya fue respondida.",
+    "expired": "Esa aprobación caducó: no se hizo nada.",
+    "kind": "Una aprobación pide una decisión, una publicación o un comando.",
+    "tooMany": "Hay demasiadas aprobaciones pendientes: responde algunas primero.",
+    "unknown": "No se encontró esa aprobación."
+  },
+  "assistant": {
+    "answersOn": "Un asistente responde en el dispositivo de su dueño o en el host.",
+    "baseUrl": "La dirección debe empezar por https:// o http://.",
+    "baseUrlPublic": "En este host un proveedor debe ser una dirección pública https://.",
+    "machine": "La dirección de una máquina empieza por http:// o https://.",
+    "notFound": "No existe ese asistente en este servidor.",
+    "notOnHost": "Este asistente no tiene un modelo configurado en el host.",
+    "provider": "El proveedor es openai (o cualquier servicio compatible con OpenAI) o anthropic.",
+    "publicNeedsServed": "Para ser público, un asistente debe responder con los proveedores del servidor.",
+    "style": "Un estilo de respuesta es \"work\" (muestra sus pasos) o \"person\" (solo sus palabras).",
+    "taken": "El asistente de otra persona ya usa ese id aquí."
+  },
+  "auth": {
+    "badCredentials": "Ese nombre de usuario y esa contraseña no coinciden.",
+    "badSession": "Vuelve a iniciar sesión: esta sesión no es válida.",
+    "emailRequired": "Añade una dirección de correo: así recibes códigos y restableces tu contraseña.",
+    "expired": "La sesión caducó: renuévala.",
+    "handleRules": "Un nombre de usuario tiene de 3 a 32 letras, números, puntos, guiones o guiones bajos.",
+    "handleTaken": "Ese nombre de usuario ya está ocupado.",
+    "hashFailed": "No se pudo proteger la contraseña.",
+    "noDevice": "No existe ese dispositivo en esta cuenta.",
+    "passwordRules": "Una contraseña necesita al menos 8 caracteres.",
+    "registrationClosed": "Este servidor no acepta cuentas nuevas. Pide una invitación a su dueño.",
+    "reused": "Este inicio de sesión se usó en otro sitio; vuelve a iniciar sesión.",
+    "wrongPassword": "Esa no es tu contraseña actual."
+  },
+  "ban": {
+    "banned": "Estás expulsado de este servidor."
+  },
+  "billing": {
+    "noAccount": "No existe esa cuenta.",
+    "noPlan": "No existe ese plan.",
+    "noPurchase": "La tienda no conoce esa compra.",
+    "otherAccount": "Esa compra pertenece a otra cuenta.",
+    "pending": "Ese pago sigue pendiente: el plan empieza cuando se complete.",
+    "providerDown": "No se pudo contactar con la tienda para comprobar esa compra: inténtalo de nuevo en un momento.",
+    "providerOff": "Esa forma de pago aún no está disponible en este host.",
+    "selfHosted": "Un host que gestionas tú no tiene planes que comprar.",
+    "serverLimit": "Tu plan te permite tener {{n}} servidor(es) aquí. Mejora el plan para crear más o elimina uno.",
+    "staffOnly": "Solo el equipo del servicio puede hacer eso."
+  },
+  "blob": {
+    "badRange": "Esa parte del archivo no existe.",
+    "notFound": "No existe ese archivo (o no es tuyo).",
+    "quota": "Tu espacio en este servidor está lleno ({{used}} de {{quota}} MB).",
+    "tooLarge": "Ese archivo tiene {{size}} MB; este servidor acepta archivos de hasta {{max}} MB.",
+    "unknown": "El mensaje hace referencia a un archivo que no se subió: {{hash}}."
+  },
+  "board": {
+    "game": "Indica la app y la partida (su id, el mismo en ambos lados).",
+    "opponent": "Indica al otro jugador (su id de cuenta de vexy.net), no a ti.",
+    "outcome": "Un resultado es win, loss o draw."
+  },
+  "build": {
+    "noWorker": "Este host aún no puede compilar: funciona sin su trabajador de código (quien lo gestiona lo arranca con --agent-worker).",
+    "notAllowed": "Las compilaciones no forman parte de tu plan en este host."
+  },
+  "call": {
+    "badAction": "Eso no es algo que puedas hacerle a alguien en una llamada.",
+    "full": "Esta llamada está llena.",
+    "notAllowed": "Solo el dueño de la sala puede hacer eso en esta llamada.",
+    "notIn": "No estás en esta llamada.",
+    "tooBig": "Ese mensaje de la llamada es demasiado grande."
+  },
+  "chain": {
+    "busy": "Demasiadas peticiones de billetera: espera un minuto.",
+    "distFailed": "El nodo no dio la lista de salidas entre las que elige un pago ({{reason}}). Inténtalo de nuevo en un momento, o con otro nodo en Redes.",
+    "down": "El nodo no respondió. Inténtalo de nuevo en un momento.",
+    "feeFailed": "El nodo no dio la comisión de la red ({{reason}}). Inténtalo de nuevo en un momento.",
+    "method": "Esa petición no se retransmite.",
+    "net": "Este host solo retransmite Monero y Wownero.",
+    "node": "Esa dirección de nodo no se puede usar desde este host: {{reason}}",
+    "outsFailed": "El nodo no dio las salidas con las que se mezcla este pago ({{reason}}). Inténtalo de nuevo en un momento, o con otro nodo en Redes.",
+    "rejected": "La red rechazó el pago: {{reason}}"
+  },
+  "cloud": {
+    "badRequest": "No se pudo leer esa petición (se esperaba un formulario con sus campos).",
+    "dailyLimit": "Ya usaste las peticiones a modelos de hoy de tu plan. Vuelven mañana.",
+    "filtered": "Esta petición se rechazó: pide contenido que nunca se genera (contenido sexual con menores).",
+    "guestKeys": "Demasiados dispositivos nuevos desde esta red hoy. Inténtalo mañana o crea una cuenta gratuita.",
+    "guestLimit": "Ya usaste las preguntas gratuitas de hoy sin cuenta. Crea una cuenta gratuita para tener más o vuelve mañana.",
+    "noCredits": "Ya usaste los créditos de Cloud de este mes. Vuelven el día 1, o compra más en Planes.",
+    "noGuests": "Este host no ofrece sus modelos sin cuenta.",
+    "noModels": "Este host no ofrece modelos propios.",
+    "noSearch": "Este host no ofrece búsqueda web.",
+    "noSuchModel": "No existe ese modelo en Vexyline Cloud.",
+    "planModels": "Tu plan en este host no incluye sus modelos."
+  },
+  "color": {
+    "invalid": "Un color se escribe #rrggbb."
+  },
+  "compute": {
+    "cpu": "No queda suficiente procesador en el cómputo en la nube de tu plan: detén una máquina o un proyecto, o haz esta más pequeña.",
+    "disk": "No queda suficiente disco en el cómputo en la nube de tu plan: elimina una máquina o dale menos disco a esta.",
+    "mem": "No queda suficiente memoria en el cómputo en la nube de tu plan: detén una máquina o un proyecto, o haz esta más pequeña."
+  },
+  "credits": {
+    "amount": "Indica un número de créditos (hasta un millón).",
+    "noPack": "Ese paquete de créditos no se vende aquí."
+  },
+  "delete": {
+    "confirm": "Escribe el nombre del servidor para eliminarlo.",
+    "ownerOnly": "Solo el dueño del servidor puede eliminarlo."
+  },
+  "e2e": {
+    "backup": "Ese paquete de recuperación no es válido.",
+    "body": "Un mensaje en una sala cifrada solo lleva texto cifrado.",
+    "epoch": "La clave de la sala cambió mientras tanto: vuelve a leerla e inténtalo de nuevo.",
+    "keys": "Esas claves de cifrado no son válidas.",
+    "meta": "Ese nombre de sala es demasiado largo.",
+    "noSuchKey": "Ese conjunto de claves no está en este host: añádelo primero.",
+    "notEncrypted": "Esta sala no está cifrada.",
+    "rekey": "Alguien salió de esta sala: primero se crea una clave nueva y luego sale el mensaje.",
+    "selfFirst": "Una nueva clave de sala también va a quien la escribe.",
+    "stale": "Esta sala tiene una clave más nueva: el mensaje se vuelve a sellar y se envía.",
+    "tooManyKeys": "Una cuenta guarda hasta 20 conjuntos de claves en un host."
+  },
+  "email": {
+    "already": "Esta dirección ya está confirmada.",
+    "badCode": "Ese código es incorrecto o caducó. Pide uno nuevo.",
+    "changeBoth": "Tu dirección está confirmada: cámbiala en la app (Perfil → Correo y contraseña), con un código de la dirección antigua y otro de la nueva.",
+    "invalid": "Eso no es una dirección de correo.",
+    "none": "Esta cuenta aún no tiene dirección de correo.",
+    "notVerified": "Esta cuenta no tiene ninguna dirección de correo verificada.",
+    "same": "Esa ya es tu dirección.",
+    "taken": "Esa dirección de correo pertenece a otra cuenta.",
+    "tooMany": "Se pidieron demasiados códigos; inténtalo de nuevo dentro de una hora.",
+    "unavailable": "Este servidor no puede enviar correos."
+  },
+  "entry": {
+    "cannotRestore": "Esta entrada se borró antes de que se guardaran las entradas borradas: no se puede recuperar desde aquí (un dueño puede restaurarla desde una copia de seguridad: `vexyline-server restore-deleted`).",
+    "conflictCopy": "Se cambió en dos dispositivos a la vez: se conservan ambas versiones.",
+    "notFound": "No existe esa entrada.",
+    "tooLarge": "La entrada tiene {{size}} bytes; como máximo {{max}}. El texto largo va como archivo."
+  },
+  "error": {
+    "frameTooLarge": "Un frame de {{size}} bytes es demasiado grande; como máximo {{max}}.",
+    "internal": "Algo salió mal en el servidor.",
+    "invalidFrame": "Eso no era un frame válido: {{detail}}",
+    "length": "{{field}}: de 1 a {{max}} caracteres.",
+    "needsId": "Una petición necesita un id.",
+    "protocol": "El servidor habla el protocolo v{{server}}; esta app habla v{{client}}.",
+    "rateLimited": "Demasiadas peticiones; ve más despacio.",
+    "requestsOnly": "Los dispositivos envían peticiones (op: req).",
+    "required": "{{field}} es obligatorio.",
+    "resync": "Se perdieron {{count}} eventos; vuelve a suscribirte desde tus últimas seqs.",
+    "unknownRequest": "Petición desconocida: {{name}}."
+  },
+  "goal": {
+    "callFailed": "La llamada no se completó: mira el registro de la meta.",
+    "callUrl": "Una llamada necesita una dirección http(s) pública a la que enviar.",
+    "encrypted": "Las metas no funcionan en una sala cifrada: el host no puede leerla.",
+    "notActive": "Esa meta está en pausa, detenida o terminada.",
+    "notFound": "Esa meta no existe (ya).",
+    "notInRoom": "Ese asistente no está en esta sala.",
+    "notifyText": "Un recordatorio necesita el texto que enviará.",
+    "past": "Esa hora ya pasó.",
+    "railsDomains": "Los sitios permitidos se escriben como sitios (example.com), hasta 30.",
+    "railsSources": "Un objetivo sigue hasta 5 fuentes, cada una una dirección web pública (https://…) de un feed, una lista o una página.",
+    "railsTools": "Un objetivo puede nombrar hasta 40 herramientas permitidas.",
+    "running": "Ya está comprobando esta meta.",
+    "runsToday": "Esta meta ya usó las comprobaciones de hoy. Sigue mañana, o sube su límite.",
+    "schedule": "Di con qué frecuencia: cada tantos minutos, a una hora cada día o semana, o una vez a una hora.",
+    "thenGoal": "«Después» debe ser otra meta tuya.",
+    "tokensToday": "Esta meta ya usó los tokens de hoy. Sigue mañana, o sube su límite.",
+    "tooMany": "Tienes tantas metas como permite tu plan. Borra una o mejora el plan.",
+    "tooOften": "Tu plan revisa las metas con menos frecuencia: elige un intervalo más largo. Para una sola ejecución, usa un horario único (at:<hora>, o dentro de N minutos).",
+    "watchPick": "Elige un valor con un puntero JSON (/price) o after:<etiqueta>, o déjalo vacío para el texto de la página.",
+    "watchUrl": "La dirección a vigilar debe ser una dirección http(s) pública.",
+    "watchWhen": "Di cuándo actuar: changed, above:<número>, below:<número>, contains:<texto> o missing:<texto>."
+  },
+  "handle": {
+    "closed": "A este servidor solo se entra por invitación.",
+    "invalid": "El nombre de un servidor tiene de 3 a 32 letras, números, - o _.",
+    "taken": "#{{handle}} ya está ocupado en este host."
+  },
+  "help": {
+    "badAnswer": "Revisa el campo “{{field}}”.",
+    "badForm": "El formulario no es válido: {{problem}}",
+    "badReply": "Escribe un mensaje (como máximo 8000 caracteres).",
+    "closed": "Esta solicitud se cerró hace tiempo: envía una nueva.",
+    "needEmail": "Añade una dirección de correo para que podamos responderte.",
+    "noArticle": "Ese artículo no está en el centro de ayuda.",
+    "noForm": "Ese formulario no está disponible.",
+    "noRequest": "No se encontró esa solicitud (revisa el enlace)."
+  },
+  "invite": {
+    "bad": "Esta invitación está agotada, caducada o revocada. Pide una nueva.",
+    "needAccount": "Elige un nombre de usuario y una contraseña para crear tu cuenta en este servidor."
+  },
+  "job": {
+    "kind": "Tipo de tarea desconocido.",
+    "notFound": "Esa tarea no está aquí.",
+    "tooLarge": "Esa tarea es demasiado grande."
+  },
+  "license": {
+    "full": "Este servidor no puede crear cuentas nuevas hasta que tenga su licencia (sin ella: hasta {{limit}}). Pregunta a su administrador."
+  },
+  "machine": {
+    "failed": "No se pudo arrancar la máquina: inténtalo de nuevo en un momento.",
+    "failedWhy": "No se pudo arrancar la máquina. El motor de contenedores dijo: {{detail}}",
+    "notFound": "Esa máquina ya no está.",
+    "off": "Este host no ofrece máquinas en la nube.",
+    "plan": "El cómputo en la nube (máquinas y proyectos alojados) está incluido en Plus y Pro.",
+    "running": "Detén la máquina antes de cambiar su tamaño.",
+    "token": "El token de esa máquina no es correcto."
+  },
+  "mail": {
+    "changeOld": {
+      "body": "Hola, {{name}}:\n\nAlguien con la sesión iniciada como @{{handle}} en {{app}} pidió pasar la cuenta a otra dirección de correo. Si fuiste tú, este es tu código para ESTA dirección:\n\n    {{code}}\n\nLa nueva dirección recibe su propio código; el cambio solo ocurre con los dos. Si no fuiste tú, ignora este correo y cambia tu contraseña: nada cambia sin este código.",
+      "subject": "Cambio de tu dirección de correo de {{app}}: {{code}}"
+    },
+    "help": {
+      "body": "Hola:\n\nRespondimos a tu solicitud “{{title}}”:\n\n{{reply}}\n\nÁbrela para responder: {{link}}",
+      "subject": "{{app}} respondió: {{title}}"
+    },
+    "license": {
+      "body": "Hola, {{name}}:\n\nGracias. Aquí está la licencia {{tier}} de {{org}}, para {{domain}}, válida hasta el {{expires}}:\n\n{{line}}\n\nPonla en LICENSE= en /etc/vexyline/vexyline.conf de tu servidor y luego ejecuta: sudo ./deploy/install.sh env host\n\nTambién está en la página de tu cuenta: {{site}}/account",
+      "subject": "Tu licencia de Vexyline para {{domain}}"
+    },
+    "plan": {
+      "ended": {
+        "body": "Hola, {{name}}:\n\nTu plan {{plan}} en {{app}} terminó el {{date}}. Todo sigue funcionando {{grace}} días más: tus máquinas de Cloud, proyectos y almacenamiento. Renueva cuando quieras para seguir sin interrupciones: {{renew}}",
+        "subject": "Tu plan {{plan}} ha terminado: {{grace}} días de gracia"
+      },
+      "graceOver": {
+        "body": "Hola, {{name}}:\n\nEl periodo de gracia tras tu plan {{plan}} terminó, así que tu cuenta tiene los límites del plan Gratis: tus máquinas de Cloud están dormidas y tus proyectos detenidos. No se borra nada: los archivos de tus máquinas, tus proyectos y tu Biblioteca se conservan {{hold}} días. Renueva para seguir donde lo dejaste: {{renew}}",
+        "subject": "Tu cuenta ahora tiene el plan Gratis: tus archivos se conservan"
+      },
+      "holdWarn": {
+        "body": "Hola, {{name}}:\n\nTu plan {{plan}} terminó el {{date}}. Dentro de {{days}} días se borrarán tus máquinas de Cloud y sus archivos. Tu Biblioteca y los archivos de tus proyectos se quedan.\n\nPara conservar las máquinas, renueva tu plan: {{renew}}, o copia antes lo que necesites de ellas.",
+        "subject": "Dentro de {{days}} días se borrarán tus máquinas de Cloud"
+      },
+      "payment": {
+        "body": "Hola, {{name}}:\n\nLa tienda no pudo cobrar tu suscripción de {{app}}. Actualiza tu método de pago en Google Play (Play Store → tu perfil → Pagos y suscripciones). Mientras tanto tu plan sigue funcionando; no se quita nada.",
+        "subject": "No pudimos cobrar tu suscripción"
+      },
+      "removed": {
+        "body": "Hola, {{name}}:\n\nComo te avisamos, se borraron tus máquinas de Cloud del plan {{plan}} que terminó el {{date}}. Tu Biblioteca y los archivos de tus proyectos siguen aquí, y un nuevo plan te da máquinas nuevas: {{renew}}",
+        "subject": "Se borraron tus máquinas de Cloud"
+      },
+      "soon1": {
+        "body": "Hola, {{name}}:\n\nTu plan {{plan}} en {{app}} termina mañana ({{date}}). Renuévalo aquí: {{renew}}\n\nMañana no se quita nada: tienes {{grace}} días de gracia, y tus archivos se conservan {{hold}} días después de eso.",
+        "subject": "Tu plan {{plan}} termina mañana"
+      },
+      "soon7": {
+        "body": "Hola, {{name}}:\n\nTu plan {{plan}} en {{app}} termina el {{date}}. No se renueva solo: para conservarlo, renuévalo aquí: {{renew}}\n\nSi lo dejas terminar, ese día no se quita nada: todo sigue funcionando {{grace}} días más, y tus archivos se conservan {{hold}} días después de eso.",
+        "subject": "Tu plan {{plan}} termina el {{date}}"
+      }
+    },
+    "reset": {
+      "body": "Hola, {{name}}:\n\nAlguien (esperamos que tú) pidió restablecer la contraseña de @{{handle}} en {{app}}. Tu código:\n\n    {{code}}\n\nSirve durante 30 minutos. Si no fuiste tú, ignora este correo: no cambia nada.",
+      "subject": "Restablece tu contraseña de {{app}}: {{code}}"
+    },
+    "signature": "— {{app}}",
+    "verify": {
+      "body": "Hola, {{name}}:\n\nTu código para confirmar esta dirección de correo en {{app}} es:\n\n    {{code}}\n\nSirve durante 30 minutos. Si no lo pediste, ignora este correo.",
+      "subject": "Tu código de {{app}}: {{code}}"
+    }
+  },
+  "maturity": {
+    "invalid": "Un nivel de madurez es 0 (todos los públicos), 1 (13+), 2 (16+) o 3 (18+)."
+  },
+  "member": {
+    "notFound": "No existe ese miembro."
+  },
+  "message": {
+    "bodyObject": "El cuerpo del mensaje debe ser un objeto ({ text, … }).",
+    "notFound": "No existe ese mensaje.",
+    "notYours": "Solo su autor puede cambiar este mensaje.",
+    "stale": "El mensaje cambió desde que lo leíste (versión {{current}}). Vuelve a leerlo.",
+    "tooLarge": "El mensaje tiene {{size}} bytes; como máximo {{max}}. El contenido grande va como adjunto."
+  },
+  "notify": {
+    "key": "Ajuste de notificaciones desconocido."
+  },
+  "pair": {
+    "accountGone": "La cuenta de este código ya no existe.",
+    "codeUsed": "Este código de emparejamiento está agotado o caducado. Pide uno nuevo al servidor."
+  },
+  "people": {
+    "kind": "Una persona es un contacto o está bloqueada.",
+    "person": "¿Qué persona?",
+    "rule": "Elige todos, contactos o nadie.",
+    "self": "Ese eres tú.",
+    "unreachable": "No se le puede contactar de esa forma."
+  },
+  "plan": {
+    "ended": {
+      "body": "Tu plan {{plan}} ha terminado: todo sigue funcionando {{grace}} días más."
+    },
+    "graceOver": {
+      "body": "Tienes el plan Gratis: máquinas de Cloud dormidas, proyectos detenidos. Tus archivos se conservan {{hold}} días."
+    },
+    "holdWarn": {
+      "body": "Dentro de {{days}} días se borrarán tus máquinas de Cloud: renueva para conservarlas."
+    },
+    "payment": {
+      "body": "La tienda no pudo cobrar tu suscripción: actualiza tu método de pago en Google Play."
+    },
+    "removed": {
+      "body": "Se borraron tus máquinas de Cloud. Tu Biblioteca y los archivos de tus proyectos se conservan."
+    },
+    "soon1": {
+      "body": "Tu plan {{plan}} termina mañana: renuévalo para conservarlo."
+    },
+    "soon7": {
+      "body": "Tu plan {{plan}} termina el {{date}}: renuévalo para conservarlo."
+    }
+  },
+  "project": {
+    "data": {
+      "failed": "No se pudieron leer ni escribir los datos del proyecto ahora mismo. Si no se importaron, no cambió nada: inténtalo de nuevo.",
+      "none": "Este proyecto aún no guarda datos: su archivo compose no tiene volúmenes o no se ha ejecutado.",
+      "notDeployed": "Primero ejecuta el proyecto una vez para que existan sus volúmenes; luego se pueden importar sus datos.",
+      "tooBig": "Ese archivo es demasiado grande para importarlo."
+    },
+    "domain": "Ese no es un dominio que puedas añadir.",
+    "domainTaken": "Ese dominio lo usa otro proyecto.",
+    "envName": "El nombre de una variable usa letras, números y _, y no empieza por un número.",
+    "exists": "Otro miembro ya ejecuta este proyecto: pregúntale o haz una copia del espacio de trabajo.",
+    "noDomain": "Ese dominio no está en este proyecto.",
+    "noWorkspace": "Ese espacio de trabajo no está.",
+    "notFound": "Ese proyecto ya no está.",
+    "notSynced": "Sus archivos aún no están en Vexyline Cloud: activa la sincronización de la Biblioteca (o espera a que termine) e inténtalo de nuevo.",
+    "off": "Este host no ofrece proyectos.",
+    "plan": "Alojar proyectos está incluido en Plus y Pro.",
+    "slugChars": "Usa letras minúsculas, números y guiones sueltos (no al principio ni al final).",
+    "slugLength": "Un nombre de dirección tiene de 3 a 40 caracteres.",
+    "slugReserved": "Ese nombre de dirección lo reserva el servicio: elige otro.",
+    "slugTaken": "Otro proyecto ya responde en esa dirección.",
+    "workspaceDeleted": "Su espacio de trabajo se borró de la Biblioteca, así que no hay nada que ejecutar. Aloja otra copia del espacio de trabajo.",
+    "zip": "No se pudo importar ese .zip: está dañado, vacío o es demasiado grande."
+  },
+  "reply": {
+    "empty": "El modelo ({{model}}) se detuvo sin respuesta. Vuelve a preguntar o dale otro modelo a este asistente.",
+    "notFound": "No hay ningún registro de esa respuesta que puedas ver."
+  },
+  "report": {
+    "cloudOnly": "Las denuncias solo existen en Vexyline Cloud: este host lo gestiona su dueño.",
+    "invalid": "A esa denuncia le falta sobre qué es o por qué.",
+    "noSubject": "Esa denuncia no es sobre una cuenta.",
+    "noTarget": "Lo que denunciaste ya no está.",
+    "tooMany": "Son muchas denuncias para un día: inténtalo de nuevo mañana."
+  },
+  "request": {
+    "already": "Ya eres miembro.",
+    "gone": "Esa solicitud ya se respondió."
+  },
+  "role": {
+    "notFound": "No existe ese rol."
+  },
+  "room": {
+    "codeUnknown": "Ninguna sala tiene ese código: compruébalo con quien lo compartió.",
+    "inviteNobody": "Solo se puede invitar a personas con quienes compartes un servidor.",
+    "inviteOwner": "Solo el dueño de la sala puede invitar a personas.",
+    "inviteSelf": "Ya estás en esta sala.",
+    "inviteServer": "Las personas se unen a las salas de un servidor a través del servidor.",
+    "listen": "Elige cuándo responden sus asistentes: \"mention\" o \"all\".",
+    "notFound": "No existe esa sala.",
+    "onlyPersonal": "Por ahora solo salas personales (los servidores vienen después)."
+  },
+  "routing": {
+    "provider": "Ese proveedor no es de este servidor."
+  },
+  "seal": {
+    "failed": "No se pudo abrir el valor sellado: se selló para otro host u otro uso.",
+    "invalid": "El valor sellado no se puede leer: actualiza la app."
+  },
+  "secret": {
+    "bound": "El secreto {{name}} solo se envía a {{origin}}. Para usarlo con otra dirección, vuelve a introducirlo.",
+    "name": "El nombre de una clave usa letras, números y _ (como OPENAI_KEY), hasta 64.",
+    "notFound": "No hay ninguna clave llamada {{name}} en este host.",
+    "sealed": "No se pudo abrir esa clave: la clave maestra del host cambió. Vuelve a añadir la clave.",
+    "unbound": "El secreto {{name}} no se guardó para {{origin}}. Vuelve a introducirlo para esta dirección (solo puede hacerlo quien lo conoce).",
+    "value": "Pega la clave (hasta 16 KB)."
+  },
+  "share": {
+    "extra": "Los archivos del enlace no tienen la forma correcta.",
+    "forever": "Este host no mantiene enlaces para siempre en tu plan: elige cuánto dura.",
+    "gone": "Este enlace no está disponible: se desactivó, terminó o nunca existió.",
+    "kind": "Este tipo de entrada aún no se puede compartir por enlace.",
+    "notForYou": "Este enlace es para otras personas: pregunta a quien lo compartió.",
+    "publishFirst": "Primero publica la app: un enlace muestra la copia publicada.",
+    "signIn": "Este enlace es para personas elegidas: inicia sesión para verlo.",
+    "tooBig": "Es demasiado para compartir en un solo enlace.",
+    "tooLong": "Es más largo de lo que tu plan permite para un enlace en este host.",
+    "tooManyPeople": "Un enlace puede ser para hasta 50 personas."
+  },
+  "shop": {
+    "badDomain": "Escribe el dominio de tu organización, como acme.com.",
+    "donateAmount": "Una donación puede ser de ${{min}} a ${{max}}.",
+    "emailMissing": "Primero añade una dirección de correo a tu cuenta: ahí llegan el recibo y la licencia.",
+    "launchFirstOnly": "La oferta de lanzamiento es para la primera licencia de una organización.",
+    "launchGone": "Las plazas de la oferta de lanzamiento están todas ocupadas: ¡gracias por el interés!",
+    "licenseOff": "Ahora mismo las licencias no se pueden comprar en línea. Escríbenos y te enviaremos una.",
+    "linkExpired": "Ese enlace para iniciar sesión caducó. Vuelve a abrirlo desde la app.",
+    "lowerPlan": "Ya tienes un plan mejor: este se podrá comprar cuando termine.",
+    "noItem": "Eso no se vende aquí.",
+    "noOrder": "No se encontró ese pedido.",
+    "noRate": "El tipo de cambio no está disponible ahora mismo. Inténtalo de nuevo en unos minutos.",
+    "orgMissing": "Escribe el nombre de tu organización.",
+    "providerDown": "El servicio de pago no respondió. Inténtalo de nuevo en unos minutos.",
+    "renewLater": "La licencia de este dominio se puede renovar a partir del {{date}}.",
+    "yearlyOnly": "Tu plan ya está activo: añádele un año; empieza cuando termine el actual."
+  },
+  "site": {
+    "count": "Tienes tantos sitios publicados como permite tu plan ({{count}}). Retira uno o pasa a Plus o Pro.",
+    "noFiles": "No hay nada que publicar.",
+    "noIndex": "Un sitio necesita un index.html: la página que se abre primero.",
+    "notFound": "Ese sitio ya no está publicado.",
+    "off": "Este host no ofrece publicar apps.",
+    "path": "Uno de los archivos tiene un nombre que no se puede servir.",
+    "tooLarge": "Demasiado grande para publicarlo aquí ({{mb}} MB como máximo).",
+    "tooMany": "Demasiados archivos para publicar (2000 como máximo)."
+  },
+  "space": {
+    "description": "Una descripción tiene como máximo 400 caracteres.",
+    "forbidden": "No puedes hacer eso aquí ({{perm}}).",
+    "name": "El nombre de un servidor tiene de 1 a 60 caracteres.",
+    "notFound": "No existe ese servidor (o no estás en él).",
+    "ownerStays": "El dueño no puede salir ni ser expulsado; primero transfiere el servidor."
+  },
+  "spaces": {
+    "name": "El nombre de un espacio tiene de 1 a 40 caracteres.",
+    "notFound": "No existe ese espacio en este servidor."
+  },
+  "staff": {
+    "adminOnly": "Solo un administrador puede hacer eso.",
+    "notStaff": "Las cuentas del equipo no se moderan desde aquí.",
+    "only": "Solo el equipo del servicio puede hacer eso.",
+    "reason": "Di por qué: cada decisión queda registrada."
+  },
+  "task": {
+    "noModel": "Primero configura un asistente con un modelo en el host.",
+    "noProject": "Ese proyecto aún no está en el host: sincronízalo primero.",
+    "noWorker": "Este host no tiene trabajador de código (arráncalo con --agent-worker)."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "choose": "选择位置",
+  "debug": "调试 · 构建更快",
+  "done": "已在 {{where}} 构建（{{mb}} MB）——游戏已在项目中",
+  "doneTooLarge": "已在 {{where}} 构建（{{mb}} MB）——超过了同步到手机的 {{max}} MB 上限",
+  "failed": "构建失败（退出码 {{code}}）",
+  "missingTool": "该机器缺少 {{tool}}",
+  "noMachine": "该机器未连接",
+  "noTarget": "没有可构建的地方",
+  "none": "没有可用于构建的主机或机器。请关联主机（设置 → 设备与连接），或在装有 Rust 的电脑上添加命令执行器。",
+  "notBack": "已构建，但以下文件没有传回：{{files}}",
+  "onHost": "在后台进行 · game/ 通过同步传回{{max}}",
+  "onMachine": "那里需要 cargo、wasm32 目标和 wasm-bindgen",
+  "premium": "高级",
+  "profile": "构建",
+  "release": "发布版 · 体积小、速度快",
+  "start": "在 {{name}} 上构建",
+  "step": {
+    "bringing": "正在传回游戏（{{mb}} MB）",
+    "building": "正在 {{name}} 上构建（cargo、wasm-bindgen、wasm-opt）",
+    "sending": "正在把项目发送到 {{name}}",
+    "starting": "正在开始……",
+    "syncing": "正在与 {{name}} 同步"
+  },
+  "title": "构建",
+  "where": "位置",
+  "why": {
+    "noSync": "请先开启与此主机的资料库同步",
+    "noWorker": "构建已关闭：请用 --agent-worker server/agent-worker/serve.mjs 启动主机",
+    "off": "此主机已关闭构建（--no-builds）",
+    "offline": "当前未连接",
+    "plan": "高级功能——构建包含在此服务的 Plus 和 Pro 套餐中"
+  }
+}

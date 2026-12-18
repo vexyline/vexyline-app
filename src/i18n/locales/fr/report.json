@@ -1,0 +1,26 @@
+{
+  "already": "Vous l’avez déjà signalé — c’est en cours d’examen",
+  "notCloud": "Seul ce qui est sur Vexyline Cloud peut être signalé",
+  "note": "Quelque chose à ajouter ? (facultatif)",
+  "offline": "Vexyline Cloud est injoignable pour le moment — réessayez dans un instant",
+  "privacy": "L’équipe voit ce que vous avez signalé et les deux messages précédents — pas le reste du salon.",
+  "privacyOther": "L’équipe de Vexyline Cloud voit ce que vous avez signalé et votre note.",
+  "reason": {
+    "abuse": "Harcèlement ou haine",
+    "illegal": "Quelque chose d’illégal",
+    "other": "Autre chose",
+    "sexual": "Contenu sexuel",
+    "spam": "Spam ou arnaque",
+    "violence": "Violence ou automutilation"
+  },
+  "send": "Envoyer le signalement",
+  "sent": "Signalé. Merci — l’équipe va l’examiner.",
+  "title": {
+    "app": "Signaler cette app",
+    "assistant": "Signaler cet assistant",
+    "message": "Signaler ce message",
+    "other": "Signaler",
+    "server": "Signaler ce serveur",
+    "user": "Signaler cette personne"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "backup": "El estado guardado de la app estaba dañado: se cargó la última copia buena.",
+  "paused": "No se pudo leer el estado guardado de la app: el guardado está en pausa para no sobrescribir nada. Tus mensajes y archivos están a salvo. Ver Ajustes → Diagnóstico.",
+  "private": "Esta ventana del navegador no conserva los datos de la app (¿una ventana privada?): todo funciona, pero se olvida al recargar o cerrar.",
+  "tooBig": "El estado de la app creció demasiado para guardarlo con seguridad: se conserva el último guardado bueno. Ver Ajustes → Diagnóstico."
+}

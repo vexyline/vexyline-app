@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "{{n}} d ago",
+    "h": "{{n}} h ago",
+    "min": "{{n}} min ago",
+    "now": "just now"
+  },
+  "did": {
+    "browse": "opened{{target}}",
+    "create": "made the project{{target}}",
+    "delete": "deleted{{target}}",
+    "deploy": "deployed{{target}}",
+    "edit": "edited{{target}}",
+    "files": "listed the files of a project",
+    "folderMove": "moved the folder{{target}}",
+    "folderNew": "made the folder{{target}}",
+    "folderRename": "renamed the folder{{target}}",
+    "folders": "looked at the folders",
+    "host": "hosted{{target}}",
+    "hosted": "looked at the hosted projects",
+    "libMove": "filed{{target}}",
+    "libRead": "read an entry",
+    "libRename": "renamed{{target}}",
+    "libSave": "saved{{target}}",
+    "list": "looked through the Library",
+    "logs": "read the logs of{{target}}",
+    "move": "moved{{target}}",
+    "other": "used {{tool}}{{target}}",
+    "overview": "looked around the server",
+    "projects": "looked at the projects",
+    "read": "read{{target}}",
+    "room": "read its room",
+    "run": "ran{{target}}",
+    "search": "searched for{{target}}",
+    "status": "checked{{target}}",
+    "stop": "stopped{{target}}",
+    "workflow": "saved the workflow{{target}}",
+    "write": "wrote{{target}}",
+    "writeMany": "wrote{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} changes — see every step",
+    "label": "{{agent}} in this server: {{step}}",
+    "last": "{{agent}} built here {{ago}}",
+    "working": "{{agent}} is building here"
+  },
+  "sheet": {
+    "hint": "Agents connected with a build key act as the person who made the key, with their permissions. Every step shows here as it happens.",
+    "title": "What agents did here"
+  }
+}

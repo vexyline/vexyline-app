@@ -1,0 +1,11 @@
+{
+  "delete": "Usuń moje konto",
+  "deleteBody": "Twoje konto w Vexyline Cloud zostanie usunięte na zawsze: twoje projekty i maszyny się zatrzymają, klucze zostaną wymazane, opuścisz każdy serwer, wszystkie twoje urządzenia zostaną wylogowane. To, co jest tylko na tym telefonie, tu zostanie. Wpisz hasło, aby potwierdzić.",
+  "deleteConfirm": "Usuń na zawsze",
+  "deleteHint": "Twoje konto i jego dane w Vexyline Cloud",
+  "deleteTitle": "Usunąć twoje konto?",
+  "deleted": "Twoje konto zostało usunięte",
+  "web": "Twoje konto na vexyline.com",
+  "webFailed": "Nie udało się otworzyć strony",
+  "webHint": "Zalogowany tam jednym stuknięciem — zamówienia i licencja self-hosted"
+}

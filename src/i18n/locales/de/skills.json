@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "body": "Die Anleitung (Markdown)",
+    "gone": "Diesen Skill gibt es nicht mehr.",
+    "name": "Titel",
+    "noParent": "Ein eigenständiger Skill",
+    "parent": "Teil von (optional)",
+    "saved": "Skill gespeichert — Assistenten nutzen ihn ab ihrer nächsten Runde",
+    "summary": "Einzeilige Zusammenfassung",
+    "title": "Skill bearbeiten",
+    "when": "Wann er gilt (Wörter, durch Kommas getrennt)",
+    "whenPlaceholder": "Rechnung, Abrechnung, Zahlung"
+  }
+}

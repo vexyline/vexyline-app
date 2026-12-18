@@ -1,0 +1,1 @@
+export const useVideoPlayer = () => ({ play() {}, pause() {} }); export const VideoView = () => null; export const shareAsync = async () => {}; export const isAvailableAsync = async () => false; export const getThumbnailAsync = async () => ({ uri: 'file:///thumb.jpg', width: 1, height: 1 });

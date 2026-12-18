@@ -1,0 +1,7 @@
+{
+  "dbFailed": "Nie udało się otworzyć lokalnej bazy danych",
+  "otherTab": "Vexyline jest otwarty w innej karcie",
+  "otherTabBody": "Może być otwarty tylko w jednej karcie naraz. Korzystaj z niego tam albo przenieś go do tej karty.",
+  "otherTabStuck": "Druga karta nie odpowiedziała. Zamknij ją, a potem ponownie stuknij Użyj tutaj.",
+  "useHere": "Użyj tutaj"
+}

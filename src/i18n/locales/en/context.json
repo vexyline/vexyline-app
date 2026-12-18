@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "history",
+    "knowledge": "knowledge",
+    "output": "answer",
+    "system": "instructions",
+    "tools": "tools",
+    "turn": "message"
+  },
+  "strategy": {
+    "none": "No memory",
+    "persistent": "Across rooms",
+    "session": "This room",
+    "summary": "Summary"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "body": "La guía (Markdown)",
+    "gone": "Esta habilidad ya no está.",
+    "name": "Título",
+    "noParent": "Una habilidad independiente",
+    "parent": "Parte de (opcional)",
+    "saved": "Habilidad guardada: los asistentes la usan desde su próximo turno",
+    "summary": "Resumen de una línea",
+    "title": "Editar habilidad",
+    "when": "Cuándo se aplica (palabras, separadas por comas)",
+    "whenPlaceholder": "factura, cobros, pago"
+  }
+}

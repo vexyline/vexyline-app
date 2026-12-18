@@ -1,0 +1,7 @@
+{
+  "dbFailed": "Couldn't open the local database",
+  "otherTab": "Vexyline is open in another tab",
+  "otherTabBody": "It can be open in one tab at a time. Keep using it there, or move it to this tab.",
+  "otherTabStuck": "The other tab didn't answer. Close it, then tap Use here again.",
+  "useHere": "Use here"
+}

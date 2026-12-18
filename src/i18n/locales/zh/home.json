@@ -1,0 +1,12 @@
+{
+  "ui": {
+    "entityProfileSheet": {
+      "countReplies": "{{count}} 条回复"
+    },
+    "roomSearchLayer": {
+      "conversations": "房间",
+      "messages": "消息",
+      "searchInMessages": "在消息中搜索"
+    }
+  }
+}

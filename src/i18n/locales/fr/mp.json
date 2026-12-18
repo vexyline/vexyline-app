@@ -1,0 +1,18 @@
+{
+  "fromMine": "De votre Bibliothèque",
+  "fromServer": "De {{server}}",
+  "machines": "Machines",
+  "noMachines": "Pas encore de machines",
+  "noMachinesHint": "Ajoutez-en une sur Vexyline Cloud, ou un de vos ordinateurs",
+  "noMachinesServer": "Ajoutez-en une : un ordinateur avec l’exécuteur",
+  "noProjects": "Pas encore de projets",
+  "noProjectsHint": "Un espace de travail avec un fichier docker-compose → ⋯ → Mettre en ligne → Avec des conteneurs",
+  "ownComputer": "Un ordinateur avec l’exécuteur",
+  "projects": "Projets",
+  "row": "Où les assistants travaillent et où vos apps tournent",
+  "serverRow": "Ses machines, et les projets de sa Bibliothèque",
+  "serverSubtitle": "Ce que {{server}} fait tourner",
+  "sites": "Sites web",
+  "subtitle": "Où vos assistants travaillent et où vos apps tournent",
+  "title": "Machines et projets"
+}

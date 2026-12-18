@@ -1,0 +1,14 @@
+{
+  "all": "Todos los asistentes",
+  "allSub": "Cualquier asistente puede encontrarlo y leerlo",
+  "assistants": "Asistentes",
+  "default": "Su sala",
+  "defaultSub": "El asistente que lo creó y la sala de la que proviene",
+  "note": "Tú siempre ves todo lo que hay en tu Biblioteca. Reenviar una entrada a un asistente también le permite verla.",
+  "only": "Asistentes elegidos",
+  "onlySub": "También los asistentes que elijas abajo",
+  "people": "Personas",
+  "private": "Solo su creador",
+  "privateSub": "Solo el asistente que lo creó",
+  "title": "Quién puede ver esto"
+}

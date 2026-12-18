@@ -1,0 +1,21 @@
+{
+  "add": "Añadir un proxy",
+  "bypass": "Omitirlo en mi red local",
+  "check": "Comprobar ahora",
+  "edit": "Editar proxy",
+  "inUse": "en uso",
+  "name": "Nombre (opcional)",
+  "native": "Proxy (HTTP / SOCKS)",
+  "noModule": "No está en esta compilación — recompila la app para usar un proxy.",
+  "notProxy": "No es una dirección de proxy.",
+  "note": "Todas las solicitudes de la app — asistentes, búsqueda, voz — pasan por este proxy. Si el proxy deja de funcionar, las solicitudes fallan en lugar de ir directas. SOCKS5 resuelve las direcciones a través del proxy. La contraseña se guarda cifrada en este teléfono. En iPhone, los cambios se aplican tras reiniciar la app.",
+  "note2": "Cada petición que hace la app pasa por el primer proxy de la lista que funcione (la app lo comprueba al arrancar y cuando vuelves a ella). Si ninguno funciona, las peticiones fallan en lugar de ir directas. SOCKS5 resuelve las direcciones a través del proxy. Las contraseñas se guardan cifradas. Desactivar \"Usar un proxy\" conserva tu lista. En iPhone, un cambio se aplica tras reiniciar la app.",
+  "off": "Desactivado — la app se conecta directamente.",
+  "pass": "Contraseña",
+  "passKeep": "Contraseña (sin cambios)",
+  "test": "Probar",
+  "title": "Proxies",
+  "turnOff": "Desactivar",
+  "use": "Usar",
+  "user": "Usuario (opcional)"
+}

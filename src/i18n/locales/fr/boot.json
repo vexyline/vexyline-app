@@ -1,0 +1,7 @@
+{
+  "dbFailed": "Impossible d’ouvrir la base de données locale",
+  "otherTab": "Vexyline est ouvert dans un autre onglet",
+  "otherTabBody": "Il ne peut être ouvert que dans un onglet à la fois. Continuez là-bas, ou déplacez-le dans cet onglet.",
+  "otherTabStuck": "L’autre onglet n’a pas répondu. Fermez-le, puis touchez de nouveau Utiliser ici.",
+  "useHere": "Utiliser ici"
+}

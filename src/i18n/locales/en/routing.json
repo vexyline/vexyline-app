@@ -1,0 +1,41 @@
+{
+  "addFallback": "Add a fallback",
+  "answers": "answers",
+  "check": "Check the order",
+  "checking": "Checking…",
+  "checkingStep": "Trying it…",
+  "choice": "Chosen",
+  "default": "Default",
+  "down": "Later",
+  "emptyDevice": "Nothing chosen: {{what}}",
+  "emptyNone": "Nothing chosen yet",
+  "first": "does it",
+  "hint": {
+    "chat": "Answers in rooms when an assistant has no models of its own",
+    "embed": "Finds documents and Library entries by meaning — one model, the index is made with it",
+    "image": "Makes pictures when asked",
+    "intent": "Writes its notes and condenses long conversations — background work, a small model is enough",
+    "search": "Looks things up on the web",
+    "stt": "Writes down voice messages and dictation",
+    "translate": "Translates messages in rooms",
+    "tts": "Reads replies aloud",
+    "vision": "Looks at photos and pictures people send"
+  },
+  "ifBefore": "if the one above fails",
+  "job": {
+    "background": "Notes and summaries"
+  },
+  "noAnswer": "did not answer",
+  "noneCan": "None of the providers can do this yet — add one in Providers.",
+  "oneNote": "One only: what it makes has to come from the same model every time.",
+  "order": "Order",
+  "orderNote": "#1 does it. When it fails or can't be reached, #2 is tried, then #3 — the job is done by the first that can.",
+  "own": "Own",
+  "ownHint": "Pick below — for this one only",
+  "ownOrder": "Its own order",
+  "pick": "Choose",
+  "pickFirst": "Choose the first",
+  "remove": "Remove",
+  "up": "Earlier",
+  "useDefault": "Use the default"
+}

@@ -1,0 +1,381 @@
+W	2400	2400
+N	n0	2070	1429
+N	n1
+N	n2
+N	n3	1529	956
+N	n4
+N	n5	2170	528
+N	n6
+N	n7
+N	n8
+N	n9
+N	n10
+N	n11
+N	n12
+N	n13
+N	n14	1573	1988
+N	n15	2033	1353
+N	n16
+N	n17
+N	n18
+N	n19	797	1322
+N	n20	1527	899
+N	n21
+N	n22
+N	n23
+N	n24
+N	n25	1608	1709
+N	n26
+N	n27	1032	1202
+N	n28
+N	n29	1119	1368
+N	n30
+N	n31
+N	n32
+N	n33	464	1110
+N	n34
+N	n35
+N	n36
+N	n37
+N	n38	1806	1567
+N	n39
+N	n40	1876	1033
+N	n41
+N	n42
+N	n43
+N	n44
+N	n45	938	1030
+N	n46	1667	519
+N	n47	398	1838
+N	n48
+N	n49
+N	n50	1354	1889
+N	n51	1708	1129
+N	n52
+N	n53
+N	n54
+N	n55
+N	n56
+N	n57
+N	n58	2150	920
+N	n59	457	2116
+N	n60	1528	2154
+N	n61
+N	n62
+N	n63
+N	n64	371	859
+N	n65	359	1095
+N	n66	772	730
+N	n67
+N	n68
+N	n69
+N	n70
+N	n71	1109	2020
+N	n72	732	854
+N	n73	596	768
+N	n74
+N	n75
+N	n76	1916	1369
+N	n77
+N	n78
+N	n79
+N	n80
+N	n81	1439	1676
+N	n82	406	1564
+N	n83
+N	n84	703	1431
+N	n85	836	1291
+N	n86	1020	1656
+N	n87
+N	n88
+N	n89
+N	n90
+N	n91
+N	n92
+N	n93	383	1436
+N	n94
+N	n95
+N	n96
+N	n97
+N	n98
+N	n99
+N	n100	1475	349
+N	n101	1079	1965
+N	n102
+N	n103
+N	n104	1459	1882
+N	n105
+N	n106
+N	n107
+N	n108	371	2164
+N	n109
+N	n110	1288	1552
+N	n111	1799	1538
+N	n112
+N	n113
+N	n114	1742	960
+N	n115
+N	n116
+N	n117
+N	n118
+N	n119
+L	n97	n36
+L	n7	n9
+L	n39	n48
+L	n82	n16
+L	n10	n112
+L	n20	n112
+L	n62	n28
+L	n110	n73
+L	n38	n40
+L	n92	n13
+L	n33	n1
+L	n1	n99
+L	n53	n85
+L	n1	n19
+L	n93	n66
+L	n82	n43
+L	n119	n98
+L	n39	n85
+L	n87	n22
+L	n36	n97
+L	n101	n112
+L	n34	n82
+L	n2	n38
+L	n31	n91
+L	n18	n13
+L	n92	n10
+L	n84	n100
+L	n49	n34
+L	n22	n59
+L	n35	n88
+L	n2	n9
+L	n33	n81
+L	n43	n33
+L	n116	n0
+L	n63	n40
+L	n7	n68
+L	n94	n104
+L	n42	n24
+L	n60	n117
+L	n50	n0
+L	n72	n83
+L	n30	n80
+L	n55	n23
+L	n11	n41
+L	n72	n67
+L	n14	n113
+L	n33	n77
+L	n112	n41
+L	n26	n51
+L	n48	n113
+L	n6	n59
+L	n49	n96
+L	n34	n22
+L	n30	n62
+L	n18	n52
+L	n66	n24
+L	n90	n105
+L	n20	n38
+L	n55	n19
+L	n51	n49
+L	n65	n51
+L	n102	n75
+L	n3	n99
+L	n117	n119
+L	n24	n64
+L	n3	n71
+L	n11	n73
+L	n66	n39
+L	n12	n44
+L	n19	n43
+L	n100	n33
+L	n115	n83
+L	n82	n56
+L	n19	n22
+L	n40	n13
+L	n86	n41
+L	n58	n11
+L	n2	n5
+L	n28	n73
+L	n40	n92
+L	n38	n36
+L	n5	n116
+L	n20	n4
+L	n22	n15
+L	n46	n58
+L	n31	n47
+L	n1	n9
+L	n38	n106
+L	n39	n60
+L	n115	n10
+L	n57	n104
+L	n11	n106
+L	n49	n58
+L	n74	n75
+L	n118	n92
+L	n52	n18
+L	n94	n99
+L	n1	n89
+L	n76	n68
+L	n69	n61
+L	n12	n7
+L	n110	n119
+L	n87	n69
+L	n105	n78
+L	n119	n56
+L	n84	n92
+L	n71	n38
+L	n51	n98
+L	n63	n65
+L	n115	n2
+L	n65	n20
+L	n53	n55
+L	n63	n25
+L	n54	n110
+L	n14	n9
+L	n5	n105
+L	n34	n110
+L	n87	n34
+L	n77	n31
+L	n73	n45
+L	n111	n108
+L	n77	n117
+L	n68	n116
+L	n2	n33
+L	n65	n89
+L	n26	n35
+L	n90	n38
+L	n89	n108
+L	n52	n82
+L	n93	n19
+L	n112	n47
+L	n119	n5
+L	n23	n19
+L	n13	n94
+L	n2	n67
+L	n86	n46
+L	n47	n48
+L	n11	n36
+L	n52	n12
+L	n1	n30
+L	n106	n6
+L	n48	n15
+L	n36	n57
+L	n60	n68
+L	n94	n3
+L	n74	n117
+L	n22	n86
+L	n17	n102
+L	n51	n64
+L	n29	n74
+L	n6	n34
+L	n37	n58
+L	n42	n46
+L	n106	n20
+L	n54	n105
+L	n66	n63
+L	n79	n112
+L	n69	n98
+L	n116	n22
+L	n118	n103
+L	n66	n21
+L	n35	n27
+L	n96	n17
+L	n83	n2
+L	n115	n27
+L	n48	n53
+L	n103	n33
+L	n19	n85
+L	n117	n72
+L	n110	n55
+L	n115	n52
+L	n55	n45
+L	n29	n13
+L	n3	n60
+L	n55	n35
+L	n93	n41
+L	n71	n44
+L	n95	n56
+L	n76	n23
+L	n29	n32
+L	n28	n14
+L	n114	n76
+L	n54	n81
+L	n50	n39
+L	n45	n86
+L	n23	n27
+L	n94	n87
+L	n111	n10
+L	n26	n61
+L	n85	n3
+L	n87	n23
+L	n60	n33
+L	n24	n94
+L	n33	n38
+L	n16	n93
+L	n79	n39
+L	n71	n46
+L	n0	n87
+L	n101	n42
+L	n105	n81
+L	n40	n71
+L	n0	n15
+L	n118	n74
+L	n100	n113
+L	n43	n107
+L	n41	n26
+L	n40	n32
+L	n90	n100
+L	n30	n7
+L	n31	n21
+L	n49	n49
+L	n12	n62
+L	n22	n106
+L	n42	n52
+L	n91	n50
+L	n98	n92
+L	n11	n27
+L	n56	n93
+L	n30	n20
+L	n48	n14
+L	n86	n26
+L	n71	n40
+L	n36	n31
+L	n9	n73
+L	n74	n15
+L	n59	n97
+L	n66	n26
+L	n50	n50
+L	n7	n93
+L	n116	n16
+L	n36	n50
+L	n94	n21
+L	n102	n19
+L	n34	n53
+L	n115	n97
+L	n16	n82
+L	n64	n35
+L	n68	n64
+L	n63	n100
+L	n71	n82
+L	n80	n33
+L	n15	n40
+L	n69	n92
+L	n101	n4
+L	n97	n8
+L	n73	n61
+L	n63	n100
+L	n7	n0
+L	n73	n12
+L	n71	n34
+L	n62	n30
+L	n0	n37
+L	n81	n95
+L	n48	n55
+L	n95	n71
+L	n80	n40
+L	n60	n1
+L	n16	n109
+L	n84	n104
+L	n45	n0

@@ -1,0 +1,10 @@
+{
+  "addProvider": "Dodaj dostawcę",
+  "download": "Pobierz model",
+  "downloading": "Model na urządzenie się pobiera ({{v0}}%). Możesz tworzyć już teraz i dopracować, gdy będzie gotowy.",
+  "noModel": "Żaden model nie jest jeszcze gotowy. Pobierz go na ten telefon lub dodaj dostawcę. Bez modelu asystenci są ustawiani tylko na podstawie słów kluczowych.",
+  "noNative": "Ta wersja nie może uruchamiać modeli na urządzeniu. Dodaj dostawcę, aby projektować i rozmawiać z prawdziwym modelem.",
+  "onDevice": "Na tym urządzeniu",
+  "switch": "Zmień model",
+  "switchModel": "{{label}} jest na tym telefonie, ale nie jest używany. Przełącz się na niego w Modelach lub dodaj dostawcę."
+}

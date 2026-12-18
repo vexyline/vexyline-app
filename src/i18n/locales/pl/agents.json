@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "{{n}} d temu",
+    "h": "{{n}} godz. temu",
+    "min": "{{n}} min temu",
+    "now": "przed chwilą"
+  },
+  "did": {
+    "browse": "otworzył{{target}}",
+    "create": "utworzył projekt{{target}}",
+    "delete": "usunął{{target}}",
+    "deploy": "wdrożył{{target}}",
+    "edit": "edytował{{target}}",
+    "files": "wyświetlił pliki projektu",
+    "folderMove": "przeniósł folder{{target}}",
+    "folderNew": "utworzył folder{{target}}",
+    "folderRename": "zmienił nazwę folderu{{target}}",
+    "folders": "przejrzał foldery",
+    "host": "umieścił na hostingu{{target}}",
+    "hosted": "przejrzał hostowane projekty",
+    "libMove": "odłożył{{target}}",
+    "libRead": "przeczytał wpis",
+    "libRename": "zmienił nazwę{{target}}",
+    "libSave": "zapisał{{target}}",
+    "list": "przejrzał Bibliotekę",
+    "logs": "przeczytał logi{{target}}",
+    "move": "przeniósł{{target}}",
+    "other": "użył {{tool}}{{target}}",
+    "overview": "rozejrzał się po serwerze",
+    "projects": "przejrzał projekty",
+    "read": "przeczytał{{target}}",
+    "room": "przeczytał swój pokój",
+    "run": "uruchomił{{target}}",
+    "search": "szukał{{target}}",
+    "status": "sprawdził{{target}}",
+    "stop": "zatrzymał{{target}}",
+    "workflow": "zapisał workflow{{target}}",
+    "write": "zapisał{{target}}",
+    "writeMany": "zapisał{{target}}"
+  },
+  "pill": {
+    "changes": "Zmian: {{n}} — zobacz każdy krok",
+    "label": "{{agent}} na tym serwerze: {{step}}",
+    "last": "{{agent}} budował tu {{ago}}",
+    "working": "{{agent}} buduje tutaj"
+  },
+  "sheet": {
+    "hint": "Agenci połączeni kluczem do budowania działają jako osoba, która utworzyła klucz, z jej uprawnieniami. Każdy krok pojawia się tu, gdy tylko się wydarzy.",
+    "title": "Co agenci tu zrobili"
+  }
+}

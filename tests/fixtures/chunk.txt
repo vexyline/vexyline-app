@@ -1,0 +1,289 @@
+1280	192
+# Welcome to Vexyline
+
+Vexyline is a place for rooms where language is not a barrier. You write or speak in your language, and each person reads the room in theirs. Assistants sit in the same list as people, and you can talk to them the same way.
+
+## Where things are
+
+The app has three tabs at the bottom:
+
+- **Rooms** — every chat you have, with people or with assistants. The row of pictures at the top holds your contacts and assistants.
+- **Notebook** — things you saved from rooms: summaries, notes, vocabulary, quizzes, audio.
+- **Settings** — languages, appearance, providers and keys, models on this device, translation.
+
+## Who is Vexy
+
+Vexy is the assistant built into the app. Vexy helps with translations, language questions and everyday tasks, and knows how the app itself works. When you ask Vexy how to do something in Vexyline, Vexy answers from this manual.
+
+Vexy is built in, so Vexy cannot be deleted and its personality cannot be edited. You can change which provider answers for Vexy, and you can make your own copy of Vexy to customise.
+
+## Starting a room quickly
+
+On **Rooms**, tap an assistant's picture in the row at the top, then **+**: a room with it starts straight away.
+
+## Works offline
+
+Rooms, translation, speech and on-device models keep working without a network. Cloud providers are optional: you add them in Settings with your own key, and the app never assumes you have one.
+
+
+# Rooms
+
+Every chat in Vexyline is a room, also called a room. A room can be with one person, a group, one assistant, or a mix.
+
+## Start a new room
+
+1. Open the **Rooms** tab.
+2. Tap the **+** button and choose **New room**.
+3. Optionally give it a name under **Room name (optional)**.
+4. Under **Languages**, set **I speak** and **Translate to**.
+5. Tap **Start room**.
+
+## Talk to an assistant
+
+To chat with an assistant such as Vexy, tap the assistant's picture in the row at the top of **Rooms**, then tap **New room** in the sheet that opens.
+
+## Join with a code
+
+Tap **+** and choose **Join with code**, then enter the **Room code**. Joining a remote room needs an account; guests can create one from that screen.
+
+## Add an assistant to a room
+
+The menu at the top right has **Invite** → **Add an assistant**. The list opens in the same sheet, with each assistant's picture and what it does (search appears when there are many). Tap one, then the **✓** at the top to add it. The one you pick answers in this room from then on and appears in the row of participants at the top. One assistant answers per room, so choosing another replaces it; the messages stay.
+
+## Names, dates and formatting
+
+A new room is named automatically after the first reply, with a short title. A name you give it yourself is never replaced. Messages are grouped by day, with the date between days.
+
+In replies, code blocks are coloured by language, and `code` in a sentence copies itself when you tap it. Maths written like `$E = mc^2$` or `$$\frac{a}{b}$$` is shown with proper symbols (Greek letters, powers, fractions, roots); very complex layouts such as matrices stay as written.
+
+## What assistants gather is kept
+
+When an assistant researches — reads pages and Wikipedia articles, searches, and notes what it finds — everything is saved to the room the moment it's read. If the reply is stopped or fails, nothing is lost: ask again, with the same or another assistant, and it starts from what was already gathered instead of reading it all again. It sees a short list first and opens the full text of an item only when it needs it.
+
+When an assistant reads a page, it also sees the page's links, so it can offer to read further.
+
+Room info → **Gathered here** shows what's kept, with **Clear** to remove it. Findings last 30 days, pages a week (news pages two days), searches a day; anything used again, or cited in an answer, lasts longer.
+
+## Several assistants in one room
+
+**Add an assistant** keeps the ones already there — a room can hold several. Type **@** in the message box to see who is in the room, filtered as you type the name, and tap one to address it. Start a message with **@** and an assistant's name — "@Vexy what does this mean?" — and that assistant answers in the room, visibly. This works in any room, including one with a person. The room's own assistant stays the default for everything else.
+
+Assistants can also pass work to each other. When one decides another is better placed for the next step, it says so in its reply, and the other takes the next turn: you see a message like **Detective → Vexy** with the instructions, then that assistant's answer. Everyone reads the same room. A chain of hand-offs stops after three, so they never loop.
+
+## Long pastes
+
+Pasting a very long text into the message box turns it into an attached text document instead of a giant message. It is saved in the Notebook and the assistant reads it by passage, as with any imported file.
+
+## Ask an assistant privately (spirits)
+
+Next to **+** in the attach row there is a small assistant picture: a spirit you can ask without posting to the room.
+
+- **Tap it** and your next message goes to the spirit. A bar above the message box says who you are asking.
+- **Long-press it** to choose a different assistant.
+- The question and the answer are marked **only you** and are visible to nobody else. They are not part of the room, the other assistant never sees them, and they are gone when you reopen the room.
+- The spirit is a full assistant: its models, tools, documents and notes all work.
+
+Useful in a room with another person: ask for a translation, a fact or a phrasing without interrupting the chat.
+
+## Room menu
+
+Inside a room, the menu button at the top right opens actions for the whole room, including **Room info**, **Room settings**, **Rename room**, **Clear messages** and **Delete room**.
+
+**Clear messages** keeps the room and removes its messages. **Delete room** removes both and cannot be undone.
+
+## Message actions
+
+To copy part of a message, long-press it: the message opens as one block of selectable text, so a selection can run across lines, with **Copy all** if you want the whole thing. Tap a message to open its menu: **Copy text**, **Edit** (your own messages), **Translate again**, **Speak**, **Select**, and **Message info**. **Select** lets you pick several messages by tapping them, for copying or deleting. **Message info** on an assistant reply shows how that reply was made — see the page about message info.
+
+## Time sent
+
+Each message shows the time it was sent under its text, with the date as well for older ones.
+
+## What it is doing before the answer appears
+
+While a reply is being prepared, it lists what is happening as it happens, and the lookup step ends with what it actually found: "Read 3 passages: Cloud providers › Add a provider" or "Nothing relevant found". Other steps are "Summarising earlier messages", "Searching Wikipedia: …", "Reading …", "Looking at the photo".
+
+Greetings and one-word replies are answered straight away: nothing is looked up for "hi" or "thanks".
+
+## Who is in the room
+
+The row of people floats over the top of the room. It slides away as you scroll, and a swipe down on the header brings it back. It lists you, the room's assistant and anyone else in it; the room's info shows the same list. A one-to-one chat with an assistant has no row. Tapping an assistant there opens its profile. When it's done, the list folds into one line such as "3 steps · Searching Wikipedia · Reading". Tap it to open the list again. A failed step is marked with a red cross.
+
+## Attach a photo or a file
+
+Tap **+** next to the message box. The attach row has **Photo**, **File** and **Camera**.
+
+- **File** imports a PDF, a Word document (.docx) or a text file. The assistant in this room can then answer questions about it. See the page about documents.
+- **Photo** and **Camera** attach a picture to your next message (it shows above the message box; **×** removes it). It is also saved to the **Notebook**. In a room with an assistant, ask what you want to know about it. See the page about photos.
+
+## Replies keep going when you leave
+
+An assistant's reply keeps being written after you leave the room. While it runs, it shows in the **Notebook** at the top, in the jobs dock. Open the room again to read it.
+
+## Stopping a reply
+
+While an assistant is answering, tap stop in the message box, or cancel the reply in the Notebook's jobs dock. Stopping keeps the text written so far, marked **Stopped**, and the next message still has the whole thread as context.
+
+
+# Assistants
+
+An assistant is a contact with its own personality, memory and knowledge. You can have as many as you like.
+
+## Create an assistant
+
+1. Open the **Rooms** tab.
+2. Tap **+** in the row of pictures and choose **New assistant**.
+3. Choose **Answers with** first: the provider that designs the assistant and later answers for it.
+4. Describe what the assistant should do and tap **Create**.
+5. Read the design. Every field can be edited: name, the one-line description, picture, kind, **Personality**, **Helps with**, **How it answers** (tone, length, language), **Rules for this role**, **Remembers about you**, **How much it remembers**, **First message** and **Suggested openers**.
+6. Tap **Save**.
+
+Designing runs in the background. You can leave the screen: it shows in the **Notebook**'s jobs dock, and tapping it when it's done opens the design again.
+
+## Needs a look
+
+After designing, a **Needs a look** card lists anything missing or worth checking, such as no personality, nothing it helps with, or a tutor that keeps no notes. A marker appears on each affected section. The list updates as you fill fields in.
+
+If no model could design the assistant, it is set up from keywords in your description, and the screen says why, for example "The API key was rejected". Check every field before saving.
+
+If no model is on this phone and a provider designed the assistant, **Answers with** is set to that provider so your first message works.
+
+## See or edit an assistant
+
+Tap the assistant's picture in the row at the top of **Rooms**. Then tap its name at the top of the screen to open its details. The **⋮** button opens actions: new room, edit, delete. In the details, tap **Edit**. To change something in plain words, use **Change something**, describe the change, and tap **Apply change**.
+
+Built-in assistants like Vexy cannot be edited. Their info sheet offers **Change provider and notes** (choose who answers for them and manage their notes) and **Duplicate and customise** (make your own editable copy).
+
+## How much it remembers
+
+**How much it remembers** decides how much of the room an assistant sees on each turn:
+
+- **No memory** — every message starts clean.
+- **This room** — remembers the thread; older parts are summarised rather than dropped.
+- **Across rooms** — also looks things up in its notebook entries and documents attached to the room.
+
+## Notes about you
+
+Assistants can keep short notes about you, such as your level or your goals. See the page about notes.
+
+## Choose the models an assistant uses: Answers with
+
+To use a different model for one assistant, set it in that assistant's **Answers with**. It is a list of models, tried in order. The first one answers; if it fails, the second answers, and so on. Add as many as you like. It is in the assistant's settings, and on the create screen before you tap **Create**.
+
+- Tap **Choose a model** (or **Add a fallback model**) and pick **On this device** or a provider you added.
+- Tap a model card to change which model it uses: for a provider, **Choose another model** lists the models your key can use, or type an id; on the device, pick **Model in use** or a specific downloaded model.
+- The arrow moves a model up the list; **×** removes it.
+- An empty list means **Same as the app**: the **Assistant replies** setting in Settings → Providers and keys.
+
+### Pick the model per task
+
+With two or more models in the list, **Pick the model per task** (on by default) saves tokens. Light tasks start on the lightest model: running a saved workflow, a simple command, "yes", "continue", or "send 10 more". Writing a document, editing code and long analysis start on the strongest. Other messages keep your order. If a light model finds the job harder than it looked, it hands the message to a stronger one before it has changed anything.
+
+Each model shows its size, **Light**, **Normal** or **Strong**, worked out from its name. Tap the size to set it yourself. **Message info** shows when a model was picked for the task and when one handed over.
+
+When a model fails and another answers, the reply shows a warning with the reason.
+
+## What an assistant may use
+
+Under **Answers with**, the chips turn capabilities on and off:
+
+- **Web** — may search Wikipedia and, if a search engine is set up, the web. See the page about web search.
+- **Documents** — may write long results, like reports or scripts, to the Notebook.
+
+Both need a model that supports tools, such as Anthropic, OpenAI, Gemini or Groq.
+
+## Profiles
+
+In **Rooms**, tap an assistant's picture in the row at the top, then tap its name at the top of the screen. The profile shows how many rooms and messages you have with it, how many notes it keeps about you, what it made in the Notebook, which models it answers with, and what it may use. **Message** starts a new room and **Notes** opens its notes about you. The **⋯** button on the banner has the other actions: edit, duplicate, delete.
+
+If the chosen provider can't be reached, the on-device model answers instead when one is loaded.
+
+
+## Picture and profile
+
+In an assistant's settings, tap its picture to change the icon and colour, or **Choose photo** to use a photo (it's copied into the app, so deleting it from your gallery doesn't remove it). A room's picture is an icon and colour only.
+
+An assistant's profile has two tabs: **Profile** (who it is, how it answers, what it knows about you) and **Performance** (how many replies, how long it typically takes, how long the provider takes to start answering, tokens, models and tools it uses most). **Message** and **Notes** sit beside its picture.
+
+
+## Skills
+
+Some abilities only make sense for some assistants, so they're **skills**: only an assistant that has a skill knows about it. When you create an assistant, the skills that fit its description are switched on for you; change them any time under **Skills** in its settings.
+
+- **Pronunciation** — foreign words in its replies are highlighted with ♪. Tap one: a small panel shows how it's pronounced and plays it. The panel stays open (drag it anywhere, close it with ×); tap other words and it updates. If your phone has no voice for a language (Chinese, say), the panel uses your speech provider if you have one, or offers **Install a voice for this language**, which opens the phone's voice settings. A voice the phone downloads on first use may take a moment. Suggested for language teachers and tutors.
+- **Reminders** — it can schedule a notification on your phone at a time you agree on. Suggested for coaches, planners and routines. (Needs the app build that includes notifications.)
+
+
+# Cloud providers and API keys
+
+A provider is a cloud service, or your own server, that can answer for assistants. Providers are optional. You bring your own API key; Vexyline does not sell access to models.
+
+Supported services: **OpenAI**, **Anthropic**, **Groq**, **Google Gemini**, and **Custom / self-hosted** for anything that speaks the OpenAI chat API, such as Ollama, vLLM or LM Studio.
+
+## Add a provider
+
+1. Open **Settings** → **Providers and keys**.
+2. Tap **Add a provider**.
+3. Under **Service**, pick the service, for example **Anthropic**.
+4. Paste your **API key**. You get the key from the provider's website (for Anthropic: the Console; for OpenAI: the API keys page of the platform site).
+5. Tap **Fetch models** to load the models your key can use, and tap one to fill **Model id**. You can also type a model id by hand.
+6. Tap **Send a test message**. A green check means the key, address and model all work.
+7. Tap **Save**.
+
+For **Custom / self-hosted**, also fill **Base URL**, for example `http://192.168.1.20:11434/v1` for Ollama on your computer. The phone must be able to reach that address.
+
+## Use a provider for assistant replies
+
+Adding a provider does not switch anything by itself. Choose where it is used:
+
+- **For every assistant:** Settings → Providers and keys → **Routing** → **Assistant replies** → pick the provider.
+- **For one assistant:** open the assistant's info, tap **Edit** (or **Change provider and notes** for Vexy), and choose the provider under **Answers with**.
+
+An assistant's own **Answers with** choice wins over the app-wide **Assistant replies** setting.
+
+## Web search engines
+
+**Add a provider** also lists search engines: **Brave Search**, **Tavily** and **SearXNG**. Add one with its key (SearXNG needs your instance address instead), then choose it under **Routing** → **Web search**. Without one, assistants search Wikipedia.
+
+## Other jobs
+
+**Routing** also has rows for **Translation**, **Intent detection** (small background tasks like summarising old parts of a room) and **Embeddings (search)**. Unassigned jobs run on the device.
+
+**Embeddings (search)** makes knowledge search understand meaning, not only words. It needs a provider that has an **Embedding model** set in its details (for example OpenAI with `text-embedding-3-small`). Anthropic does not offer embeddings. Without an embedder, search still works by keywords.
+
+## Speech
+
+A provider with a speech endpoint can read replies aloud in many languages. Fill **Speech model** and **Voices** in its details and set **Routing** → **Text to speech** to it. See the page about voices and languages.
+
+## Context window
+
+**Context window** in the provider details is how much text the model can read at once, in tokens. Leave it empty to use the service's usual size. Set it for a self-hosted model so long rooms are trimmed to fit.
+
+## Where keys are kept
+
+Keys are stored in the device keychain. App state only records that a key exists, never the key itself. A key is sent only to the provider it was entered for. Removing a provider deletes its key from the device.
+
+## Cost
+
+Requests to a cloud provider are billed by that provider to your account. **Message info** on each reply shows how many tokens it used.
+
+
+## Very long paragraph
+
+across the and on. tide rises 日本語 over bays text tide café, wall. tide rises inlets; inlets; rises moon rises 日本語 inlets; tide text over moon on. on. text tide text text and tide moon tide 日本語 the water inlets; the 日本語 over text water 日本語 stone over text text on. wall. bays over 日本語 rises text tide flows wall. мир, 日本語 inlets; across Привет text Привет bays water moon stone moon rises text water café, мир, across Привет water flows rises over café, inlets; stone across the мир, inlets; tide rises 日本語 text across across bays flows мир, text Привет rises rises pulls мир, rises tide water on. text Привет water and bays the Привет bays stone flows over мир, tide wall. water the moon and and мир, rises stone Привет and 日本語 pulls the inlets; 日本語 pulls inlets; bays and moon the rises stone the moon moon the мир, text stone pulls water the the inlets; 日本語 bays flows text across the café, flows on. tide Привет 日本語 and and and and over мир, on. and tide wall. rises wall. Привет stone over across flows tide over the text the 日本語 over bays flows the rises wall. flows and the on. pulls bays flows bays мир, over over мир, Привет мир, мир, water rises the over across pulls мир, stone café, the wall. café, bays the 日本語 the café, water on. rises pulls café, bays stone bays moon 日本語 日本語 café, across on. moon flows wall. moon and moon wall. café, мир, bays the the pulls мир, pulls wall. flows bays Привет bays bays rises moon over moon мир, wall. across wall. мир, flows flows the мир, on. bays on. rises over and wall. мир, stone inlets; on. across rises and Привет and rises stone stone the the the text Привет on. the flows flows мир, bays the 日本語 日本語 the the the on. over café, the inlets; wall. wall. the pulls wall. water café, moon text across pulls 日本語 inlets; the tide bays Привет text café, inlets; café, the 日本語 the café, café, the Привет stone flows the the stone the мир, flows over 日本語 tide across café, café, 日本語 мир, over 日本語 tide moon wall. pulls tide over café, Привет 日本語 the rises Привет across flows café, flows café, wall. pulls Привет café, 日本語 мир, café, moon café, pulls 日本語 wall. Привет the inlets; over and Привет across rises moon inlets; rises wall. water over the on. bays the pulls the Привет moon over and мир, stone moon stone inlets; café, and across inlets; wall. bays across rises bays the across 日本語 Привет Привет the and across café, flows water café, rises over moon over rises pulls pulls tide stone pulls the inlets; pulls and the 日本語 café, text мир, across rises pulls tide stone inlets; rises pulls the on. rises pulls rises flows moon rises pulls over Привет the across 日本語 inlets; pulls flows the tide café, moon over stone pulls tide stone wall. water on. water café, wall. water Привет café, stone pulls bays the pulls tide the the café, 日本語 wall. café, мир, moon Привет over on. inlets; мир, 日本語 and café, water wall. moon across wall. on. the and bays tide the the rises on. pulls inlets; stone tide rises and café, water flows moon water tide Привет stone stone pulls Привет the pulls bays across 日本語 across moon tide water wall. bays stone the across and rises мир, pulls café, on. wall. moon café, the rises pulls rises the and text tide and the water water on. moon rises text café, the flows and across мир, the water flows on. the tide café, on. inlets; café, the café, café, text the text on. moon rises the tide the on. bays over and Привет 日本語 tide on. the on. 日本語 moon мир, pulls the Привет rises café, 日本語 rises café, rises мир, pulls rises pulls moon wall. moon on. Привет мир, and rises мир, water tide flows on. on. wall. rises flows the across pulls on. water flows text the the мир, tide мир, pulls over wall. мир, water café, water Привет Привет Привет over 日本語 wall. water rises мир, the water Привет rises café, Привет pulls and wall. wall. rises text rises the café, pulls bays the flows on. café, pulls over bays moon мир, мир, and the stone the мир, Привет and water the inlets; bays and across over across the across across and over wall. the water pulls bays rises and and text rises bays inlets; pulls tide pulls over tide water on. the moon pulls inlets; café, across wall. bays inlets; the on. and 日本語 日本語 wall. rises tide inlets; Привет flows the on. water мир, tide 日本語 the stone мир, inlets; across water water pulls on. pulls and on. moon water мир, 日本語 and over stone on. stone rises wall. café, мир, 日本語 moon Привет across Привет inlets; the 日本語 wall. moon rises stone across 日本語 rises across moon bays pulls text wall. the inlets; and inlets; café, wall. and pulls across tide мир, pulls text bays the café, café, on. wall. rises pulls moon and and on. Привет inlets; water the the tide inlets; мир, text мир, the rises and café, Привет Привет moon over moon the the café, over on. Привет rises 日本語 tide the the moon text tide on. water the on. pulls café, on. inlets; over over rises water café, text wall. and pulls moon flows the the 日本語 water Привет pulls across on. moon мир, café, moon 日本語 moon the inlets; on. water tide the wall. мир, on. inlets; rises pulls moon inlets; bays moon мир, tide across inlets; bays and wall. the water café, rises wall. мир, wall. water wall. moon Привет moon pulls water over flows мир, flows stone moon мир, inlets; tide flows the and tide wall. the flows the inlets; tide tide stone and Привет across over rises stone across wall. stone on. café, Привет tide water and bays across Привет stone over the rises pulls rises bays inlets; over 日本語 wall. and bays water inlets; rises tide мир, wall. bays 日本語 Привет wall. across bays мир, the on. inlets; moon on. and tide and tide Привет rises tide pulls wall. rises flows across bays pulls across flows tide pulls across pulls water the flows on. rises the moon over мир, Привет and pulls inlets; мир, the мир, stone the water the flows moon across across Привет bays flows rises café, wall. and stone moon inlets; rises on. tide мир, 日本語 日本語 across stone inlets; over rises pulls flows rises wall. over inlets; мир, Привет stone moon the inlets; Привет flows moon 日本語 over water water pulls text pulls bays pulls pulls wall. Привет moon stone moon moon the water text wall. across rises and pulls moon café, café, moon on. over on. Привет tide over the мир, moon Привет bays tide water moon over tide wall. flows text wall. rises bays café, stone Привет flows pulls the over on. flows flows bays wall. tide bays across the tide wall. pulls tide flows on. wall. the across inlets; bays stone flows water rises wall. tide мир, 日本語 мир, rises inlets; over and 日本語 the on. 日本語 rises on. stone and pulls inlets; water water inlets; tide water text bays inlets; inlets; the bays on. wall. and and wall. the inlets; stone inlets; over rises and text bays Привет stone the the tide 日本語 the on. and rises text flows bays café, stone the bays water stone café, stone rises over and мир, wall. water the tide мир, across tide flows on. and rises flows stone on. moon flows and flows wall. мир, stone text wall. tide and café, stone and bays over the moon wall. tide 日本語 tide across over and flows Привет 日本語 on. water on. inlets; water text moon inlets; and bays Привет café, Привет stone the the flows мир, Привет moon Привет flows Привет stone мир, and over rises the bays inlets; bays rises Привет café, café, tide tide on. the rises across café, rises tide café, and on. the the rises flows over wall. the мир, water stone moon rises bays flows pulls stone across flows pulls Привет the pulls café, мир, wall. text pulls flows café, moon across bays tide wall. stone and stone on. pulls across and stone pulls over café, tide on. bays Привет 日本語 café, text over pulls 日本語 on. and bays pulls and bays text the bays across rises Привет moon stone flows tide water café, pulls water on. text across the tide moon the water flows on. inlets; inlets; café, bays tide the мир, moon flows on. tide the tide the text bays water over café, bays 日本語 moon inlets; text water text the wall. bays flows мир, stone the the moon the Привет over rises on. the pulls and pulls the tide on. 日本語 bays flows on. text Привет flows café, мир, moon stone the tide tide 日本語 the and stone moon stone tide over the flows 日本語 wall. the inlets; wall. café, flows on. café, on. on. inlets; flows stone café, water rises water on. tide мир, 日本語 the and inlets; Привет rises on. Привет stone moon over pulls moon on. tide over across pulls tide pulls on. 日本語 inlets; café, pulls water on. wall. rises café, the stone pulls moon wall. stone across wall. and across flows moon and on. 日本語 мир, мир, café, the the inlets; moon text water wall. and flows text rises text stone the tide the over over flows stone bays the the the tide the on. on. tide rises tide rises text bays wall. 日本語 rises and over moon wall. wall. over tide tide on. rises on. on. water мир, over the over on. wall. water across across inlets; pulls the bays pulls water tide bays across flows café, мир, water flows the inlets; the inlets; café, over bays мир, tide 日本語 text wall. rises text water stone inlets; the café, wall. water tide the bays мир, over мир, stone мир, text bays café, pulls text stone water wall. moon мир, stone over on. rises мир, 日本語 over on. across bays over and and rises inlets; on. the bays wall. water pulls inlets; 日本語 café, stone and on. moon Привет the 日本語 flows flows on. tide bays text across café, the Привет 日本語 across stone Привет Привет pulls text moon the across Привет on. moon café, wall. pulls water flows the the moon across flows café, bays stone moon across wall. pulls over stone over wall. and the the water water inlets; pulls wall. over on. over pulls wall. and Привет tide the and inlets; moon café, on. water Привет the the pulls flows and the moon inlets; text text on. inlets; moon on. on. text moon stone on. over Привет inlets; across pulls on. over inlets; moon and on. stone pulls inlets; мир, Привет the flows inlets; café, stone on. across the and мир, over tide pulls 日本語 wall. stone wall. café, bays over text Привет 日本語 wall. мир, café, the on. bays café, across inlets; Привет wall. stone and café, over flows bays on. tide pulls pulls and and tide the rises inlets; inlets; on. bays text pulls over moon water and café, moon and Привет wall. stone the rises on. wall. мир, on. 日本語 moon the bays on. inlets; Привет water 日本語 on. the мир, bays moon pulls and pulls inlets; stone мир, the pulls bays moon on. water across мир, мир, inlets; flows on. rises bays the water and tide rises text across the café, bays on. text the the wall. rises on. water pulls flows over text the moon stone Привет bays the wall. and 日本語 stone flows flows rises 日本語 on. water wall. мир, wall. café, rises Привет over 日本語 over pulls inlets; moon the мир, мир, 日本語 tide мир, Привет the мир, moon мир, stone 日本語 flows the stone across Привет text мир, water Привет bays inlets; inlets; rises stone on. bays on. on. the the flows tide across over café, мир, мир, the tide wall. inlets; on. the across over bays across мир, café, 日本語 wall. water inlets; across inlets; pulls 日本語 tide water water bays мир, and across café, pulls café, bays wall. on. мир, over across wall. across water the text on. rises tide and 日本語 and 日本語 text tide and water over the tide wall. мир, flows tide café, 日本語 flows and flows the on. flows rises wall. tide on. Привет on. stone over stone tide inlets; over on. the bays the water 日本語 pulls water stone inlets; tide across the inlets; text on. text tide мир, text café, tide over inlets; text and Привет rises the and flows text the мир, inlets; 日本語 over rises on. мир, wall. the on. the inlets; the the over rises wall. over the мир, the pulls text moon Привет stone tide bays the rises water on. 日本語 мир, Привет pulls tide tide the tide the on. flows rises and water water flows stone мир, flows tide across bays text Привет мир, stone the over bays on. stone on. inlets; мир, and Привет pulls text across water pulls tide flows on. flows across flows the the flows water text inlets; moon and and and flows moon Привет water the across pulls pulls inlets; stone text tide water the text the pulls 日本語 мир, bays 日本語 rises 日本語 日本語 мир, and wall. moon water flows tide and Привет wall. pulls text the and Привет 日本語 rises 日本語 bays rises moon and text café, pulls café, across мир, café, text wall. wall. wall. wall. rises stone water bays text text bays and café, the moon tide мир, bays over bays on. Привет rises the across flows the bays pulls café, flows the over tide wall. text мир, text text wall. pulls pulls inlets; over Привет text flows the pulls tide across wall. stone and rises the tide tide 日本語 bays Привет мир, rises flows on. and over rises pulls across text moon on. rises café, and stone Привет stone bays moon moon stone tide pulls bays tide 日本語 the tide pulls café, on. мир, tide over the across the wall. water text text Привет on. over мир, across bays pulls and over bays мир, and stone Привет moon the the Привет wall. tide stone moon rises flows bays the Привет over and the on. rises Привет across across moon мир, over on. bays the across moon tide stone Привет 日本語 the Привет the pulls inlets; inlets; moon the the pulls text water across stone pulls мир, over across Привет мир, over the café, tide on. wall. 日本語 мир, water over pulls wall. bays inlets; pulls moon moon over and water inlets; stone tide water the on. the Привет café, across café, the Привет the café, water stone bays inlets; tide inlets; wall. pulls text stone the stone café, moon stone wall. flows rises rises flows
+
+# Edge
+
+Windows line endings here.
+
+#### Deep heading
+
+body
+
+##### not a heading
+#nospace
+
+
+
+
+after many blanks

@@ -1,0 +1,8 @@
+{
+  "close": "Schließen",
+  "maximize": "Maximieren",
+  "minimize": "Minimieren",
+  "ownFrame": "Der eigene Fensterrahmen der App",
+  "ownFrameHint": "Keine Titelleiste: Zieh das Fenster an seinem oberen Rand, Doppelklick maximiert, die Ränder ändern die Größe, und die Schaltflächen erscheinen oben rechts",
+  "restore": "Wiederherstellen"
+}

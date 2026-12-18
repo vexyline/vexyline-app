@@ -1,0 +1,25 @@
+{
+  "benefits": {
+    "notebookSync": "Your Library and projects on every device (you choose what)",
+    "own": "Your own host keeps everything on your machine",
+    "servers": "Servers with rooms to share with other people",
+    "sync": "Sync across your devices"
+  },
+  "opt": {
+    "cloud2": "Sign in or create a Vexyline Cloud account",
+    "cloudBody2": "Free — contacts, servers, your rooms and Library on every device, Cloud models and search. Nothing to run yourself.",
+    "hostBody": "Your own (vexyline-server on a computer at home — everything stays on your machine) or one a friend or your team runs. Scan its QR code or paste its link.",
+    "hostOwn": "Use a host of your own",
+    "invite": "I have an invite",
+    "inviteBody": "Someone invited you to their server: the link joins it and gives you an account on its host.",
+    "stay": "Stay on this device",
+    "stayBody": "Everything keeps working here — rooms with assistants, the Library, apps. Nothing leaves this phone; connect any time later."
+  },
+  "reason": {
+    "contact2": "Contacts live on your account: with a free Vexyline Cloud account you add people by their @handle, and they are on all your devices.",
+    "join": "To join a server, open the invite link you were sent: it links this phone to its host too.",
+    "server2": "A server lives on an account: create a free Vexyline Cloud account (or link a host of your own) and make one."
+  },
+  "subtitleCloud": "Everything works on this device without one. An account adds what needs more than one device or person — free to start.",
+  "titleCloud": "Your Vexyline account"
+}

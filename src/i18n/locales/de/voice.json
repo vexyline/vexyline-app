@@ -1,0 +1,12 @@
+{
+  "input": {
+    "everywhere": "In jedem Raum gleich",
+    "hands": "Freihändig",
+    "handsHint": "Einmal tippen; jede Pause sendet das Gesagte, bis du erneut tippst",
+    "hold": "Halten zum Sprechen",
+    "holdHint": "Halte das Mikrofon beim Sprechen; nach oben wischen zum Abbrechen",
+    "label": "Spracheingabe",
+    "tap": "Tippen zum Sprechen",
+    "tapHint": "Tippen zum Starten und Stoppen; deine Worte warten auf Senden"
+  }
+}

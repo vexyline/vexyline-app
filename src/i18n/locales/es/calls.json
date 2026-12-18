@@ -1,0 +1,31 @@
+{
+  "corner": {
+    "bottomLeft": "Abajo a la izquierda",
+    "bottomRight": "Abajo a la derecha",
+    "custom": "Donde lo pusiste",
+    "topLeft": "Arriba a la izquierda",
+    "topRight": "Arriba a la derecha"
+  },
+  "keyboard": "Teclado",
+  "layout": "Disposición",
+  "layoutAuto": "Dos personas: la otra en grande, tú en una esquina. Unas pocas: una cuadrícula a la medida de la pantalla. Muchas: quienes hablaron último. Una pantalla compartida o alguien que tocas: en el escenario.",
+  "layoutGrid": "Todos del mismo tamaño, tantos como se lean bien — primero quien habló último, y «+N» para el resto.",
+  "layoutLabel": "Personas en una llamada",
+  "layoutSpeaker": "Quien habla ocupa el escenario (espera un momento antes de cambiar, así una tos no lo hace), los demás en una franja al lado.",
+  "listen": "Escuchar",
+  "listenHint": "Apagado, encendido, alguien entra, alguien sale",
+  "overlay": "Superposición",
+  "overlayCorner": "Dónde",
+  "overlayHint": "Una ventana pequeña y transparente sobre juegos y otras apps: quién está en la llamada, quién habla, quién está silenciado",
+  "overlayLabel": "Superposición de llamada",
+  "overlayMove": "Moverla",
+  "overlayMoveDone": "Listo — dejarla ahí",
+  "overlayMoveHint": "Arrástrala donde quieras — luego Listo en Ajustes",
+  "overlayMoveIdle": "Se muestra ahora; arrástrala a cualquier lugar de la pantalla",
+  "overlayNote": "Solo aparece mientras estás en una llamada, y el ratón la atraviesa. Actívala o desactívala con su atajo, también desde dentro de un juego. En Wayland, el escritorio decide dónde van las ventanas nuevas.",
+  "shortcutsHint": "Silenciar, cámara, salir, superposición… y tus propias combinaciones",
+  "sounds": "Sonidos",
+  "soundsHint": "Tu micrófono apagado y encendido, alguien que entra o sale",
+  "soundsLabel": "Sonidos de llamada",
+  "subtitle": "Sonidos, disposición, superposición y atajos"
+}

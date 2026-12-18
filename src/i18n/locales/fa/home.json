@@ -1,0 +1,12 @@
+{
+  "ui": {
+    "entityProfileSheet": {
+      "countReplies": "{{count}} پاسخ"
+    },
+    "roomSearchLayer": {
+      "conversations": "اتاق‌ها",
+      "messages": "پیام‌ها",
+      "searchInMessages": "جستجو در پیام‌ها"
+    }
+  }
+}

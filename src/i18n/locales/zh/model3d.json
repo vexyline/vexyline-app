@@ -1,0 +1,30 @@
+{
+  "binary": "二进制",
+  "binaryHint": "小而快——常用选择",
+  "encoding": "文件类型",
+  "error": "3D：{{m}}",
+  "export": "导出",
+  "exportAs": "导出为 {{f}}",
+  "exportNow": "导出",
+  "fit": "适应",
+  "hint": {
+    "glb": "一个包含所有内容的文件——最适合其他应用、网页、Blender",
+    "gltf": "与 GLB 相同，但为可读文本",
+    "obj": "经典格式——几乎到处都能打开（无动画）",
+    "ply": "形状和点云，带颜色",
+    "stl": "用于 3D 打印——仅形状",
+    "usdz": "用于 iPhone 和 iPad：在你的房间里查看（AR）"
+  },
+  "loading": "正在加载……",
+  "missing": "不在此处的资料库中：{{ids}}",
+  "noFile": "模型文件不在此设备上",
+  "saveFailed": "无法保存文件",
+  "saved": "已保存 {{name}}",
+  "scale": "文件中的尺寸",
+  "scaleMm": "大多数 3D 打印机读取毫米",
+  "scaleSame": "保持原样（米）",
+  "spin": "旋转",
+  "text": "文本（ASCII）",
+  "textHint": "更大；可在编辑器中阅读",
+  "wire": "线框"
+}

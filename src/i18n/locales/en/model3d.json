@@ -1,0 +1,30 @@
+{
+  "binary": "Binary",
+  "binaryHint": "Small and quick — the usual choice",
+  "encoding": "Kind of file",
+  "error": "3D: {{m}}",
+  "export": "Export",
+  "exportAs": "Export as {{f}}",
+  "exportNow": "Export",
+  "fit": "Fit",
+  "hint": {
+    "glb": "One file with everything — best for other apps, the web, Blender",
+    "gltf": "The same as GLB, as readable text",
+    "obj": "The classic — opens almost anywhere (no animations)",
+    "ply": "Shapes and point clouds, with colours",
+    "stl": "For 3D printing — the shape only",
+    "usdz": "For iPhone and iPad: see it in your room (AR)"
+  },
+  "loading": "Loading…",
+  "missing": "Not in your Library here: {{ids}}",
+  "noFile": "The model file is not on this device",
+  "saveFailed": "Could not save the file",
+  "saved": "Saved {{name}}",
+  "scale": "Size in the file",
+  "scaleMm": "Most 3D printers read millimetres",
+  "scaleSame": "As it is (metres)",
+  "spin": "Turn",
+  "text": "Text (ASCII)",
+  "textHint": "Larger; readable in an editor",
+  "wire": "Wireframe"
+}

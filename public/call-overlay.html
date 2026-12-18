@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vexyline call</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Round 137 — the call overlay of the desktop app: a small see-through window over games and other
+  apps (desktop/src-tauri/src/overlay.rs). It only draws what the main window sends it (event
+  "vx-overlay": people, who speaks, who is muted, the app's theme colours and words) — no network, no
+  storage, no input (the mouse goes through it).
+-->
+<style>
+  /* Round 138: the window is exactly this card (no margin, no frame, no shadow); the card is almost
+     clear — the words carry a soft shadow so they read over any game. */
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; -webkit-user-select: none; user-select: none; cursor: default; }
+  body { font: 600 12px/1.2 system-ui, -apple-system, 'Segoe UI', Ubuntu, sans-serif; }
+  #card { box-sizing: border-box; height: 100%; padding: 6px 9px; border-radius: 10px; background: var(--glass); color: var(--text);
+          opacity: 0; transition: opacity .25s ease; text-shadow: 0 1px 2px rgba(0,0,0,.65), 0 0 1px rgba(0,0,0,.8); }
+  #card.on { opacity: 1; }
+  body.moving #card { outline: 1.5px dashed var(--accent); outline-offset: -2px; cursor: move; background: var(--glass-strong); }
+  #head { display: flex; align-items: center; gap: 6px; height: 22px; font-size: 11px; color: var(--dim); }
+  #head .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 5px var(--live); flex: none; }
+  #title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #me { display: none; padding: 0 6px; border-radius: 8px; background: var(--danger); color: #fff; font-size: 10px; line-height: 15px; text-shadow: none; }
+  #me.on { display: inline-block; }
+  .p { display: flex; align-items: center; gap: 7px; height: 24px; opacity: .82; transition: opacity .2s ease; }
+  .p.s { opacity: 1; }
+  .av { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: var(--on-accent);
+        background: var(--accent); flex: none; text-shadow: none; transition: box-shadow .15s ease; }
+  .p.s .av { box-shadow: 0 0 0 2px var(--accent), 0 0 9px var(--accent); }
+  .n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m { width: 12px; height: 12px; flex: none; color: var(--danger); filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+  #more { color: var(--dim); font-size: 11px; height: 18px; line-height: 18px; }
+  #hint { display: none; font-size: 10.5px; color: var(--dim); }
+  body.moving #hint { display: block; }
+  body.moving #card * { pointer-events: none; }   /* the press lands on the card: it drags */
+</style>
+</head>
+<body data-tauri-drag-region>
+<div id="card" role="status" aria-live="polite" data-tauri-drag-region>
+  <div id="head"><span class="dot"></span><span id="title"></span><span id="me"></span></div>
+  <div id="people"></div>
+  <div id="more"></div>
+  <div id="hint"></div>
+</div>
+<script>
+(function () {
+  var MIC_OFF = '<svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><path d="M12 19v4"/></svg>';
+  var card = document.getElementById('card');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function colours(c) {
+    if (!c) return;
+    var r = document.documentElement.style;
+    r.setProperty('--glass', c.glass || 'rgba(12,12,16,.32)'); r.setProperty('--glass-strong', c.glassStrong || 'rgba(12,12,16,.7)'); r.setProperty('--text', c.text || '#f2f2f5'); r.setProperty('--dim', c.dim || '#a0a0ab');
+    r.setProperty('--accent', c.accent || '#7c6cff'); r.setProperty('--on-accent', c.onAccent || '#fff'); r.setProperty('--danger', c.danger || '#ff5470');
+    r.setProperty('--live', c.live || '#3ddc84'); r.setProperty('--line', c.line || 'rgba(255,255,255,.08)');
+  }
+  colours({});
+  function draw(s) {
+    if (!s || !s.people) { card.className = ''; return; }
+    colours(s.colors);
+    document.getElementById('title').textContent = s.title || '';
+    var me = document.getElementById('me');
+    me.textContent = s.mutedLabel || ''; me.className = s.muted ? 'on' : '';
+    var max = 8, list = s.people.slice(0, max), html = '';
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      html += '<div class="p' + (p.speaking ? ' s' : '') + '"><span class="av">' + esc((p.name || '?').trim().charAt(0).toUpperCase()) + '</span><span class="n">' + esc(p.name) + '</span>' + (p.muted ? MIC_OFF : '') + '</div>';
+    }
+    document.getElementById('people').innerHTML = html;
+    document.getElementById('more').textContent = s.people.length > max ? (s.moreLabel || ('+' + (s.people.length - max))) : '';
+    card.className = 'on';
+  }
+  var T = window.__TAURI__;
+  if (!T || !T.event) return;
+  T.event.listen('vx-overlay', function (e) { draw(e.payload); if (e.payload && 'moving' in e.payload) moving(e.payload.moving, e.payload.moveLabel); });
+  function moving(on, label) { document.body.className = on ? 'moving' : ''; document.getElementById('hint').textContent = label || ''; }
+  T.event.listen('vx-overlay-moving', function (e) { moving(!!(e.payload && e.payload.moving)); });
+})();
+</script>
+</body>
+</html>

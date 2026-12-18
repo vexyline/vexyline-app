@@ -1,0 +1,12 @@
+{
+  "notThere": "Pliku nie ma już w folderze — zapisz go ponownie",
+  "showInFolder": "Pokaż w folderze",
+  "video": {
+    "controls": "Pokaż lub ukryj sterowanie wideo",
+    "exitFull": "Zamknij pełny ekran",
+    "full": "Pełny ekran",
+    "pause": "Pauza",
+    "play": "Odtwórz"
+  },
+  "videoUnavailable": "Ta wersja nie odtwarza jeszcze wideo. Zaktualizuj aplikację."
+}

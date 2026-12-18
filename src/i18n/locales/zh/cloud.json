@@ -1,0 +1,9 @@
+{
+  "librarySync": {
+    "body": "这样你的文档、照片、应用和项目在你登录的每台设备上都一样——在别处创建的条目也会出现在这里。此设备上的内容会上传一次。之后你可以更改同步内容（设置 → 连接 → Vexyline Cloud）。",
+    "no": "暂不",
+    "title": "把你的资料库保存在 Vexyline Cloud 上？",
+    "yes": "保存在那里"
+  },
+  "name": "Vexyline Cloud"
+}

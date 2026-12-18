@@ -1,0 +1,18 @@
+{
+  "fromMine": "מהספרייה שלך",
+  "fromServer": "מ-{{server}}",
+  "machines": "מכונות",
+  "noMachines": "עדיין אין מכונות",
+  "noMachinesHint": "אפשר להוסיף אחת ב-Vexyline Cloud, או מחשב שלך",
+  "noMachinesServer": "הוספת אחת: מחשב עם המריץ",
+  "noProjects": "עדיין אין פרויקטים",
+  "noProjectsHint": "סביבת עבודה עם קובץ docker-compose ← ⋯ ← העלאה לאוויר ← עם קונטיינרים",
+  "ownComputer": "מחשב עם המריץ",
+  "projects": "פרויקטים",
+  "row": "איפה העוזרים עובדים והאפליקציות שלך רצות",
+  "serverRow": "המכונות שלו, ופרויקטים מהספרייה שלו",
+  "serverSubtitle": "מה {{server}} מריץ",
+  "sites": "אתרים",
+  "subtitle": "איפה העוזרים שלך עובדים והאפליקציות שלך רצות",
+  "title": "מכונות ופרויקטים"
+}

@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "il y a {{n}} j",
+    "h": "il y a {{n}} h",
+    "min": "il y a {{n}} min",
+    "now": "à l’instant"
+  },
+  "did": {
+    "browse": "a ouvert{{target}}",
+    "create": "a créé le projet{{target}}",
+    "delete": "a supprimé{{target}}",
+    "deploy": "a déployé{{target}}",
+    "edit": "a modifié{{target}}",
+    "files": "a listé les fichiers d’un projet",
+    "folderMove": "a déplacé le dossier{{target}}",
+    "folderNew": "a créé le dossier{{target}}",
+    "folderRename": "a renommé le dossier{{target}}",
+    "folders": "a regardé les dossiers",
+    "host": "a hébergé{{target}}",
+    "hosted": "a regardé les projets hébergés",
+    "libMove": "a classé{{target}}",
+    "libRead": "a lu une entrée",
+    "libRename": "a renommé{{target}}",
+    "libSave": "a enregistré{{target}}",
+    "list": "a parcouru la Bibliothèque",
+    "logs": "a lu les journaux de{{target}}",
+    "move": "a déplacé{{target}}",
+    "other": "a utilisé {{tool}}{{target}}",
+    "overview": "a fait le tour du serveur",
+    "projects": "a regardé les projets",
+    "read": "a lu{{target}}",
+    "room": "a lu son salon",
+    "run": "a exécuté{{target}}",
+    "search": "a cherché{{target}}",
+    "status": "a vérifié{{target}}",
+    "stop": "a arrêté{{target}}",
+    "workflow": "a enregistré le workflow{{target}}",
+    "write": "a écrit{{target}}",
+    "writeMany": "a écrit{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} changements — voir chaque étape",
+    "label": "{{agent}} dans ce serveur : {{step}}",
+    "last": "{{agent}} a construit ici {{ago}}",
+    "working": "{{agent}} construit ici"
+  },
+  "sheet": {
+    "hint": "Les agents connectés avec une clé de construction agissent comme la personne qui a créé la clé, avec ses autorisations. Chaque étape s’affiche ici au moment où elle a lieu.",
+    "title": "Ce que les agents ont fait ici"
+  }
+}

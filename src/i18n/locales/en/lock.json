@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "Unlock Vexyline",
+  "biometric": "Unlock with fingerprint",
+  "change": "Change PIN",
+  "choose": "Choose a 6-digit PIN",
+  "enterCurrent": "Enter your current PIN",
+  "mismatch": "PINs didn't match — start again",
+  "newNote": "You will need it every time the app opens.",
+  "onNote": "The app asks for your PIN when it opens, when you tap the lock in a header, and when you come back after a minute away. Only a scrambled form of the PIN is kept, in the phone's secure keychain.",
+  "pinSection": "PIN code",
+  "remove": "Turn off app lock",
+  "repeat": "Enter it again",
+  "settingsSub": "A PIN to open the app",
+  "settingsTitle": "App lock",
+  "sub": "Vexyline is locked",
+  "title": "Enter your PIN",
+  "wait": "Too many tries — wait {{s}} s",
+  "waitShort": "Too many tries — wait a moment",
+  "wrong": "Wrong PIN — {{n}} tries left",
+  "wrongShort": "Wrong PIN"
+}

@@ -1,0 +1,7 @@
+{
+  "about": "Wrote through an app or a site that uses an API key of this room's host. Not a member, a contact or an account here — you can answer them in the room.",
+  "key": "API key: {{k}}",
+  "kind": "Visitor · through the API",
+  "name": "Visitor",
+  "user": "Visitor id in that app: {{u}}"
+}

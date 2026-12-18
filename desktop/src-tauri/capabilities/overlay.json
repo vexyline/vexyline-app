@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "overlay",
+  "description": "Round 137/138: the call overlay \u2014 a small see-through window that only listens to what the main window sends it (who is in the call, who speaks) and, while you move it, can be dragged; it can do nothing else.",
+  "windows": [
+    "overlay"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "librarySync": {
+    "body": "Vos documents, photos, apps et projets sont alors les mêmes sur chaque appareil où vous vous connectez — les entrées créées ailleurs apparaissent ici. Ce qui est sur cet appareil est envoyé une fois. Vous pourrez changer ce qui se synchronise plus tard (Paramètres → Connexions → Vexyline Cloud).",
+    "no": "Pas maintenant",
+    "title": "Garder votre Bibliothèque sur Vexyline Cloud ?",
+    "yes": "La garder là-bas"
+  },
+  "name": "Vexyline Cloud"
+}

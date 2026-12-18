@@ -1,0 +1,41 @@
+{
+  "addFallback": "添加备用",
+  "answers": "可用",
+  "check": "检查顺序",
+  "checking": "正在检查…",
+  "checkingStep": "正在尝试…",
+  "choice": "已选",
+  "default": "默认",
+  "down": "往后",
+  "emptyDevice": "未选择：{{what}}",
+  "emptyNone": "还没有选择",
+  "first": "负责",
+  "hint": {
+    "chat": "当助手没有自己的模型时，在房间里回答",
+    "embed": "按含义查找文档和资料库条目——只用一个模型，索引由它建立",
+    "image": "按要求生成图片",
+    "intent": "写笔记并压缩长对话——后台工作，小模型就够了",
+    "search": "在网上查找",
+    "stt": "记录语音消息和听写",
+    "translate": "翻译房间里的消息",
+    "tts": "朗读回复",
+    "vision": "查看大家发送的照片和图片"
+  },
+  "ifBefore": "上面的失败时",
+  "job": {
+    "background": "笔记和摘要"
+  },
+  "noAnswer": "没有响应",
+  "noneCan": "还没有提供方能做这件事——请在“提供方”中添加。",
+  "oneNote": "只能一个：它产出的内容每次都必须来自同一个模型。",
+  "order": "顺序",
+  "orderNote": "第 1 个负责。它失败或无法连接时尝试第 2 个，再到第 3 个——由第一个能做的完成。",
+  "own": "自定",
+  "ownHint": "在下面选择——仅用于这一个",
+  "ownOrder": "它自己的顺序",
+  "pick": "选择",
+  "pickFirst": "选择第一个",
+  "remove": "移除",
+  "up": "往前",
+  "useDefault": "使用默认"
+}

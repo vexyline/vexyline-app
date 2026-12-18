@@ -1,0 +1,12 @@
+{
+  "input": {
+    "everywhere": "Tak samo w każdym pokoju",
+    "hands": "Bez użycia rąk",
+    "handsHint": "Stuknij raz; każda pauza wysyła to, co powiedziałeś, aż stukniesz ponownie",
+    "hold": "Przytrzymaj, aby mówić",
+    "holdHint": "Trzymaj mikrofon, gdy mówisz; przesuń w górę, aby anulować",
+    "label": "Wprowadzanie głosowe",
+    "tap": "Stuknij, aby mówić",
+    "tapHint": "Stuknij, aby zacząć i skończyć; twoje słowa czekają na Wyślij"
+  }
+}

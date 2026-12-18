@@ -1,0 +1,18 @@
+{
+  "fromMine": "From your Library",
+  "fromServer": "From {{server}}",
+  "machines": "Machines",
+  "noMachines": "No machines yet",
+  "noMachinesHint": "Add one on Vexyline Cloud, or a computer of yours",
+  "noMachinesServer": "Add one: a computer with the runner",
+  "noProjects": "No projects yet",
+  "noProjectsHint": "A workspace with a docker-compose file → ⋯ → Go online → With containers",
+  "ownComputer": "A computer with the runner",
+  "projects": "Projects",
+  "row": "Where assistants work and your apps run",
+  "serverRow": "Its machines, and projects from its Library",
+  "serverSubtitle": "What {{server}} runs",
+  "sites": "Websites",
+  "subtitle": "Where your assistants work and your apps run",
+  "title": "Machines and projects"
+}

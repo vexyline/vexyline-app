@@ -1,0 +1,50 @@
+[package]
+name = "vexyline-wallet-wow"
+version = "0.1.0"
+edition = "2021"
+description = "Wownero wallet engine for Vexyline — the Monero engine (../vexyline-wallet/src/engine.rs) over monero-oxide adapted to Wownero's rules"
+license = "MIT"
+publish = false
+
+# What differs from Monero, each marked "VEXYLINE-WOW" in vendor/ (monero-oxide, MIT — see LICENSE there):
+#   monero-oxide   5-minute blocks, outputs spendable after 4 blocks, coinbase after 288; the block
+#                  header's miner signature and vote from hard fork 18; RingCT type numbers + 2
+#                  (CLSAG 7, Bulletproofs+ 8)
+#   monero-wallet  rings of 22; blocks up to hard fork 20 (Wownero mainnet; 21 is testnet only)
+#   addresses      prefixes 4146 / 6810 / 12208 (engine.rs, `wow_address`)
+# Source of each number: wownero/wownero master — cryptonote_config.h, cryptonote_basic.h,
+# rctTypes.h, hardforks.cpp, blockchain.cpp (round 102).
+#   cargo build --release --target wasm32-unknown-unknown
+
+[lib]
+name = "vexyline_wallet_wow"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["wow"]
+wow = []
+
+[dependencies]
+monero-wallet = { version = "0.2", default-features = false, features = ["std"] }
+monero-base58 = { version = "0.1", default-features = false, features = ["std"] }
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+zeroize = "1"
+rand_chacha = "0.3"
+rand_core = "0.6"
+serde_json = "1"
+hex = "0.4"
+curve25519-dalek = { version = "4", default-features = false, features = ["alloc", "zeroize"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["custom"] }
+
+[patch.crates-io]
+monero-oxide = { path = "vendor/monero-oxide" }
+monero-wallet = { path = "vendor/monero-wallet" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

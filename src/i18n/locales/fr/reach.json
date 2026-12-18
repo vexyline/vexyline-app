@@ -1,0 +1,14 @@
+{
+  "calls": "M’appeler",
+  "contacts": "Mes contacts",
+  "everyone": "Tout le monde",
+  "failed": "Impossible de modifier — l’hôte est-il joignable ?",
+  "loading": "Vérification…",
+  "noHost": "Quiconque a le code de votre salon peut vous écrire ici. Connectez-vous à Vexyline Cloud (ou associez un hôte) pour choisir qui peut vous joindre.",
+  "nobody": "Personne",
+  "note": "Une personne que vous n’autorisez pas ne peut pas démarrer de conversation avec vous, vous inviter dans un salon ni vous appeler ; on ne lui dit pas pourquoi. Les personnes bloquées ne le peuvent jamais. Cela s’applique sur tous vos appareils.",
+  "rooms": "M’écrire et m’inviter dans des salons",
+  "rowValue2": "Messages, invitations et appels",
+  "sub": "Messages, invitations et appels, sur tous vos appareils",
+  "title": "Qui peut me joindre"
+}

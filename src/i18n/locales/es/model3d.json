@@ -1,0 +1,30 @@
+{
+  "binary": "Binario",
+  "binaryHint": "Pequeño y rápido: la opción habitual",
+  "encoding": "Tipo de archivo",
+  "error": "3D: {{m}}",
+  "export": "Exportar",
+  "exportAs": "Exportar como {{f}}",
+  "exportNow": "Exportar",
+  "fit": "Ajustar",
+  "hint": {
+    "glb": "Un solo archivo con todo: lo mejor para otras apps, la web y Blender",
+    "gltf": "Lo mismo que GLB, como texto legible",
+    "obj": "El clásico: se abre casi en cualquier sitio (sin animaciones)",
+    "ply": "Formas y nubes de puntos, con colores",
+    "stl": "Para impresión 3D: solo la forma",
+    "usdz": "Para iPhone y iPad: míralo en tu habitación (RA)"
+  },
+  "loading": "Cargando…",
+  "missing": "No está aquí en tu Biblioteca: {{ids}}",
+  "noFile": "El archivo del modelo no está en este dispositivo",
+  "saveFailed": "No se pudo guardar el archivo",
+  "saved": "{{name}} guardado",
+  "scale": "Tamaño en el archivo",
+  "scaleMm": "La mayoría de impresoras 3D leen milímetros",
+  "scaleSame": "Tal cual (metros)",
+  "spin": "Girar",
+  "text": "Texto (ASCII)",
+  "textHint": "Más grande; legible en un editor",
+  "wire": "Alambre"
+}

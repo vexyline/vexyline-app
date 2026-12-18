@@ -1,0 +1,41 @@
+{
+  "addFallback": "Añadir uno de respaldo",
+  "answers": "responde",
+  "check": "Comprobar el orden",
+  "checking": "Comprobando…",
+  "checkingStep": "Probándolo…",
+  "choice": "Elegido",
+  "default": "Predeterminado",
+  "down": "Después",
+  "emptyDevice": "Nada elegido: {{what}}",
+  "emptyNone": "Nada elegido todavía",
+  "first": "lo hace",
+  "hint": {
+    "chat": "Responde en las salas cuando un asistente no tiene modelos propios",
+    "embed": "Encuentra documentos y entradas de la Biblioteca por su significado: un solo modelo, el índice se hace con él",
+    "image": "Hace imágenes cuando se le pide",
+    "intent": "Escribe sus notas y resume las conversaciones largas: trabajo de fondo, basta un modelo pequeño",
+    "search": "Busca cosas en la web",
+    "stt": "Transcribe los mensajes de voz y el dictado",
+    "translate": "Traduce los mensajes de las salas",
+    "tts": "Lee las respuestas en voz alta",
+    "vision": "Mira las fotos e imágenes que envía la gente"
+  },
+  "ifBefore": "si falla el de arriba",
+  "job": {
+    "background": "Notas y resúmenes"
+  },
+  "noAnswer": "no respondió",
+  "noneCan": "Ningún proveedor puede hacer esto todavía: añade uno en Proveedores.",
+  "oneNote": "Solo uno: lo que hace tiene que venir siempre del mismo modelo.",
+  "order": "Orden",
+  "orderNote": "El n.º 1 lo hace. Si falla o no responde, se prueba el n.º 2 y luego el n.º 3: lo hace el primero que puede.",
+  "own": "Propio",
+  "ownHint": "Elige abajo: solo para este",
+  "ownOrder": "Su propio orden",
+  "pick": "Elegir",
+  "pickFirst": "Elige el primero",
+  "remove": "Quitar",
+  "up": "Antes",
+  "useDefault": "Usar el predeterminado"
+}

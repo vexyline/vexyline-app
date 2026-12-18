@@ -1,0 +1,38 @@
+{
+  "copied": "Copied — paste it wherever you want to share it",
+  "failed": "Could not share or copy this",
+  "link": {
+    "action": "Share a link",
+    "anyone": "Anyone with the link",
+    "audience": "Who opens it",
+    "chosen": "People you choose",
+    "chosenHint": "They open it signed in to this host; nobody else can, even with the link.",
+    "copy": "Copy the link",
+    "ends": "Ends {{date}}",
+    "fromE2e": "This entry is from an encrypted room. A link puts a readable copy on the host you pick.",
+    "host": "Published by",
+    "hostAway": "{{host}} is not connected right now — pick another host or try again when it is.",
+    "make": "Make a link",
+    "noEnd": "On until you turn it off",
+    "noPeople": "No contacts on this host yet — people you talk with there appear here.",
+    "off": "The link is turned off",
+    "saveAudience": "Save who opens it",
+    "serverHost": "Published by this server's host — {{host}}",
+    "turnOff": "Turn off",
+    "who": "Anyone with the link",
+    "whoHint2": "Opens it in Vexyline on the web — no account needed. Only you can change it."
+  },
+  "open": {
+    "files": "Getting its files… {{n}}",
+    "gone": "This link is not available",
+    "goneHint": "It was turned off, it ended, or it never existed.",
+    "library": "Open my Library",
+    "loading": "Opening what was shared…",
+    "net": "Couldn't reach the host that shared this",
+    "netHint": "Check your connection and open the link again.",
+    "notForYou": "This link is for other people",
+    "notForYouHint": "Ask whoever shared it to add you.",
+    "signIn": "This is for chosen people",
+    "signInHint": "Sign in to the host it is on with your account, then open the link again."
+  }
+}

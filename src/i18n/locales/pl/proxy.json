@@ -1,0 +1,16 @@
+{
+  "add": "Dodaj proxy",
+  "bypass": "Pomijaj je w mojej sieci lokalnej",
+  "check": "Sprawdź teraz",
+  "edit": "Edytuj proxy",
+  "inUse": "w użyciu",
+  "name": "Nazwa (opcjonalnie)",
+  "noModule": "Brak w tej wersji — przebuduj aplikację, aby używać proxy.",
+  "notProxy": "To nie jest adres proxy.",
+  "note2": "Każde zapytanie aplikacji idzie przez pierwsze działające proxy z listy (aplikacja sprawdza przy starcie i gdy do niej wracasz). Jeśli żadne nie działa, zapytania kończą się błędem zamiast iść bezpośrednio. SOCKS5 rozwiązuje adresy przez proxy. Hasła są przechowywane zaszyfrowane. Wyłączenie „Używaj proxy” zachowuje listę. Na iPhonie zmiana obowiązuje po ponownym uruchomieniu aplikacji.",
+  "pass": "Hasło",
+  "passKeep": "Hasło (bez zmian)",
+  "title": "Proxy",
+  "use": "Używaj proxy",
+  "user": "Nazwa użytkownika (opcjonalnie)"
+}

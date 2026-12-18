@@ -1,0 +1,480 @@
+{
+  "account": {
+    "banned": "此账户已被封禁。",
+    "notFound": "该账户已不存在。",
+    "ownsServers": "你拥有 {{n}} 个服务器：请先删除或转让它们。",
+    "suspended": "此账户已被暂停：你可以阅读，但不能发送或创建。"
+  },
+  "api": {
+    "assistantNotOnServer": "请先把此助手添加到服务器——它的对话在那里得到回答。",
+    "badKey": "该密钥无效。",
+    "buildNeedsServer": "构建在一个服务器内进行：请选择这个助手构建的服务器。",
+    "kind": "密钥分为 secret（用于应用的服务器）或 widget（用于网页）。",
+    "noAssistant": "该助手尚未在此主机上回答（或者它不是你的）。",
+    "noConversation": "该对话不存在。",
+    "noKey": "该密钥已不存在。",
+    "noSpace": "该空间不在此服务器中。",
+    "notOnHost": "请先把助手切换为在此主机上回答——应用在这里访问它，即使你的手机关机也可以。",
+    "origin": "此网站不能使用此密钥。",
+    "origins": "网站密钥至少需要一个网站地址（https://…）。",
+    "ownerBlocked": "此助手的账户目前无法回答。",
+    "replyFailed": "助手无法回答。",
+    "scopes": "选择代理令牌可以做什么：与助手对话、调用它的工具，或两者都可以。",
+    "slowDown": "消息太多——请稍候。",
+    "toolName": "工具名称使用 a–z、0–9 和 _，并以字母开头。",
+    "toolParams": "工具的参数必须是 JSON Schema 对象。",
+    "toolUrl": "工具需要 https 地址。"
+  },
+  "app": {
+    "notAnApp": "只能发布应用。",
+    "notFound": "该应用（已）不在此处发布。",
+    "notJoined": "请先加入频道。",
+    "tooLarge": "该消息为 {{size}} 字节；最多 {{max}}。"
+  },
+  "approval": {
+    "answer": "请说批准或拒绝。",
+    "decided": "这一项已经回复过了。",
+    "expired": "该审批已过期——未执行任何操作。",
+    "kind": "审批用于决定、发帖或命令。",
+    "tooMany": "等待中的审批太多——请先处理一些。",
+    "unknown": "找不到该审批。"
+  },
+  "assistant": {
+    "answersOn": "助手在其所有者的设备上或在主机上回答。",
+    "baseUrl": "地址必须以 https:// 或 http:// 开头。",
+    "baseUrlPublic": "在此主机上，服务商必须是公开的 https:// 地址。",
+    "machine": "机器地址以 http:// 或 https:// 开头。",
+    "notFound": "此服务器中没有该助手。",
+    "notOnHost": "此助手在主机上没有设置模型。",
+    "provider": "服务商为 openai（或任何兼容 OpenAI 的服务）或 anthropic。",
+    "publicNeedsServed": "要公开，助手必须使用服务器的服务商回答。",
+    "style": "回复风格为 \"work\"（显示其步骤）或 \"person\"（只显示话语）。",
+    "taken": "这里已有别人的助手使用该 ID。"
+  },
+  "auth": {
+    "badCredentials": "用户名和密码不匹配。",
+    "badSession": "请重新登录：此会话无效。",
+    "emailRequired": "请添加邮箱地址：你要通过它接收验证码和重置密码。",
+    "expired": "会话已过期：请刷新。",
+    "handleRules": "用户名为 3–32 个字母、数字、点、短横线或下划线。",
+    "handleTaken": "该用户名已被占用。",
+    "hashFailed": "无法保护密码。",
+    "noDevice": "此账户上没有该设备。",
+    "passwordRules": "密码至少需要 8 个字符。",
+    "registrationClosed": "此服务器不接受新账户。请向其所有者索取邀请。",
+    "reused": "此登录已在别处使用；请重新登录。",
+    "wrongPassword": "这不是你当前的密码。"
+  },
+  "ban": {
+    "banned": "你已被此服务器封禁。"
+  },
+  "billing": {
+    "noAccount": "没有该账户。",
+    "noPlan": "没有该套餐。",
+    "noPurchase": "商店不知道这笔购买。",
+    "otherAccount": "这笔购买属于另一个账户。",
+    "pending": "该付款仍在处理中——完成后套餐开始生效。",
+    "providerDown": "无法连接商店核实这笔购买——请稍后重试。",
+    "providerOff": "此主机暂不支持这种付款方式。",
+    "selfHosted": "你自己运行的主机没有可购买的套餐。",
+    "serverLimit": "你的套餐允许你在这里拥有 {{n}} 个服务器。升级可创建更多，或删除一个。",
+    "staffOnly": "只有服务的工作人员才能这样做。"
+  },
+  "blob": {
+    "badRange": "文件的这一部分不存在。",
+    "notFound": "没有该文件（或者它不是你的）。",
+    "quota": "你在此服务器上的空间已满（{{used}} / {{quota}} MB）。",
+    "tooLarge": "该文件为 {{size}} MB；此服务器接受最大 {{max}} MB 的文件。",
+    "unknown": "消息引用了一个未上传的文件：{{hash}}。"
+  },
+  "board": {
+    "game": "请写明应用和对局（它的 id，双方相同）。",
+    "opponent": "请写明另一位玩家（来自 vexy.net 的账户 id），不能是你自己。",
+    "outcome": "结果只能是 win、loss 或 draw。"
+  },
+  "build": {
+    "noWorker": "此主机暂时无法构建：它在没有代码工作进程的情况下运行（运行者需用 --agent-worker 启动它）。",
+    "notAllowed": "你在此主机上的套餐不包含构建。"
+  },
+  "call": {
+    "badAction": "这不是你可以对通话中某人执行的操作。",
+    "full": "此通话已满。",
+    "notAllowed": "只有房间所有者才能在此通话中这样做。",
+    "notIn": "你不在此通话中。",
+    "tooBig": "该通话消息太大。"
+  },
+  "chain": {
+    "busy": "钱包请求太多——请等一分钟。",
+    "distFailed": "节点没有提供付款可选择的输出列表（{{reason}}）。请稍后重试——或在“网络”中换一个节点。",
+    "down": "节点没有响应。请稍后重试。",
+    "feeFailed": "节点没有提供网络手续费（{{reason}}）。请稍后重试。",
+    "method": "该请求不会被转发。",
+    "net": "此主机只转发 Monero 和 Wownero。",
+    "node": "此主机无法使用该节点地址：{{reason}}",
+    "outsFailed": "节点没有提供此付款要混合的输出（{{reason}}）。请稍后重试——或在“网络”中换一个节点。",
+    "rejected": "网络拒绝了这笔付款：{{reason}}"
+  },
+  "cloud": {
+    "badRequest": "无法读取该请求（应为包含字段的表单）。",
+    "dailyLimit": "你已用完套餐今天的模型请求次数。明天会恢复。",
+    "filtered": "此请求被拒绝：它要求的内容绝不会生成（涉及未成年人的色情内容）。",
+    "guestKeys": "今天来自此网络的新设备太多。请明天再试，或创建免费账户。",
+    "guestLimit": "你已用完今天无账户的免费提问。创建免费账户可获得更多，或明天再来。",
+    "noCredits": "你已用完本月的 Cloud 积分。每月 1 日恢复——或在“套餐”中购买更多。",
+    "noGuests": "此主机不向无账户用户提供它的模型。",
+    "noModels": "此主机不提供自己的模型。",
+    "noSearch": "此主机不提供网页搜索。",
+    "noSuchModel": "Vexyline Cloud 上没有该模型。",
+    "planModels": "你在此主机上的套餐不包含它的模型。"
+  },
+  "color": {
+    "invalid": "颜色写作 #rrggbb。"
+  },
+  "compute": {
+    "cpu": "套餐中的云计算处理器不足——请停止一台机器或项目，或把这台调小。",
+    "disk": "套餐中的云计算磁盘不足——请删除一台机器，或给这台分配更少的磁盘。",
+    "mem": "套餐中的云计算内存不足——请停止一台机器或项目，或把这台调小。"
+  },
+  "credits": {
+    "amount": "请给出积分数量（最多一百万）。",
+    "noPack": "这里不出售该积分包。"
+  },
+  "delete": {
+    "confirm": "输入服务器名称以删除它。",
+    "ownerOnly": "只有服务器所有者才能删除它。"
+  },
+  "e2e": {
+    "backup": "该恢复包无效。",
+    "body": "加密房间中的消息只携带密文。",
+    "epoch": "房间的密钥在此期间已更改——请重新读取后重试。",
+    "keys": "这些加密密钥无效。",
+    "meta": "该房间名称太长。",
+    "noSuchKey": "这个密钥组不在此主机上——请先添加。",
+    "notEncrypted": "此房间未加密。",
+    "rekey": "有人离开了此房间——先生成新密钥，然后发送消息。",
+    "selfFirst": "新的房间密钥也要发给它的写入者。",
+    "stale": "此房间有更新的密钥——消息会重新密封后发送。",
+    "tooManyKeys": "一个账户在一个主机上最多保存 20 个密钥组。"
+  },
+  "email": {
+    "already": "此地址已确认。",
+    "badCode": "该验证码错误或已过期。请索取新的验证码。",
+    "changeBoth": "你的地址已确认：请在应用中更改它（资料 → 邮箱和密码），需要一个来自旧地址的验证码和一个来自新地址的验证码。",
+    "invalid": "这不是邮箱地址。",
+    "none": "此账户还没有邮箱地址。",
+    "notVerified": "此账户没有已验证的邮箱地址。",
+    "same": "这已经是你的地址。",
+    "taken": "该邮箱地址属于另一个账户。",
+    "tooMany": "请求的验证码太多；请一小时后重试。",
+    "unavailable": "此服务器无法发送邮件。"
+  },
+  "entry": {
+    "cannotRestore": "此条目在开始保留已删除条目之前就被删除了——无法从这里恢复（所有者可以从备份恢复：`vexyline-server restore-deleted`）。",
+    "conflictCopy": "在两台设备上同时被修改——两个版本都已保留。",
+    "notFound": "没有该条目。",
+    "tooLarge": "该条目为 {{size}} 字节；最多 {{max}}。长文本请作为文件发送。"
+  },
+  "error": {
+    "frameTooLarge": "{{size}} 字节的帧太大；最多 {{max}}。",
+    "internal": "服务器出了问题。",
+    "invalidFrame": "这不是有效的帧：{{detail}}",
+    "length": "{{field}}：1–{{max}} 个字符。",
+    "needsId": "请求需要一个 id。",
+    "protocol": "服务器使用协议 v{{server}}；此应用使用 v{{client}}。",
+    "rateLimited": "请求太多；请放慢速度。",
+    "requestsOnly": "设备发送请求（op: req）。",
+    "required": "{{field}} 为必填项。",
+    "resync": "错过了 {{count}} 个事件；请从你最后的序号重新订阅。",
+    "unknownRequest": "未知请求：{{name}}。"
+  },
+  "goal": {
+    "callFailed": "调用未成功——请查看目标的日志。",
+    "callUrl": "调用需要一个可发送的公开 http(s) 地址。",
+    "encrypted": "目标无法在加密聊天室中运行：主机无法读取它。",
+    "notActive": "该目标已暂停、停止或完成。",
+    "notFound": "该目标（已）不存在。",
+    "notInRoom": "该助手不在此房间中。",
+    "notifyText": "提醒需要要发送的文字。",
+    "past": "这个时间已经过了。",
+    "railsDomains": "允许的网站按网站名填写（example.com），最多 30 个。",
+    "railsSources": "一个目标最多关注 5 个来源，每个都是订阅源、列表或网页的公开网址（https://…）。",
+    "railsTools": "一个目标最多可以列出 40 个允许的工具。",
+    "running": "它已经在检查此目标。",
+    "runsToday": "此目标已用完今天的检查次数。明天会继续——或提高它的上限。",
+    "schedule": "请说明频率：每隔若干分钟、每天或每周的某个时间，或在某个时间执行一次。",
+    "thenGoal": "“然后”必须是你的另一个目标。",
+    "tokensToday": "此目标已用完今天的令牌。明天会继续——或提高它的上限。",
+    "tooMany": "你的目标数量已达到套餐上限。请删除一个，或升级套餐。",
+    "tooOften": "你的套餐检查目标的频率没有这么高——请选择更长的间隔。只运行一次时，请用一次性时间（at:<时间>，或 N 分钟后）。",
+    "watchPick": "用 JSON 指针（/price）或 after:<标签> 选择一个值，留空则使用页面文字。",
+    "watchUrl": "要监视的地址必须是公开的 http(s) 地址。",
+    "watchWhen": "请说明何时行动：changed、above:<数字>、below:<数字>、contains:<文字> 或 missing:<文字>。"
+  },
+  "handle": {
+    "closed": "此服务器只能通过邀请加入。",
+    "invalid": "服务器标识为 3–32 个字母、数字、- 或 _。",
+    "taken": "此主机上 #{{handle}} 已被占用。"
+  },
+  "help": {
+    "badAnswer": "请检查字段“{{field}}”。",
+    "badForm": "表单无效：{{problem}}",
+    "badReply": "请写一条消息（最多 8000 个字符）。",
+    "closed": "此请求已关闭一段时间——请发送新的请求。",
+    "needEmail": "请添加邮箱地址，以便我们回复你。",
+    "noArticle": "帮助中心没有该文章。",
+    "noForm": "该表单不可用。",
+    "noRequest": "未找到该请求（请检查链接）。"
+  },
+  "invite": {
+    "bad": "此邀请已用完、过期或被撤销。请索取新的邀请。",
+    "needAccount": "选择用户名和密码，以在此服务器上创建你的账户。"
+  },
+  "job": {
+    "kind": "未知的任务类型。",
+    "notFound": "该任务不在这里。",
+    "tooLarge": "该任务太大。"
+  },
+  "license": {
+    "full": "在许可证到位之前，此服务器无法创建新账户（没有许可证时：最多 {{limit}} 个）。请联系其管理员。"
+  },
+  "machine": {
+    "failed": "无法启动机器——请稍后重试。",
+    "failedWhy": "无法启动机器。容器引擎提示：{{detail}}",
+    "notFound": "该机器已不存在。",
+    "off": "此主机不提供云机器。",
+    "plan": "云计算（机器和托管项目）包含在 Plus 和 Pro 中。",
+    "running": "更改大小前请先停止机器。",
+    "token": "该机器的令牌不正确。"
+  },
+  "mail": {
+    "changeOld": {
+      "body": "{{name}}，你好：\n\n有人以 @{{handle}} 的身份登录 {{app}}，请求把账户迁移到另一个邮箱地址。如果是你本人，这是此地址的验证码：\n\n    {{code}}\n\n新地址会收到另一个验证码；只有两者都确认后才会更改。如果不是你，请忽略此邮件并修改密码——没有此验证码什么都不会改变。",
+      "subject": "更改你的 {{app}} 邮箱地址：{{code}}"
+    },
+    "help": {
+      "body": "你好：\n\n我们已回复你的请求“{{title}}”：\n\n{{reply}}\n\n打开它即可回复：{{link}}",
+      "subject": "{{app}} 已回复：{{title}}"
+    },
+    "license": {
+      "body": "{{name}}，你好：\n\n谢谢。这是 {{org}} 用于 {{domain}} 的 {{tier}} 许可证，有效期至 {{expires}}：\n\n{{line}}\n\n把它填入你服务器上 /etc/vexyline/vexyline.conf 中的 LICENSE=，然后运行：sudo ./deploy/install.sh env host\n\n它也在你的账户页面上：{{site}}/account",
+      "subject": "你用于 {{domain}} 的 Vexyline 许可证"
+    },
+    "plan": {
+      "ended": {
+        "body": "{{name}}，你好：\n\n你在 {{app}} 上的 {{plan}} 套餐已于 {{date}} 结束。一切将继续运行 {{grace}} 天——你的 Cloud 机器、项目和存储。随时续订即可不中断地继续：{{renew}}",
+        "subject": "你的 {{plan}} 套餐已结束——宽限 {{grace}} 天"
+      },
+      "graceOver": {
+        "body": "{{name}}，你好：\n\n你的 {{plan}} 套餐的宽限期已结束，因此你的账户现在适用免费套餐的限制：你的 Cloud 机器已休眠，项目已停止。没有删除任何内容——你机器上的文件、你的项目和资料库会保留 {{hold}} 天。续订即可从中断处继续：{{renew}}",
+        "subject": "你的账户现在是免费套餐——你的文件已保留"
+      },
+      "holdWarn": {
+        "body": "{{name}}，你好：\n\n你的 {{plan}} 套餐已于 {{date}} 结束。{{days}} 天后，你的 Cloud 机器及其上的文件将被删除。你的资料库和项目文件会保留。\n\n要保留这些机器，请续订套餐：{{renew}}——或先从中复制你需要的内容。",
+        "subject": "{{days}} 天后你的 Cloud 机器将被删除"
+      },
+      "payment": {
+        "body": "{{name}}，你好：\n\n商店无法为你的 {{app}} 订阅扣款。请在 Google Play 中更新付款方式（Play 商店 → 你的个人资料 → 付款和订阅）。在此期间你的套餐继续有效；不会删除任何内容。",
+        "subject": "我们无法为你的订阅扣款"
+      },
+      "removed": {
+        "body": "{{name}}，你好：\n\n如之前通知，你于 {{date}} 结束的 {{plan}} 套餐中的 Cloud 机器已被删除。你的资料库和项目文件仍然保留，新套餐会给你新的机器：{{renew}}",
+        "subject": "你的 Cloud 机器已被删除"
+      },
+      "soon1": {
+        "body": "{{name}}，你好：\n\n你在 {{app}} 上的 {{plan}} 套餐将于明天（{{date}}）结束。在这里续订：{{renew}}\n\n明天不会删除任何内容：你有 {{grace}} 天宽限期，之后文件还会保留 {{hold}} 天。",
+        "subject": "你的 {{plan}} 套餐明天结束"
+      },
+      "soon7": {
+        "body": "{{name}}，你好：\n\n你在 {{app}} 上的 {{plan}} 套餐将于 {{date}} 结束。它不会自动续订——要保留它，请在这里续订：{{renew}}\n\n如果你让它结束，当天不会删除任何内容：一切还会继续运行 {{grace}} 天，之后文件还会保留 {{hold}} 天。",
+        "subject": "你的 {{plan}} 套餐将于 {{date}} 结束"
+      }
+    },
+    "reset": {
+      "body": "{{name}}，你好：\n\n有人（希望是你）请求重置 {{app}} 上 @{{handle}} 的密码。你的验证码：\n\n    {{code}}\n\n30 分钟内有效。如果不是你，请忽略此邮件——什么都不会改变。",
+      "subject": "重置你的 {{app}} 密码：{{code}}"
+    },
+    "signature": "—— {{app}}",
+    "verify": {
+      "body": "{{name}}，你好：\n\n你在 {{app}} 上确认此邮箱地址的验证码是：\n\n    {{code}}\n\n30 分钟内有效。如果你没有请求它，请忽略此邮件。",
+      "subject": "你的 {{app}} 验证码：{{code}}"
+    }
+  },
+  "maturity": {
+    "invalid": "内容级别为 0（所有人）、1（13+）、2（16+）或 3（18+）。"
+  },
+  "member": {
+    "notFound": "没有该成员。"
+  },
+  "message": {
+    "bodyObject": "消息正文必须是对象（{ text, … }）。",
+    "notFound": "没有该消息。",
+    "notYours": "只有作者才能修改此消息。",
+    "stale": "自你读取后消息已更改（版本 {{current}}）。请重新读取。",
+    "tooLarge": "该消息为 {{size}} 字节；最多 {{max}}。大内容请作为附件发送。"
+  },
+  "notify": {
+    "key": "未知的通知设置。"
+  },
+  "pair": {
+    "accountGone": "此代码对应的账户已不存在。",
+    "codeUsed": "此配对代码已用完或过期。请向服务器索取新的代码。"
+  },
+  "people": {
+    "kind": "人员要么是联系人，要么已屏蔽。",
+    "person": "哪个人？",
+    "rule": "选择所有人、联系人或没有人。",
+    "self": "那是你自己。",
+    "unreachable": "无法通过这种方式联系到对方。"
+  },
+  "plan": {
+    "ended": {
+      "body": "你的 {{plan}} 套餐已结束——一切还会继续运行 {{grace}} 天。"
+    },
+    "graceOver": {
+      "body": "你现在是免费套餐：Cloud 机器已休眠，项目已停止。你的文件会保留 {{hold}} 天。"
+    },
+    "holdWarn": {
+      "body": "{{days}} 天后你的 Cloud 机器将被删除——续订即可保留。"
+    },
+    "payment": {
+      "body": "商店无法为你的订阅扣款——请在 Google Play 中更新付款方式。"
+    },
+    "removed": {
+      "body": "你的 Cloud 机器已被删除。你的资料库和项目文件已保留。"
+    },
+    "soon1": {
+      "body": "你的 {{plan}} 套餐明天结束——续订即可保留。"
+    },
+    "soon7": {
+      "body": "你的 {{plan}} 套餐将于 {{date}} 结束——续订即可保留。"
+    }
+  },
+  "project": {
+    "data": {
+      "failed": "目前无法读取或写入项目数据。如果没有导入，则没有任何更改——请重试。",
+      "none": "此项目还没有保存数据——它的 compose 文件没有卷，或者它尚未运行。",
+      "notDeployed": "请先运行一次项目，让它的卷存在——然后才能导入数据。",
+      "tooBig": "该归档太大，无法导入。"
+    },
+    "domain": "这不是你可以添加的域名。",
+    "domainTaken": "该域名已被另一个项目使用。",
+    "envName": "变量名使用字母、数字和 _，且不以数字开头。",
+    "exists": "另一位成员已在运行此项目——请询问对方，或复制该工作区。",
+    "noDomain": "该域名不在此项目上。",
+    "noWorkspace": "该工作区不存在。",
+    "notFound": "该项目已不存在。",
+    "notSynced": "它的文件尚未到达 Vexyline Cloud——请开启资料库同步（或等待同步完成），然后重试。",
+    "off": "此主机不提供项目。",
+    "plan": "托管项目包含在 Plus 和 Pro 中。",
+    "slugChars": "使用小写字母、数字和单个短横线（不能在开头或结尾）。",
+    "slugLength": "地址名称为 3 到 40 个字符。",
+    "slugReserved": "该地址名称由服务保留——请另选一个。",
+    "slugTaken": "已有另一个项目在该地址应答。",
+    "workspaceDeleted": "它的工作区已从资料库中删除，因此没有可运行的内容。请托管该工作区的另一个副本。",
+    "zip": "无法导入该 .zip——它已损坏、为空或太大。"
+  },
+  "reply": {
+    "empty": "模型（{{model}}）没有给出回答就停止了。请再问一次，或给此助手换一个模型。",
+    "notFound": "没有你可以查看的该回复的记录。"
+  },
+  "report": {
+    "cloudOnly": "举报只存在于 Vexyline Cloud 上——此主机由其所有者运行。",
+    "invalid": "该举报缺少举报对象或原因。",
+    "noSubject": "该举报不是针对某个账户的。",
+    "noTarget": "你举报的内容已不存在。",
+    "tooMany": "一天内举报太多——请明天再试。"
+  },
+  "request": {
+    "already": "你已经是成员了。",
+    "gone": "该请求已被处理。"
+  },
+  "role": {
+    "notFound": "没有该角色。"
+  },
+  "room": {
+    "codeUnknown": "没有房间使用该房间码——请与分享它的人核对。",
+    "inviteNobody": "只能邀请与你共享服务器的人。",
+    "inviteOwner": "只有房间所有者才能邀请他人。",
+    "inviteSelf": "你已经在此房间中。",
+    "inviteServer": "人们通过服务器加入服务器的房间。",
+    "listen": "选择它的助手何时回答：\"mention\" 或 \"all\"。",
+    "notFound": "没有该房间。",
+    "onlyPersonal": "目前只支持个人房间（服务器即将推出）。"
+  },
+  "routing": {
+    "provider": "该服务商不属于此服务器。"
+  },
+  "seal": {
+    "failed": "无法打开密封的值：它是为另一台主机或另一用途密封的。",
+    "invalid": "无法读取密封的值——请更新应用。"
+  },
+  "secret": {
+    "bound": "机密 {{name}} 只会发送到 {{origin}}。要用于其他地址，请重新输入。",
+    "name": "密钥名称使用字母、数字和 _（如 OPENAI_KEY），最多 64 个字符。",
+    "notFound": "此主机上没有名为 {{name}} 的密钥。",
+    "sealed": "无法打开该密钥——主机的主密钥已更改。请重新添加密钥。",
+    "unbound": "机密 {{name}} 未为 {{origin}} 保存。请为此地址重新输入（只有知道它的人才能这样做）。",
+    "value": "粘贴密钥（最多 16 KB）。"
+  },
+  "share": {
+    "extra": "链接的文件格式不正确。",
+    "forever": "在你的套餐中，此主机不会让链接永久有效——请选择有效期。",
+    "gone": "此链接不可用——它已被关闭、已到期或从未存在。",
+    "kind": "这类条目暂不能通过链接分享。",
+    "notForYou": "此链接是给其他人的——请询问分享它的人。",
+    "publishFirst": "请先发布应用——链接显示的是已发布的副本。",
+    "signIn": "此链接仅供选定的人查看——请登录。",
+    "tooBig": "一个链接分享的内容太多。",
+    "tooLong": "这超出了你的套餐在此主机上允许的链接时长。",
+    "tooManyPeople": "一个链接最多可分享给 50 人。"
+  },
+  "shop": {
+    "badDomain": "请填写你组织的域名，例如 acme.com。",
+    "donateAmount": "捐赠金额可以是 ${{min}} 到 ${{max}}。",
+    "emailMissing": "请先为你的账户添加邮箱地址——收据和许可证会发到那里。",
+    "launchFirstOnly": "首发优惠仅适用于组织的第一个许可证。",
+    "launchGone": "首发优惠的名额已全部售罄——感谢你的关注！",
+    "licenseOff": "目前无法在线购买许可证。请写信给我们，我们会发送一个。",
+    "linkExpired": "该登录链接已过期。请从应用中重新打开。",
+    "lowerPlan": "你已经有更好的套餐——这个套餐可在其结束后购买。",
+    "noItem": "这里不出售该商品。",
+    "noOrder": "未找到该订单。",
+    "noRate": "当前无法获取汇率。请几分钟后重试。",
+    "orgMissing": "请填写你组织的名称。",
+    "providerDown": "支付服务没有响应。请几分钟后重试。",
+    "renewLater": "此域名的许可证可从 {{date}} 起续订。",
+    "yearlyOnly": "你的套餐已经生效——为其增加一年；它将在当前期限结束时开始。"
+  },
+  "site": {
+    "count": "你上线的网站数量已达到套餐上限（{{count}}）。请下线一个，或升级到 Plus 或 Pro。",
+    "noFiles": "没有可上线的内容。",
+    "noIndex": "网站需要一个 index.html——首先打开的页面。",
+    "notFound": "该网站已不在线。",
+    "off": "此主机不提供应用上线服务。",
+    "path": "其中一个文件的名称无法提供服务。",
+    "tooLarge": "太大，无法在这里上线（最多 {{mb}} MB）。",
+    "tooMany": "要上线的文件太多（最多 2,000 个）。"
+  },
+  "space": {
+    "description": "描述最多 400 个字符。",
+    "forbidden": "你不能在这里这样做（{{perm}}）。",
+    "name": "服务器名称为 1–60 个字符。",
+    "notFound": "没有该服务器（或你不在其中）。",
+    "ownerStays": "所有者不能离开或被移除；请先转让服务器。"
+  },
+  "spaces": {
+    "name": "空间名称为 1–40 个字符。",
+    "notFound": "此服务器中没有该空间。"
+  },
+  "staff": {
+    "adminOnly": "只有管理员才能这样做。",
+    "notStaff": "工作人员账户不在这里审核。",
+    "only": "只有服务的工作人员才能这样做。",
+    "reason": "请说明原因——每个决定都会被记录。"
+  },
+  "task": {
+    "noModel": "请先在主机上设置一个带模型的助手。",
+    "noProject": "该项目尚未到达主机——请先同步。",
+    "noWorker": "此主机没有运行编程工作进程（用 --agent-worker 启动它）。"
+  }
+}

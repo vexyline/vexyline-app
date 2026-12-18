@@ -1,0 +1,367 @@
+5# Project Continuation
+
+Ordinary assistant project work has a SQLite continuation record scoped to the
+conversation and assistant, with a separate record for each project request.
+The latest record is active. The first project request stores the objective
+before model execution. Selecting or creating a workspace binds its stable
+project and workspace IDs; file writes and code edits append bounded progress
+references. `save_project_plan` records pending steps. After a reply or
+interruption the record is paused, ready for the next turn.
+
+A bare `Continue` loads that same record into the assistant's system context
+and loads workspace and map tools. It cannot create a new workspace or use a
+different workspace's file map. Earlier forwarded artifacts remain accessible
+when explicitly requested but do not become the continuation target.
+
+For work created before this record existed, `Continue` can reconstruct the
+workspace only when exactly one workspace artifact belongs to the same
+conversation and assistant and a project request is present in that room's
+history. This repair uses workspace IDs and journal entries; it does not infer
+ownership from names or forwarded material. If that evidence is ambiguous or
+missing, the assistant asks which project to resume.
+
+The record preserves execution position and recent file operations, not a
+live suspended model process. A step that may have had external side effects
+must be reviewed before retrying it.
+
+Long investigations use the same record with a different task kind. Reading a
+Notebook artifact saves its ID, revision, next line, and character offset;
+`save_investigation_finding` and the existing `note_finding` research tool keep
+short sourced findings in a separate SQLite table, with bounded paging through
+`read_investigation_notes`. Reading a workspace
+file saves its workspace ID, path, revision, and position as well. Large single
+lines are paged without splitting Unicode characters. The full book or source
+file remains authoritative in storage, and a changed source requires an
+explicit reread before its saved cursor can be used again. The prompt carries
+only a bounded preview; older findings remain retrievable from SQLite. Every
+source cursor lives in its own SQLite row and can be paged with
+`list_inspected_sources`, including older files in a large project.
+
+## Every task, not only projects (v21)
+
+Any real request is a task thread (`src/services/context/taskContinuity.js`):
+
+- **New, follow-up, or small talk.** A follow-up — short, starting with
+  *and/also/now…*, or sharing words with the thread — joins the current thread
+  and becomes its latest *intent*. An explicit project/investigation request, or
+  an unrelated one, starts a new thread; older threads stay resumable.
+- **Constraints.** Sentences that state a rule ("don't…", "always…", "keep it
+  under…", "reuse the existing…") are kept with the message they came from, and
+  shown in every prompt of the thread. `update_task(constraint)` adds more.
+- **Stable references** (`task_refs`): every user message (by id — never
+  copied), every tool result (kept, bounded, because it exists nowhere else),
+  files (path + revision) and findings. Compacted results say
+  `recall_ref id="ref_…"` instead of "run the tool again".
+- **Continue.** The latest unfinished thread wins; "continue with X" picks by
+  topic; two equally likely unfinished threads → the assistant asks. An answered
+  thread behind an unfinished one doesn't hijack "continue". Tool groups the
+  thread used come back with it.
+- **Interruptions.** Stop, a crash (a record left `running`), or the step limit
+  each leave a precise state: `interrupted` with the cut step (verify its effect
+  before repeating), or `paused` with "continue from the last completed step".
+- **Pinned.** The task block and a one-line *Permissions* block are never
+  dropped when the prompt is over budget.
+- **Related threads** of the same assistant are listed as headlines, only from
+  conversations the user can open; `find_tasks` opens one.
+
+Tools (core, whenever a task is active): `update_task`, `recall_ref`, `find_tasks`.
+
+## Code: work from a slice, not a file
+
+`code_context` returns one symbol's source, the class it is in, the signatures
+of what it calls (resolved through imports and re-exports to the definition),
+unresolved imports, and every caller. Once the model starts editing, earlier
+investigation results shrink to heads (each still reachable with `recall_ref`),
+and `edit_file` lists the callers its change may break plus the constraints in force.
+3# Project Continuation
+
+Ordinary assistant project work has a SQLite continuation record scoped to the
+conversation and assistant, with a separate record for each project request.
+The latest record is active. The first project request stores the objective
+before model execution. Selecting or creating a workspace binds its stable
+project and workspace IDs; file writes and code edits append bounded progress
+references. `save_project_plan` records pending steps. After a reply or
+interruption the record is paused, ready for the next turn.
+
+A bare `Continue` loads that same record into the assistant's system context
+and loads workspace and map tools. It cannot create a new workspace or use a
+different workspace's file map. Earlier forwarded artifacts remain accessible
+when explicitly requested but do not become the continuation target.
+
+For work created before this record existed, `Continue` can reconstruct the
+workspace only when exactly one workspace artifact belongs to the same
+conversation and assistant and a project request is present in that room's
+history. This repair uses workspace IDs and journal entries; it does not infer
+ownership from names or forwarded material. If that evidence is ambiguous or
+missing, the assistant asks which project to resume.
+
+The record preserves execution position and recent file operations, not a
+live suspended model process. A step that may have had external side effects
+must be reviewed before retrying it.
+
+Long investigations use the same record with a different task kind. Reading a
+Notebook artifact saves its ID, revision, next line, and character offset;
+`save_investigation_finding` and the existing `note_finding` research tool keep
+short sourced findings in a separate SQLite table, with bounded paging through
+`read_investigation_notes`. Reading a workspace
+file saves its workspace ID, path, revision, and position as well. Large single
+lines are paged without splitting Unicode characters. The full book or source
+file remains authoritative in storage, and a changed source requires an
+explicit reread before its saved cursor can be used again. The prompt carries
+only a bounded preview; older findings remain retrievable from SQLite. Every
+source cursor lives in its own SQLite row and can be paged with
+`list_inspected_sources`, including older files in a large project.
+
+## Every task, not only projects (v21)
+
+Any real request is a task thread (`src/services/context/taskContinuity.js`):
+
+- **New, follow-up, or small talk.** A follow-up — short, starting with
+  *and/also/now…*, or sharing words with the thread — joins the current thread
+  and becomes its latest *intent*. An explicit project/investigation request, or
+  an unrelated one, starts a new thread; older threads stay resumable.
+- **Constraints.** Sentences that state a rule ("don't…", "always…", "keep it
+  under…", "reuse the existing…") are kept with the message they came from, and
+  shown in every prompt of the thread. `update_task(constraint)` adds more.
+- **Stable references** (`task_refs`): every user message (by id — never
+  copied), every tool result (kept, bounded, because it exists nowhere else),
+  files (path + revision) and findings. Compacted results say
+  `recall_ref id="ref_…"` instead of "run the tool again".
+- **Continue.** The latest unfinished thread wins; "continue with X" picks by
+  topic; two equally likely unfinished threads → the assistant asks. An answered
+  thread behind an unfinished one doesn't hijack "continue". Tool groups the
+  thread used come back with it.
+- **Interruptions.** Stop, a crash (a record left `running`), or the step limit
+  each leave a precise state: `interrupted` with the cut step (verify its effect
+  before repeating), or `paused` with "continue from the last completed step".
+- **Pinned.** The task block and a one-line *Permissions* block are never
+  dropped when the prompt is over budget.
+- **Related threads** of the same assistant are listed as headlines, only from
+  conversations the user can open; `find_tasks` opens one.
+
+Tools (core, whenever a task is active): `update_task`, `recall_ref`, `find_tasks`.
+
+## Code: work from a slice, not a file
+
+`code_context` returns one symbol's source, the class it is in, the signatures
+of what it calls (resolved through imports and re-exports to the definition),
+unresolved imports, and every caller. Once the model starts editing, earlier
+investigation results shrink to heads (each still reachable with `recall_ref`),
+and `edit_file` lists the callers its change may break plus the constraints in force.
+5# Notebook
+
+The **Notebook** tab keeps things worth keeping after a room ends: summaries, notes, vocabulary lists, quizzes, transcripts, audio, imported documents and photos. Each entry remembers which room and which assistant it came from.
+
+## Notes about you
+
+At the top of the Notebook, **Notes about you** shows each assistant that keeps notes about you, with how many. Tap one to read, edit or delete its notes.
+
+## Jobs
+
+Work that takes a while shows in the jobs dock at the top of the Notebook: assistant replies being written, assistants being designed, files being imported, speech being made. Tap the dock to see each job, tap **×** to cancel one, and tap **All jobs** for the full list with each job's steps. Tapping a finished job opens what it made: the room, the assistant design, or the Notebook entry.
+
+## Search the Notebook
+
+Tap **Search** and type. The Notebook finds entries by title and by what's inside them: summaries, notes, reports, transcripts, and the full text of imported documents, even words deep inside a long PDF. Title matches come first.
+
+## Open an entry
+
+Tap an entry to open it. Its info shows where it came from and, for longer tasks, the steps that produced it.
+
+## Assistants can look things up in the notebook
+
+An assistant set to **Across rooms** can find its own notebook entries when answering. Entries are only searchable by the assistant that made them, unless you attach an entry explicitly.
+
+## What an assistant remembers about its own work
+
+An assistant can look through the Notebook itself: it can list entries, read one (by line), and change parts of a document — naming lines, or replacing an exact passage — instead of rewriting the whole thing. So you can say "update the script we wrote yesterday" instead of asking for it again, and a small fix costs a small request.
+
+Every change is kept. Open an entry's info to see **Changes**: what was edited, when, by which assistant, and how much longer or shorter it got. **Undo** reverts the most recent one. If the text has moved on since, it says so rather than guessing.
+
+Entries an assistant makes also record which model made them and what the app could do at the time.
+
+## The info row and the panel
+
+Under an entry's title, one row shows its kind, date and size (words, length or dimensions).
+
+At the bottom, a panel (swipe it up or down, or tap its handle) switches a text entry between **Rendered** — formatted — and **Text**, the original as one block you can select across freely. When you choose **Speak** in the entry's **⋯** menu, the panel shows **Generating audio** with its progress, then **Play / Pause**.
+
+In **Details → Changes**, tap a change to see exactly what it did: removed lines in red, added lines in green.
+
+## Documents assistants write
+
+Ask any assistant to write something to keep — "write a report on this room", "make an artifact with the plan", "save this as a document" — and it creates a new Notebook entry (an artifact) and writes into it; you can watch it being written. It works in any language, and after long research or tracing a map too.
+
+## Folders
+
+The strip at the top of the Notebook holds your folders. Tap **+** to make one. Tap a folder to open it — it's highlighted and the list shows only what's inside; tap it again to see everything.
+
+To put entries in a folder, choose **Move to folder** in an entry's **⋯** menu, or select several entries and tap the folder button at the top. Long-press a folder to rename it, choose **who can see it**, or delete it (its entries stay, just outside any folder).
+
+A folder's permissions cover what's inside: an assistant sees an entry in a folder if the folder allows it. An entry's own explicit choice still wins, and an assistant you forwarded an entry to keeps it.
+
+## Filters
+
+Tap the filter button to narrow the Notebook: **When** (today, this week, this month, older), **Type**, **Made by** and **Room**. Several choices in one section show any of them; choices in different sections combine. Long lists get a search field. Each section has its own clear button, the clear icon at the top clears everything, and **Show N entries** says how many will remain.
+
+## Who can see an entry
+
+You always see everything in your Notebook. Assistants see less. By default an assistant sees the entries it made, the entries from the room it is in, and entries shared with it — not every other assistant's work.
+
+To change it, open an entry, tap **⋯** → **Who can see this**, and choose:
+
+- **Its room** (the default);
+- **Chosen assistants** — pick which ones, in addition;
+- **Every assistant**;
+- **Only its maker** — just the assistant that made it.
+
+## Forward an entry
+
+In an entry's menu, **Forward** opens a list of your rooms and assistants, with search. Pick one or more and tap send. A card of the entry appears in each room — the entry itself, not a copy — and each assistant you forwarded to can now read it. An assistant can also forward an entry it made to another assistant instead of rewriting it.
+
+## Listen to an entry
+
+In an entry's menu, **Speak** reads it aloud, starting as soon as the first part is ready. Headings, formatting, links and code are not read out.
+
+## Tables
+
+In a message, a table has an **open** button above it: the table opens on its own, where it scrolls sideways freely and its cells can be selected.
+
+## Selecting text in an entry
+
+Tap **Select text** at the top right of an entry to switch it to one plain block, so a selection can run across lines. Tap it again to go back to the formatted view.
+
+## Delete an entry
+
+Deleting an entry also removes it from search, so no assistant will find it afterwards.
+
+## Import & export
+
+Tap **+** at the bottom of the Notebook → **Import from files**. Pick one or
+more files: a `.zip` becomes a workspace (unpacked and mapped), a workflow
+`.md` becomes a workflow, and PDF, Word or text files become documents.
+
+To export, open a workspace's or workflow's **⋯** menu → **Export as .zip** /
+**Export as file**. On Android you pick a folder; on iOS use *Save to Files*.
+Importing that file back recreates it.
+
+## Graph
+
+The header's graph button switches the Notebook between **list** and
+**graph** — the same entries, the same filters. Tap a node to see it and its
+connections; pinch to zoom; **Fit** recenters. The line at the top says what
+is happening: reading, arranging, or updating in the background.
+
+When the app's mapping changes after an update, a **Updating maps** job runs
+once in the background (Jobs shows its progress). Diagnostics → **Update maps
+now** runs it on demand.
+3# Notebook
+
+The **Notebook** tab keeps things worth keeping after a room ends: summaries, notes, vocabulary lists, quizzes, transcripts, audio, imported documents and photos. Each entry remembers which room and which assistant it came from.
+
+## Notes about you
+
+At the top of the Notebook, **Notes about you** shows each assistant that keeps notes about you, with how many. Tap one to read, edit or delete its notes.
+
+## Jobs
+
+Work that takes a while shows in the jobs dock at the top of the Notebook: assistant replies being written, assistants being designed, files being imported, speech being made. Tap the dock to see each job, tap **×** to cancel one, and tap **All jobs** for the full list with each job's steps. Tapping a finished job opens what it made: the room, the assistant design, or the Notebook entry.
+
+## Search the Notebook
+
+Tap **Search** and type. The Notebook finds entries by title and by what's inside them: summaries, notes, reports, transcripts, and the full text of imported documents, even words deep inside a long PDF. Title matches come first.
+
+## Open an entry
+
+Tap an entry to open it. Its info shows where it came from and, for longer tasks, the steps that produced it.
+
+## Assistants can look things up in the notebook
+
+An assistant set to **Across rooms** can find its own notebook entries when answering. Entries are only searchable by the assistant that made them, unless you attach an entry explicitly.
+
+## What an assistant remembers about its own work
+
+An assistant can look through the Notebook itself: it can list entries, read one (by line), and change parts of a document — naming lines, or replacing an exact passage — instead of rewriting the whole thing. So you can say "update the script we wrote yesterday" instead of asking for it again, and a small fix costs a small request.
+
+Every change is kept. Open an entry's info to see **Changes**: what was edited, when, by which assistant, and how much longer or shorter it got. **Undo** reverts the most recent one. If the text has moved on since, it says so rather than guessing.
+
+Entries an assistant makes also record which model made them and what the app could do at the time.
+
+## The info row and the panel
+
+Under an entry's title, one row shows its kind, date and size (words, length or dimensions).
+
+At the bottom, a panel (swipe it up or down, or tap its handle) switches a text entry between **Rendered** — formatted — and **Text**, the original as one block you can select across freely. When you choose **Speak** in the entry's **⋯** menu, the panel shows **Generating audio** with its progress, then **Play / Pause**.
+
+In **Details → Changes**, tap a change to see exactly what it did: removed lines in red, added lines in green.
+
+## Documents assistants write
+
+Ask any assistant to write something to keep — "write a report on this room", "make an artifact with the plan", "save this as a document" — and it creates a new Notebook entry (an artifact) and writes into it; you can watch it being written. It works in any language, and after long research or tracing a map too.
+
+## Folders
+
+The strip at the top of the Notebook holds your folders. Tap **+** to make one. Tap a folder to open it — it's highlighted and the list shows only what's inside; tap it again to see everything.
+
+To put entries in a folder, choose **Move to folder** in an entry's **⋯** menu, or select several entries and tap the folder button at the top. Long-press a folder to rename it, choose **who can see it**, or delete it (its entries stay, just outside any folder).
+
+A folder's permissions cover what's inside: an assistant sees an entry in a folder if the folder allows it. An entry's own explicit choice still wins, and an assistant you forwarded an entry to keeps it.
+
+## Filters
+
+Tap the filter button to narrow the Notebook: **When** (today, this week, this month, older), **Type**, **Made by** and **Room**. Several choices in one section show any of them; choices in different sections combine. Long lists get a search field. Each section has its own clear button, the clear icon at the top clears everything, and **Show N entries** says how many will remain.
+
+## Who can see an entry
+
+You always see everything in your Notebook. Assistants see less. By default an assistant sees the entries it made, the entries from the room it is in, and entries shared with it — not every other assistant's work.
+
+To change it, open an entry, tap **⋯** → **Who can see this**, and choose:
+
+- **Its room** (the default);
+- **Chosen assistants** — pick which ones, in addition;
+- **Every assistant**;
+- **Only its maker** — just the assistant that made it.
+
+## Forward an entry
+
+In an entry's menu, **Forward** opens a list of your rooms and assistants, with search. Pick one or more and tap send. A card of the entry appears in each room — the entry itself, not a copy — and each assistant you forwarded to can now read it. An assistant can also forward an entry it made to another assistant instead of rewriting it.
+
+## Listen to an entry
+
+In an entry's menu, **Speak** reads it aloud, starting as soon as the first part is ready. Headings, formatting, links and code are not read out.
+
+## Tables
+
+In a message, a table has an **open** button above it: the table opens on its own, where it scrolls sideways freely and its cells can be selected.
+
+## Selecting text in an entry
+
+Tap **Select text** at the top right of an entry to switch it to one plain block, so a selection can run across lines. Tap it again to go back to the formatted view.
+
+## Delete an entry
+
+Deleting an entry also removes it from search, so no assistant will find it afterwards.
+
+## Import & export
+
+Tap **+** at the bottom of the Notebook → **Import from files**. Pick one or
+more files: a `.zip` becomes a workspace (unpacked and mapped), a workflow
+`.md` becomes a workflow, and PDF, Word or text files become documents.
+
+To export, open a workspace's or workflow's **⋯** menu → **Export as .zip** /
+**Export as file**. On Android you pick a folder; on iOS use *Save to Files*.
+Importing that file back recreates it.
+
+## Graph
+
+The header's graph button switches the Notebook between **list** and
+**graph** — the same entries, the same filters. Tap a node to see it and its
+connections; pinch to zoom; **Fit** recenters. The line at the top says what
+is happening: reading, arranging, or updating in the background.
+
+When the app's mapping changes after an update, a **Updating maps** job runs
+once in the background (Jobs shows its progress). Diagnostics → **Update maps
+now** runs it on demand.
+5The Humboldt Current flows north. Valparaíso and San Pedro de Atacama are in Chile. The Gulf of Mexico.
+Gulf of Mexico again.3The Humboldt Current flows north. Valparaíso and San Pedro de Atacama are in Chile. The Gulf of Mexico.
+Gulf of Mexico again.5Use `fetchUser()` and `api.client.request` with [[Deep Learning]] notes; iPhone userId user_name HTTPServer3Use `fetchUser()` and `api.client.request` with [[Deep Learning]] notes; iPhone userId user_name HTTPServer5Москва и Санкт-Петербург. Река Волга течёт. Москва снова.3Москва и Санкт-Петербург. Река Волга течёт. Москва снова.5¿Dónde está El Niño? ¡Hola Mundo! — Señor García del Río3¿Dónde está El Niño? ¡Hola Mundo! — Señor García del Río

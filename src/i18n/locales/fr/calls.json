@@ -1,0 +1,31 @@
+{
+  "corner": {
+    "bottomLeft": "En bas à gauche",
+    "bottomRight": "En bas à droite",
+    "custom": "Là où vous l’avez mise",
+    "topLeft": "En haut à gauche",
+    "topRight": "En haut à droite"
+  },
+  "keyboard": "Clavier",
+  "layout": "Disposition",
+  "layoutAuto": "À deux : l’autre personne en grand, vous dans un coin. Quelques-uns : une grille à la taille de l’écran. Beaucoup : ceux qui ont parlé en dernier. Un écran partagé ou quelqu’un que vous touchez : sur la scène.",
+  "layoutGrid": "Tout le monde à la même taille, autant qu’il en reste lisible — ceux qui ont parlé en dernier d’abord, et « +N » pour les autres.",
+  "layoutLabel": "Les personnes dans un appel",
+  "layoutSpeaker": "Qui parle prend la scène (elle attend un instant avant de changer, une toux ne suffit donc pas), les autres dans une bande à côté.",
+  "listen": "Écouter",
+  "listenHint": "Coupé, activé, quelqu’un arrive, quelqu’un part",
+  "overlay": "Superposition",
+  "overlayCorner": "Où",
+  "overlayHint": "Une petite fenêtre transparente au-dessus des jeux et des autres apps : qui est dans l’appel, qui parle, qui a coupé son micro",
+  "overlayLabel": "Superposition d’appel",
+  "overlayMove": "La déplacer",
+  "overlayMoveDone": "Terminé — la laisser là",
+  "overlayMoveHint": "Faites-la glisser où vous voulez — puis Terminé dans Réglages",
+  "overlayMoveIdle": "Elle s’affiche maintenant ; faites-la glisser n’importe où sur l’écran",
+  "overlayNote": "Elle n’apparaît que pendant un appel, et la souris la traverse. Activez-la ou désactivez-la avec son raccourci, même depuis un jeu. Sous Wayland, c’est le bureau qui place les nouvelles fenêtres.",
+  "shortcutsHint": "Micro, caméra, quitter, superposition… et vos propres combinaisons",
+  "sounds": "Sons",
+  "soundsHint": "Votre micro coupé et réactivé, quelqu’un qui arrive ou qui part",
+  "soundsLabel": "Sons d’appel",
+  "subtitle": "Sons, disposition, superposition et raccourcis"
+}

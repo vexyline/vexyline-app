@@ -1,0 +1,7 @@
+{
+  "tray": {
+    "keep": "Keep running when closed",
+    "quit": "Quit Vexyline",
+    "show": "Show Vexyline"
+  }
+}

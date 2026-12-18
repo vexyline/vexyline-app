@@ -1,0 +1,26 @@
+{
+  "already": "Ya denunciaste esto: se está revisando",
+  "notCloud": "Solo se puede denunciar lo que está en Vexyline Cloud",
+  "note": "¿Algo que añadir? (opcional)",
+  "offline": "No se puede llegar a Vexyline Cloud ahora mismo: inténtalo de nuevo en un momento",
+  "privacy": "El equipo ve lo que denunciaste y los dos mensajes anteriores, no el resto de la sala.",
+  "privacyOther": "El equipo de Vexyline Cloud ve lo que denunciaste y tu nota.",
+  "reason": {
+    "abuse": "Acoso u odio",
+    "illegal": "Algo ilegal",
+    "other": "Otra cosa",
+    "sexual": "Contenido sexual",
+    "spam": "Spam o estafa",
+    "violence": "Violencia o autolesiones"
+  },
+  "send": "Enviar denuncia",
+  "sent": "Denunciado. Gracias: el equipo lo revisará.",
+  "title": {
+    "app": "Denunciar esta app",
+    "assistant": "Denunciar este asistente",
+    "message": "Denunciar este mensaje",
+    "other": "Denunciar",
+    "server": "Denunciar este servidor",
+    "user": "Denunciar a esta persona"
+  }
+}

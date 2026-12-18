@@ -1,0 +1,34 @@
+{
+  "choose": "場所を選ぶ",
+  "debug": "デバッグ · ビルドが速い",
+  "done": "{{where}} でビルドしました({{mb}} MB)— ゲームはプロジェクト内にあります",
+  "doneTooLarge": "{{where}} でビルドしました({{mb}} MB)— スマートフォンに同期できる {{max}} MB を超えています",
+  "failed": "ビルドに失敗しました(終了コード {{code}})",
+  "missingTool": "マシンに {{tool}} がありません",
+  "noMachine": "そのマシンは接続されていません",
+  "noTarget": "ビルドできる場所がありません",
+  "none": "ビルドできるホストやマシンがありません。ホストをリンクするか(設定 → デバイスと接続)、Rust の入ったコンピューターにコマンドランナーを追加してください。",
+  "notBack": "ビルドしましたが、次のファイルが戻りませんでした: {{files}}",
+  "onHost": "バックグラウンドで · game/ は同期で戻ります{{max}}",
+  "onMachine": "そこに cargo、wasm32 ターゲット、wasm-bindgen が必要です",
+  "premium": "プレミアム",
+  "profile": "ビルド",
+  "release": "リリース · 小さく高速",
+  "start": "{{name}} でビルド",
+  "step": {
+    "bringing": "ゲームを取り込み中({{mb}} MB)",
+    "building": "{{name}} でビルド中(cargo、wasm-bindgen、wasm-opt)",
+    "sending": "プロジェクトを {{name}} に送信中",
+    "starting": "開始しています…",
+    "syncing": "{{name}} と同期中"
+  },
+  "title": "ビルド",
+  "where": "場所",
+  "why": {
+    "noSync": "先にこのホストとのライブラリ同期をオンにしてください",
+    "noWorker": "ビルドはオフです: ホストを --agent-worker server/agent-worker/serve.mjs 付きで起動してください",
+    "off": "このホストではビルドがオフになっています(--no-builds)",
+    "offline": "現在接続されていません",
+    "plan": "プレミアム — ビルドはこのサービスの Plus と Pro プランに含まれます"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "vexy-canvas",
+  "version": "0.1.0",
+  "description": "A small retained-mode UI and game engine core: scene, flex-like layout, text wrapping, hit-testing, scrolling, tweens and a display list. No renderer and no framework inside — pair it with Skia, Canvas 2D or anything that can draw rectangles and text.",
+  "main": "src/index.js",
+  "license": "MIT",
+  "private": true
+}

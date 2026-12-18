@@ -1,0 +1,14 @@
+{
+  "all": "Jeder Assistent",
+  "allSub": "Jeder Assistent kann ihn finden und lesen",
+  "assistants": "Assistenten",
+  "default": "Sein Raum",
+  "defaultSub": "Der Assistent, der ihn erstellt hat, und der Raum, aus dem er stammt",
+  "note": "Du siehst immer alles in deiner Bibliothek. Wenn du einen Eintrag an einen Assistenten weiterleitest, sieht er ihn auch.",
+  "only": "Ausgewählte Assistenten",
+  "onlySub": "Zusätzlich die Assistenten, die du unten auswählst",
+  "people": "Personen",
+  "private": "Nur sein Ersteller",
+  "privateSub": "Nur der Assistent, der ihn erstellt hat",
+  "title": "Wer das sehen kann"
+}

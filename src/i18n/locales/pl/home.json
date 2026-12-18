@@ -1,0 +1,12 @@
+{
+  "ui": {
+    "entityProfileSheet": {
+      "countReplies": "Odpowiedzi: {{count}}"
+    },
+    "roomSearchLayer": {
+      "conversations": "Pokoje",
+      "messages": "Wiadomości",
+      "searchInMessages": "Szukaj w wiadomościach"
+    }
+  }
+}

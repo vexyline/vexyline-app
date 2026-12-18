@@ -1,0 +1,51 @@
+{
+  "all": "Alle Aufgaben",
+  "allDone": "Alles erledigt",
+  "empty": "Es ist noch nichts gelaufen.",
+  "import": {
+    "meaning": "Semantische Suche · {{done}} von {{total}} Passagen",
+    "page": "Seite {{i}} von {{n}}",
+    "passages": "{{words}} Wörter werden indiziert · {{pct}} %",
+    "preparing": "Datei wird geöffnet · {{pct}} %",
+    "waiting": "Wartet, bis andere Indizierung fertig ist"
+  },
+  "kind": {
+    "assistant": "Neuer Assistent",
+    "chat": "Antwort",
+    "image": "Foto",
+    "import": "Import",
+    "ingest": "Import",
+    "maintenance": "Wartung",
+    "research": "Recherche",
+    "sync": "Synchronisation",
+    "transcribe": "Transkript",
+    "tts": "Sprachausgabe",
+    "workflow": "Workflow"
+  },
+  "maps": {
+    "entries": "Bibliothekseintrag {{n}} von {{total}}",
+    "mapping": "{{name}} wird kartiert",
+    "notebook": "Bibliothekskarte wird aktualisiert",
+    "title": "Karten werden aktualisiert",
+    "workspace": "Arbeitsbereich {{n}} von {{total}}"
+  },
+  "maskEffect": "Maskierte Fotos: {{effect}}",
+  "noSteps": "Keine Schritte aufgezeichnet.",
+  "open": "Öffnen",
+  "running": "{{length}} laufen",
+  "section": {
+    "recent": "Zuletzt",
+    "running": "Laufend"
+  },
+  "status": {
+    "cancelled": "Abgebrochen",
+    "done": "Fertig",
+    "error": "Fehlgeschlagen",
+    "interrupted": "Unterbrochen",
+    "paused": "Pausiert",
+    "queued": "Wartend",
+    "running": "Läuft"
+  },
+  "subtitle": "Antworten, Entwürfe, Importe, Audio",
+  "title": "Aufgaben"
+}

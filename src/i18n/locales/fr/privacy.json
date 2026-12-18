@@ -1,0 +1,11 @@
+{
+  "allowDirect": "Se connecter directement si tous les proxys échouent",
+  "behaviour": "Quand les proxys échouent",
+  "bypassHint": "Ollama ou LM Studio sur votre Wi-Fi restent en direct",
+  "bypassLocal": "Ne pas passer par le proxy pour le réseau local",
+  "directOff": "Les requêtes s’arrêtent au lieu de révéler votre adresse",
+  "directOn": "Les requêtes fonctionnent toujours, mais votre adresse est visible",
+  "pin": "Code PIN",
+  "proxiesSubtitle": "Faire passer les requêtes réseau par votre propre proxy",
+  "proxyCoverage": "Couvert : fournisseurs de modèles, recherche web, Wikipédia, lecture de pages. Non couvert : téléchargement des modèles sur l’appareil et salons en direct, qui utilisent le réseau du téléphone lui-même."
+}

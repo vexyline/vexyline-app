@@ -1,0 +1,8 @@
+{
+  "close": "Fermer",
+  "maximize": "Agrandir",
+  "minimize": "Réduire",
+  "ownFrame": "Le cadre de fenêtre propre à l’app",
+  "ownFrameHint": "Pas de barre de titre : faites glisser la fenêtre par le haut, double-cliquez pour agrandir, ses bords la redimensionnent, et les boutons apparaissent en haut à droite",
+  "restore": "Restaurer"
+}

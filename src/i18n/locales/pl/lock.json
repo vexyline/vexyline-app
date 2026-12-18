@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "Odblokuj Vexyline",
+  "biometric": "Odblokuj odciskiem palca",
+  "change": "Zmień PIN",
+  "choose": "Wybierz 6-cyfrowy PIN",
+  "enterCurrent": "Wpisz obecny PIN",
+  "mismatch": "PIN-y się nie zgadzają — zacznij od nowa",
+  "newNote": "Będzie potrzebny przy każdym otwarciu aplikacji.",
+  "onNote": "Aplikacja prosi o PIN przy otwarciu, gdy stukniesz kłódkę w nagłówku i gdy wrócisz po minucie nieobecności. Przechowywana jest tylko zaszyfrowana postać PIN-u, w bezpiecznym pęku kluczy telefonu.",
+  "pinSection": "Kod PIN",
+  "remove": "Wyłącz blokadę aplikacji",
+  "repeat": "Wpisz go ponownie",
+  "settingsSub": "PIN do otwierania aplikacji",
+  "settingsTitle": "Blokada aplikacji",
+  "sub": "Vexyline jest zablokowany",
+  "title": "Wpisz PIN",
+  "wait": "Za dużo prób — poczekaj {{s}} s",
+  "waitShort": "Za dużo prób — poczekaj chwilę",
+  "wrong": "Błędny PIN — pozostało prób: {{n}}",
+  "wrongShort": "Błędny PIN"
+}

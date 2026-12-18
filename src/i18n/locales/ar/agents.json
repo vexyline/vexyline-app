@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "قبل {{n}} يوم",
+    "h": "قبل {{n}} ساعة",
+    "min": "قبل {{n}} دقيقة",
+    "now": "الآن"
+  },
+  "did": {
+    "browse": "فتح{{target}}",
+    "create": "أنشأ المشروع{{target}}",
+    "delete": "حذف{{target}}",
+    "deploy": "نشر{{target}}",
+    "edit": "عدّل{{target}}",
+    "files": "عرض ملفات مشروع",
+    "folderMove": "نقل المجلد{{target}}",
+    "folderNew": "أنشأ المجلد{{target}}",
+    "folderRename": "أعاد تسمية المجلد{{target}}",
+    "folders": "اطّلع على المجلدات",
+    "host": "استضاف{{target}}",
+    "hosted": "اطّلع على المشاريع المستضافة",
+    "libMove": "وضع في مجلد{{target}}",
+    "libRead": "قرأ إدخالًا",
+    "libRename": "أعاد تسمية{{target}}",
+    "libSave": "حفظ{{target}}",
+    "list": "تصفّح المكتبة",
+    "logs": "قرأ سجلات{{target}}",
+    "move": "نقل{{target}}",
+    "other": "استخدم {{tool}}{{target}}",
+    "overview": "اطّلع على الخادم",
+    "projects": "اطّلع على المشاريع",
+    "read": "قرأ{{target}}",
+    "room": "قرأ غرفته",
+    "run": "شغّل{{target}}",
+    "search": "بحث عن{{target}}",
+    "status": "تحقّق من{{target}}",
+    "stop": "أوقف{{target}}",
+    "workflow": "حفظ سير العمل{{target}}",
+    "write": "كتب{{target}}",
+    "writeMany": "كتب{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} تغييرات — اعرض كل خطوة",
+    "label": "{{agent}} في هذا الخادم: {{step}}",
+    "last": "{{agent}} بنى هنا {{ago}}",
+    "working": "{{agent}} يبني هنا الآن"
+  },
+  "sheet": {
+    "hint": "الوكلاء المتصلون بمفتاح بناء يتصرفون باسم الشخص الذي أنشأ المفتاح وبصلاحياته. تظهر كل خطوة هنا لحظة حدوثها.",
+    "title": "ما فعله الوكلاء هنا"
+  }
+}

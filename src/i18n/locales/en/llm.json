@@ -1,0 +1,10 @@
+{
+  "addProvider": "Add a provider",
+  "download": "Download a model",
+  "downloading": "The on-device model is downloading ({{v0}}%). You can create now and refine once it's ready.",
+  "noModel": "No model is ready yet. Download one to this phone or add a provider. Without one, assistants are set up from keywords only.",
+  "noNative": "This build can't run on-device models. Add a provider to design and chat with a real model.",
+  "onDevice": "On this device",
+  "switch": "Switch model",
+  "switchModel": "{{label}} is on this phone but not in use. Switch to it in Models, or add a provider."
+}

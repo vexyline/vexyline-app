@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "Vexyline entsperren",
+  "biometric": "Mit Fingerabdruck entsperren",
+  "change": "PIN ändern",
+  "choose": "Wähle eine 6-stellige PIN",
+  "enterCurrent": "Gib deine aktuelle PIN ein",
+  "mismatch": "Die PINs stimmen nicht überein — beginne von vorn",
+  "newNote": "Du brauchst sie bei jedem Öffnen der App.",
+  "onNote": "Die App fragt nach deiner PIN, wenn sie geöffnet wird, wenn du auf das Schloss in einer Kopfzeile tippst und wenn du nach einer Minute zurückkommst. Nur eine verschlüsselte Form der PIN wird gespeichert, im sicheren Schlüsselbund des Telefons.",
+  "pinSection": "PIN-Code",
+  "remove": "App-Sperre ausschalten",
+  "repeat": "Gib sie erneut ein",
+  "settingsSub": "Eine PIN zum Öffnen der App",
+  "settingsTitle": "App-Sperre",
+  "sub": "Vexyline ist gesperrt",
+  "title": "Gib deine PIN ein",
+  "wait": "Zu viele Versuche — warte {{s}} s",
+  "waitShort": "Zu viele Versuche — warte einen Moment",
+  "wrong": "Falsche PIN — noch {{n}} Versuche",
+  "wrongShort": "Falsche PIN"
+}

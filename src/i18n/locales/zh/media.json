@@ -1,0 +1,12 @@
+{
+  "notThere": "文件已不在文件夹中——请重新保存",
+  "showInFolder": "在文件夹中显示",
+  "video": {
+    "controls": "显示或隐藏视频控件",
+    "exitFull": "退出全屏",
+    "full": "全屏",
+    "pause": "暂停",
+    "play": "播放"
+  },
+  "videoUnavailable": "此版本暂不能播放视频。请更新应用。"
+}

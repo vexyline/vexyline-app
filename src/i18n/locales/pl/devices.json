@@ -1,0 +1,9 @@
+{
+  "linkPhone": "Połącz ten telefon (link parowania)",
+  "linkedToHosts": "Połączony z hostami: {{n}}",
+  "notLinked": "Działa samodzielnie — połącz go, aby synchronizować z innymi urządzeniami",
+  "note": "Wylogowane urządzenie natychmiast traci dostęp. Twój własny host trzyma wszystko na twojej maszynie; hostowany — w chmurze Vexyline.",
+  "note1": "Wylogowane urządzenie natychmiast traci dostęp.",
+  "subtitle": "Ten telefon i twoje inne urządzenia — na twoim własnym hoście lub hostowanym",
+  "thisPhone": "Ten telefon"
+}

@@ -1,0 +1,6 @@
+{
+  "backup": "Zapisany stan aplikacji był uszkodzony — wczytano ostatnią dobrą kopię.",
+  "paused": "Nie udało się odczytać zapisanego stanu aplikacji — zapisywanie wstrzymano, aby niczego nie nadpisać. Twoje wiadomości i pliki są bezpieczne. Zob. Ustawienia → Diagnostyka.",
+  "private": "To okno przeglądarki nie przechowuje danych aplikacji (okno prywatne?) — wszystko działa, ale zostanie zapomniane po odświeżeniu lub zamknięciu.",
+  "tooBig": "Stan aplikacji urósł za bardzo, by bezpiecznie go zapisać — zachowano ostatni dobry zapis. Zob. Ustawienia → Diagnostyka."
+}

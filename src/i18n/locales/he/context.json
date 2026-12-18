@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "היסטוריה",
+    "knowledge": "ידע",
+    "output": "תשובה",
+    "system": "הוראות",
+    "tools": "כלים",
+    "turn": "הודעה"
+  },
+  "strategy": {
+    "none": "בלי זיכרון",
+    "persistent": "בכל החדרים",
+    "session": "החדר הזה",
+    "summary": "סיכום"
+  }
+}

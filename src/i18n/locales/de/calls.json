@@ -1,0 +1,31 @@
+{
+  "corner": {
+    "bottomLeft": "Unten links",
+    "bottomRight": "Unten rechts",
+    "custom": "Wo du es hingesetzt hast",
+    "topLeft": "Oben links",
+    "topRight": "Oben rechts"
+  },
+  "keyboard": "Tastatur",
+  "layout": "Ansicht",
+  "layoutAuto": "Zu zweit: die andere Person groß, du in einer Ecke. Wenige: ein Raster passend zum Bildschirm. Viele: wer zuletzt gesprochen hat. Ein geteilter Bildschirm oder jemand, den du antippst: auf der Bühne.",
+  "layoutGrid": "Alle gleich groß, so viele wie lesbar bleiben — wer zuletzt sprach zuerst, und „+N“ für den Rest.",
+  "layoutLabel": "Personen im Anruf",
+  "layoutSpeaker": "Wer spricht, kommt auf die Bühne (sie wartet kurz, bevor sie wechselt, ein Husten reicht also nicht), alle anderen in einer Leiste daneben.",
+  "listen": "Anhören",
+  "listenHint": "Aus, an, jemand kommt, jemand geht",
+  "overlay": "Overlay",
+  "overlayCorner": "Wo",
+  "overlayHint": "Ein kleines, durchsichtiges Fenster über Spielen und anderen Apps: wer im Anruf ist, wer spricht, wer stumm ist",
+  "overlayLabel": "Anruf-Overlay",
+  "overlayMove": "Verschieben",
+  "overlayMoveDone": "Fertig — hier lassen",
+  "overlayMoveHint": "Zieh es, wohin du willst — dann „Fertig“ in den Einstellungen",
+  "overlayMoveIdle": "Es ist jetzt zu sehen; zieh es an eine beliebige Stelle des Bildschirms",
+  "overlayNote": "Es erscheint nur während eines Anrufs, und die Maus geht hindurch. Schalte es mit seinem Tastenkürzel ein und aus, auch aus einem Spiel heraus. Unter Wayland bestimmt der Desktop, wo neue Fenster erscheinen.",
+  "shortcutsHint": "Stumm, Kamera, Verlassen, Overlay … und deine eigenen Kombinationen",
+  "sounds": "Töne",
+  "soundsHint": "Dein Mikrofon aus und an, jemand kommt oder geht",
+  "soundsLabel": "Anruftöne",
+  "subtitle": "Töne, Ansicht, Overlay und Tastenkürzel"
+}

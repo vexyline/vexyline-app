@@ -1,0 +1,61 @@
+{
+  "aMonth": " 每月",
+  "aYear": " 每年",
+  "addYear": "增加一年",
+  "addYearHint": "你的套餐有效期至 {{date}}——现在购买的一年将从那时开始。",
+  "addYearHintNoDate": "现在购买的一年将在你的套餐结束时开始。",
+  "backToFree": "付费套餐结束后会回到免费版——请在购买的地方取消。",
+  "bought": "你现在使用的是 {{plan}}",
+  "credits": {
+    "bought": "已添加 {{n}} 积分",
+    "extra": "额外 {{n}}",
+    "hint": "模型按每次回答的成本（输入和输出的字数）计算，而不是按发送次数。购买的积分永不过期，在当月积分用完后才扣除，并可使用所有模型。",
+    "month": "本月 {{used}} / {{included}} · 剩余 {{left}}",
+    "pack": "{{n}} 积分",
+    "title": "Cloud 积分"
+  },
+  "f": {
+    "advanced": "更强的模型，用于文档和代码",
+    "builds": "在云端构建应用和游戏",
+    "compute": "云计算：{{cpu}} 核、{{mem}} 内存、{{disk}} 磁盘——可用于任意数量的机器和项目",
+    "credits": "每月 {{n}} Cloud 积分用于模型",
+    "file": "文件最大 {{n}}",
+    "freeModelsAlways": "免费的 Cloud 模型，无每日上限",
+    "frontier": "最强的模型",
+    "hosting": "为他人发布网站、应用和游戏",
+    "links": "分享链接最长 {{n}} 天",
+    "linksForever": "永不过期的分享链接",
+    "machine": "供你的助手使用的云机器",
+    "servers": "拥有 {{n}} 个服务器",
+    "serversNoLimit": "可拥有任意数量的服务器",
+    "space": "{{n}} 空间",
+    "spaceNoLimit": "空间不限"
+  },
+  "finishOnWeb": "请在 vexyline.com 上完成付款——付款后套餐会到达这里",
+  "finishOnWebCredits": "请在 vexyline.com 上完成付款——付款后积分会到达这里",
+  "free": "免费",
+  "get": "获取 {{plan}}",
+  "lowerPlan": "你现在有更好的套餐——这个套餐可在其结束后选择。",
+  "monthly": "按月",
+  "name": {
+    "free": "Free",
+    "plus": "Plus",
+    "pro": "Pro"
+  },
+  "notOpenYet": "此版本尚未开放购买",
+  "offline": "无法加载套餐——请检查网络连接。",
+  "once": "一次性付款——不会自动续费；再次购买会在当前期限之后追加时间。",
+  "pay": {
+    "googlePlay": "Google Play"
+  },
+  "perMonth": "每月 {{price}}",
+  "renews": "自动续订直到取消。可随时在购买的地方取消。",
+  "row2": "套餐和积分",
+  "rowHint2": "你拥有的，以及其他套餐提供的",
+  "selfHosted": "这是你自己运行的主机：它没有套餐——其限制在它自己的设置中设定。",
+  "soon": "即将开放购买",
+  "title": "Vexyline Cloud 套餐",
+  "until": "你的套餐有效期至 {{date}}",
+  "yearly": "按年",
+  "yours": "你的套餐"
+}

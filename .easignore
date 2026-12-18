@@ -1,0 +1,50 @@
+# EAS uses this file INSTEAD of .gitignore when it packs the project (eas build,
+# including --local). Same rules as .gitignore, except the Rust core's built
+# libraries are INCLUDED: they are kept out of git, but the app build needs
+# them (scripts/build-rust-core.sh). Keep the two files in step.
+
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+tests/node/.out/
+
+# Rust core build output (scripts/build-rust-core.sh)
+rust/vexyline-core/target/

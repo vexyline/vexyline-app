@@ -1,0 +1,17 @@
+{
+  "back15": "Back 15 seconds",
+  "forward15": "Forward 15 seconds",
+  "next": "Next",
+  "order": {
+    "all": "Repeat all",
+    "once": "Stop after this one",
+    "one": "Repeat this one",
+    "order": "Then the next",
+    "shuffle": "Shuffle"
+  },
+  "prev": "Previous",
+  "sleep": {
+    "label": "Sleep timer: {{n}} minutes",
+    "none": "Sleep timer"
+  }
+}

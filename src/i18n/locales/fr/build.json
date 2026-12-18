@@ -1,0 +1,34 @@
+{
+  "choose": "Choisir où",
+  "debug": "Debug · plus rapide à compiler",
+  "done": "Compilé sur {{where}} ({{mb}} Mo) — le jeu est dans le projet",
+  "doneTooLarge": "Compilé sur {{where}} ({{mb}} Mo) — au-delà des {{max}} Mo synchronisés vers les téléphones",
+  "failed": "La compilation a échoué (code {{code}})",
+  "missingTool": "Il manque {{tool}} sur la machine",
+  "noMachine": "Cette machine n’est pas connectée",
+  "noTarget": "Nulle part où compiler",
+  "none": "Aucun hôte ni machine pour compiler. Associez un hôte (Paramètres → Appareils et connexions) ou ajoutez un exécuteur de commandes sur un ordinateur avec Rust.",
+  "notBack": "Compilé, mais ceux-ci ne sont pas revenus : {{files}}",
+  "onHost": "En arrière-plan · game/ revient par la synchronisation{{max}}",
+  "onMachine": "Nécessite cargo, la cible wasm32 et wasm-bindgen sur place",
+  "premium": "Premium",
+  "profile": "Compilation",
+  "release": "Release · léger, rapide",
+  "start": "Compiler sur {{name}}",
+  "step": {
+    "bringing": "Rapatriement du jeu ({{mb}} Mo)",
+    "building": "Compilation sur {{name}} (cargo, wasm-bindgen, wasm-opt)",
+    "sending": "Envoi du projet à {{name}}",
+    "starting": "Démarrage…",
+    "syncing": "Synchronisation avec {{name}}"
+  },
+  "title": "Compiler",
+  "where": "Où",
+  "why": {
+    "noSync": "Activez d’abord la synchronisation de la Bibliothèque avec cet hôte",
+    "noWorker": "Les compilations sont désactivées : démarrez l’hôte avec --agent-worker server/agent-worker/serve.mjs",
+    "off": "Les compilations sont désactivées sur cet hôte (--no-builds)",
+    "offline": "Non connecté pour le moment",
+    "plan": "Premium — les compilations font partie des offres Plus et Pro de ce service"
+  }
+}

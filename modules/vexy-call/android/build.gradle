@@ -1,0 +1,39 @@
+// A call in the background (round 46 K2): the foreground service and its
+// notification. Same template as vexy-proxy (expo-module-gradle-plugin, plus
+// compileSdk/minSdk from the app).
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.vexycall'
+version = '1.0.0'
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+  namespace "expo.modules.vexycall"
+  compileSdk safeExtGet("compileSdkVersion", 35)
+  defaultConfig {
+    minSdk safeExtGet("minSdkVersion", 24)
+    versionCode 1
+    versionName "1.0.0"
+  }
+  lint {
+    abortOnError = false
+  }
+}
+
+dependencies {
+  implementation 'androidx.core:core-ktx:1.13.1'
+  implementation 'com.facebook.react:react-android'
+  // WebRTCModuleOptions: its own screen-sharing foreground service is turned on at start.
+  implementation project(':react-native-webrtc')
+  // Calls with the app closed (round 50): its own push service. NOT a project dependency on
+  // expo-notifications (SDK 57 does not expose it to other modules — the build failed): the
+  // pushes it does not handle are handed to expo-notifications at run time (see VexyMessagingService).
+  // Firebase Messaging is the same library expo-notifications brings; only compiled against here.
+  compileOnly 'com.google.firebase:firebase-messaging:25.0.1'
+}

@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "לפני {{n}} ימים",
+    "h": "לפני {{n}} שע׳",
+    "min": "לפני {{n}} דק׳",
+    "now": "עכשיו"
+  },
+  "did": {
+    "browse": "פתח{{target}}",
+    "create": "יצר את הפרויקט{{target}}",
+    "delete": "מחק{{target}}",
+    "deploy": "פרס{{target}}",
+    "edit": "ערך{{target}}",
+    "files": "הציג את קובצי הפרויקט",
+    "folderMove": "העביר את התיקייה{{target}}",
+    "folderNew": "יצר את התיקייה{{target}}",
+    "folderRename": "שינה את שם התיקייה{{target}}",
+    "folders": "עבר על התיקיות",
+    "host": "אירח{{target}}",
+    "hosted": "עבר על הפרויקטים המתארחים",
+    "libMove": "תייק{{target}}",
+    "libRead": "קרא פריט",
+    "libRename": "שינה את השם{{target}}",
+    "libSave": "שמר{{target}}",
+    "list": "עבר על הספרייה",
+    "logs": "קרא את היומנים של{{target}}",
+    "move": "העביר{{target}}",
+    "other": "השתמש ב-{{tool}}{{target}}",
+    "overview": "סקר את השרת",
+    "projects": "עבר על הפרויקטים",
+    "read": "קרא{{target}}",
+    "room": "קרא את החדר שלו",
+    "run": "הריץ{{target}}",
+    "search": "חיפש{{target}}",
+    "status": "בדק{{target}}",
+    "stop": "עצר{{target}}",
+    "workflow": "שמר את תהליך העבודה{{target}}",
+    "write": "כתב{{target}}",
+    "writeMany": "כתב{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} שינויים — לכל שלב",
+    "label": "{{agent}} בשרת הזה: {{step}}",
+    "last": "{{agent}} בנה כאן {{ago}}",
+    "working": "{{agent}} בונה כאן עכשיו"
+  },
+  "sheet": {
+    "hint": "סוכנים שמחוברים במפתח בנייה פועלים בשם מי שיצר את המפתח ובהרשאות שלו. כל שלב מופיע כאן ברגע שהוא קורה.",
+    "title": "מה הסוכנים עשו כאן"
+  }
+}

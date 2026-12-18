@@ -1,0 +1,79 @@
+{
+  "about": "A computer of your own on Vexyline Cloud, closed off from everyone else's. Your assistants run commands, build and keep files there.",
+  "add": {
+    "cloud": "Vexyline Cloud",
+    "own": "Your own computer"
+  },
+  "addMachine": "Add a machine",
+  "added": "Your machine is ready — it starts when it is first used",
+  "addedPhone": "Added to this phone's machines",
+  "cores": "{{n}} cores",
+  "cpu": "{{n}} CPU",
+  "deleteBody": "The machine and every file on it are removed. This cannot be undone.",
+  "deleteTitle": "Delete \"{{name}}\"?",
+  "disk": "{{n}} disk",
+  "diskStays": "Its disk stays {{n}}.",
+  "idle": "A machine nobody uses for {{n}} minutes goes to sleep; its files stay, and it wakes on the next use.",
+  "imageBuilding": "Preparing machines on the service for the first time — a few minutes. Machines start as soon as it is ready.",
+  "less": "Less",
+  "make": "Make it",
+  "mem": "{{n}} memory",
+  "more": "More",
+  "namePh": "Name (optional)",
+  "needsPlan": "Part of Plus and Pro",
+  "newTitle": "A new machine",
+  "noDisk": "All the disk in your plan is given out — delete a machine to make another.",
+  "notOffered": "Cloud machines are not open on this service yet.",
+  "offline": "Vexyline Cloud is not reachable right now",
+  "onPhone": "On this phone",
+  "open": "Open",
+  "own": {
+    "about": "A computer of yours — at home, at work, a server you rent — runs the small command runner. Your assistants then run commands, build and keep files there, and you can put projects online from it.",
+    "setUp": "Set it up"
+  },
+  "page": {
+    "noMachines": "No machines yet — Settings → Providers and machines → Add a machine.",
+    "note": "A machine asleep keeps its files; it wakes when you or an assistant use it.",
+    "subtitle": "On Vexyline Cloud"
+  },
+  "pool": {
+    "cpu": "Processor",
+    "disk": "Disk",
+    "mem": "Memory",
+    "of": "{{used}} of {{total}}",
+    "title": "Your cloud compute"
+  },
+  "poolHint": "Make as many machines as you like. Processor and memory count only while a machine runs (hosted projects share them); disk counts while it exists.",
+  "removedPhone": "Taken off this phone's machines",
+  "resized": "Saved — the new size counts from its next start",
+  "running": "running",
+  "runs": {
+    "hint": "Websites and projects you put online share your plan's processor, memory and disk with your machines.",
+    "none": "Nothing online yet",
+    "noneHint": "An app or a project → ⋯ → Go online",
+    "project": "Project with containers",
+    "site": "Website",
+    "title": "Runs on Vexyline Cloud"
+  },
+  "seePlans": "See the plans",
+  "size": "Size",
+  "start": "Start",
+  "state": {
+    "creating": "Starting…",
+    "failed": "Did not start",
+    "running": "Running",
+    "stopped": "Asleep"
+  },
+  "stop": "Put to sleep",
+  "stopped": "stopped",
+  "title": "Cloud machines",
+  "usePhone": "Use on this phone",
+  "why": {
+    "engine": "The service's container engine is not answering — try again in a minute.",
+    "image2": "The machine image could not be made on the service yet — try again in a few minutes.",
+    "limits": "The service could not set its processor and memory limits — its owner runs update.sh.",
+    "port": "It started without an address — try again.",
+    "runner": "It started, but the runner inside did not answer.",
+    "start": "The service could not start it. Its owner sees why with update.sh (the machines check), or in its log."
+  }
+}

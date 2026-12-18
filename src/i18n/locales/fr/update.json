@@ -1,0 +1,13 @@
+{
+  "check": "Rechercher des mises à jour",
+  "checking": "Recherche de mises à jour…",
+  "download": "Télécharger",
+  "failed": "La mise à jour ne s’est pas installée",
+  "installing": "Téléchargement de la mise à jour…",
+  "package": "Mettez-le à jour avec votre gestionnaire de paquets, ou téléchargez-le.",
+  "ready": "Vexyline {{v}} est disponible",
+  "restart": "Redémarrer et mettre à jour",
+  "restartTo": "Redémarrez pour passer à {{v}}",
+  "title": "Mises à jour",
+  "upToDate": "À jour"
+}

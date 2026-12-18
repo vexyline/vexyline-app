@@ -1,0 +1,46 @@
+// Same template as modules/vexy-proxy (expo-module-gradle-plugin).
+// The JNI shim and the Rust static libraries are built only when the
+// libraries exist (`npm run rust:android` puts them in src/main/rustLibs/<abi>).
+// Without them the module still compiles; it reports itself unavailable and
+// the app uses the JS indexer.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.vexylinecore'
+version = '0.2.0'
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+def rustLibs = file('src/main/rustLibs')
+def hasRust = rustLibs.exists() && rustLibs.listFiles()?.any { new File(it, 'libvexyline_core.a').exists() }
+// Say it in the build log: a stub build used to be silent (the app then
+// reported "native module present but its Rust library was not built").
+if (hasRust) {
+  logger.lifecycle("vexyline-core: linking the Rust core for ${rustLibs.listFiles().findAll { new File(it, 'libvexyline_core.a').exists() }*.name}")
+} else {
+  logger.warn("vexyline-core: NO Rust libraries in ${rustLibs} — building the stub (the app uses the JS port). Run npm run rust:android; with EAS, check .easignore does not exclude rustLibs/.")
+}
+
+android {
+  namespace "expo.modules.vexylinecore"
+  compileSdk safeExtGet("compileSdkVersion", 35)
+  defaultConfig {
+    minSdk safeExtGet("minSdkVersion", 24)
+    versionCode 1
+    versionName "0.2.0"
+    if (hasRust) {
+      ndk { abiFilters(*rustLibs.listFiles().findAll { new File(it, 'libvexyline_core.a').exists() }.collect { it.name }) }
+      externalNativeBuild { cmake { arguments "-DRUST_LIBS=${rustLibs.absolutePath}" } }
+    }
+  }
+  if (hasRust) {
+    externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt" } }
+  }
+  lint {
+    abortOnError = false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "dbFailed": "No se pudo abrir la base de datos local",
+  "otherTab": "Vexyline está abierto en otra pestaña",
+  "otherTabBody": "Solo puede estar abierto en una pestaña a la vez. Sigue usándolo ahí o pásalo a esta pestaña.",
+  "otherTabStuck": "La otra pestaña no respondió. Ciérrala y vuelve a tocar Usar aquí.",
+  "useHere": "Usar aquí"
+}

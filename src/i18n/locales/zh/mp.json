@@ -1,0 +1,18 @@
+{
+  "fromMine": "来自你的资料库",
+  "fromServer": "来自 {{server}}",
+  "machines": "机器",
+  "noMachines": "还没有机器",
+  "noMachinesHint": "在 Vexyline Cloud 上添加一台，或添加你的电脑",
+  "noMachinesServer": "添加一台：运行执行器的电脑",
+  "noProjects": "还没有项目",
+  "noProjectsHint": "带有 docker-compose 文件的工作区 → ⋯ → 上线 → 使用容器",
+  "ownComputer": "运行执行器的电脑",
+  "projects": "项目",
+  "row": "助手工作和应用运行的地方",
+  "serverRow": "它的机器，以及来自其资料库的项目",
+  "serverSubtitle": "{{server}} 运行的内容",
+  "sites": "网站",
+  "subtitle": "你的助手工作和应用运行的地方",
+  "title": "机器与项目"
+}

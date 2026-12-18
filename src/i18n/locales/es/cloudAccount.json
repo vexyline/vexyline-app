@@ -1,0 +1,11 @@
+{
+  "delete": "Eliminar mi cuenta",
+  "deleteBody": "Tu cuenta en Vexyline Cloud se elimina para siempre: tus proyectos y máquinas se detienen, tus claves se borran, sales de todos los servidores y se cierra la sesión en todos tus dispositivos. Lo que solo está en este teléfono se queda aquí. Escribe tu contraseña para confirmar.",
+  "deleteConfirm": "Eliminar para siempre",
+  "deleteHint": "Tu cuenta y sus datos en Vexyline Cloud",
+  "deleteTitle": "¿Eliminar tu cuenta?",
+  "deleted": "Tu cuenta se eliminó",
+  "web": "Tu cuenta en vexyline.com",
+  "webFailed": "No se pudo abrir el sitio web",
+  "webHint": "Con la sesión iniciada ahí en un toque: pedidos y la licencia autoalojada"
+}

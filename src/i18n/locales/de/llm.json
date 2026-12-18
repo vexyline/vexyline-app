@@ -1,0 +1,10 @@
+{
+  "addProvider": "Anbieter hinzufügen",
+  "download": "Modell herunterladen",
+  "downloading": "Das Modell auf dem Gerät wird heruntergeladen ({{v0}} %). Du kannst jetzt erstellen und verfeinern, sobald es bereit ist.",
+  "noModel": "Noch kein Modell bereit. Lade eins auf dieses Telefon herunter oder füge einen Anbieter hinzu. Ohne Modell werden Assistenten nur aus Stichwörtern eingerichtet.",
+  "noNative": "Dieser Build kann keine Modelle auf dem Gerät ausführen. Füge einen Anbieter hinzu, um mit einem echten Modell zu entwerfen und zu chatten.",
+  "onDevice": "Auf diesem Gerät",
+  "switch": "Modell wechseln",
+  "switchModel": "{{label}} ist auf diesem Telefon, wird aber nicht verwendet. Wechsle unter Modelle dorthin oder füge einen Anbieter hinzu."
+}

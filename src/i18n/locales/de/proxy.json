@@ -1,0 +1,16 @@
+{
+  "add": "Proxy hinzufügen",
+  "bypass": "Für mein lokales Netzwerk überspringen",
+  "check": "Jetzt prüfen",
+  "edit": "Proxy bearbeiten",
+  "inUse": "in Verwendung",
+  "name": "Name (optional)",
+  "noModule": "Nicht in diesem Build — baue die App neu, um einen Proxy zu nutzen.",
+  "notProxy": "Keine Proxy-Adresse.",
+  "note2": "Jede Anfrage der App geht über den ersten funktionierenden Proxy der Liste (die App prüft beim Start und wenn du zurückkommst). Funktioniert keiner, schlagen Anfragen fehl, statt direkt zu gehen. SOCKS5 löst Adressen über den Proxy auf. Passwörter werden verschlüsselt gespeichert. „Proxy verwenden“ auszuschalten behält deine Liste. Auf dem iPhone gilt eine Änderung nach dem Neustart der App.",
+  "pass": "Passwort",
+  "passKeep": "Passwort (unverändert)",
+  "title": "Proxys",
+  "use": "Proxy verwenden",
+  "user": "Benutzername (optional)"
+}

@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "السجل",
+    "knowledge": "المعرفة",
+    "output": "الإجابة",
+    "system": "التعليمات",
+    "tools": "الأدوات",
+    "turn": "الرسالة"
+  },
+  "strategy": {
+    "none": "بلا ذاكرة",
+    "persistent": "عبر الغرف",
+    "session": "هذه الغرفة",
+    "summary": "ملخص"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "addProvider": "Ajouter un fournisseur",
+  "download": "Télécharger un modèle",
+  "downloading": "Le modèle sur l’appareil est en cours de téléchargement ({{v0}} %). Vous pouvez créer maintenant et affiner une fois qu’il est prêt.",
+  "noModel": "Aucun modèle n’est encore prêt. Téléchargez-en un sur ce téléphone ou ajoutez un fournisseur. Sans modèle, les assistants sont configurés uniquement à partir de mots-clés.",
+  "noNative": "Cette version ne peut pas exécuter de modèles sur l’appareil. Ajoutez un fournisseur pour concevoir et discuter avec un vrai modèle.",
+  "onDevice": "Sur cet appareil",
+  "switch": "Changer de modèle",
+  "switchModel": "{{label}} est sur ce téléphone mais pas utilisé. Passez-y dans Modèles, ou ajoutez un fournisseur."
+}

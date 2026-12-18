@@ -1,0 +1,9 @@
+{
+  "linkPhone": "Associer ce téléphone (lien d’appairage)",
+  "linkedToHosts": "Associé à {{n}} hôte(s)",
+  "notLinked": "Fonctionne seul — associez-le pour synchroniser avec vos autres appareils",
+  "note": "Un appareil déconnecté perd l’accès immédiatement. Votre propre hôte garde tout sur votre machine ; l’hôte hébergé, dans le cloud de Vexyline.",
+  "note1": "Un appareil déconnecté perd l’accès immédiatement.",
+  "subtitle": "Ce téléphone et vos autres appareils — sur votre propre hôte ou l’hôte hébergé",
+  "thisPhone": "Ce téléphone"
+}

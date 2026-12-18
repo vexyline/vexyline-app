@@ -1,0 +1,34 @@
+{
+  "choose": "Choose where",
+  "debug": "Debug · quicker to build",
+  "done": "Built on {{where}} ({{mb}} MB) — the game is in the project",
+  "doneTooLarge": "Built on {{where}} ({{mb}} MB) — over the {{max}} MB that syncs to phones",
+  "failed": "The build failed (exit {{code}})",
+  "missingTool": "The machine is missing {{tool}}",
+  "noMachine": "That machine is not connected",
+  "noTarget": "Nowhere to build",
+  "none": "No host or machine to build on. Link a host (Settings → Devices and Connections) or add a Command runner on a computer with Rust.",
+  "notBack": "Built, but these did not come back: {{files}}",
+  "onHost": "In the background · game/ comes back by sync{{max}}",
+  "onMachine": "Needs cargo, the wasm32 target and wasm-bindgen there",
+  "premium": "Premium",
+  "profile": "Build",
+  "release": "Release · small, fast",
+  "start": "Build on {{name}}",
+  "step": {
+    "bringing": "Bringing the game back ({{mb}} MB)",
+    "building": "Building on {{name}} (cargo, wasm-bindgen, wasm-opt)",
+    "sending": "Sending the project to {{name}}",
+    "starting": "Starting…",
+    "syncing": "Syncing with {{name}}"
+  },
+  "title": "Build",
+  "where": "Where",
+  "why": {
+    "noSync": "Turn on Library sync with this host first",
+    "noWorker": "Builds are off: start the host with --agent-worker server/agent-worker/serve.mjs",
+    "off": "Builds are switched off on this host (--no-builds)",
+    "offline": "Not connected right now",
+    "plan": "Premium — builds are in the Plus and Pro plans of this service"
+  }
+}

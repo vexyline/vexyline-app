@@ -1,0 +1,196 @@
+{
+  "expo": {
+    "name": "Vexyline",
+    "slug": "voxline",
+    "version": "0.9.0",
+    "orientation": "portrait",
+    "icon": "./assets/icons/neutral.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0C0C0F",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.vexyline.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Vexyline uses the microphone for real-time voice translation.",
+        "NSSpeechRecognitionUsageDescription": "Vexyline uses speech recognition to transcribe your voice.",
+        "NSCameraUsageDescription": "Vexyline uses the camera to share photos.",
+        "NSPhotoLibraryUsageDescription": "Vexyline accesses your photos to share in conversations.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icons/neutral-foreground.png",
+        "backgroundColor": "#121316"
+      },
+      "package": "com.vexyline.app",
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CHANGE_NETWORK_STATE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.WAKE_LOCK",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.FOREGROUND_SERVICE_CAMERA",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "app.vexyline.com",
+              "pathPrefix": "/shared/"
+            },
+            {
+              "scheme": "https",
+              "host": "app.vexyline.com",
+              "pathPrefix": "/rooms/"
+            },
+            {
+              "scheme": "https",
+              "host": "app.vexyline.com",
+              "pathPrefix": "/library/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/icons/web-favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "Vexyline",
+      "shortName": "Vexyline",
+      "themeColor": "#0c0c0f",
+      "backgroundColor": "#0c0c0f"
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true,
+          "microphonePermission": "Vexyline uses the microphone for real-time voice translation."
+        }
+      ],
+      "expo-image-picker",
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Vexyline uses the camera for photos and to scan a host's QR code.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Vexyline uses the microphone for real-time voice translation.",
+          "speechRecognitionPermission": "Vexyline uses speech recognition to transcribe your voice."
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icons/splash-mark.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#000000"
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true
+        }
+      ],
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": true,
+          "forceCxx20": true,
+          "enableOpenCLAndHexagon": true
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "2.1.20",
+            "usesCleartextTraffic": true,
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class expo.modules.vexyproxy.** { *; }\n-keep class androidx.security.crypto.** { *; }\n-keep class expo.modules.vexylinecore.** { *; }\n# react-native-webrtc (round 45 calls): its JNI classes are looked up by name; Dav1d is optional\n-keep class org.webrtc.** { *; }\n-dontwarn org.webrtc.**\n-keep class com.oney.WebRTCModule.** { *; }\n-keep class expo.modules.vexycall.** { *; }\n# Round 117: llama.cpp on the phone (llama.rn) — its JNI classes are looked up by name\n-keep class com.rnllama.** { *; }\n# Round 50: the call push service hands other pushes to expo-notifications by name\n-keep class expo.modules.notifications.service.delegates.FirebaseMessagingDelegate { *; }",
+            "buildArchs": [
+              "arm64-v8a"
+            ],
+            "useLegacyPackaging": true
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icons/notification-icon.png",
+          "color": "#8A939E",
+          "sounds": [
+            "./assets/sounds/call_ring.mp3"
+          ]
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": false,
+          "savePhotosPermission": "Vexyline saves the photos you choose to your gallery.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Unlock Vexyline with Face ID."
+        }
+      ],
+      [
+        "react-native-audio-api",
+        {
+          "iosBackgroundMode": false,
+          "androidForegroundService": false,
+          "androidPermissions": [],
+          "disableFFmpeg": true
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "20192f24-56ee-4c68-a313-27a159dd9fa9"
+      }
+    },
+    "owner": "xi8t",
+    "experiments": {
+      "reactCompiler": true
+    },
+    "scheme": "vexyline"
+  }
+}

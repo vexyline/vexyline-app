@@ -1,0 +1,30 @@
+{
+  "benefits": {
+    "notebookSync": "Tu Biblioteca y tus proyectos en todos tus dispositivos (tú eliges qué)",
+    "own": "Tu propio host guarda todo en tu máquina",
+    "servers": "Servidores con salas para compartir con otras personas",
+    "sync": "Sincronización entre tus dispositivos"
+  },
+  "createAccount": "Crear una cuenta gratuita",
+  "haveAccount": "Ya tengo una cuenta",
+  "opt": {
+    "cloud2": "Inicia sesión o crea una cuenta de Vexyline Cloud",
+    "cloudBody2": "Gratis: contactos, servidores, tus salas y tu Biblioteca en todos tus dispositivos, modelos y búsqueda de Cloud. Nada que ejecutar por tu cuenta.",
+    "hostBody": "El tuyo (vexyline-server en un ordenador de casa: todo se queda en tu máquina) o uno que lleve un amigo o tu equipo. Escanea su código QR o pega su enlace.",
+    "hostOwn": "Usar un host propio",
+    "invite": "Tengo una invitación",
+    "inviteBody": "Alguien te invitó a su servidor: el enlace te une a él y te da una cuenta en su host.",
+    "stay": "Quedarme en este dispositivo",
+    "stayBody": "Todo sigue funcionando aquí: salas con asistentes, la Biblioteca, apps. Nada sale de este teléfono; puedes conectarte cuando quieras."
+  },
+  "reason": {
+    "contact2": "Los contactos viven en tu cuenta: con una cuenta gratuita de Vexyline Cloud añades personas por su @usuario y las tienes en todos tus dispositivos.",
+    "join": "Para unirte a un servidor, abre el enlace de invitación que te enviaron: también vincula este teléfono a su host.",
+    "server2": "Un servidor vive en una cuenta: crea una cuenta gratuita de Vexyline Cloud (o vincula un host propio) y crea uno."
+  },
+  "stayOffline": "Seguir en este dispositivo",
+  "subtitle": "Todo funciona sin conexión y sin cuenta. Al registrarte se añaden las funciones que necesitan un servidor.",
+  "subtitleCloud": "Todo funciona en este dispositivo sin cuenta. Una cuenta añade lo que necesita más de un dispositivo o persona; empezar es gratis.",
+  "title": "Sincroniza y desbloquea más",
+  "titleCloud": "Tu cuenta de Vexyline"
+}

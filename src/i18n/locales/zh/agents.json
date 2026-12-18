@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "{{n}} 天前",
+    "h": "{{n}} 小时前",
+    "min": "{{n}} 分钟前",
+    "now": "刚刚"
+  },
+  "did": {
+    "browse": "打开了{{target}}",
+    "create": "创建了项目{{target}}",
+    "delete": "删除了{{target}}",
+    "deploy": "部署了{{target}}",
+    "edit": "编辑了{{target}}",
+    "files": "查看了项目的文件",
+    "folderMove": "移动了文件夹{{target}}",
+    "folderNew": "创建了文件夹{{target}}",
+    "folderRename": "重命名了文件夹{{target}}",
+    "folders": "查看了文件夹",
+    "host": "托管了{{target}}",
+    "hosted": "查看了托管的项目",
+    "libMove": "归档了{{target}}",
+    "libRead": "读取了一个条目",
+    "libRename": "重命名了{{target}}",
+    "libSave": "保存了{{target}}",
+    "list": "浏览了资料库",
+    "logs": "读取了日志{{target}}",
+    "move": "移动了{{target}}",
+    "other": "使用了 {{tool}}{{target}}",
+    "overview": "查看了服务器概况",
+    "projects": "查看了项目",
+    "read": "读取了{{target}}",
+    "room": "读取了它的房间",
+    "run": "运行了{{target}}",
+    "search": "搜索了{{target}}",
+    "status": "检查了{{target}}",
+    "stop": "停止了{{target}}",
+    "workflow": "保存了工作流{{target}}",
+    "write": "写入了{{target}}",
+    "writeMany": "写入了{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} 处改动——查看每一步",
+    "label": "{{agent}} 在此服务器：{{step}}",
+    "last": "{{agent}} {{ago}}在这里构建过",
+    "working": "{{agent}} 正在这里构建"
+  },
+  "sheet": {
+    "hint": "用构建密钥连接的代理以创建密钥的人的身份、按其权限行事。每一步发生时都会显示在这里。",
+    "title": "代理在这里做了什么"
+  }
+}

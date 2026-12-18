@@ -1,0 +1,4 @@
+tests/node/fixtures
+latex.pdf
+handbook.docx
+notes.txt

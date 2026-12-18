@@ -1,0 +1,41 @@
+{
+  "addFallback": "Ersatz hinzufügen",
+  "answers": "antwortet",
+  "check": "Reihenfolge prüfen",
+  "checking": "Wird geprüft…",
+  "checkingStep": "Wird probiert…",
+  "choice": "Gewählt",
+  "default": "Standard",
+  "down": "Später",
+  "emptyDevice": "Nichts gewählt: {{what}}",
+  "emptyNone": "Noch nichts gewählt",
+  "first": "erledigt es",
+  "hint": {
+    "chat": "Antwortet in Räumen, wenn ein Assistent keine eigenen Modelle hat",
+    "embed": "Findet Dokumente und Bibliothekseinträge nach Bedeutung — ein Modell, der Index wird damit erstellt",
+    "image": "Erstellt Bilder auf Wunsch",
+    "intent": "Schreibt Notizen und fasst lange Gespräche zusammen — Hintergrundarbeit, ein kleines Modell reicht",
+    "search": "Sucht im Web",
+    "stt": "Schreibt Sprachnachrichten und Diktate mit",
+    "translate": "Übersetzt Nachrichten in Räumen",
+    "tts": "Liest Antworten vor",
+    "vision": "Schaut sich Fotos und Bilder an, die geschickt werden"
+  },
+  "ifBefore": "falls der darüber scheitert",
+  "job": {
+    "background": "Notizen und Zusammenfassungen"
+  },
+  "noAnswer": "hat nicht geantwortet",
+  "noneCan": "Noch kein Anbieter kann das — füge einen unter Anbieter hinzu.",
+  "oneNote": "Nur einer: Was er erzeugt, muss immer vom selben Modell kommen.",
+  "order": "Reihenfolge",
+  "orderNote": "Nr. 1 erledigt es. Scheitert er oder ist nicht erreichbar, wird Nr. 2 probiert, dann Nr. 3 — der erste, der kann, erledigt die Aufgabe.",
+  "own": "Eigen",
+  "ownHint": "Unten wählen — nur für diesen",
+  "ownOrder": "Eigene Reihenfolge",
+  "pick": "Wählen",
+  "pickFirst": "Den ersten wählen",
+  "remove": "Entfernen",
+  "up": "Früher",
+  "useDefault": "Standard verwenden"
+}

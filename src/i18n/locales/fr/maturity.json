@@ -1,0 +1,14 @@
+{
+  "adult": "18+",
+  "allow0": "Désactivé — tout public uniquement",
+  "allow1": "Jusqu’à 13+",
+  "allow2": "Jusqu’à 16+",
+  "allow3": "Tout (18+)",
+  "everyone": "Tout public",
+  "mature": "16+",
+  "serverHint": "À qui s’adresse ce serveur",
+  "serverNoRight": "Défini par ceux qui gèrent le serveur.",
+  "serverNote": "Ses infos et ses assistants affichent le niveau. Les personnes qui autorisent moins ne le trouvent pas dans la recherche, ni ses assistants publics ou ses apps.",
+  "serverRow": "Contenu pour adultes",
+  "teen": "13+"
+}

@@ -1,0 +1,51 @@
+{
+  "all": "Toutes les tâches",
+  "allDone": "Tout est terminé",
+  "empty": "Rien n’a encore tourné.",
+  "import": {
+    "meaning": "Recherche sémantique · {{done}} passages sur {{total}}",
+    "page": "Page {{i}} sur {{n}}",
+    "passages": "Indexation de {{words}} mots · {{pct}} %",
+    "preparing": "Ouverture du fichier · {{pct}} %",
+    "waiting": "En attente de la fin d’une autre indexation"
+  },
+  "kind": {
+    "assistant": "Nouvel assistant",
+    "chat": "Réponse",
+    "image": "Photo",
+    "import": "Import",
+    "ingest": "Import",
+    "maintenance": "Maintenance",
+    "research": "Recherche",
+    "sync": "Synchronisation",
+    "transcribe": "Transcription",
+    "tts": "Synthèse vocale",
+    "workflow": "Workflow"
+  },
+  "maps": {
+    "entries": "Entrée de Bibliothèque {{n}} sur {{total}}",
+    "mapping": "Cartographie de {{name}}",
+    "notebook": "Mise à jour de la carte de la Bibliothèque",
+    "title": "Mise à jour des cartes",
+    "workspace": "Espace de travail {{n}} sur {{total}}"
+  },
+  "maskEffect": "Photos masquées : {{effect}}",
+  "noSteps": "Aucune étape enregistrée.",
+  "open": "Ouvrir",
+  "running": "{{length}} en cours",
+  "section": {
+    "recent": "Récentes",
+    "running": "En cours"
+  },
+  "status": {
+    "cancelled": "Annulée",
+    "done": "Terminée",
+    "error": "Échec",
+    "interrupted": "Interrompue",
+    "paused": "En pause",
+    "queued": "En attente",
+    "running": "En cours"
+  },
+  "subtitle": "Réponses, conceptions, imports, audio",
+  "title": "Tâches"
+}

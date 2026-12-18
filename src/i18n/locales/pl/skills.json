@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "body": "Wskazówki (Markdown)",
+    "gone": "Tej umiejętności już nie ma.",
+    "name": "Tytuł",
+    "noParent": "Samodzielna umiejętność",
+    "parent": "Część (opcjonalnie)",
+    "saved": "Umiejętność zapisana — asystenci użyją jej od następnej tury",
+    "summary": "Podsumowanie w jednym zdaniu",
+    "title": "Edytuj umiejętność",
+    "when": "Kiedy ma zastosowanie (słowa oddzielone przecinkami)",
+    "whenPlaceholder": "faktura, rozliczenia, płatność"
+  }
+}

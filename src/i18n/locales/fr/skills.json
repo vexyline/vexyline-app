@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "body": "Les consignes (Markdown)",
+    "gone": "Cette compétence n’existe plus.",
+    "name": "Titre",
+    "noParent": "Une compétence à part entière",
+    "parent": "Fait partie de (facultatif)",
+    "saved": "Compétence enregistrée — les assistants l’utilisent dès leur prochain tour",
+    "summary": "Résumé en une ligne",
+    "title": "Modifier la compétence",
+    "when": "Quand elle s’applique (mots, séparés par des virgules)",
+    "whenPlaceholder": "facture, facturation, paiement"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "calls": "Mich anrufen",
+  "contacts": "Meine Kontakte",
+  "everyone": "Alle",
+  "failed": "Konnte nicht geändert werden — ist der Host erreichbar?",
+  "loading": "Wird geprüft…",
+  "noHost": "Jeder mit deinem Raumcode kann dir hier schreiben. Melde dich bei Vexyline Cloud an (oder verknüpfe einen Host), um zu wählen, wer dich erreichen kann.",
+  "nobody": "Niemand",
+  "note": "Jemand, den du nicht erlaubst, kann kein Gespräch mit dir beginnen, dich nicht in einen Raum einladen und nicht anrufen; der Grund wird nicht mitgeteilt. Blockierte Personen können es nie. Das gilt auf jedem Gerät.",
+  "rooms": "Mir schreiben und mich in Räume einladen",
+  "rowValue2": "Nachrichten, Einladungen und Anrufe",
+  "sub": "Nachrichten, Einladungen und Anrufe, auf jedem Gerät",
+  "title": "Wer mich erreichen kann"
+}

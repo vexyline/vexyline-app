@@ -1,0 +1,12 @@
+{
+  "add": "Dodaj",
+  "addOwn": "Dodaj, odpowiedzi przez mojego dostawcę",
+  "added": "{{name}} jest wśród twoich asystentów",
+  "from": "z {{server}} · {{host}}",
+  "noHost": "Najpierw połącz hosta: publiczni asystenci są na hostach (Ustawienia → Urządzenia i połączenia).",
+  "none": "Nie znaleziono publicznych asystentów.",
+  "note": "Publiczny asystent odpowiada na swoim hoście, przez dostawcę swojego serwera — twoje wiadomości do niego trafiają na ten host. Niektóre pozwalają użyć zamiast tego własnego dostawcy: wtedy odpowiada na tym telefonie.",
+  "offline": "{{name}} odpowiada na swoim hoście — ten pokój nie jest z nim teraz połączony",
+  "search": "Szukaj po nazwie lub serwerze",
+  "title": "Znajdź asystentów"
+}

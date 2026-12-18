@@ -1,0 +1,11 @@
+{
+  "delete": "Mein Konto löschen",
+  "deleteBody": "Dein Konto auf Vexyline Cloud wird endgültig gelöscht: deine Projekte und Maschinen stoppen, deine Schlüssel werden gelöscht, du verlässt jeden Server, alle deine Geräte werden abgemeldet. Was nur auf diesem Telefon ist, bleibt hier. Gib zur Bestätigung dein Passwort ein.",
+  "deleteConfirm": "Endgültig löschen",
+  "deleteHint": "Dein Konto und seine Daten auf Vexyline Cloud",
+  "deleteTitle": "Dein Konto löschen?",
+  "deleted": "Dein Konto wurde gelöscht",
+  "web": "Dein Konto auf vexyline.com",
+  "webFailed": "Die Website konnte nicht geöffnet werden",
+  "webHint": "Dort mit einem Tipp angemeldet — Bestellungen und die Self-Hosting-Lizenz"
+}

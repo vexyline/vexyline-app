@@ -1,0 +1,11 @@
+{
+  "allowDirect": "Connect directly if every proxy fails",
+  "behaviour": "When proxies fail",
+  "bypassHint": "Ollama or LM Studio on your Wi-Fi stays direct",
+  "bypassLocal": "Don't proxy the local network",
+  "directOff": "Requests stop instead of leaking your address",
+  "directOn": "Requests still work, but your address is visible",
+  "pin": "PIN code",
+  "proxiesSubtitle": "Route network requests through your own proxy",
+  "proxyCoverage": "Covered: model providers, web search, Wikipedia, reading pages. Not covered: downloading on-device models and live rooms, which use the phone's own networking."
+}

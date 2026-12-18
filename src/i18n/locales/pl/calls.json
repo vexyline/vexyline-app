@@ -1,0 +1,31 @@
+{
+  "corner": {
+    "bottomLeft": "Lewy dolny róg",
+    "bottomRight": "Prawy dolny róg",
+    "custom": "Tam, gdzie ją postawisz",
+    "topLeft": "Lewy górny róg",
+    "topRight": "Prawy górny róg"
+  },
+  "keyboard": "Klawiatura",
+  "layout": "Układ",
+  "layoutAuto": "We dwoje: druga osoba duża, ty w rogu. Kilka osób: siatka dopasowana do ekranu. Wiele: ci, którzy mówili ostatnio. Udostępniony ekran albo ktoś, kogo dotkniesz: na scenie.",
+  "layoutGrid": "Wszyscy tej samej wielkości, tylu, ilu pozostaje czytelnych — najpierw ci, którzy mówili ostatnio, a „+N” dla reszty.",
+  "layoutLabel": "Osoby w rozmowie",
+  "layoutSpeaker": "Kto mówi, ten zajmuje scenę (czeka chwilę przed zmianą, więc kaszel jej nie wywoła), reszta w pasku obok.",
+  "listen": "Posłuchaj",
+  "listenHint": "Wył., wł., ktoś dołącza, ktoś wychodzi",
+  "overlay": "Nakładka",
+  "overlayCorner": "Gdzie",
+  "overlayHint": "Małe, przezroczyste okno nad grami i innymi aplikacjami: kto jest w rozmowie, kto mówi, kto jest wyciszony",
+  "overlayLabel": "Nakładka rozmowy",
+  "overlayMove": "Przenieś",
+  "overlayMoveDone": "Gotowe — zostaw tu",
+  "overlayMoveHint": "Przeciągnij ją tam, gdzie chcesz — potem „Gotowe” w Ustawieniach",
+  "overlayMoveIdle": "Teraz jest widoczna; przeciągnij ją w dowolne miejsce ekranu",
+  "overlayNote": "Widać ją tylko podczas rozmowy, a mysz przez nią przechodzi. Włączaj i wyłączaj ją jej skrótem, także z wnętrza gry. W Wayland o miejscu nowych okien decyduje pulpit.",
+  "shortcutsHint": "Wyciszenie, kamera, wyjście, nakładka… i twoje własne kombinacje",
+  "sounds": "Dźwięki",
+  "soundsHint": "Twój mikrofon wyłączony i włączony, ktoś dołącza lub wychodzi",
+  "soundsLabel": "Dźwięki rozmowy",
+  "subtitle": "Dźwięki, układ, nakładka i skróty"
+}

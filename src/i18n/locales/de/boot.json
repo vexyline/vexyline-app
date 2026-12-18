@@ -1,0 +1,7 @@
+{
+  "dbFailed": "Die lokale Datenbank konnte nicht geöffnet werden",
+  "otherTab": "Vexyline ist in einem anderen Tab geöffnet",
+  "otherTabBody": "Es kann immer nur in einem Tab geöffnet sein. Nutze es dort weiter oder hol es in diesen Tab.",
+  "otherTabStuck": "Der andere Tab hat nicht geantwortet. Schließe ihn und tippe dann erneut auf Hier verwenden.",
+  "useHere": "Hier verwenden"
+}

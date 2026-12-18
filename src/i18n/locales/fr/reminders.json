@@ -1,0 +1,8 @@
+{
+  "noModule": "Cette version ne peut pas afficher de notifications.",
+  "noPermission": "Les notifications de Vexyline sont désactivées — activez-les pour recevoir des rappels.",
+  "noText": "Un rappel a besoin de son texte.",
+  "noTime": "Dites quand — une heure encore à venir.",
+  "title": "Rappel",
+  "webRepeat": "L’app web ne peut pas répéter les rappels — gardez ce salon sur un hôte pour cela."
+}

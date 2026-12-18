@@ -1,0 +1,61 @@
+{
+  "aMonth": " a month",
+  "aYear": " a year",
+  "addYear": "Add a year",
+  "addYearHint": "Your plan runs until {{date}} — a year bought now starts then.",
+  "addYearHintNoDate": "A year bought now starts when your plan ends.",
+  "backToFree": "A paid plan goes back to Free when it ends — cancel it where you bought it.",
+  "bought": "You are on {{plan}} now",
+  "credits": {
+    "bought": "{{n}} credits added",
+    "extra": "{{n}} extra",
+    "hint": "Models are counted by what each answer costs (its words in and out), not by how many you send. Bought credits never expire, pay once the month's are used, and open every model.",
+    "month": "{{used}} of {{included}} this month · {{left}} left",
+    "pack": "{{n}} credits",
+    "title": "Cloud credits"
+  },
+  "f": {
+    "advanced": "Stronger models for documents and code",
+    "builds": "Build apps and games in the cloud",
+    "compute": "Cloud compute: {{cpu}} cores, {{mem}} memory, {{disk}} disk — for as many machines and projects as you like",
+    "credits": "{{n}} Cloud credits a month for models",
+    "file": "Files up to {{n}}",
+    "freeModelsAlways": "Free Cloud models, with no daily limit",
+    "frontier": "The strongest models",
+    "hosting": "Publish sites, apps and games for others",
+    "links": "Share links up to {{n}} days",
+    "linksForever": "Share links that never end",
+    "machine": "A cloud machine for your assistants",
+    "servers": "Own {{n}} server(s)",
+    "serversNoLimit": "Own any number of servers",
+    "space": "{{n}} of space",
+    "spaceNoLimit": "No space limit"
+  },
+  "finishOnWeb": "Finish paying on vexyline.com — your plan arrives here once it is paid",
+  "finishOnWebCredits": "Finish paying on vexyline.com — the credits arrive here once paid",
+  "free": "Free",
+  "get": "Get {{plan}}",
+  "lowerPlan": "You have a better plan now — this one can be chosen when it ends.",
+  "monthly": "Monthly",
+  "name": {
+    "free": "Free",
+    "plus": "Plus",
+    "pro": "Pro"
+  },
+  "notOpenYet": "Purchases are not open in this version yet",
+  "offline": "The plans could not be loaded — check the connection.",
+  "once": "Paid once — it does not renew by itself; buying again adds the time after the current one.",
+  "pay": {
+    "googlePlay": "Google Play"
+  },
+  "perMonth": "{{price}} a month",
+  "renews": "Renews until cancelled. Cancel any time where you bought it.",
+  "row2": "Plan and credits",
+  "rowHint2": "What you have, and what the other plans give",
+  "selfHosted": "This is a host you run yourself: it has no plans — its limits are set in its own settings.",
+  "soon": "Purchases open soon",
+  "title": "Vexyline Cloud plans",
+  "until": "Your plan runs until {{date}}",
+  "yearly": "Yearly",
+  "yours": "Your plan"
+}

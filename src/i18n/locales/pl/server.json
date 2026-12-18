@@ -1,0 +1,480 @@
+{
+  "account": {
+    "banned": "To konto zostało zbanowane.",
+    "notFound": "To konto już nie istnieje.",
+    "ownsServers": "Jesteś właścicielem serwerów ({{n}}): najpierw je usuń lub komuś przekaż.",
+    "suspended": "To konto jest zawieszone: możesz czytać, ale nie wysyłać ani tworzyć."
+  },
+  "api": {
+    "assistantNotOnServer": "Najpierw dodaj tego asystenta do serwera — tam odpowiada się na jego rozmowy.",
+    "badKey": "Ten klucz jest nieprawidłowy.",
+    "buildNeedsServer": "Budowanie działa wewnątrz jednego serwera: wybierz serwer, w którym buduje ten asystent.",
+    "kind": "Klucz jest secret (dla serwera aplikacji) lub widget (dla strony WWW).",
+    "noAssistant": "Ten asystent nie odpowiada jeszcze na tym hoście (albo nie jest twój).",
+    "noConversation": "Tej rozmowy nie ma.",
+    "noKey": "Tego klucza już nie ma.",
+    "noSpace": "Tej przestrzeni nie ma na tym serwerze.",
+    "notOnHost": "Najpierw przełącz asystenta na odpowiadanie na tym hoście — aplikacje docierają do niego tutaj, także gdy twój telefon jest wyłączony.",
+    "origin": "Ta strona nie może używać tego klucza.",
+    "origins": "Klucz strony WWW wymaga adresu co najmniej jednej strony (https://…).",
+    "ownerBlocked": "Konto tego asystenta nie może teraz odpowiadać.",
+    "replyFailed": "Asystent nie mógł odpowiedzieć.",
+    "scopes": "Wybierz, co może token agenta: rozmawiać z asystentem, wywoływać jego narzędzia lub jedno i drugie.",
+    "slowDown": "Za dużo wiadomości — poczekaj chwilę.",
+    "toolName": "Nazwa narzędzia używa a–z, 0–9 i _ i zaczyna się od litery.",
+    "toolParams": "Parametry narzędzia muszą być obiektem JSON Schema.",
+    "toolUrl": "Narzędzie potrzebuje adresu https."
+  },
+  "app": {
+    "notAnApp": "Publikować można tylko aplikacje.",
+    "notFound": "Ta aplikacja nie jest (już) tu opublikowana.",
+    "notJoined": "Najpierw dołącz do kanału.",
+    "tooLarge": "Ta wiadomość ma {{size}} bajtów; najwyżej {{max}}."
+  },
+  "approval": {
+    "answer": "Powiedz: zatwierdź lub odrzuć.",
+    "decided": "Na to już odpowiedziano.",
+    "expired": "To zatwierdzenie wygasło — nic nie zrobiono.",
+    "kind": "Zatwierdzenie dotyczy decyzji, wpisu lub polecenia.",
+    "tooMany": "Czeka zbyt wiele zatwierdzeń — najpierw odpowiedz na część.",
+    "unknown": "Nie znaleziono tego zatwierdzenia."
+  },
+  "assistant": {
+    "answersOn": "Asystent odpowiada na urządzeniu swojego właściciela lub na hoście.",
+    "baseUrl": "Adres musi zaczynać się od https:// lub http://.",
+    "baseUrlPublic": "Na tym hoście dostawca musi być publicznym adresem https://.",
+    "machine": "Adres maszyny zaczyna się od http:// lub https://.",
+    "notFound": "Nie ma takiego asystenta na tym serwerze.",
+    "notOnHost": "Ten asystent nie ma ustawionego modelu na hoście.",
+    "provider": "Dostawca to openai (lub dowolna usługa zgodna z OpenAI) albo anthropic.",
+    "publicNeedsServed": "Aby być publicznym, asystent musi odpowiadać przez dostawców serwera.",
+    "style": "Styl odpowiedzi to \"work\" (widoczne kroki) lub \"person\" (tylko jego słowa).",
+    "taken": "Asystent kogoś innego już używa tu tego identyfikatora."
+  },
+  "auth": {
+    "badCredentials": "Nazwa użytkownika i hasło nie pasują do siebie.",
+    "badSession": "Zaloguj się ponownie: ta sesja jest nieważna.",
+    "emailRequired": "Dodaj adres e-mail: przez niego dostajesz kody i resetujesz hasło.",
+    "expired": "Sesja wygasła: odśwież ją.",
+    "handleRules": "Nazwa użytkownika to 3–32 litery, cyfry, kropki, myślniki lub podkreślenia.",
+    "handleTaken": "Ta nazwa użytkownika jest zajęta.",
+    "hashFailed": "Nie udało się zabezpieczyć hasła.",
+    "noDevice": "Na tym koncie nie ma takiego urządzenia.",
+    "passwordRules": "Hasło musi mieć co najmniej 8 znaków.",
+    "registrationClosed": "Ten serwer nie przyjmuje nowych kont. Poproś jego właściciela o zaproszenie.",
+    "reused": "To logowanie zostało użyte gdzie indziej; zaloguj się ponownie.",
+    "wrongPassword": "To nie jest twoje obecne hasło."
+  },
+  "ban": {
+    "banned": "Masz bana na tym serwerze."
+  },
+  "billing": {
+    "noAccount": "Nie ma takiego konta.",
+    "noPlan": "Nie ma takiego planu.",
+    "noPurchase": "Sklep nie zna tego zakupu.",
+    "otherAccount": "Ten zakup należy do innego konta.",
+    "pending": "Ta płatność wciąż oczekuje — plan zacznie się po jej zakończeniu.",
+    "providerDown": "Nie udało się połączyć ze sklepem, aby sprawdzić ten zakup — spróbuj za chwilę.",
+    "providerOff": "Ten sposób płatności nie jest jeszcze dostępny na tym hoście.",
+    "selfHosted": "Host, który prowadzisz sam, nie ma planów do kupienia.",
+    "serverLimit": "Twój plan pozwala mieć tu serwery: {{n}}. Przejdź na wyższy plan, aby tworzyć więcej, lub usuń jeden.",
+    "staffOnly": "Może to zrobić tylko zespół usługi."
+  },
+  "blob": {
+    "badRange": "Ta część pliku nie istnieje.",
+    "notFound": "Nie ma takiego pliku (albo nie jest twój).",
+    "quota": "Twoje miejsce na tym serwerze jest pełne ({{used}} z {{quota}} MB).",
+    "tooLarge": "Ten plik ma {{size}} MB; ten serwer przyjmuje pliki do {{max}} MB.",
+    "unknown": "Wiadomość odwołuje się do pliku, który nie został przesłany: {{hash}}."
+  },
+  "board": {
+    "game": "Podaj aplikację i partię (jej id, takie samo po obu stronach).",
+    "opponent": "Podaj drugiego gracza (id jego konta z vexy.net) — nie siebie.",
+    "outcome": "Wynik to win, loss lub draw."
+  },
+  "build": {
+    "noWorker": "Ten host nie może jeszcze kompilować: działa bez swojego workera kodu (osoba, która go prowadzi, uruchamia go z --agent-worker).",
+    "notAllowed": "Kompilacje nie są częścią twojego planu na tym hoście."
+  },
+  "call": {
+    "badAction": "Tego nie można zrobić komuś w rozmowie.",
+    "full": "Ta rozmowa jest pełna.",
+    "notAllowed": "Tylko właściciel pokoju może to zrobić w tej rozmowie.",
+    "notIn": "Nie jesteś w tej rozmowie.",
+    "tooBig": "Ta wiadomość rozmowy jest za duża."
+  },
+  "chain": {
+    "busy": "Za dużo zapytań portfela — poczekaj minutę.",
+    "distFailed": "Węzeł nie podał listy wyjść, spośród których wybiera płatność ({{reason}}). Spróbuj za chwilę — lub z innym węzłem w Sieciach.",
+    "down": "Węzeł nie odpowiedział. Spróbuj za chwilę.",
+    "feeFailed": "Węzeł nie podał opłaty sieciowej ({{reason}}). Spróbuj za chwilę.",
+    "method": "To zapytanie nie jest przekazywane.",
+    "net": "Ten host przekazuje tylko Monero i Wownero.",
+    "node": "Tego adresu węzła nie można użyć z tego hosta: {{reason}}",
+    "outsFailed": "Węzeł nie podał wyjść, z którymi miesza się ta płatność ({{reason}}). Spróbuj za chwilę — lub z innym węzłem w Sieciach.",
+    "rejected": "Sieć odrzuciła płatność: {{reason}}"
+  },
+  "cloud": {
+    "badRequest": "Nie udało się odczytać tego zapytania (oczekiwano formularza z polami).",
+    "dailyLimit": "Wykorzystałeś dzisiejsze zapytania do modeli w swoim planie. Wrócą jutro.",
+    "filtered": "To zapytanie zostało odrzucone: prosi o treść, która nigdy nie jest tworzona (treści seksualne z udziałem nieletnich).",
+    "guestKeys": "Dziś za dużo nowych urządzeń z tej sieci. Spróbuj jutro lub utwórz darmowe konto.",
+    "guestLimit": "Wykorzystałeś dzisiejsze darmowe pytania bez konta. Utwórz darmowe konto, aby mieć więcej, lub wróć jutro.",
+    "noCredits": "Wykorzystałeś kredyty Cloud na ten miesiąc. Wrócą pierwszego dnia miesiąca — albo dokup więcej w Planach.",
+    "noGuests": "Ten host nie udostępnia swoich modeli bez konta.",
+    "noModels": "Ten host nie udostępnia własnych modeli.",
+    "noSearch": "Ten host nie udostępnia wyszukiwania w sieci.",
+    "noSuchModel": "W Vexyline Cloud nie ma takiego modelu.",
+    "planModels": "Twój plan na tym hoście nie obejmuje jego modeli."
+  },
+  "color": {
+    "invalid": "Kolor zapisuje się jako #rrggbb."
+  },
+  "compute": {
+    "cpu": "Za mało procesora w chmurowej mocy obliczeniowej twojego planu — zatrzymaj maszynę lub projekt albo zmniejsz tę.",
+    "disk": "Za mało dysku w chmurowej mocy obliczeniowej twojego planu — usuń maszynę lub daj tej mniej dysku.",
+    "mem": "Za mało pamięci w chmurowej mocy obliczeniowej twojego planu — zatrzymaj maszynę lub projekt albo zmniejsz tę."
+  },
+  "credits": {
+    "amount": "Podaj liczbę kredytów (do miliona).",
+    "noPack": "Ten pakiet kredytów nie jest tu sprzedawany."
+  },
+  "delete": {
+    "confirm": "Wpisz nazwę serwera, aby go usunąć.",
+    "ownerOnly": "Tylko właściciel serwera może go usunąć."
+  },
+  "e2e": {
+    "backup": "Ten pakiet odzyskiwania jest nieprawidłowy.",
+    "body": "Wiadomość w szyfrowanym pokoju zawiera tylko szyfrogram.",
+    "epoch": "Klucz pokoju w międzyczasie się zmienił — odczytaj go ponownie i spróbuj jeszcze raz.",
+    "keys": "Te klucze szyfrowania są nieprawidłowe.",
+    "meta": "Ta nazwa pokoju jest za długa.",
+    "noSuchKey": "Tego zestawu kluczy nie ma na tym hoście — najpierw go dodaj.",
+    "notEncrypted": "Ten pokój nie jest szyfrowany.",
+    "rekey": "Ktoś opuścił ten pokój — najpierw tworzony jest nowy klucz, potem wiadomość zostaje wysłana.",
+    "selfFirst": "Nowy klucz pokoju trafia też do jego autora.",
+    "stale": "Ten pokój ma nowszy klucz — wiadomość zostanie ponownie zapieczętowana i wysłana.",
+    "tooManyKeys": "Konto przechowuje na hoście do 20 zestawów kluczy."
+  },
+  "email": {
+    "already": "Ten adres jest już potwierdzony.",
+    "badCode": "Ten kod jest błędny lub wygasł. Poproś o nowy.",
+    "changeBoth": "Twój adres jest potwierdzony: zmień go w aplikacji (Profil → E-mail i hasło), z kodem ze starego i z nowego adresu.",
+    "invalid": "To nie jest adres e-mail.",
+    "none": "To konto nie ma jeszcze adresu e-mail.",
+    "notVerified": "To konto nie ma zweryfikowanego adresu e-mail.",
+    "same": "To już jest twój adres.",
+    "taken": "Ten adres e-mail należy do innego konta.",
+    "tooMany": "Poproszono o zbyt wiele kodów; spróbuj za godzinę.",
+    "unavailable": "Ten serwer nie może wysyłać e-maili."
+  },
+  "entry": {
+    "cannotRestore": "Ten wpis usunięto, zanim zaczęto przechowywać usunięte wpisy — nie da się go stąd przywrócić (właściciel może przywrócić go z kopii zapasowej: `vexyline-server restore-deleted`).",
+    "conflictCopy": "Zmieniono na dwóch urządzeniach jednocześnie — obie wersje są zachowane.",
+    "notFound": "Nie ma takiego wpisu.",
+    "tooLarge": "Wpis ma {{size}} bajtów; najwyżej {{max}}. Długi tekst idzie jako plik."
+  },
+  "error": {
+    "frameTooLarge": "Ramka o rozmiarze {{size}} bajtów jest za duża; najwyżej {{max}}.",
+    "internal": "Na serwerze coś poszło nie tak.",
+    "invalidFrame": "To nie była prawidłowa ramka: {{detail}}",
+    "length": "{{field}}: 1–{{max}} znaków.",
+    "needsId": "Zapytanie potrzebuje id.",
+    "protocol": "Serwer używa protokołu v{{server}}; ta aplikacja używa v{{client}}.",
+    "rateLimited": "Za dużo zapytań; zwolnij.",
+    "requestsOnly": "Urządzenia wysyłają zapytania (op: req).",
+    "required": "{{field}} jest wymagane.",
+    "resync": "Pominięto zdarzenia: {{count}}; zasubskrybuj ponownie od swoich ostatnich seq.",
+    "unknownRequest": "Nieznane zapytanie: {{name}}."
+  },
+  "goal": {
+    "callFailed": "Wywołanie nie przeszło — zobacz dziennik celu.",
+    "callUrl": "Wywołanie potrzebuje publicznego adresu http(s).",
+    "encrypted": "Cele nie działają w zaszyfrowanym pokoju: host nie może go czytać.",
+    "notActive": "Ten cel jest wstrzymany, zatrzymany lub zakończony.",
+    "notFound": "Ten cel nie istnieje (już).",
+    "notInRoom": "Tego asystenta nie ma w tym pokoju.",
+    "notifyText": "Przypomnienie potrzebuje tekstu do wysłania.",
+    "past": "Ta pora już minęła.",
+    "railsDomains": "Dozwolone strony zapisuje się jako strony (example.com), do 30.",
+    "railsSources": "Cel śledzi do 5 źródeł, każde to publiczny adres (https://…) kanału, listy lub strony.",
+    "railsTools": "Cel może wymienić do 40 dozwolonych narzędzi.",
+    "running": "Już sprawdza ten cel.",
+    "runsToday": "Ten cel wykorzystał dzisiejsze sprawdzenia. Wznowi jutro — albo podnieś jego limit.",
+    "schedule": "Powiedz, jak często: co ileś minut, o porze każdego dnia lub tygodnia, albo raz o określonej porze.",
+    "thenGoal": "„Następnie” musi być innym Twoim celem.",
+    "tokensToday": "Ten cel wykorzystał dzisiejsze tokeny. Wznowi jutro — albo podnieś jego limit.",
+    "tooMany": "Masz tyle celów, ile pozwala twój plan. Usuń jeden lub przejdź na wyższy plan.",
+    "tooOften": "Twój plan sprawdza cele rzadziej — wybierz dłuższy odstęp. Dla jednego uruchomienia użyj jednorazowego terminu (at:<czas> lub za N minut).",
+    "watchPick": "Wskaż wartość wskaźnikiem JSON (/price) lub after:<etykieta>, albo zostaw puste dla tekstu strony.",
+    "watchUrl": "Obserwowany adres musi być publicznym adresem http(s).",
+    "watchWhen": "Powiedz, kiedy działać: changed, above:<liczba>, below:<liczba>, contains:<tekst> lub missing:<tekst>."
+  },
+  "handle": {
+    "closed": "Do tego serwera dołącza się tylko przez zaproszenie.",
+    "invalid": "Nazwa serwera to 3–32 litery, cyfry, - lub _.",
+    "taken": "#{{handle}} jest zajęta na tym hoście."
+  },
+  "help": {
+    "badAnswer": "Sprawdź pole „{{field}}”.",
+    "badForm": "Formularz jest nieprawidłowy: {{problem}}",
+    "badReply": "Napisz wiadomość (najwyżej 8000 znaków).",
+    "closed": "To zgłoszenie zostało zamknięte jakiś czas temu — wyślij nowe.",
+    "needEmail": "Dodaj adres e-mail, abyśmy mogli ci odpowiedzieć.",
+    "noArticle": "Tego artykułu nie ma w centrum pomocy.",
+    "noForm": "Ten formularz jest niedostępny.",
+    "noRequest": "Nie znaleziono tego zgłoszenia (sprawdź link)."
+  },
+  "invite": {
+    "bad": "To zaproszenie zostało wykorzystane, wygasło lub zostało unieważnione. Poproś o nowe.",
+    "needAccount": "Wybierz nazwę użytkownika i hasło, aby utworzyć konto na tym serwerze."
+  },
+  "job": {
+    "kind": "Nieznany rodzaj zadania.",
+    "notFound": "Tego zadania tu nie ma.",
+    "tooLarge": "To zadanie jest za duże."
+  },
+  "license": {
+    "full": "Ten serwer nie może tworzyć nowych kont, dopóki nie będzie miał licencji (bez niej: do {{limit}}). Zapytaj jego administratora."
+  },
+  "machine": {
+    "failed": "Nie udało się uruchomić maszyny — spróbuj za chwilę.",
+    "failedWhy": "Nie udało się uruchomić maszyny. Silnik kontenerów zgłosił: {{detail}}",
+    "notFound": "Tej maszyny już nie ma.",
+    "off": "Maszyny w chmurze nie są dostępne na tym hoście.",
+    "plan": "Moc obliczeniowa w chmurze (maszyny i hostowane projekty) jest częścią Plus i Pro.",
+    "running": "Zatrzymaj maszynę przed zmianą jej rozmiaru.",
+    "token": "Token tej maszyny jest nieprawidłowy."
+  },
+  "mail": {
+    "changeOld": {
+      "body": "Cześć {{name}},\n\nktoś zalogowany jako @{{handle}} w {{app}} poprosił o przeniesienie konta na inny adres e-mail. Jeśli to ty, oto twój kod dla TEGO adresu:\n\n    {{code}}\n\nNowy adres dostanie własny kod; zmiana nastąpi tylko z oboma. Jeśli to nie ty, zignoruj tę wiadomość i zmień hasło — bez tego kodu nic się nie zmieni.",
+      "subject": "Zmiana twojego adresu e-mail w {{app}}: {{code}}"
+    },
+    "help": {
+      "body": "Cześć,\n\nodpowiedzieliśmy na twoje zgłoszenie „{{title}}”:\n\n{{reply}}\n\nOtwórz je, aby odpowiedzieć: {{link}}",
+      "subject": "{{app}} odpowiedział: {{title}}"
+    },
+    "license": {
+      "body": "Cześć {{name}},\n\ndziękujemy. Oto licencja {{tier}} dla {{org}}, dla {{domain}}, ważna do {{expires}}:\n\n{{line}}\n\nWpisz ją w LICENSE= w /etc/vexyline/vexyline.conf na swoim serwerze, a potem uruchom: sudo ./deploy/install.sh env host\n\nJest też na stronie twojego konta: {{site}}/account",
+      "subject": "Twoja licencja Vexyline dla {{domain}}"
+    },
+    "plan": {
+      "ended": {
+        "body": "Cześć {{name}},\n\ntwój plan {{plan}} w {{app}} zakończył się {{date}}. Wszystko działa jeszcze przez {{grace}} dni — twoje maszyny Cloud, projekty i miejsce. Odnów w dowolnej chwili, aby kontynuować bez przerwy: {{renew}}",
+        "subject": "Twój plan {{plan}} się zakończył — {{grace}} dni karencji"
+      },
+      "graceOver": {
+        "body": "Cześć {{name}},\n\nokres karencji po twoim planie {{plan}} minął, więc twoje konto ma limity planu Free: twoje maszyny Cloud śpią, a projekty są zatrzymane. Nic nie jest usuwane — pliki twoich maszyn, projekty i Biblioteka są przechowywane przez {{hold}} dni. Odnów, aby wrócić tam, gdzie skończyłeś: {{renew}}",
+        "subject": "Twoje konto jest teraz na planie Free — twoje pliki są zachowane"
+      },
+      "holdWarn": {
+        "body": "Cześć {{name}},\n\ntwój plan {{plan}} zakończył się {{date}}. Za {{days}} dni twoje maszyny Cloud i pliki na nich zostaną usunięte. Twoja Biblioteka i pliki projektów zostają.\n\nAby zachować maszyny, odnów plan: {{renew}} — albo najpierw skopiuj z nich to, czego potrzebujesz.",
+        "subject": "Za {{days}} dni twoje maszyny Cloud zostaną usunięte"
+      },
+      "payment": {
+        "body": "Cześć {{name}},\n\nsklep nie mógł obciążyć twojej subskrypcji {{app}}. Zaktualizuj metodę płatności w Google Play (Sklep Play → twój profil → Płatności i subskrypcje). Twój plan w tym czasie nadal działa; nic nie jest usuwane.",
+        "subject": "Nie udało się obciążyć twojej subskrypcji"
+      },
+      "removed": {
+        "body": "Cześć {{name}},\n\nzgodnie z zapowiedzią twoje maszyny Cloud z planu {{plan}}, który zakończył się {{date}}, zostały usunięte. Twoja Biblioteka i pliki projektów nadal tu są, a nowy plan da ci nowe maszyny: {{renew}}",
+        "subject": "Twoje maszyny Cloud zostały usunięte"
+      },
+      "soon1": {
+        "body": "Cześć {{name}},\n\ntwój plan {{plan}} w {{app}} kończy się jutro ({{date}}). Odnów go tutaj: {{renew}}\n\nJutro nic nie zostanie usunięte: masz {{grace}} dni karencji, a twoje pliki są potem przechowywane jeszcze przez {{hold}} dni.",
+        "subject": "Twój plan {{plan}} kończy się jutro"
+      },
+      "soon7": {
+        "body": "Cześć {{name}},\n\ntwój plan {{plan}} w {{app}} kończy się {{date}}. Nie odnawia się sam — aby go zachować, odnów go tutaj: {{renew}}\n\nJeśli pozwolisz mu się zakończyć, tego dnia nic nie zostanie usunięte: wszystko działa jeszcze przez {{grace}} dni, a twoje pliki są potem przechowywane jeszcze przez {{hold}} dni.",
+        "subject": "Twój plan {{plan}} kończy się {{date}}"
+      }
+    },
+    "reset": {
+      "body": "Cześć {{name}},\n\nktoś (miejmy nadzieję, że ty) poprosił o zresetowanie hasła @{{handle}} w {{app}}. Twój kod:\n\n    {{code}}\n\nDziała przez 30 minut. Jeśli to nie ty, zignoruj tę wiadomość — nic się nie zmieni.",
+      "subject": "Zresetuj hasło {{app}}: {{code}}"
+    },
+    "signature": "— {{app}}",
+    "verify": {
+      "body": "Cześć {{name}},\n\ntwój kod do potwierdzenia tego adresu e-mail w {{app}} to:\n\n    {{code}}\n\nDziała przez 30 minut. Jeśli o niego nie prosiłeś, zignoruj tę wiadomość.",
+      "subject": "Twój kod {{app}}: {{code}}"
+    }
+  },
+  "maturity": {
+    "invalid": "Poziom dojrzałości to 0 (dla wszystkich), 1 (13+), 2 (16+) lub 3 (18+)."
+  },
+  "member": {
+    "notFound": "Nie ma takiego członka."
+  },
+  "message": {
+    "bodyObject": "Treść wiadomości musi być obiektem ({ text, … }).",
+    "notFound": "Nie ma takiej wiadomości.",
+    "notYours": "Tylko autor może zmienić tę wiadomość.",
+    "stale": "Wiadomość zmieniła się od czasu, gdy ją przeczytałeś (wersja {{current}}). Przeczytaj ją ponownie.",
+    "tooLarge": "Wiadomość ma {{size}} bajtów; najwyżej {{max}}. Duże treści idą jako załącznik."
+  },
+  "notify": {
+    "key": "Nieznane ustawienie powiadomień."
+  },
+  "pair": {
+    "accountGone": "Konto dla tego kodu już nie istnieje.",
+    "codeUsed": "Ten kod parowania został wykorzystany lub wygasł. Poproś serwer o nowy."
+  },
+  "people": {
+    "kind": "Osoba jest kontaktem albo jest zablokowana.",
+    "person": "Która osoba?",
+    "rule": "Wybierz wszystkich, kontakty lub nikogo.",
+    "self": "To ty.",
+    "unreachable": "Nie można się z tą osobą skontaktować w ten sposób."
+  },
+  "plan": {
+    "ended": {
+      "body": "Twój plan {{plan}} się zakończył — wszystko działa jeszcze przez {{grace}} dni."
+    },
+    "graceOver": {
+      "body": "Jesteś na planie Free: maszyny Cloud uśpione, projekty zatrzymane. Twoje pliki są przechowywane przez {{hold}} dni."
+    },
+    "holdWarn": {
+      "body": "Za {{days}} dni twoje maszyny Cloud zostaną usunięte — odnów, aby je zachować."
+    },
+    "payment": {
+      "body": "Sklep nie mógł obciążyć twojej subskrypcji — zaktualizuj metodę płatności w Google Play."
+    },
+    "removed": {
+      "body": "Twoje maszyny Cloud zostały usunięte. Twoja Biblioteka i pliki projektów są zachowane."
+    },
+    "soon1": {
+      "body": "Twój plan {{plan}} kończy się jutro — odnów, aby go zachować."
+    },
+    "soon7": {
+      "body": "Twój plan {{plan}} kończy się {{date}} — odnów, aby go zachować."
+    }
+  },
+  "project": {
+    "data": {
+      "failed": "Nie udało się teraz odczytać ani zapisać danych projektu. Jeśli nie zostały wczytane, nic się nie zmieniło — spróbuj ponownie.",
+      "none": "Ten projekt nie przechowuje jeszcze danych — jego plik compose nie ma wolumenów albo jeszcze nie działał.",
+      "notDeployed": "Najpierw uruchom projekt raz, aby powstały jego wolumeny — potem można wczytać jego dane.",
+      "tooBig": "To archiwum jest za duże do wczytania."
+    },
+    "domain": "To nie jest domena, którą możesz dodać.",
+    "domainTaken": "Ta domena jest używana przez inny projekt.",
+    "envName": "Nazwa zmiennej używa liter, cyfr i _ i nie zaczyna się od cyfry.",
+    "exists": "Inny członek już uruchamia ten projekt — zapytaj go lub zrób kopię przestrzeni roboczej.",
+    "noDomain": "Tej domeny nie ma w tym projekcie.",
+    "noWorkspace": "Tej przestrzeni roboczej nie ma.",
+    "notFound": "Tego projektu już nie ma.",
+    "notSynced": "Jego pliki nie są jeszcze w Vexyline Cloud — włącz synchronizację Biblioteki (lub poczekaj, aż się zakończy), a potem spróbuj ponownie.",
+    "off": "Projekty nie są dostępne na tym hoście.",
+    "plan": "Hostowanie projektów jest częścią Plus i Pro.",
+    "slugChars": "Używaj małych liter, cyfr i pojedynczych myślników (nie na początku ani na końcu).",
+    "slugLength": "Nazwa adresu ma od 3 do 40 znaków.",
+    "slugReserved": "Ta nazwa adresu jest zarezerwowana przez usługę — wybierz inną.",
+    "slugTaken": "Pod tym adresem odpowiada już inny projekt.",
+    "workspaceDeleted": "Jego przestrzeń robocza została usunięta z Biblioteki, więc nie ma czego uruchomić. Hostuj inną kopię przestrzeni roboczej.",
+    "zip": "Nie udało się zaimportować tego .zip — jest uszkodzony, pusty lub za duży."
+  },
+  "reply": {
+    "empty": "Model ({{model}}) zatrzymał się bez odpowiedzi. Zapytaj ponownie lub daj temu asystentowi inny model.",
+    "notFound": "Nie ma zapisu tej odpowiedzi, który możesz zobaczyć."
+  },
+  "report": {
+    "cloudOnly": "Zgłoszenia istnieją tylko w Vexyline Cloud — tym hostem zarządza jego właściciel.",
+    "invalid": "Temu zgłoszeniu brakuje informacji, czego dotyczy lub dlaczego.",
+    "noSubject": "To zgłoszenie nie dotyczy konta.",
+    "noTarget": "To, co zgłosiłeś, już nie istnieje.",
+    "tooMany": "To dużo zgłoszeń jak na jeden dzień — spróbuj jutro."
+  },
+  "request": {
+    "already": "Jesteś już członkiem.",
+    "gone": "Na tę prośbę już odpowiedziano."
+  },
+  "role": {
+    "notFound": "Nie ma takiej roli."
+  },
+  "room": {
+    "codeUnknown": "Żaden pokój nie ma tego kodu — sprawdź go z osobą, która go udostępniła.",
+    "inviteNobody": "Zaprosić można tylko osoby, z którymi dzielisz serwer.",
+    "inviteOwner": "Tylko właściciel pokoju może zapraszać ludzi.",
+    "inviteSelf": "Jesteś już w tym pokoju.",
+    "inviteServer": "Do pokojów serwera dołącza się przez serwer.",
+    "listen": "Wybierz, kiedy jego asystenci odpowiadają: \"mention\" lub \"all\".",
+    "notFound": "Nie ma takiego pokoju.",
+    "onlyPersonal": "Na razie tylko pokoje osobiste (serwery będą następne)."
+  },
+  "routing": {
+    "provider": "Ten dostawca nie należy do tego serwera."
+  },
+  "seal": {
+    "failed": "Nie udało się otworzyć zapieczętowanej wartości: zapieczętowano ją dla innego hosta lub innego zastosowania.",
+    "invalid": "Zapieczętowana wartość jest nieczytelna — zaktualizuj aplikację."
+  },
+  "secret": {
+    "bound": "Sekret {{name}} jest wysyłany tylko na {{origin}}. Aby użyć go z innym adresem, wpisz go ponownie.",
+    "name": "Nazwa klucza używa liter, cyfr i _ (np. OPENAI_KEY), do 64 znaków.",
+    "notFound": "Na tym hoście nie ma klucza o nazwie {{name}}.",
+    "sealed": "Nie udało się otworzyć tego klucza — klucz główny hosta się zmienił. Dodaj klucz ponownie.",
+    "unbound": "Sekretu {{name}} nie zapisano dla {{origin}}. Wpisz go ponownie dla tego adresu (może to zrobić tylko ktoś, kto go zna).",
+    "value": "Wklej klucz (do 16 KB)."
+  },
+  "share": {
+    "extra": "Pliki linku mają nieprawidłową postać.",
+    "forever": "W twoim planie ten host nie utrzymuje linków bezterminowo — wybierz, jak długo ma działać.",
+    "gone": "Ten link jest niedostępny — został wyłączony, wygasł lub nigdy nie istniał.",
+    "kind": "Tego rodzaju wpisu nie można jeszcze udostępnić przez link.",
+    "notForYou": "Ten link jest dla innych osób — zapytaj osobę, która go udostępniła.",
+    "publishFirst": "Najpierw opublikuj aplikację — link pokazuje opublikowaną kopię.",
+    "signIn": "Ten link jest dla wybranych osób — zaloguj się, aby go zobaczyć.",
+    "tooBig": "To za dużo, by udostępnić w jednym linku.",
+    "tooLong": "To dłużej, niż twój plan pozwala dla linku na tym hoście.",
+    "tooManyPeople": "Link może być dla maksymalnie 50 osób."
+  },
+  "shop": {
+    "badDomain": "Wpisz domenę swojej organizacji, np. acme.com.",
+    "donateAmount": "Darowizna może wynosić od {{min}} $ do {{max}} $.",
+    "emailMissing": "Najpierw dodaj adres e-mail do swojego konta — trafią tam pokwitowanie i licencja.",
+    "launchFirstOnly": "Oferta startowa dotyczy pierwszej licencji organizacji.",
+    "launchGone": "Wszystkie miejsca w ofercie startowej są zajęte — dziękujemy za zainteresowanie!",
+    "licenseOff": "Licencji nie można teraz kupić online. Napisz do nas, a wyślemy ci ją.",
+    "linkExpired": "Ten link logowania wygasł. Otwórz go ponownie z aplikacji.",
+    "lowerPlan": "Masz już lepszy plan — ten można kupić po jego zakończeniu.",
+    "noItem": "To nie jest tu sprzedawane.",
+    "noOrder": "Nie znaleziono tego zamówienia.",
+    "noRate": "Kurs wymiany jest teraz niedostępny. Spróbuj za kilka minut.",
+    "orgMissing": "Wpisz nazwę swojej organizacji.",
+    "providerDown": "Usługa płatności nie odpowiedziała. Spróbuj za kilka minut.",
+    "renewLater": "Licencję tej domeny można odnowić od {{date}}.",
+    "yearlyOnly": "Twój plan jest już aktywny — dodaj do niego rok; zacznie się po zakończeniu bieżącego."
+  },
+  "site": {
+    "count": "Masz tyle stron online, ile pozwala twój plan ({{count}}). Wyłącz jedną lub przejdź na Plus albo Pro.",
+    "noFiles": "Nie ma czego opublikować.",
+    "noIndex": "Strona potrzebuje pliku index.html — strony, która otwiera się pierwsza.",
+    "notFound": "Ta strona nie jest już online.",
+    "off": "Publikowanie aplikacji nie jest dostępne na tym hoście.",
+    "path": "Jeden z plików ma nazwę, której nie można serwować.",
+    "tooLarge": "Za duże, aby opublikować tutaj (najwyżej {{mb}} MB).",
+    "tooMany": "Za dużo plików do opublikowania (najwyżej 2000)."
+  },
+  "space": {
+    "description": "Opis ma najwyżej 400 znaków.",
+    "forbidden": "Nie możesz tego tu zrobić ({{perm}}).",
+    "name": "Nazwa serwera ma 1–60 znaków.",
+    "notFound": "Nie ma takiego serwera (albo nie jesteś jego członkiem).",
+    "ownerStays": "Właściciel nie może odejść ani zostać usunięty; najpierw przekaż serwer."
+  },
+  "spaces": {
+    "name": "Nazwa przestrzeni ma 1–40 znaków.",
+    "notFound": "Nie ma takiej przestrzeni na tym serwerze."
+  },
+  "staff": {
+    "adminOnly": "Może to zrobić tylko administrator.",
+    "notStaff": "Konta zespołu nie są stąd moderowane.",
+    "only": "Może to zrobić tylko zespół usługi.",
+    "reason": "Podaj powód — każda decyzja jest zapisywana."
+  },
+  "task": {
+    "noModel": "Najpierw ustaw na hoście asystenta z modelem.",
+    "noProject": "Tego projektu nie ma jeszcze na hoście — najpierw go zsynchronizuj.",
+    "noWorker": "Ten host nie uruchamia workera kodu (uruchom go z --agent-worker)."
+  }
+}

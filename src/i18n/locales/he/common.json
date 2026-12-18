@@ -1,0 +1,64 @@
+{
+  "add": "הוספה",
+  "all": "הכול",
+  "askAgain": "לאפשר את המצלמה",
+  "back": "חזרה",
+  "cancel": "ביטול",
+  "clear": "ניקוי",
+  "close": "סגירה",
+  "copied": "הועתק",
+  "copy": "העתקה",
+  "copySelection": "העתקת הבחירה",
+  "delete": "מחיקה",
+  "done": "סיום",
+  "less": "פחות",
+  "listenSelection": "השמעת הבחירה",
+  "loading": "טוען…",
+  "more": "עוד",
+  "off": "כבוי",
+  "ok": "אישור",
+  "on": "פועל",
+  "openSettings": "פתיחת ההגדרות",
+  "or": "או",
+  "pause": "השהיה",
+  "remove": "הסרה",
+  "retry": "ניסיון חוזר",
+  "save": "שמירה",
+  "saved": "נשמר",
+  "saving": "שומר…",
+  "search": "חיפוש",
+  "send": "שליחה",
+  "share": "שיתוף",
+  "showMore": "הצגת עוד",
+  "stop": "עצירה",
+  "ui": {
+    "barKit": {
+      "lockTheApp": "נעילת האפליקציה"
+    },
+    "confirmDialogHost": {
+      "cancel": "ביטול",
+      "confirm": "אישור"
+    },
+    "languagePicker": {
+      "clearSearch": "ניקוי החיפוש",
+      "close": "סגירה",
+      "search": "חיפוש…",
+      "searchLanguages": "חיפוש שפות"
+    },
+    "logo": {
+      "vexyline": "Vexyline"
+    },
+    "logoLoader": {
+      "loading": "טוען"
+    },
+    "screenErrorBoundary": {
+      "copied": "הועתק",
+      "copyDetails": "העתקת הפרטים",
+      "goBack": "חזרה",
+      "thisScreenHitAProblem": "במסך הזה אירעה תקלה",
+      "tryAgain": "ניסיון חוזר"
+    }
+  },
+  "working": "עובדים…",
+  "yes": "כן"
+}

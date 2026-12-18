@@ -1,0 +1,12 @@
+{
+  "add": "Add",
+  "addOwn": "Add, answered with my provider",
+  "added": "{{name}} is in your assistants",
+  "from": "from {{server}} · {{host}}",
+  "noHost": "Link a host first: public assistants live on hosts (Settings → Devices and Connections).",
+  "none": "No public assistants found.",
+  "note": "A public assistant answers on its host, with its server's provider — your messages to it go to that host. Some let you use your own provider instead: then it answers on this phone.",
+  "offline": "{{name}} answers on its host — this room is not connected to it right now",
+  "search": "Search by name or server",
+  "title": "Find assistants"
+}

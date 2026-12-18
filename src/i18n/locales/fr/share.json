@@ -1,0 +1,38 @@
+{
+  "copied": "Copié — collez-le là où vous voulez le partager",
+  "failed": "Impossible de partager ou de copier ceci",
+  "link": {
+    "action": "Partager un lien",
+    "anyone": "Toute personne disposant du lien",
+    "audience": "Qui l’ouvre",
+    "chosen": "Les personnes que vous choisissez",
+    "chosenHint": "Elles l’ouvrent connectées à cet hôte ; personne d’autre ne le peut, même avec le lien.",
+    "copy": "Copier le lien",
+    "ends": "Se termine le {{date}}",
+    "fromE2e": "Cette entrée vient d’un salon chiffré. Un lien dépose une copie lisible sur l’hôte choisi.",
+    "host": "Publié par",
+    "hostAway": "{{host}} n’est pas connecté pour l’instant — choisissez un autre hôte ou réessayez quand il le sera.",
+    "make": "Créer un lien",
+    "noEnd": "Actif jusqu’à ce que vous le désactiviez",
+    "noPeople": "Pas encore de contacts sur cet hôte — les personnes avec qui vous y parlez apparaissent ici.",
+    "off": "Le lien est désactivé",
+    "saveAudience": "Enregistrer qui l’ouvre",
+    "serverHost": "Publié par l’hôte de ce serveur — {{host}}",
+    "turnOff": "Désactiver",
+    "who": "Toute personne disposant du lien",
+    "whoHint2": "L’ouvre dans Vexyline sur le web — sans compte. Vous seul pouvez le modifier."
+  },
+  "open": {
+    "files": "Récupération de ses fichiers… {{n}}",
+    "gone": "Ce lien n’est pas disponible",
+    "goneHint": "Il a été désactivé, il a expiré, ou il n’a jamais existé.",
+    "library": "Ouvrir ma Bibliothèque",
+    "loading": "Ouverture de ce qui a été partagé…",
+    "net": "Impossible de joindre l’hôte qui a partagé ceci",
+    "netHint": "Vérifiez votre connexion et rouvrez le lien.",
+    "notForYou": "Ce lien est destiné à d’autres personnes",
+    "notForYouHint": "Demandez à la personne qui l’a partagé de vous ajouter.",
+    "signIn": "Ceci est pour des personnes choisies",
+    "signInHint": "Connectez-vous avec votre compte à l’hôte où il se trouve, puis rouvrez le lien."
+  }
+}

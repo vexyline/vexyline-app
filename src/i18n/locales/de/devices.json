@@ -1,0 +1,9 @@
+{
+  "linkPhone": "Dieses Telefon verknüpfen (Kopplungslink)",
+  "linkedToHosts": "Mit {{n}} Host(s) verknüpft",
+  "notLinked": "Funktioniert eigenständig — verknüpfe es, um mit deinen anderen Geräten zu synchronisieren",
+  "note": "Ein abgemeldetes Gerät verliert sofort den Zugriff. Dein eigener Host behält alles auf deiner Maschine; der gehostete in der Cloud von Vexyline.",
+  "note1": "Ein abgemeldetes Gerät verliert sofort den Zugriff.",
+  "subtitle": "Dieses Telefon und deine anderen Geräte — auf deinem eigenen Host oder dem gehosteten",
+  "thisPhone": "Dieses Telefon"
+}

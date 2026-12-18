@@ -1,0 +1,31 @@
+{
+  "corner": {
+    "bottomLeft": "左下",
+    "bottomRight": "右下",
+    "custom": "你放的位置",
+    "topLeft": "左上",
+    "topRight": "右上"
+  },
+  "keyboard": "键盘",
+  "layout": "布局",
+  "layoutAuto": "两个人：对方大画面，你在角落。几个人：按屏幕大小排成网格。很多人：最近说过话的人。共享的屏幕或你点选的人：放到主画面。",
+  "layoutGrid": "每个人一样大，在清晰可读的前提下尽量多 — 最近说话的人优先，其余显示为“+N”。",
+  "layoutLabel": "通话中的人",
+  "layoutSpeaker": "谁说话谁就上主画面（切换前会稍等片刻，咳嗽一声不会切换），其他人排在旁边的一条里。",
+  "listen": "试听",
+  "listenHint": "关、开、有人加入、有人离开",
+  "overlay": "悬浮窗",
+  "overlayCorner": "位置",
+  "overlayHint": "游戏和其他应用上方的一个半透明小窗口：谁在通话、谁在说话、谁已静音",
+  "overlayLabel": "通话悬浮窗",
+  "overlayMove": "移动",
+  "overlayMoveDone": "完成 — 放在这里",
+  "overlayMoveHint": "拖到你想要的位置 — 然后在设置中点“完成”",
+  "overlayMoveIdle": "现在显示出来了；把它拖到屏幕上任意位置",
+  "overlayNote": "只在你通话时显示，鼠标可以穿过它。用它的快捷键开关，在游戏中也可以。在 Wayland 上，新窗口的位置由桌面决定。",
+  "shortcutsHint": "静音、摄像头、离开、悬浮窗……以及你自己的组合键",
+  "sounds": "声音",
+  "soundsHint": "你的麦克风关闭和打开、有人加入或离开",
+  "soundsLabel": "通话声音",
+  "subtitle": "声音、布局、悬浮窗和快捷键"
+}

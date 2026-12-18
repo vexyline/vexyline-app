@@ -1,0 +1,64 @@
+{
+  "add": "Hinzufügen",
+  "all": "Alle",
+  "askAgain": "Kamera erlauben",
+  "back": "Zurück",
+  "cancel": "Abbrechen",
+  "clear": "Leeren",
+  "close": "Schließen",
+  "copied": "Kopiert",
+  "copy": "Kopieren",
+  "copySelection": "Auswahl kopieren",
+  "delete": "Löschen",
+  "done": "Fertig",
+  "less": "Weniger",
+  "listenSelection": "Auswahl vorlesen",
+  "loading": "Wird geladen…",
+  "more": "Mehr",
+  "off": "Aus",
+  "ok": "OK",
+  "on": "An",
+  "openSettings": "Einstellungen öffnen",
+  "or": "oder",
+  "pause": "Pause",
+  "remove": "Entfernen",
+  "retry": "Erneut versuchen",
+  "save": "Speichern",
+  "saved": "Gespeichert",
+  "saving": "Wird gespeichert…",
+  "search": "Suchen",
+  "send": "Senden",
+  "share": "Teilen",
+  "showMore": "Mehr anzeigen",
+  "stop": "Stopp",
+  "ui": {
+    "barKit": {
+      "lockTheApp": "App sperren"
+    },
+    "confirmDialogHost": {
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen"
+    },
+    "languagePicker": {
+      "clearSearch": "Suche leeren",
+      "close": "Schließen",
+      "search": "Suchen…",
+      "searchLanguages": "Sprachen suchen"
+    },
+    "logo": {
+      "vexyline": "Vexyline"
+    },
+    "logoLoader": {
+      "loading": "Wird geladen"
+    },
+    "screenErrorBoundary": {
+      "copied": "Kopiert",
+      "copyDetails": "Details kopieren",
+      "goBack": "Zurück",
+      "thisScreenHitAProblem": "Auf diesem Bildschirm ist ein Problem aufgetreten",
+      "tryAgain": "Erneut versuchen"
+    }
+  },
+  "working": "Wird bearbeitet…",
+  "yes": "Ja"
+}

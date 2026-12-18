@@ -1,0 +1,41 @@
+{
+  "addFallback": "Ajouter un secours",
+  "answers": "répond",
+  "check": "Vérifier l’ordre",
+  "checking": "Vérification…",
+  "checkingStep": "Essai…",
+  "choice": "Choisi",
+  "default": "Par défaut",
+  "down": "Plus tard",
+  "emptyDevice": "Rien de choisi : {{what}}",
+  "emptyNone": "Rien de choisi pour l’instant",
+  "first": "s’en charge",
+  "hint": {
+    "chat": "Répond dans les salons quand un assistant n’a pas de modèles à lui",
+    "embed": "Trouve documents et entrées de la Bibliothèque par le sens — un seul modèle, l’index est fait avec lui",
+    "image": "Crée des images sur demande",
+    "intent": "Écrit ses notes et condense les longues conversations — un travail de fond, un petit modèle suffit",
+    "search": "Cherche sur le web",
+    "stt": "Transcrit les messages vocaux et la dictée",
+    "translate": "Traduit les messages des salons",
+    "tts": "Lit les réponses à voix haute",
+    "vision": "Regarde les photos et images envoyées"
+  },
+  "ifBefore": "si celui du dessus échoue",
+  "job": {
+    "background": "Notes et résumés"
+  },
+  "noAnswer": "n’a pas répondu",
+  "noneCan": "Aucun fournisseur ne sait encore le faire — ajoutez-en un dans Fournisseurs.",
+  "oneNote": "Un seul : ce qu’il produit doit toujours venir du même modèle.",
+  "order": "Ordre",
+  "orderNote": "Le n° 1 s’en charge. S’il échoue ou ne répond pas, le n° 2 est essayé, puis le n° 3 — la tâche revient au premier qui peut.",
+  "own": "Propre",
+  "ownHint": "Choisissez ci-dessous — pour celui-ci seulement",
+  "ownOrder": "Son propre ordre",
+  "pick": "Choisir",
+  "pickFirst": "Choisir le premier",
+  "remove": "Retirer",
+  "up": "Plus tôt",
+  "useDefault": "Utiliser le défaut"
+}

@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "Verlauf",
+    "knowledge": "Wissen",
+    "output": "Antwort",
+    "system": "Anweisungen",
+    "tools": "Werkzeuge",
+    "turn": "Nachricht"
+  },
+  "strategy": {
+    "none": "Kein Gedächtnis",
+    "persistent": "Über Räume hinweg",
+    "session": "Dieser Raum",
+    "summary": "Zusammenfassung"
+  }
+}

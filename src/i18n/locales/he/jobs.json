@@ -1,0 +1,51 @@
+{
+  "all": "כל המשימות",
+  "allDone": "הכול בוצע",
+  "empty": "עדיין לא רץ כלום.",
+  "import": {
+    "meaning": "חיפוש סמנטי · {{done}} מתוך {{total}} קטעים",
+    "page": "עמוד {{i}} מתוך {{n}}",
+    "passages": "מוסיפים לאינדקס {{words}} מילים · {{pct}}%",
+    "preparing": "פותחים את הקובץ · {{pct}}%",
+    "waiting": "ממתינים לסיום אינדוקס אחר"
+  },
+  "kind": {
+    "assistant": "עוזר חדש",
+    "chat": "תשובה",
+    "image": "תמונה",
+    "import": "ייבוא",
+    "ingest": "ייבוא",
+    "maintenance": "תחזוקה",
+    "research": "מחקר",
+    "sync": "סנכרון",
+    "transcribe": "תמלול",
+    "tts": "דיבור",
+    "workflow": "תהליך עבודה"
+  },
+  "maps": {
+    "entries": "פריט ספרייה {{n}} מתוך {{total}}",
+    "mapping": "ממפים את {{name}}",
+    "notebook": "מעדכנים את מפת הספרייה",
+    "title": "מעדכנים מפות",
+    "workspace": "סביבת עבודה {{n}} מתוך {{total}}"
+  },
+  "maskEffect": "תמונות עם מסכה: {{effect}}",
+  "noSteps": "לא נרשמו שלבים.",
+  "open": "פתיחה",
+  "running": "{{length}} רצות",
+  "section": {
+    "recent": "אחרונות",
+    "running": "רצות"
+  },
+  "status": {
+    "cancelled": "בוטל",
+    "done": "בוצע",
+    "error": "נכשל",
+    "interrupted": "נקטע",
+    "paused": "מושהה",
+    "queued": "ממתין",
+    "running": "רץ"
+  },
+  "subtitle": "תשובות, עיצובים, ייבואים, שמע",
+  "title": "משימות"
+}

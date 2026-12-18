@@ -1,0 +1,9 @@
+{
+  "name": "vexy-agent",
+  "version": "0.1.0",
+  "description": "Vexyline's coding engine: the working set (files a task read, kept current), grep/glob, line and passage edits, cut-call salvage, the context policy, and a task loop that runs the same way on the phone and on a host.",
+  "main": "src/index.js",
+  "type": "module",
+  "license": "MIT",
+  "private": true
+}

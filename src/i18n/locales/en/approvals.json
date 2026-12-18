@@ -1,0 +1,22 @@
+{
+  "approve": "Approve",
+  "approved": "Approved",
+  "doneApproved": "Approved: {{title}}",
+  "doneRejected": "Rejected: {{title}}",
+  "empty": "Nothing is waiting. When an assistant needs your OK — a command, a post in another room, a decision — it shows here and on your phone, with Approve and Reject.",
+  "expired": "Expired — nothing was done",
+  "hours": "{{n}} h ago",
+  "how": "Approved ones are carried out by the host — also while this phone sleeps — and the room hears the result. Unanswered ones expire after a day; nothing runs without your approval.",
+  "in": "in {{dir}}",
+  "minutes": "{{n}} min ago",
+  "now": "just now",
+  "open": "Review",
+  "postIn": "Posts in {{room}}:",
+  "recent": "Answered",
+  "reject": "Reject",
+  "rejected": "Rejected",
+  "rowHint": "What assistants asked to do",
+  "title": "Approvals",
+  "waiting": "Waiting for you",
+  "waitingN": "{{n}} waiting"
+}

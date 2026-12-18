@@ -1,0 +1,12 @@
+{
+  "input": {
+    "everywhere": "Pareil dans tous les salons",
+    "hands": "Mains libres",
+    "handsHint": "Touchez une fois ; chaque pause envoie ce que vous avez dit jusqu’à ce que vous touchiez de nouveau",
+    "hold": "Maintenir pour parler",
+    "holdHint": "Maintenez le micro pendant que vous parlez ; glissez vers le haut pour annuler",
+    "label": "Saisie vocale",
+    "tap": "Toucher pour parler",
+    "tapHint": "Touchez pour démarrer et pour arrêter ; vos mots attendent Envoyer"
+  }
+}

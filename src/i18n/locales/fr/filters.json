@@ -1,0 +1,8 @@
+{
+  "audience": "À qui c’est destiné",
+  "audienceHint": "Serveurs, assistants publics et apps dans la recherche",
+  "note": "La recherche exclut les serveurs, leurs assistants publics et les apps publiées destinés à un public au-delà de celui-ci. Les serveurs dont vous faites partie restent les vôtres.",
+  "rowValue2": "Appliqué au contenu : {{v}}",
+  "sub": "Ce que la recherche vous montre",
+  "title": "Filtres"
+}

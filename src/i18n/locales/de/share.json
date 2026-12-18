@@ -1,0 +1,38 @@
+{
+  "copied": "Kopiert – füge es dort ein, wo du es teilen willst",
+  "failed": "Teilen und Kopieren hat nicht geklappt",
+  "link": {
+    "action": "Einen Link teilen",
+    "anyone": "Jeder mit dem Link",
+    "audience": "Wer es öffnet",
+    "chosen": "Personen, die du auswählst",
+    "chosenHint": "Sie öffnen es angemeldet auf diesem Host; sonst niemand, auch nicht mit dem Link.",
+    "copy": "Link kopieren",
+    "ends": "Endet am {{date}}",
+    "fromE2e": "Dieser Eintrag stammt aus einem verschlüsselten Raum. Ein Link legt eine lesbare Kopie auf dem gewählten Host ab.",
+    "host": "Veröffentlicht von",
+    "hostAway": "{{host}} ist gerade nicht verbunden — wähle einen anderen Host oder versuche es erneut, wenn er es ist.",
+    "make": "Link erstellen",
+    "noEnd": "Aktiv, bis du ihn ausschaltest",
+    "noPeople": "Noch keine Kontakte auf diesem Host — Leute, mit denen du dort sprichst, erscheinen hier.",
+    "off": "Der Link ist ausgeschaltet",
+    "saveAudience": "Speichern, wer es öffnet",
+    "serverHost": "Veröffentlicht vom Host dieses Servers — {{host}}",
+    "turnOff": "Ausschalten",
+    "who": "Jeder mit dem Link",
+    "whoHint2": "Öffnet es in Vexyline im Web — kein Konto nötig. Nur du kannst es ändern."
+  },
+  "open": {
+    "files": "Dateien werden geholt… {{n}}",
+    "gone": "Dieser Link ist nicht verfügbar",
+    "goneHint": "Er wurde ausgeschaltet, ist abgelaufen oder hat nie existiert.",
+    "library": "Meine Bibliothek öffnen",
+    "loading": "Das Geteilte wird geöffnet…",
+    "net": "Der Host, der dies geteilt hat, ist nicht erreichbar",
+    "netHint": "Prüfe deine Verbindung und öffne den Link erneut.",
+    "notForYou": "Dieser Link ist für andere Personen",
+    "notForYouHint": "Bitte die Person, die ihn geteilt hat, dich hinzuzufügen.",
+    "signIn": "Das ist für ausgewählte Personen",
+    "signInHint": "Melde dich mit deinem Konto bei dem Host an, auf dem es liegt, und öffne den Link erneut."
+  }
+}

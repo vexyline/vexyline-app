@@ -1,0 +1,51 @@
+{
+  "ago": {
+    "d": "{{n}} 日前",
+    "h": "{{n}} 時間前",
+    "min": "{{n}} 分前",
+    "now": "たった今"
+  },
+  "did": {
+    "browse": "開きました:{{target}}",
+    "create": "プロジェクトを作成:{{target}}",
+    "delete": "削除しました:{{target}}",
+    "deploy": "デプロイしました:{{target}}",
+    "edit": "編集しました:{{target}}",
+    "files": "プロジェクトのファイルを一覧しました",
+    "folderMove": "フォルダを移動:{{target}}",
+    "folderNew": "フォルダを作成:{{target}}",
+    "folderRename": "フォルダ名を変更:{{target}}",
+    "folders": "フォルダを確認しました",
+    "host": "ホストしました:{{target}}",
+    "hosted": "ホスト中のプロジェクトを確認しました",
+    "libMove": "整理しました:{{target}}",
+    "libRead": "エントリーを読みました",
+    "libRename": "名前を変更:{{target}}",
+    "libSave": "保存しました:{{target}}",
+    "list": "ライブラリを確認しました",
+    "logs": "ログを読みました:{{target}}",
+    "move": "移動しました:{{target}}",
+    "other": "{{tool}} を使用:{{target}}",
+    "overview": "サーバーを確認しました",
+    "projects": "プロジェクトを確認しました",
+    "read": "読みました:{{target}}",
+    "room": "自分のルームを読みました",
+    "run": "実行しました:{{target}}",
+    "search": "検索しました:{{target}}",
+    "status": "確認しました:{{target}}",
+    "stop": "停止しました:{{target}}",
+    "workflow": "ワークフローを保存:{{target}}",
+    "write": "書き込みました:{{target}}",
+    "writeMany": "書き込みました:{{target}}"
+  },
+  "pill": {
+    "changes": "{{n}} 件の変更 — すべての手順を見る",
+    "label": "このサーバーの {{agent}}:{{step}}",
+    "last": "{{agent}} が {{ago}}にここで構築",
+    "working": "{{agent}} がここで構築中"
+  },
+  "sheet": {
+    "hint": "構築キーで接続したエージェントは、キーを作った人として、その人の権限で動きます。すべての手順がその場でここに表示されます。",
+    "title": "エージェントがここでしたこと"
+  }
+}

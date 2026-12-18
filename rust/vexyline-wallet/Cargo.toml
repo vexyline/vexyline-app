@@ -1,0 +1,44 @@
+[package]
+name = "vexyline-wallet"
+version = "0.1.0"
+edition = "2021"
+description = "Monero / Wownero wallet engine for Vexyline (scan, key images, build and sign) — WebAssembly for the web and phones"
+license = "MIT"
+publish = false
+
+# Monero. Wownero is ../vexyline-wallet-wow: the same engine (src/engine.rs) over monero-oxide
+# adapted to Wownero's rules (round 102).
+#   cargo build --release --target wasm32-unknown-unknown
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["xmr"]
+xmr = ["dep:monero-wallet"]
+wow = []   # set only by ../vexyline-wallet-wow
+
+[dependencies]
+# Without the compile-time tables: a smaller file (the tables are made once, at first use).
+monero-wallet = { version = "0.2", default-features = false, features = ["std"], optional = true }
+monero-base58 = { version = "0.1", default-features = false, features = ["std"] }
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+zeroize = "1"
+rand_chacha = "0.3"
+rand_core = "0.6"
+serde_json = "1"
+hex = "0.4"
+curve25519-dalek = { version = "4", default-features = false, features = ["alloc", "zeroize"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# No randomness from the system inside the engine: every random byte comes from the seed the app
+# passes in (from the platform's secure generator). `custom` with a function that refuses.
+getrandom = { version = "0.2", features = ["custom"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dev-dependencies]

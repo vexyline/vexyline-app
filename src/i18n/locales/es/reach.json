@@ -1,0 +1,14 @@
+{
+  "calls": "Llamarme",
+  "contacts": "Mis contactos",
+  "everyone": "Todos",
+  "failed": "No se pudo cambiar: ¿se puede llegar al host?",
+  "loading": "Comprobando…",
+  "noHost": "Cualquiera con el código de tu sala puede escribirte aquí. Inicia sesión en Vexyline Cloud (o vincula un host) para elegir quién puede contactarte.",
+  "nobody": "Nadie",
+  "note": "Alguien a quien no se lo permites no puede empezar una conversación contigo, invitarte a una sala ni llamarte; no se le dice por qué. Las personas que bloqueaste nunca pueden. Se aplica en todos tus dispositivos.",
+  "rooms": "Escribirme e invitarme a salas",
+  "rowValue2": "Mensajes, invitaciones y llamadas",
+  "sub": "Mensajes, invitaciones y llamadas, en todos tus dispositivos",
+  "title": "Quién puede contactarme"
+}

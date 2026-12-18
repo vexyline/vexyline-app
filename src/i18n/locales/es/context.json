@@ -1,0 +1,16 @@
+{
+  "budget": {
+    "history": "historial",
+    "knowledge": "conocimiento",
+    "output": "respuesta",
+    "system": "instrucciones",
+    "tools": "herramientas",
+    "turn": "mensaje"
+  },
+  "strategy": {
+    "none": "Sin memoria",
+    "persistent": "Entre salas",
+    "session": "Esta sala",
+    "summary": "Resumen"
+  }
+}

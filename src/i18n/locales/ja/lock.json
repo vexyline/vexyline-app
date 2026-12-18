@@ -1,0 +1,21 @@
+{
+  "bioPrompt": "Vexyline のロックを解除",
+  "biometric": "指紋でロック解除",
+  "change": "PIN を変更",
+  "choose": "6 桁の PIN を設定",
+  "enterCurrent": "現在の PIN を入力",
+  "mismatch": "PIN が一致しません — もう一度最初から",
+  "newNote": "アプリを開くたびに必要になります。",
+  "onNote": "アプリを開いたとき、ヘッダーの鍵をタップしたとき、1 分以上離れて戻ったときに PIN を求めます。保存されるのは PIN を変換した値だけで、スマートフォンの安全なキーチェーンに保管されます。",
+  "pinSection": "PIN コード",
+  "remove": "アプリのロックをオフ",
+  "repeat": "もう一度入力",
+  "settingsSub": "アプリを開くための PIN",
+  "settingsTitle": "アプリのロック",
+  "sub": "Vexyline はロックされています",
+  "title": "PIN を入力",
+  "wait": "試行回数が多すぎます — {{s}} 秒お待ちください",
+  "waitShort": "試行回数が多すぎます — しばらくお待ちください",
+  "wrong": "PIN が違います — 残り {{n}} 回",
+  "wrongShort": "PIN が違います"
+}
