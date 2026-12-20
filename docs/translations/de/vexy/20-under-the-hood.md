@@ -15,3 +15,5 @@ Jede Antwort hat außerdem ihre eigene **Zeitleiste** in den Nachrichteninfos.
 ## Über
 
 Einstellungen → **Über** zeigt, welche Version und welchen Build du hast (mit Datum), die Datenbankversion und worauf die App läuft: auf einem Telefon die installierte App; im Web den Browser, die Adresse, von der sie geöffnet wurde, und ob der Browser deine Daten behält. **Details kopieren** legt alles in die Zwischenablage — füge es bei, wenn du ein Problem meldest.
+
+**Die Web-App ohne Verbindung**: Sobald du die Web-App einmal geöffnet hast, behält dein Browser die App selbst — sie öffnet sich auch ohne Verbindung (deine Räume und deine Bibliothek sind auf diesem Gerät; Antworten, Synchronisierung und Anrufe warten auf die Verbindung), und spätere Besuche starten schneller. Ein Update kommt, wenn du sie das nächste Mal online öffnest.

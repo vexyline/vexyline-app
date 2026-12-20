@@ -36,3 +36,5 @@ export const Vibration = { vibrate() {}, cancel() {} };
 
 // Round 122: the switch reads the layout direction (src/i18n/rtl.js).
 export const I18nManager = { isRTL: false, allowRTL() {}, forceRTL() {}, swapLeftAndRightInRTL() {} };
+// Round 139: reduce motion (off in Node).
+export const AccessibilityInfo = { isReduceMotionEnabled: async () => false, addEventListener: () => ({ remove() {} }) };

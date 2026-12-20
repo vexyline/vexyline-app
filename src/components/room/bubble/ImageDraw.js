@@ -21,6 +21,7 @@
  */
 import React, { memo, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { View, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, ActivityIndicator } from 'react-native';
+import { withSkia } from '../../../ui/skiaGate';
 import { Image } from '../../../ui/LiveImage';
 import { Canvas, Group, Path, Picture, Circle, LinearGradient, Skia, vec, createPicture, PaintStyle, StrokeCap, StrokeJoin } from '@shopify/react-native-skia';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -70,7 +71,7 @@ function strokesPicture(strokes, rect, W, H) {
 }
 
 /** Saved strokes over the image (viewing, not editing). */
-export const AnnotationOverlay = memo(function AnnotationOverlay({ strokes, ratio, width, height }) {
+export const AnnotationOverlay = memo(withSkia(function AnnotationOverlay({ strokes, ratio, width, height }) {
   const rect = useMemo(() => fitRect(width, height, ratio), [width, height, ratio]);
   const pic = useMemo(() => (strokes?.length ? strokesPicture(strokes, rect, width, height) : null), [strokes, rect, width, height]);
   if (!pic) return null;
@@ -79,9 +80,9 @@ export const AnnotationOverlay = memo(function AnnotationOverlay({ strokes, rati
       <Picture picture={pic} />
     </Canvas>
   );
-});
+}));
 
-export default function ImageDraw({ uri, ratio, strokes: initial = [], onSave, onCancel, onReady }) {
+function ImageDraw({ uri, ratio, strokes: initial = [], onSave, onCancel, onReady }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const rect = useMemo(() => fitRect(W, H, ratio), [W, H, ratio]);
@@ -372,3 +373,6 @@ const st = StyleSheet.create({
   preview: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: '#fff' },
   hint: { position: 'absolute', left: 24, right: 24, textAlign: 'center', color: 'rgba(255,255,255,0.85)', fontSize: 12.5 },
 });
+
+// Round 143: on the web drawn once CanvasKit is in (ui/skiaGate) — its place kept until then.
+export default withSkia(ImageDraw, () => <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#000' }}><ActivityIndicator color="#fff" /></View>);

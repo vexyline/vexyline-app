@@ -16,6 +16,8 @@
     "noEnd": "On until you turn it off",
     "noPeople": "No contacts on this host yet — people you talk with there appear here.",
     "off": "The link is turned off",
+    "preview": "Pasted on X, Telegram or Slack, the link shows this",
+    "previewLabel": "The link's picture",
     "saveAudience": "Save who opens it",
     "serverHost": "Published by this server's host — {{host}}",
     "turnOff": "Turn off",

@@ -225,6 +225,19 @@
     "noForm": "Dieses Formular ist nicht verfügbar.",
     "noRequest": "Diese Anfrage wurde nicht gefunden (prüfe den Link)."
   },
+  "history": {
+    "badBranchName": "Ein Branch-Name: Buchstaben, Ziffern und - _ . / (höchstens 40), nicht „main“.",
+    "badPath": "Diese Datei ist in keiner der beiden Versionen.",
+    "branchExists": "Es gibt schon einen Branch mit diesem Namen.",
+    "needName": "Gib ihm einen Namen.",
+    "noAccess": "Dieses Projekt liegt in einem Ordner, den du nicht nutzen darfst.",
+    "noBranch": "Diesen Branch gibt es in diesem Projekt nicht.",
+    "noProject": "Dieses Projekt ist nicht mehr in der Bibliothek des Servers.",
+    "noVersion": "Diese Version ist nicht im Verlauf dieses Projekts.",
+    "notProject": "Dieser Eintrag ist kein Projekt aus Dateien.",
+    "notSaved": "Nicht gespeichert – das Projekt hat sich inzwischen geändert, oder du darfst es nicht ändern. Versuch es noch einmal.",
+    "nothing": "Noch nichts zu benennen."
+  },
   "invite": {
     "bad": "Diese Einladung ist aufgebraucht, abgelaufen oder widerrufen. Fordere eine neue an.",
     "needAccount": "Wähle einen Handle und ein Passwort, um dein Konto auf diesem Server zu erstellen."
@@ -240,6 +253,8 @@
   "machine": {
     "failed": "Die Maschine konnte nicht gestartet werden — versuch es gleich noch einmal.",
     "failedWhy": "Die Maschine konnte nicht gestartet werden. Die Container-Engine meldete: {{detail}}",
+    "imageBuilding": "Das Image der Maschinen wird auf dem Host erstellt (einige Minuten, einmalig) – starte die Maschine danach erneut.",
+    "imageFailed": "Das Image der Maschinen wurde nicht erstellt: {{detail}} – der Host versucht es erneut; starte die Maschine in ein paar Minuten noch einmal.",
     "notFound": "Diese Maschine gibt es nicht mehr.",
     "off": "Cloud-Maschinen werden auf diesem Host nicht angeboten.",
     "plan": "Cloud-Rechenleistung (Maschinen und gehostete Projekte) ist Teil von Plus und Pro.",

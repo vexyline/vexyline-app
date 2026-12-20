@@ -80,6 +80,8 @@
     "structure": "見出し",
     "sync": "同期",
     "synced": "リンク済みホストから取得",
+    "toolActions": "頼めること：{{list}}",
+    "toolFor": "アシスタント用のツール",
     "transcript": "{{n}} 文 · {{w}} 語",
     "transcriptPlain": "文字起こし",
     "transcriptSub": "文字起こし(同期)",

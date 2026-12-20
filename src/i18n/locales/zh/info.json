@@ -80,6 +80,8 @@
     "structure": "标题",
     "sync": "同步",
     "synced": "来自已关联的主机",
+    "toolActions": "它们可以请它：{{list}}",
+    "toolFor": "助手可用的工具",
     "transcript": "{{n}} 句 · {{w}} 个词",
     "transcriptPlain": "转写稿",
     "transcriptSub": "转写稿（已同步）",

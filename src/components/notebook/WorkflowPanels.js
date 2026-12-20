@@ -9,13 +9,14 @@ import { t as tx } from '../../i18n';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, Pressable, ActivityIndicator, StyleSheet, TextInput } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
-import { useSelector } from 'react-redux';
+import { useSelector, shallowEqual } from 'react-redux';
 import { Toggle } from '../settings/SettingsPrimitives';
 import { parseWorkflow } from '../../services/workflows/workflow';
 import { runWorkflow, recentRuns, liveRun, deleteRun, clearRuns } from '../../services/workflows/engine';
 import { sandboxState } from '../../services/exec/sandbox';
 import { setRoutine, routineState, afterSync } from '../../services/workflows/scheduler';
 import { history, changeFiles, undoChangeSet, checkpoint } from '../../services/workspace/journal';
+import HostHistoryRow from './HostHistoryRow';
 import { syncBoth } from '../../services/workspace/sync';
 import { loadKey } from '../../services/llm/secrets';
 import Skeleton from '../ui/Skeleton';
@@ -277,7 +278,7 @@ export function WorkflowPanel({ artifact, theme, autoRun = false }) {
 export function WorkspacePanel({ artifact, theme }) {
   const c = theme.colors;
   const wsId = artifact.workspaceId;
-  const runners = useSelector(s => (s.connections?.connections || []).filter(x => x.kind === 'runner'));
+  const runners = useSelector(s => (s.connections?.connections || []).filter(x => x.kind === 'runner'), shallowEqual);
   const [items, setItems] = useState(null);   // null: still reading (skeleton)
   const [busy, setBusy] = useState(null);
   const [note, setNote] = useState(null);
@@ -312,13 +313,15 @@ export function WorkspacePanel({ artifact, theme }) {
     <View style={[st.card, { borderColor: c.border, backgroundColor: c.bgElevated }]}>
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
         {runners.map(r => <Btn small key={r.id} icon="refresh-cw" label={r.label} onPress={() => doPush(r)} busy={busy === `push-${r.id}`} c={c} />)}
-        <Btn small icon="flag" label={tx('notebook.ui.workflowPanels.checkpoint', 'Checkpoint')} c={c} onPress={async () => { await checkpoint(wsId, new Date().toLocaleString()); load(); }} />
+        {/* A server's project: its history is the host's (round 161) — no checkpoint here that never reaches it. */}
+        {!artifact.serverId && <Btn small icon="flag" label={tx('notebook.ui.workflowPanels.checkpoint', 'Checkpoint')} c={c} onPress={async () => { await checkpoint(wsId, new Date().toLocaleString()); load(); }} />}
       </View>
       {!runners.length && <Text style={{ fontSize: 12, color: c.textGhost }}>{tx('notebook.ui.workflowPanels.addACommandRunnerSettings', 'Add a Command runner (Settings → Providers) to push this workspace to a machine.')}</Text>}
       {!!note && <Text style={{ fontSize: 12.5, color: /fail/i.test(note) ? c.danger : c.accent }}>{note}</Text>}
       {/* Inspect: the folder tree; a file opens with its structure and content. */}
       <WorkspaceFiles workspaceId={wsId} theme={theme} />
-      <FoldHeader label={tx('notebook.ui.workflowPanels.history', 'History')} open={showHistory} onToggle={() => setShowHistory(v => !v)} c={c} />
+      {!!artifact.serverId && <HostHistoryRow artifact={artifact} theme={theme} />}
+      {!artifact.serverId && <FoldHeader label={tx('notebook.ui.workflowPanels.history', 'History')} open={showHistory} onToggle={() => setShowHistory(v => !v)} c={c} />}
       {showHistory && items === null && <Skeleton.Rows rows={3} rowH={26} inset={0} />}
       {showHistory && items?.length === 0 && <Text style={{ fontSize: 12.5, color: c.textGhost }}>{tx('notebook.ui.workflowPanels.noHistory', 'No changes yet.')}</Text>}
       {(showHistory ? items || [] : []).map(h => (

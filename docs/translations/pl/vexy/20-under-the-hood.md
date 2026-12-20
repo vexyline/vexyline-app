@@ -15,3 +15,5 @@ Każda odpowiedź ma też własną **Oś czasu** w Informacjach o wiadomości.
 ## O aplikacji
 
 Ustawienia → **O aplikacji** pokazuje, jaką masz wersję i build (oraz jego datę), wersję bazy danych i na czym działa aplikacja: na telefonie — zainstalowana aplikacja; w sieci — przeglądarka, adres, z którego ją otwarto, i czy przeglądarka przechowuje twoje dane. **Kopiuj szczegóły** umieszcza to wszystko w schowku — dołącz to, zgłaszając problem.
+
+**Aplikacja webowa bez połączenia**: po pierwszym otwarciu aplikacji webowej przeglądarka przechowuje samą aplikację — otwiera się ponownie bez połączenia (twoje pokoje i Biblioteka są na tym urządzeniu; odpowiedzi, synchronizacja i rozmowy czekają na połączenie), a kolejne wizyty startują szybciej. Aktualizacja przychodzi przy następnym otwarciu online.

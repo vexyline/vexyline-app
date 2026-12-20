@@ -6,6 +6,14 @@
     "topLeft": "Oben links",
     "topRight": "Oben rechts"
   },
+  "device": {
+    "gone": "Gerade nicht verbunden",
+    "mic": "Mikrofon",
+    "speakers": "Lautsprecher",
+    "system": "Die des Systems"
+  },
+  "devices": "Mikrofon und Lautsprecher",
+  "devicesNote": "Für Anrufe, Sprachnachrichten und Diktat. Ein laufender Anruf wechselt sofort; ist eines abgesteckt, wird das des Systems genutzt.",
   "keyboard": "Tastatur",
   "layout": "Ansicht",
   "layoutAuto": "Zu zweit: die andere Person groß, du in einer Ecke. Wenige: ein Raster passend zum Bildschirm. Viele: wer zuletzt gesprochen hat. Ein geteilter Bildschirm oder jemand, den du antippst: auf der Bühne.",

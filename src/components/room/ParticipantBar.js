@@ -7,6 +7,7 @@ import MiniAvatar from '../ui/MiniAvatar';
 import { peopleIn, useRoomSpeaking } from '../../services/calls/callStore';
 import { useAccountPic } from '../../features/people/accountPic';
 
+import { useReduceMotion } from '../../ui/motion';
 /** A face in the call pill: their picture (round 46 K4), else colour + letter. */
 function PillFace({ instanceId, p, size }) {
   const uri = useAccountPic(instanceId, p.account, p.avatar);
@@ -46,8 +47,10 @@ function CallPill({ call, theme, onPress, instanceId, roomId = null }) {
 function ParticipantAvatar({ participant, isCurrentUser, theme, onPress }) {
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const pulseRef = useRef(null);
+  const calm = useReduceMotion();
 
   useEffect(() => {
+    if (participant.speaking && calm) { pulseRef.current?.stop(); pulseAnim.setValue(1.08); return; }
     if (participant.speaking) {
       pulseRef.current = Animated.loop(   // Endless loops are not "interactions" (they'd stall InteractionManager)
       
@@ -61,7 +64,7 @@ function ParticipantAvatar({ participant, isCurrentUser, theme, onPress }) {
       pulseRef.current?.stop();
       Animated.timing(pulseAnim, { toValue: 1, duration: 200, isInteraction: false, useNativeDriver: true }).start();
     }
-  }, [participant.speaking]);
+  }, [participant.speaking, calm]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const initials = (participant.displayName || '?')
     .split(' ')

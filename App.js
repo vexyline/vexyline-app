@@ -21,7 +21,7 @@ import { claim, serve, takeOver, openHere, isStandby } from './src/platform/tabL
 import { t } from './src/i18n';
 import { useSelector } from 'react-redux';
 import { isRtlLang, alignBaseText } from './src/i18n/rtl';
-import { currentLocale } from './src/i18n';
+import { currentLocale, whenLocaleReady, setLocale } from './src/i18n';
 import ttsFileService from './src/services/ttsFileService';
 import modelManager from './src/services/models/modelManager';
 import { store, persistor } from './src/store';
@@ -198,6 +198,9 @@ function AppBootstrap({ children }) {
     Promise.all([
       initAppLock().catch(() => {}),
       Promise.race([messageStore.warmPreviews().catch(() => {}), cap]),
+      // Round 140: the web fetches its language — the one chosen in Settings, else the device's — and the
+      // app opens in it (never longer than 2.5 s).
+      Promise.race([(() => { const lang = reduxStore.getState().ui?.appLanguage; if (lang) setLocale(lang); return whenLocaleReady(); })(), new Promise(r => setTimeout(r, 2500))]),
     ]).then(() => {
       if (!alive) return;
       // Locked (round 57): the native splash hands over STRAIGHT to the lock
@@ -207,7 +210,7 @@ function AppBootstrap({ children }) {
       setGateOpen(true);
     });
     return () => { alive = false; };
-  }, [db.state]);
+  }, [db.state, reduxStore]);
 
   useEffect(() => {
     // The native splash stays until the gate opens (it looks the same as our

@@ -1,0 +1,104 @@
+{
+  "action": "Verlauf",
+  "branch": {
+    "body": "Getrennt vom Live-Projekt geändert – {{n}} Änderungen seit dem Start. Die veröffentlichte App bleibt, wie sie ist, bis der Branch zusammengeführt wird."
+  },
+  "branchDelete": {
+    "action": "Branch löschen",
+    "body": "Seine Änderungen werden mit ihm gelöscht. Das Live-Projekt bleibt, wie es ist.",
+    "title": "Den Branch „{{branch}}“ löschen?"
+  },
+  "change": {
+    "cut": "Die übrigen Änderungen dieser Datei werden nicht gezeigt.",
+    "first": "Die erste Version: alles, was sie enthält.",
+    "lead": "{{added}} hinzugefügt · {{changed}} geändert · {{removed}} gelöscht, verglichen mit der Version davor.",
+    "more": "Es haben sich mehr Dateien geändert, als hier gezeigt werden.",
+    "none": "In diesem Schritt hat sich keine Datei geändert.",
+    "notShown": "Zu viele Änderungen, um hier alle zu zeigen.",
+    "notText": "Kein Text (oder zu groß zum Anzeigen) – geändert."
+  },
+  "clash": {
+    "choose": "Welche Version dieser Dateien soll das Live-Projekt behalten?",
+    "deletedBranch": "Im Live-Projekt geändert, im Branch gelöscht",
+    "deletedLive": "Im Live-Projekt gelöscht, im Branch geändert",
+    "keepBranch": "Die des Branches",
+    "keepLive": "Die Live-Version",
+    "lines": "Beide haben dieselben Zeilen geändert (Zeile {{line}})",
+    "notText": "Beide haben sie geändert, und es ist kein Text",
+    "title": "Beide Seiten haben dieselben Stellen geändert:"
+  },
+  "empty": "Noch keine Änderungen aufgezeichnet. Jede Änderung – deine, die deiner Telefone, die deiner Assistenten – erscheint hier.",
+  "heading": "Verlauf",
+  "justNow": "gerade eben",
+  "live": "Live",
+  "merge": {
+    "action": "Zusammenführen",
+    "body": "Seine Änderungen kommen ins Live-Projekt, Datei für Datei und Zeile für Zeile; was sich dort inzwischen geändert hat, bleibt. Es ist eine neue Änderung: Du kannst die Version davor zurückholen.",
+    "done": "Zusammengeführt – {{n}} Dateien im Live-Projekt geändert.",
+    "nothing": "Der Branch hat keine Änderungen zum Zusammenführen.",
+    "title": "„{{branch}}“ ins Live-Projekt zusammenführen?"
+  },
+  "offline": "Der Server ist nicht verbunden – öffne ihn und versuche es noch einmal.",
+  "older": "Frühere Änderungen anzeigen",
+  "preview": {
+    "lead": "{{added}} hinzugefügt · {{changed}} geändert · {{removed}} gelöscht, seit der Branch vom Live-Projekt abgezweigt ist — das Zusammenführen bringt genau das.",
+    "open": "Ansehen, was er ändert",
+    "subtitle": "Seit der Abzweigung vom Live-Projekt",
+    "title": "Was „{{branch}}“ ändert"
+  },
+  "restore": {
+    "action": "Zurückholen",
+    "all": "Diese Version zurückholen",
+    "body": "Es ist eine neue Änderung: Die ersetzte Version bleibt im Verlauf, du kannst also zurück.",
+    "deleted": "Diese gelöschte Datei zurückholen",
+    "deletedBody": "So, wie die Datei direkt vor dieser Änderung war, die sie gelöscht hat. Das ist eine neue Änderung – du kannst also zurück.",
+    "deletedTitle": "{{file}} zurückholen?",
+    "done": "Zurückgeholt – {{n}} Dateien geändert.",
+    "file": "Diese Datei so zurückholen, wie sie hier war",
+    "fileTitle": "{{file}} so zurückholen, wie es {{when}} war?",
+    "same": "Es ist schon so.",
+    "title": "Das Projekt so zurückholen, wie es {{when}} war?"
+  },
+  "row": {
+    "branches": "{{n}} Branches",
+    "hint": "Jede Änderung – wer, wann, welche Zeilen",
+    "steps": "{{n}} Schritte"
+  },
+  "since": {
+    "lead": "{{added}} hinzugefügt · {{changed}} geändert · {{removed}} gelöscht von dieser Version bis zum Live-Projekt.",
+    "none": "Seitdem hat sich nichts geändert.",
+    "open": "Mit jetzt vergleichen",
+    "subtitle": "Von dieser Version ({{when}}) bis zum Live-Projekt",
+    "title": "Seit „{{what}}“"
+  },
+  "title": {
+    "broughtIn": "Live-Änderungen übernommen",
+    "filesMore": "{{files}} und {{n}} weitere",
+    "merged": "„{{branch}}“ zusammengeführt",
+    "none": "Keine Dateiänderungen",
+    "restoredAll": "Eine frühere Version zurückgeholt",
+    "restoredFile": "{{file}} zurückgeholt",
+    "start": "Hier beginnt der Verlauf",
+    "undid": "Eine Änderung zurückgenommen",
+    "undidOf": "„{{what}}“ zurückgenommen",
+    "untracked": "Inzwischen gespeicherte Änderungen"
+  },
+  "today": "Heute",
+  "undo": {
+    "action": "Diese Änderung rückgängig machen",
+    "already": "Von dieser Änderung ist nichts mehr zurückzunehmen.",
+    "body": "Was sie getan hat, wird zurückgenommen; alles, was sich danach geändert hat, bleibt. Es ist selbst eine neue Änderung und lässt sich ebenso rückgängig machen.",
+    "clash": "Spätere Änderungen betrafen dieselben Zeilen in {{files}} – nichts wurde geändert. Hol diese Dateien zurück oder ändere sie von Hand.",
+    "done": "Zurückgenommen – {{n}} Dateien geändert.",
+    "title": "Diese Änderung rückgängig machen?"
+  },
+  "undone": {
+    "note": "Diese Änderung wurde {{when}} zurückgenommen.",
+    "tag": "zurückgenommen"
+  },
+  "who": {
+    "for": "{{assistant}} für {{person}}",
+    "nobody": "Vor dem Verlauf"
+  },
+  "yesterday": "Gestern"
+}

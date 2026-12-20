@@ -70,6 +70,7 @@
     "newRoom": "Nowy pokój z {{name}}",
     "settings": "Ustawienia asystenta"
   },
+  "sayHiTo": "Przywitaj się z {{name}}",
   "search": "Szukaj pokojów",
   "searchAppsHint": "Aplikacje opublikowane na twoich hostach — wpisz nazwę.",
   "searchAppsPublic": "Aplikacje opublikowane w Vexyline Cloud — wpisz nazwę.",

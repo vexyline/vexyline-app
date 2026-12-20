@@ -1,3 +1,6 @@
+import { PLURALS } from './plurals';
+import { pluralPick } from './plural';
+
 /**
  * THE translation resolver — every way the app translates goes through here
  * (useTranslation, useT, and the module-level t()).
@@ -39,9 +42,28 @@ export function deviceWords(text) {
     : text;
 }
 
-export function makeT(rawT, { web = IN_BROWSER } = {}) {
-  const tr = makeT0(rawT);
+export function makeT(rawT, { web = IN_BROWSER, locale = null } = {}) {
+  const tr0 = makeT0(rawT);
+  // Round 159: a count's own form ("1 host linked", "3 hosts linked") where the language's text had "(s)".
+  const tr = locale ? (key, a, b) => {
+    const opts = typeof a === 'object' && a !== null ? a : b;
+    const p = opts ? pluralText(PLURALS[String(locale() || 'en').split(/[-_]/)[0]]?.[key], opts, locale()) : null;
+    return p != null ? p : tr0(key, a, b);
+  } : tr0;
   return web ? (key, a, b) => deviceWords(tr(key, a, b)) : tr;
+}
+
+/** An entry of PLURALS with these values → its text, or null (no entry, no count). Pure — tested. */
+export function pluralText(entry, opts, locale = 'en') {
+  if (!entry || !opts) return null;
+  if (entry.parts) {
+    const parts = {};
+    for (const [name, e] of Object.entries(entry.parts)) { const v = pluralText(e, opts, locale); if (v == null) return null; parts[name] = v; }
+    return fill(entry.text, parts);
+  }
+  const n = Number(opts[entry.v]);
+  if (!Number.isFinite(n)) return null;
+  return fill(pluralPick(n, locale, entry), opts);
 }
 
 function makeT0(rawT) {

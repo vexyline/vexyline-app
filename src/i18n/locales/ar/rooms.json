@@ -70,6 +70,7 @@
     "newRoom": "غرفة جديدة مع {{name}}",
     "settings": "إعدادات المساعد"
   },
+  "sayHiTo": "قل مرحبًا لـ{{name}}",
   "search": "البحث في الغرف",
   "searchAppsHint": "التطبيقات المنشورة على مضيفيك — اكتب اسمًا.",
   "searchAppsPublic": "التطبيقات المنشورة على Vexyline Cloud — اكتب اسمًا.",

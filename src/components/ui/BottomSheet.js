@@ -31,6 +31,7 @@ import { afterInteractions } from '../../utils/afterInteractions';
 import { ModalNotify } from './NotifyHost';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import React, { useContext, useEffect, useLayoutEffect, useRef, useCallback, useState } from 'react';
+import { onShortcut } from '../../services/shortcuts/shortcuts';
 import { View, StyleSheet, Animated, Pressable, PanResponder, Modal, Dimensions, Easing, useWindowDimensions, BackHandler, Keyboard, Platform } from 'react-native';
 import { useSafeAreaInsets, initialWindowMetrics } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
@@ -313,6 +314,8 @@ useEffect(() => {
   const requestClose = useCallback(() => {
     animateClose(0, () => onClose?.());
   }, [animateClose, onClose]);
+  // Round 162: Esc closes the sheet (web and desktop), like Back on Android.
+  useEffect(() => (visible ? onShortcut('escape', requestClose) : undefined), [visible, requestClose]);
 
   // Close when the screen LOSES focus while the sheet is open (you navigated
   // away) — only on that transition. The old rule ("not focused → close")

@@ -8,7 +8,7 @@
  */
 import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { ProfileHero, InlineEdit, heroText, HeroAvatar, SheetHead, ActionRow, Fact } from '../sheets/EntitySheetKit';
 import ColorSwatches from '../ui/ColorSwatches';
 import { setMyProfile } from '../../store/slices/uiSlice';
@@ -188,7 +188,7 @@ function AppProfile({ onClose, onLinkHost, onOpenHosts, onPlans, onAccount }) {
  */
 function AccountView({ h, c, t, onOpenHosts, onPlans, onSecurity, embedded = false }) {
   const status = useServerStatus(h.id)?.status;
-  const servers = useSelector(st => (st.contacts?.servers || []).filter(x => x.instanceId === h.id));
+  const servers = useSelector(st => (st.contacts?.servers || []).filter(x => x.instanceId === h.id), shallowEqual);
   const line = [
     h.mode === 'hosted' ? t('servers.cloud', 'Vexyline cloud') : (h.name || h.url),
     status === 'online' ? t('servers.status.online', 'connected') : t('servers.status.offline', 'offline'),

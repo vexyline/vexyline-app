@@ -34,6 +34,8 @@ und beantworten. Der Assistent muss einer der Assistenten dieses Servers sein.
     als du, mit deinen Berechtigungen. Alle im Server sehen jeden Schritt live oben in seiner Bibliothek.
     Die Connectors von claude.ai nehmen eine Adresse statt eines Headers: Der Tab gibt auch
     `https://YOUR-HOST/v1/mcp/k/vxm_…` aus – sie enthält den Schlüssel, also bewahre sie wie den Schlüssel auf.
+    Es gibt dem Server auch seine Form: Bereiche, Räume (mit Assistenten darin), Rollen, **neue Assistenten**, die wie dieser auf dem Host antworten, mit eigenem Namen und eigenen Anweisungen – nie mit seiner Maschine oder seinen Befehlen – und ihre Ziele. Jedes braucht dieselbe Berechtigung wie in der App („Assistenten hinzufügen“ für einen neuen Assistenten; ein Agent legt höchstens 24 pro Server an); es ändert nur deine eigenen Assistenten.
+    Es kann einen deiner Assistenten mit einer gehosteten App verbinden (dem Chat eines Shops mit seinen Werkzeugen): Schlüssel und Geheimnisse der Werkzeuge gehen direkt in die Variablen des Projekts und werden niemandem gezeigt. Es löscht nur, was ein Agent desselben Assistenten angelegt hat, und leere Ordner.
 
   Die ausgeschalteten Gruppen und das Limit pro Minute gelten wie für jeden Schlüssel. Nachdem du den Schlüssel erstellt hast,
   zeigt der Tab den Befehl zum Einfügen (`claude mcp add --transport http … --header "Authorization:
@@ -60,6 +62,28 @@ tut, seine Adresse und seine Parameter (JSON Schema). Braucht der Assistent es, 
 `X-Vexyline-Signature: sha256=HMAC(secret, "timestamp.body")` – prüfe die Signatur mit dem Geheimnis,
 das beim Hinzufügen des Werkzeugs angezeigt wurde. Was dein Server antwortet, liest der Assistent. Auf Vexyline
 Cloud muss die Adresse https und öffentlich sein.
+
+## Apps, die etwas für dich tun
+
+Eine App in deiner Bibliothek kann Aktionen anbieten: ein Kartenmacher zeichnet eine Karte, ein Umrechner rechnet um. Bitte im Gespräch darum, zum Beispiel „mach eine Karte mit dem Text Wir haben veröffentlicht“: Die App läuft unsichtbar, und das Bild erscheint in der Antwort und in deiner Bibliothek. Die App sieht nur, worum gebeten wurde, sonst nichts von dir. Bitte zum Start um eine Kartenmacher-App. Ihre Infos zeigen, was sie kann. Um das für eine App abzuschalten, öffne ihre Einstellungen und schalte **Assistenten können geteilte Daten lesen** aus.
+
+## Jede Änderung eines Projekts bleibt erhalten
+
+Auf einem Host bleibt jede Änderung eines Projekts in der Bibliothek eines Servers erhalten – ein Schritt
+pro Antwort eines Assistenten oder Bearbeitungssitzung einer Person. Frag einen Assistenten:
+
+- „Was hat sich heute im Shop geändert?“ – jede Änderung, wer sie gemacht hat und welche Dateien.
+- „Zeig, was sich in cart.js geändert hat“ – Zeile für Zeile.
+- „Setz cart.js auf den Stand von heute Morgen zurück“ – oder das ganze Projekt. Das Zurücksetzen ist
+  selbst eine Änderung: Nichts geht verloren.
+- „Probier ein neues Design in einem Branch“ – ein Branch ist eine Kopie, die getrennt vom Projekt
+  geändert wird; die laufende App bleibt, wie sie ist. „Führ den Branch zusammen“ übernimmt seine
+  Änderungen Datei für Datei und Zeile für Zeile und behält, was sich inzwischen geändert hat. Haben beide
+  dieselben Zeilen geändert, sagt der Assistent wo und fragt, was bleiben soll.
+
+In der App zeigt das ⋯-Menü des Projekts → **Verlauf** dieselbe Zeitleiste: Tippe auf eine Änderung, um ihre Zeilen zu sehen und diese Version zurückzuholen, oder führe einen Branch über seinen Tab zusammen. Eine missglückte Änderung lässt sich einzeln zurücknehmen: Tippe sie an → **Diese Änderung rückgängig machen**. Was sie getan hat, wird zurückgenommen, alles seitdem Geänderte bleibt; hat eine spätere Änderung dieselben Zeilen berührt, ändert sich nichts und die App nennt die Dateien. Ein Assistent macht das auch auf Bitte: „Mach rückgängig, was du an der Kasse geändert hast“. Bei einem Branch zeigt **Ansehen, was er ändert**, was das Zusammenführen bringen würde; bei jeder Änderung zeigt **Mit jetzt vergleichen** alles, was sich seit dieser Version geändert hat; und eine Datei, die eine Änderung gelöscht hat, lässt sich von dieser Änderung aus einzeln zurückholen.
+
+Wird ein Projekt gelöscht, wird auch sein Verlauf gelöscht.
 
 ## Online gehen
 
@@ -139,7 +163,11 @@ antwortet von dort:
   nicht – trage die Adresse einer Datenbank in die Variablen ein;
 - es nutzt die Größe der Maschine; die Maschine wird nicht schlafen gelegt, solange sie ein laufendes Projekt hostet;
   **Letzte Zeilen anzeigen** zeigt, was die App geschrieben hat;
-- ein Deploy hat 30 Minuten; einer, der durch einen Neustart des Hosts abgebrochen wurde, sagt das, und **Bereitstellen** funktioniert wieder.
+- ein Deploy hat 30 Minuten; einer, der durch einen Neustart des Hosts abgebrochen wurde, sagt das, und **Bereitstellen** funktioniert wieder;
+- **sein Build**: `"build"` in `vexyline.json` (`{ "build": "npm ci && npm run build", "start": "npm start" }`) läuft zuerst, mit bis zu 25 Minuten; der Start startet danach nur noch. Ein fehlgeschlagener Build zeigt, was er ausgegeben hat;
+- **eine Datenbank in der Maschine**: PostgreSQL und Redis sind installiert (dazu Node 22 und Python 3). Der Startbefehl startet, was er braucht — `vexy-service postgres --port 5432 --user store --password "$DB_PASSWORD" --db store`, `vexy-service redis --port 6379` — nur auf 127.0.0.1, Postgres auch dort mit Passwort;
+- **seine Daten**: `$VEXY_DATA` ist der eigene Ordner des Projekts in der Maschine, außerhalb seiner Dateien — Datenbanken, Uploads, alles, was es behält. Er bleibt bei **Erneut deployen** und **Stoppen**; **Löschen** entfernt ihn;
+- **in Vexyline**: **In Vexyline öffnen** in seinem Blatt fügt es deiner Bibliothek als App hinzu; ein Agent, der in einem Server baut, fügt es der Bibliothek des Servers hinzu — für alle dort (`hosting_app`).
 
 Auf einem Host, den du selbst betreibst (ohne Cloud-Maschinen), läuft ein Projekt in eigenen Containern, aus seiner
 `docker-compose.yml`, wie oben beschrieben.

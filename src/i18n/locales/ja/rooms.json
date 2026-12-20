@@ -70,6 +70,7 @@
     "newRoom": "{{name}} と新しいルーム",
     "settings": "アシスタントの設定"
   },
+  "sayHiTo": "{{name}} にあいさつ",
   "search": "ルームを検索",
   "searchAppsHint": "あなたのホストで公開されたアプリ — 名前を入力してください。",
   "searchAppsPublic": "Vexyline Cloud で公開されたアプリ — 名前を入力してください。",

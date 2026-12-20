@@ -1,5 +1,6 @@
 {
   "exit": "Wyjdź z trybu serwera",
-  "notebookEdit": "Biblioteka {{name}} — przechowywana na jego hoście, współdzielona z członkami. Dodawaj wpisy ze swojej za pomocą +.",
-  "notebookView": "Biblioteka {{name}} — współdzielona z członkami. Możesz ją czytać."
+  "libraryEmpty": "Biblioteka {{name}} jest pusta",
+  "libraryEmptyEdit": "Jest przechowywana na jego hoście i udostępniana członkom. Dodaj wpisy ze swojej Biblioteki przez +, albo pozwól jego asystentom je zapisać.",
+  "libraryEmptyView": "Jest udostępniona członkom: to, co dodadzą, pojawi się tutaj."
 }

@@ -22,6 +22,7 @@ import {
   Skia, PaintStyle, StrokeCap, StrokeJoin, ImageFormat, BlendMode, TileMode, FilterMode, MipmapMode, BlurStyle,
 } from '@shopify/react-native-skia';
 import { File, Paths } from 'expo-file-system';
+import { whenSkiaReady } from '../../ui/skiaGate';
 
 export const EFFECTS = ['blur', 'pixelate', 'blackout', 'fill'];
 const MAX_SIDE = 3000;
@@ -67,6 +68,7 @@ const sizeOf = (img, max) => {
  * strength 1..100 (default 50); feather 0..100 softens the mask's edge. Throws if the photo has no mask strokes.
  */
 export async function applyMaskEffect({ uri, strokes, effect = 'blur', strength = 50, color = '#000000', area = 'mask', png = false, feather = 0 }) {
+  await whenSkiaReady(); // round 143: on the web Skia may still be arriving (ui/skiaGate)
   const masks = (strokes || []).filter(s => s.mask && s.points?.length >= 2);
   if (!masks.length) throw new Error('no mask painted on this photo');
   if (!EFFECTS.includes(effect)) throw new Error(`unknown effect "${effect}" (use ${EFFECTS.join(', ')})`);
@@ -128,6 +130,7 @@ export async function applyMaskEffect({ uri, strokes, effect = 'blur', strength 
 
 /** The photo with the drawings on it (mask in translucent magenta), ≤ 1024 px, as a JPEG file → uri. */
 export async function renderMarked({ uri, strokes, id = 'img' }) {
+  await whenSkiaReady(); // round 143: on the web Skia may still be arriving (ui/skiaGate)
   const img = await loadImageAsync(uri);
   const { w, h, W, H } = sizeOf(img, 1024);
   const surface = Skia.Surface.Make(W, H);

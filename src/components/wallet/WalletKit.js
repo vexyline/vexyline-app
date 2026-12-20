@@ -5,6 +5,7 @@ import Feather from '@expo/vector-icons/Feather';
 import Svg, { Defs, LinearGradient, Stop, Rect, RadialGradient } from 'react-native-svg';
 import { middle } from '../../services/wallet/format';
 
+import { useReduceMotion } from '../../ui/motion';
 /** A frosted card: the surface, a soft light from the accent, a hairline of light on top. */
 /**
  * `flow` (round 102): [top, bottom] strengths of a TOP-TO-BOTTOM light — cards stacked with
@@ -113,14 +114,16 @@ export function MenuRow({ c, icon, label, value, onPress, danger, right }) {
 /** A shimmering placeholder (round 99: the wallet draws at once, the numbers fill in). */
 export function Skel({ c, style }) {
   const v = useRef(new Animated.Value(0.45)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
+    if (calm) { v.setValue(0.7); return undefined; }
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(v, { toValue: 0.9, duration: 700, useNativeDriver: Platform.OS !== 'web' }),
       Animated.timing(v, { toValue: 0.45, duration: 700, useNativeDriver: Platform.OS !== 'web' }),
     ]));
     loop.start();
     return () => loop.stop();
-  }, [v]);
+  }, [v, calm]);
   return <Animated.View style={[{ backgroundColor: c.border, borderRadius: 8, opacity: v }, style]} />;
 }
 

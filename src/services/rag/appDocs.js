@@ -14,7 +14,8 @@ import { InteractionManager } from 'react-native';
 import { VEXY_DOCS_VERSION } from '../../generated/vexyDocsVersion';
 
 // The manual's text (64 KB) loads only when it is actually needed.
-const docs = () => require('../../generated/vexyDocs').VEXY_DOCS;   // eslint-disable-line global-require
+// Round 163: import(), not require — on the web the manual is then a file of its own (read only when indexing).
+const docs = async () => (await import('../../generated/vexyDocs')).VEXY_DOCS;
 const seededFile = () => new File(Paths.document, 'vexy-docs.seeded');
 import { ingestText, reconcileCorpus } from './ingest';
 
@@ -28,7 +29,7 @@ export async function seedAppDocs() {
     const f = seededFile();
     if (f.exists && (await f.text()).trim() === VEXY_DOCS_VERSION) return { pages: 0, changed: 0, removed: 0, skipped: true };
   } catch { /* seed below */ }
-  const VEXY_DOCS = docs();
+  const VEXY_DOCS = await docs();
   let changed = 0;
   for (const d of VEXY_DOCS) {
     const r = await ingestText({

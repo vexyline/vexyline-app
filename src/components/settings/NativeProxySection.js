@@ -13,6 +13,7 @@ import { proxyModuleAvailable, proxyConfigFrom } from '../../services/network/na
 import { parseProxyString } from '../../services/network/proxy';
 import { checkProxies, saveNetProxy, deleteNetProxy } from '../../services/network/proxyManager';
 import { setNetProxyOn, upsertNetProxy, moveNetProxy } from '../../store/slices/privacySlice';
+import { t as tx } from '../../i18n';
 
 const EMPTY = [];
 
@@ -60,10 +61,10 @@ export default function NativeProxySection({ theme, t }) {
                   {`${p.type === 'socks' ? 'SOCKS5' : 'HTTP'} · ${p.host}:${p.port}${p.username ? ' · login' : ''}${ststate ? ` · ${ststate.ok ? '✓' : '✗'} ${ststate.text}` : ''}`}
                 </Text>
               </Pressable>
-              <Pressable hitSlop={6} disabled={i === 0} onPress={() => dispatch(moveNetProxy({ id: p.id, by: -1 }))} style={st.icon}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tx('common.moveUp', 'Move up')} hitSlop={6} disabled={i === 0} onPress={() => dispatch(moveNetProxy({ id: p.id, by: -1 }))} style={st.icon}>
                 <Feather name="chevron-up" size={16} color={i === 0 ? c.border : c.textSecondary} />
               </Pressable>
-              <Pressable hitSlop={6} disabled={i === list.length - 1} onPress={() => dispatch(moveNetProxy({ id: p.id, by: 1 }))} style={st.icon}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tx('common.moveDown', 'Move down')} hitSlop={6} disabled={i === list.length - 1} onPress={() => dispatch(moveNetProxy({ id: p.id, by: 1 }))} style={st.icon}>
                 <Feather name="chevron-down" size={16} color={i === list.length - 1 ? c.border : c.textSecondary} />
               </Pressable>
               <Toggle value={p.enabled !== false} onValueChange={v => { dispatch(upsertNetProxy({ id: p.id, enabled: v })); setTimeout(check, 0); }} />

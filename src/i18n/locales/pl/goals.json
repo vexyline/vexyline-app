@@ -161,6 +161,7 @@
     "missing": "tekst zniknie",
     "new": "nowe elementy (kanał lub lista)"
   },
+  "whenLabel": "Jak często sprawdza",
   "whenTextHint": "Dostępne",
   "who": "Kto"
 }

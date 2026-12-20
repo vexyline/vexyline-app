@@ -56,6 +56,6 @@ export function openDirectRoom(entity, { rooms, dispatch, navigation, route = 'R
   messageStore.prefetch(room.id);
   dispatch(setActiveRoom(room));
   if (replace) navigation.replace(route, { roomId: room.id, roomCode: room.code });
-  else navigation.navigate({ name: route, params: { roomId: room.id, roomCode: room.code }, pop: true });
+  else navigation.navigate(route, { roomId: room.id, roomCode: room.code }, { pop: true });
   return room;
 }

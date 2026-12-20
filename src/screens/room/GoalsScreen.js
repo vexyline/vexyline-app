@@ -266,7 +266,7 @@ export default function GoalsScreen() {
             <TextInput value={edit.title} onChangeText={(v) => setEdit({ ...edit, title: v })} maxLength={80}
               placeholder={t('goals.name', 'A short name (optional)')} placeholderTextColor={c.textGhost}
               style={[st.input, { color: c.textPrimary, borderColor: c.border, backgroundColor: c.bgElevated }]} />
-            <Text style={[st.label, { color: c.textGhost }]}>{t('goals.when', 'How often it checks')}</Text>
+            <Text style={[st.label, { color: c.textGhost }]}>{t('goals.whenLabel', 'How often it checks')}</Text>
             <Chips c={c} items={[...EVERY.filter(m => m >= limits.minEvery).map(m => `every:${m}`), 'daily', 'weekly', 'once', 'event']}
               value={['daily', 'weekly', 'once'].includes(sched.kind) ? sched.kind : edit.schedule}
               onPick={(v) => setEdit({ ...edit, schedule: v === 'daily' ? writeSchedule({ kind: 'daily', time: sched.time || '09:00' })

@@ -225,6 +225,19 @@
     "noForm": "Ese formulario no está disponible.",
     "noRequest": "No se encontró esa solicitud (revisa el enlace)."
   },
+  "history": {
+    "badBranchName": "Nombre de rama: letras, dígitos y - _ . / (hasta 40), no «main».",
+    "badPath": "Ese archivo no está en ninguna de las dos versiones.",
+    "branchExists": "Ya hay una rama con ese nombre.",
+    "needName": "Dale un nombre.",
+    "noAccess": "Ese proyecto está en una carpeta que no puedes usar.",
+    "noBranch": "No hay esa rama en este proyecto.",
+    "noProject": "Este proyecto ya no está en la Biblioteca del servidor.",
+    "noVersion": "Esa versión no está en el historial de este proyecto.",
+    "notProject": "Esta entrada no es un proyecto hecho de archivos.",
+    "notSaved": "No se guardó: el proyecto cambió mientras tanto, o no puedes cambiarlo. Vuelve a intentarlo.",
+    "nothing": "Aún no hay nada que nombrar."
+  },
   "invite": {
     "bad": "Esta invitación está agotada, caducada o revocada. Pide una nueva.",
     "needAccount": "Elige un nombre de usuario y una contraseña para crear tu cuenta en este servidor."
@@ -240,6 +253,8 @@
   "machine": {
     "failed": "No se pudo arrancar la máquina: inténtalo de nuevo en un momento.",
     "failedWhy": "No se pudo arrancar la máquina. El motor de contenedores dijo: {{detail}}",
+    "imageBuilding": "La imagen de las máquinas se está creando en el host (unos minutos, una sola vez); vuelve a arrancar la máquina después.",
+    "imageFailed": "No se pudo crear la imagen de las máquinas: {{detail}}. El host lo vuelve a intentar; arranca la máquina de nuevo en unos minutos.",
     "notFound": "Esa máquina ya no está.",
     "off": "Este host no ofrece máquinas en la nube.",
     "plan": "El cómputo en la nube (máquinas y proyectos alojados) está incluido en Plus y Pro.",

@@ -6,6 +6,14 @@
     "topLeft": "En haut à gauche",
     "topRight": "En haut à droite"
   },
+  "device": {
+    "gone": "Non connecté pour l’instant",
+    "mic": "Micro",
+    "speakers": "Haut-parleurs",
+    "system": "Ceux du système"
+  },
+  "devices": "Micro et haut-parleurs",
+  "devicesNote": "Pour les appels, les messages vocaux et la dictée. Un appel en cours y passe aussitôt ; si l’un est débranché, celui du système prend le relais.",
   "keyboard": "Clavier",
   "layout": "Disposition",
   "layoutAuto": "À deux : l’autre personne en grand, vous dans un coin. Quelques-uns : une grille à la taille de l’écran. Beaucoup : ceux qui ont parlé en dernier. Un écran partagé ou quelqu’un que vous touchez : sur la scène.",

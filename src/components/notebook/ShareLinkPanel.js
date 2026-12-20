@@ -12,13 +12,14 @@
  * shared as it is (its published copy once published).
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
+import { View, Text, Pressable, StyleSheet, ActivityIndicator, ScrollView, Image } from 'react-native';
 import { useSelector } from 'react-redux';
 import Feather from '@expo/vector-icons/Feather';
 import * as Clipboard from 'expo-clipboard';
 import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
 import { shareExtra } from '../../services/share/shareExtra';
+import { cardPreview } from '../../services/share/shareCard';
 import { shareLink, revokeLink, linksOf, linkHostsOf } from '../../services/server/directory';
 import { pushEntryNow } from '../../services/server/notebookSync';
 import { statusOf } from '../../services/server/instances';
@@ -77,6 +78,8 @@ export default function ShareLinkPanel({ artifact, instanceId }) {
       setLink(await shareLink(host, artifact, 0, await shareExtra(host, artifact), only ? [...only] : []));
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
+  // Only an open link shows its picture to anyone (one for chosen people shows nothing of it).
+  const preview = link && !link.people?.length ? cardPreview(artifact.id) : null;
   const off = async () => { setBusy(true); try { await revokeLink(host, link.token); setLink(null); notify({ kind: 'ok', icon: 'link-2', text: t('share.link.off', 'The link is turned off') }); } catch (e) { fail(e); } finally { setBusy(false); } };
   const copy = () => { Clipboard.setStringAsync(link.url).catch(() => {}); notify({ kind: 'ok', icon: 'copy', text: t('servers.copied', 'Link copied') }); };
 
@@ -164,6 +167,14 @@ export default function ShareLinkPanel({ artifact, instanceId }) {
           <Feather name="copy" size={16} color={c.accent} />
         </Pressable>
         <Text style={[st.label, { color: c.textGhost }]}>{ends}</Text>
+        {/* Round 147: the picture the link carries, as X, Telegram, Slack… will show it (an open link). */}
+        {!!preview && (
+          <View style={{ gap: 6 }}>
+            <Text style={[st.label, { color: c.textGhost }]}>{t('share.link.preview', 'Pasted on X, Telegram or Slack, the link shows this')}</Text>
+            <Image source={{ uri: preview }} resizeMode="cover" accessibilityLabel={t('share.link.previewLabel', 'The link\'s picture')}
+              style={{ width: '100%', aspectRatio: 1200 / 630, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, backgroundColor: c.bgElevated }} />
+          </View>
+        )}
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Pressable onPress={copy} style={[st.btn, { backgroundColor: c.accent, flex: 1 }]} accessibilityRole="button">
             <Text style={{ color: c.bgBase, fontWeight: '800' }}>{t('share.link.copy', 'Copy the link')}</Text>

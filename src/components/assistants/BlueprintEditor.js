@@ -111,7 +111,7 @@ function ListField({ s, theme, t, items, onChange, editable, placeholder, max = 
           />
           <CharCount value={it} max={160} />
           </>
-          <Pressable onPress={() => onChange(items.filter((_, j) => j !== i))} hitSlop={10}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.remove', 'Remove')} onPress={() => onChange(items.filter((_, j) => j !== i))} hitSlop={10}>
             <Feather name="x" size={16} color={c.textGhost} />
           </Pressable>
         </View>
@@ -131,7 +131,7 @@ function ListField({ s, theme, t, items, onChange, editable, placeholder, max = 
           />
           <CharCount value={draft} max={160} />
           </>
-          <Pressable onPress={add} hitSlop={10} disabled={!draft.trim()}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.add', 'Add')} onPress={add} hitSlop={10} disabled={!draft.trim()}>
             <Feather name="plus" size={18} color={draft.trim() ? c.accent : c.textGhost} />
           </Pressable>
         </View>
@@ -297,7 +297,7 @@ export default function BlueprintEditor({
           </View>
           <View style={s.iconGrid}>
             {AVATAR_ICONS.map(icon => (
-              <Pressable
+              <Pressable accessibilityRole="radio" accessibilityLabel={icon} accessibilityState={{ selected: bp.avatarIcon === icon }}
                 key={icon}
                 style={[s.iconOption, bp.avatarIcon === icon && s.iconOptionOn]}
                 onPress={() => onPatch({ avatarIcon: icon })}
@@ -456,7 +456,7 @@ export default function BlueprintEditor({
               {!!tr.hint && <Text style={s.trackHint}>{tr.hint}</Text>}
             </View>
             {editable && (
-              <Pressable onPress={() => removeTrack(tr.key)} hitSlop={10}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tx('common.remove', 'Remove')} onPress={() => removeTrack(tr.key)} hitSlop={10}>
                 <Feather name="x" size={16} color={c.textGhost} />
               </Pressable>
             )}
@@ -477,7 +477,7 @@ export default function BlueprintEditor({
               placeholderTextColor={c.textGhost}
               maxLength={60}
             />
-            <Pressable onPress={addTrack} hitSlop={10} disabled={!newTrack.trim()}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tx('common.add', 'Add')} onPress={addTrack} hitSlop={10} disabled={!newTrack.trim()}>
               <Feather name="plus" size={18} color={newTrack.trim() ? c.accent : c.textGhost} />
             </Pressable>
           </View>

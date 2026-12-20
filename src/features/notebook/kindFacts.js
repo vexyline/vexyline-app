@@ -9,6 +9,7 @@
  */
 import { pathLabel } from './folderTree';
 import { parseSkill } from '../../services/skills/guides';
+import { appActionsIn } from '../../services/apps/appActions';
 
 const plain = (x) => (typeof x === 'string' ? x : '');
 const words = (s) => (plain(s).match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
@@ -91,6 +92,9 @@ export function kindFacts(a, env = {}) {
     add('box', a.workspaceId ? t('info.k.project', 'A project (files)') : t('info.k.onePage', 'One page'), t('info.k.engineSub', 'Kind · {{e}}', { e: a.engine === 'canvas' || a.appEngine === 'canvas' ? t('info.k.canvas', 'drawn (canvas)') : t('info.k.web', 'web') }));
     const st = env.appStats || null;
     if (st?.launches) add('play', t('info.k.launches', '{{n}} launch(es) · {{m}} min', { n: st.launches, m: Math.round((st.totalSeconds || 0) / 60) }), t('info.k.lastOpened', 'Last opened {{d}}', { d: st.lastOpened ? new Date(st.lastOpened).toLocaleDateString() : '—' }));
+    // Round 157: an app that is a TOOL — what assistants can ask it to do (use_app).
+    const acts = a.workspaceId ? (Array.isArray(a.toolActions) ? a.toolActions : []) : appActionsIn(a.content);
+    if (acts.length) add('tool', t('info.k.toolFor', 'A tool for assistants'), t('info.k.toolActions', 'They can ask it: {{list}}', { list: acts.join(', ') }));
     const sd = env.sharedData || null;
     if (sd) add('database', sd.allowed ? t('info.k.dataKeys', '{{n}} saved key(s), {{s}} shared with assistants', { n: sd.keys.length, s: Object.keys(sd.data).length }) : t('info.k.dataOff', 'Assistants may not read its data'), t('info.k.data', 'Its data on this phone'));
   }

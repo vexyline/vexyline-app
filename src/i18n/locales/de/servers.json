@@ -112,12 +112,14 @@
     "seen": "Zuletzt gesehen: {{d}}",
     "since": "Angemeldet: {{d}}"
   },
+  "devicesMore": "{{n}} weitere anzeigen",
   "displayName": "Dein Name",
   "err": {
     "closed": "Die Verbindung wurde geschlossen.",
     "disconnected": "Getrennt.",
     "fingerprint": "Dieser Link führt zu einem anderen Server als dem, der ihn erstellt hat. Es wurde nichts gesendet.",
     "hostOld": "{{name}} betreibt ein älteres Vexyline (Version {{v}}) ohne Server — aktualisiere es und starte es neu.",
+    "mixedWeb": "Diese Seite ist sicher (https), daher blockiert der Browser einen Server unter einer einfachen http-Adresse wie {{host}}. Nutze die Vexyline-App oder gib dem Server eine https-Adresse.",
     "noAnswer": "Keine Antwort vom Server.",
     "notAddress": "Das ist keine Serveradresse (zum Beispiel 192.168.1.20:7480).",
     "notConnected": "Nicht verbunden.",
@@ -129,7 +131,8 @@
     "protocolUpdate": "Dieser Server spricht Protokoll v{{v}}; aktualisiere die App.",
     "revoked": "Dieses Gerät wurde abgemeldet.",
     "timeout": "Keine Antwort von {{host}} in {{s}} s.",
-    "unreachable": "{{host}} ist nicht erreichbar. Läuft der Server, und ist dieses Telefon im selben Netzwerk (oder VPN)?"
+    "unreachable": "{{host}} ist nicht erreichbar. Läuft der Server, und ist dieses Telefon im selben Netzwerk (oder VPN)?",
+    "unreachableWeb": "{{host}} ist von diesem Browser aus nicht erreichbar. Läuft der Server und ist er aktuell? Ein älterer Server akzeptiert diese Web-App nur, wenn VEXYLINE_WEB_ORIGINS {{origin}} enthält."
   },
   "forget": {
     "body": "Sein Host ist nicht erreichbar, daher kann er dort weder verlassen noch gelöscht werden. Das entfernt ihn, seine Räume und seine Bibliothekskopien nur von diesem Telefon. Wenn der Host zurückkommt und du noch Mitglied bist, erscheint er wieder.",

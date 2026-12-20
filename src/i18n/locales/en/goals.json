@@ -160,6 +160,7 @@
     "missing": "a text is gone",
     "new": "new items (a feed or a list)"
   },
+  "whenLabel": "How often it checks",
   "whenTextHint": "In stock",
   "who": "Who"
 }

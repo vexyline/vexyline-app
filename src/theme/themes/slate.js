@@ -11,7 +11,7 @@ const slate = {
     accentMuted:       '#1E2D4A',
     textPrimary:       '#E2E8F0',
     textSecondary:     '#94A3B8',
-    textGhost:         '#6A7381',
+    textGhost:         '#737E8D',
     border:            '#2E3855',
     borderStrong:      '#3D4E6E',
     danger:            '#F87171',

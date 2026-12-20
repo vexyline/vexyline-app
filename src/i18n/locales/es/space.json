@@ -1,5 +1,6 @@
 {
   "exit": "Salir del modo servidor",
-  "notebookEdit": "La Biblioteca de {{name}}: guardada en su host y compartida con sus miembros. Añade entradas de la tuya con +.",
-  "notebookView": "La Biblioteca de {{name}}: compartida con sus miembros. Puedes leerla."
+  "libraryEmpty": "La Biblioteca de {{name}} está vacía",
+  "libraryEmptyEdit": "Se guarda en su host y se comparte con sus miembros. Añade entradas de tu Biblioteca con +, o deja que sus asistentes las guarden.",
+  "libraryEmptyView": "Se comparte con sus miembros: lo que añadan aparecerá aquí."
 }

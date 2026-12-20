@@ -225,6 +225,19 @@
     "noForm": "That form is not available.",
     "noRequest": "That request was not found (check the link)."
   },
+  "history": {
+    "badBranchName": "A branch name: letters, digits and - _ . / (at most 40), not \"main\".",
+    "badPath": "That file is in neither version.",
+    "branchExists": "There is a branch with that name already.",
+    "needName": "Give it a name.",
+    "noAccess": "That project is in a folder you may not use.",
+    "noBranch": "There is no such branch in this project.",
+    "noProject": "This project is not in the server's Library any more.",
+    "noVersion": "That version is not in this project's history.",
+    "notProject": "This entry is not a project made of files.",
+    "notSaved": "Not saved — the project changed meanwhile, or you may not change it. Try again.",
+    "nothing": "Nothing to name yet."
+  },
   "invite": {
     "bad": "This invite is used up, expired or revoked. Ask for a new one.",
     "needAccount": "Choose a handle and a password to make your account on this server."
@@ -240,6 +253,8 @@
   "machine": {
     "failed": "The machine could not be started — try again in a moment.",
     "failedWhy": "The machine could not be started. The container engine said: {{detail}}",
+    "imageBuilding": "The machines' image is being made on the host (a few minutes, once) — start the machine again then.",
+    "imageFailed": "The machines' image did not build: {{detail}} — the host tries again; start the machine again in a few minutes.",
     "notFound": "That machine is not there any more.",
     "off": "Cloud machines are not offered on this host.",
     "plan": "Cloud compute (machines and hosted projects) is part of Plus and Pro.",

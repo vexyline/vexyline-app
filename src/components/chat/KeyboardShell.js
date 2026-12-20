@@ -49,8 +49,9 @@ import React, {
 import { AppState, Dimensions, Keyboard, Platform, StyleSheet, TextInput, View } from 'react-native';
 import { NavigationContext } from '@react-navigation/native';
 import Animated, {
-  useAnimatedStyle, useSharedValue, useDerivedValue, useAnimatedKeyboard,
+  useAnimatedStyle, useSharedValue, useDerivedValue,
 } from 'react-native-reanimated';
+import useKeyboardInset from './useKeyboardInset';
 
 /** Shared value: px of this container covered by the keyboard. */
 export const KeyboardOverlapContext = React.createContext(null);
@@ -128,7 +129,7 @@ export default function KeyboardShell({ children, style, extra = 0, enabled = tr
   // keyboard. The old listeners heard keyboardDidShow only once the keyboard
   // had finished opening on Android: the composer jumped after it, and the
   // room seemed to freeze for that moment.
-  const keyboard = useAnimatedKeyboard();
+  const keyboard = useKeyboardInset();   // round 168: on the web a still one (Reanimated has no keyboard there)
   const kbHeight = keyboard.height;   // the shared value itself: worklets capture only that
 
   // How far the outer box's bottom edge is above the bottom of the screen

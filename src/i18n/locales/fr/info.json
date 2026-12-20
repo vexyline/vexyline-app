@@ -80,6 +80,8 @@
     "structure": "Titres",
     "sync": "Synchronisation",
     "synced": "Venu d’un hôte associé",
+    "toolActions": "Ils peuvent lui demander : {{list}}",
+    "toolFor": "Un outil pour les assistants",
     "transcript": "{{n}} phrases · {{w}} mots",
     "transcriptPlain": "Transcription",
     "transcriptSub": "Transcription (synchronisée)",

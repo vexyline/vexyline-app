@@ -1,5 +1,6 @@
 {
   "exit": "Leave server mode",
-  "notebookEdit": "{{name}}'s Library — kept on its host, shared with its members. Add entries from yours with +.",
-  "notebookView": "{{name}}'s Library — shared with its members. You may read it."
+  "libraryEmpty": "{{name}}'s Library is empty",
+  "libraryEmptyEdit": "It is kept on its host and shared with its members. Add entries from your Library with +, or let its assistants save them.",
+  "libraryEmptyView": "It is shared with its members: what they add appears here."
 }

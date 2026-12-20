@@ -72,6 +72,20 @@ export default function ServerInfoSheet({ server, onClose, onMembers }) {
   const notifyKey = `server:${server.id}`;
   const muted = !!mutedUntil(notifyKey);
 
+  // What one does with a server — in the sheet itself (round 162: its lower half was empty, these sat
+  // behind ⋯), and still under ⋯.
+  const actions = (
+    <>
+      {!!onMembers && <ActionRow c={c} icon="users" label={t('rooms.serverManage', 'Members and invites')} onPress={onMembers} />}
+      {editable && <ActionRow c={c} icon="edit-3" label={t('servers.info.edit', 'Edit server')} hint={t('servers.info.editHint', 'Name, #handle, description, pictures')} onPress={() => setView('edit')} />}
+      <ActionRow c={c} icon={muted ? 'bell-off' : 'bell'} label={t('people.notifications', 'Notifications')} onPress={() => setView('notify')} />
+      {!!joinLink && server.open && (
+        <ActionRow c={c} icon="link" label={t('servers.info.copyJoin', 'Copy the join link')}
+          onPress={() => { Clipboard.setStringAsync(joinLink).catch(() => {}); notify({ kind: 'ok', icon: 'copy', text: t('servers.copied', 'Link copied') }); }} />
+      )}
+    </>
+  );
+
   const header = view === 'main' ? (
     <ProfileHero c={c} t={t} color={server.avatarColor || c.accent} bannerUri={bannerUri}
       name={server.name} nameIcon={muted ? 'bell-off' : null}
@@ -93,7 +107,7 @@ export default function ServerInfoSheet({ server, onClose, onMembers }) {
       {view === 'main' && (
         <SheetScroll style={[sheetStyles.pad, { gap: 14 }]}>
           <Stats>
-            <Stat c={c} value={String(members.length || '—')} label={t('servers.info.members', 'members')} />
+            <Stat c={c} value={String(members.length || '—')} label={t('servers.info.members', 'members')} onPress={onMembers || null} />
             <Stat c={c} value={String(roomCount)} label={t('servers.info.rooms', 'rooms')} />
             <Stat c={c} value={String((server.spaces || []).length)} label={t('servers.info.spaces', 'spaces')} />
           </Stats>
@@ -110,20 +124,11 @@ export default function ServerInfoSheet({ server, onClose, onMembers }) {
               {' · '}{server.isOwner ? t('servers.space.youOwn', 'You own this server') : t('servers.space.member', 'You are a member')}
             </Text>
           </View>
+          <View>{actions}</View>
         </SheetScroll>
       )}
 
-      {view === 'actions' && (
-        <View style={sheetStyles.pad}>
-          {editable && <ActionRow c={c} icon="edit-3" label={t('servers.info.edit', 'Edit server')} hint={t('servers.info.editHint', 'Name, #handle, description, pictures')} onPress={() => setView('edit')} />}
-          <ActionRow c={c} icon={muted ? 'bell-off' : 'bell'} label={t('people.notifications', 'Notifications')} onPress={() => setView('notify')} />
-          {!!onMembers && <ActionRow c={c} icon="users" label={t('rooms.serverManage', 'Members and invites')} onPress={onMembers} />}
-          {!!joinLink && server.open && (
-            <ActionRow c={c} icon="link" label={t('servers.info.copyJoin', 'Copy the join link')}
-              onPress={() => { Clipboard.setStringAsync(joinLink).catch(() => {}); notify({ kind: 'ok', icon: 'copy', text: t('servers.copied', 'Link copied') }); }} />
-          )}
-        </View>
-      )}
+      {view === 'actions' && <View style={sheetStyles.pad}>{actions}</View>}
 
       {view === 'notify' && <NotifyView c={c} t={t} name={server.name} keyName={notifyKey} until={mutedUntil(notifyKey)} />}
 

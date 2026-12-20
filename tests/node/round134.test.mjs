@@ -45,9 +45,11 @@ const wait = (ms) => new Promise(r => setTimeout(r, ms));
     send: (to, dev, data) => sent.push({ to, dev, data }), report: () => {} });
   await wait(30);
   const cmds = () => calls.map(c => c[0]);
-  assert.equal(cmds()[0], 'rtc_new');
-  assert.deepEqual(calls.filter(c => c[0] === 'rtc_add_transceiver').map(c => c[1].kind), ['audio', 'video'], 'a connection with an audio and a video slot');
-  const newArgs = calls[0][1];
+  // Round 139: the chosen microphone and speakers are told to the engine first.
+  assert.deepEqual(cmds().slice(0, 2), ['rtc_audio_choose', 'rtc_new']);
+  // Round 139: and a second video slot for a screen shared with the camera on.
+  assert.deepEqual(calls.filter(c => c[0] === 'rtc_add_transceiver').map(c => c[1].kind), ['audio', 'video', 'video'], 'a connection with an audio slot, the camera\'s and the screen\'s');
+  const newArgs = calls.find(c => c[0] === 'rtc_new')[1];
   assert.deepEqual(newArgs.iceServers[0], { urls: 'turn:t.example:3478', username: 'u', credential: 'c' }, 'the host\'s TURN goes to the engine');
   assert.equal(calls.find(c => c[0] === 'rtc_add_transceiver')[1].mic, false, 'joined muted: the slot holds no microphone');
   assert.ok(!cmds().includes('rtc_mic_open'), 'muted: no microphone opened');

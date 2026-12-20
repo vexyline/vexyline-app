@@ -80,6 +80,8 @@
     "structure": "سرفصل‌ها",
     "sync": "همگام‌سازی",
     "synced": "از یک میزبان پیوندشده آمده",
+    "toolActions": "می‌توانند از آن بخواهند: {{list}}",
+    "toolFor": "ابزاری برای دستیارها",
     "transcript": "{{n}} جمله · {{w}} کلمه",
     "transcriptPlain": "رونوشت",
     "transcriptSub": "رونوشت (همگام‌شده)",

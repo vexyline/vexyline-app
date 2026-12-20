@@ -51,3 +51,7 @@ export const FadeIn = anim;
 export const FadeOut = anim;
 export const LinearTransition = anim;
 export const createNavigationContainerRef = () => ({ isReady: () => false, navigate() {}, getRootState: () => null, getCurrentRoute: () => null });
+// Round 139: reduce motion (off in Node) and repeating animations.
+export const useReducedMotion = () => false;
+export const withRepeat = (v) => v;
+export const ReduceMotion = { System: 'system', Always: 'always', Never: 'never' };

@@ -6,7 +6,10 @@ import { t as tx } from '../../../i18n';
  * Off for an assistant whose blueprint sets knowledge.appHelp === false.
  */
 import { search } from '../../rag/retrieve';
-import { VEXY_DOCS } from '../../../generated/vexyDocs';
+// Round 163: the manual (≈250 KB) is read only when an assistant asks for it — on the web it is a file of its
+// own then, not part of the app's first download.
+let manual = null;
+const loadManual = async () => manual || (manual = (await import('../../../generated/vexyDocs')).VEXY_DOCS);
 
 /**
  * THE MANUAL'S MAP (round 77). A search in another language than the manual's (a Spanish question,
@@ -14,7 +17,7 @@ import { VEXY_DOCS } from '../../../generated/vexyDocs';
  * up ("the guide doesn't document it"). Now it can also see every article and section, and read the
  * one it picks — like a person turning to the contents. Pure — tested.
  */
-export function manualMap(docs = VEXY_DOCS) {
+export function manualMap(docs) {
   return docs.map((d) => {
     const heads = String(d.text || '').split('\n').filter(l => /^#{2,3} /.test(l)).map(l => l.replace(/^#+ /, '').trim());
     return `${d.id} — ${d.title}${heads.length ? `: ${heads.join(' · ')}` : ''}`;
@@ -22,7 +25,7 @@ export function manualMap(docs = VEXY_DOCS) {
 }
 
 /** One article, or one of its sections (by heading words). Pure — tested. */
-export function manualSection(article, section = '', docs = VEXY_DOCS, max = 6000) {
+export function manualSection(article, section = '', docs = [], max = 6000) {
   const a = String(article || '').toLowerCase().trim();
   const d = docs.find(x => x.id === a) || docs.find(x => x.title.toLowerCase() === a) || docs.find(x => x.id.includes(a) || x.title.toLowerCase().includes(a));
   if (!d) return null;
@@ -61,7 +64,7 @@ export default {
     async run(args) {
       const hits = await search(String(args.question || ''), { limit: 4, scope: { corpora: ['app_docs'] } });
       // Nothing found: the manual's map, so the next step is reading the right section (round 77).
-      if (!hits.length) return `The search found nothing for those words (the manual is in English — search in English, with the app's words). Its contents — read one with app_manual { article, section }:\n${manualMap()}`;
+      if (!hits.length) return `The search found nothing for those words (the manual is in English — search in English, with the app's words). Its contents — read one with app_manual { article, section }:\n${manualMap(await loadManual())}`;
       return hits.map(h => `## ${[h.title, h.heading].filter(Boolean).join(' › ')}\n${h.text}`).join('\n\n');
     },
   }, {
@@ -76,8 +79,9 @@ export default {
     },
     activity: () => tx('steps.checkingTheAppManual', 'Checking the app manual'),
     async run(args) {
-      if (!args?.article) return `The manual's contents (id — title: sections):\n${manualMap()}`;
-      return manualSection(args.article, args.section) || `No article "${args.article}". The contents:\n${manualMap()}`;
+      const docs = await loadManual();
+      if (!args?.article) return `The manual's contents (id — title: sections):\n${manualMap(docs)}`;
+      return manualSection(args.article, args.section, docs) || `No article "${args.article}". The contents:\n${manualMap(docs)}`;
     },
   }, {
     name: 'settings_link',

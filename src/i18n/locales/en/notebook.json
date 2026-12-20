@@ -83,6 +83,7 @@
     "noWebView": "Apps need the web view, which is not in this build.",
     "onePage": "This app is one page",
     "onePageHint": "Make it a project to see it as files, keep its changes and checkpoints, map its code and run workflows over it. Its page becomes index.html; assistants then change it file by file.",
+    "openBrowser": "Open in the browser",
     "projectFailed": "Could not make it a project",
     "published": "\"{{name}}\" is published",
     "puttingTogether": "Putting it together…",
@@ -129,6 +130,7 @@
       "useSvg": "Use icon.svg",
       "useTitle": "Use"
     },
+    "sourceFiles": "Its project",
     "start": "Start",
     "starting": "Starting {{name}}",
     "storageCleared": "The app's saved data was cleared",
@@ -149,6 +151,8 @@
     "title": "Delete this artifact?"
   },
   "empty": {
+    "ask": "Ask {{name}} to make something",
+    "askDraft": "Make me a small app: ",
     "subtitle": "Documents, photos, audio and what assistants write for you appear here.",
     "title": "Nothing saved yet"
   },

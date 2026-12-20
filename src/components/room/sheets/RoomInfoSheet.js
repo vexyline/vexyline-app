@@ -131,7 +131,7 @@ export default function RoomInfoSheet({
             <Feather name="chevron-left" size={22} color={theme.colors.textPrimary} />
           </Pressable>
           <View style={s.titleWrap}><Text style={s.title} numberOfLines={1}>{page.name}</Text></View>
-          <Pressable onPress={onClose} hitSlop={10} style={s.closeBtn}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={s.closeBtn}>
             <Feather name="x" size={19} color={theme.colors.textSecondary} />
           </Pressable>
         </View>
@@ -185,10 +185,10 @@ export default function RoomInfoSheet({
             returnKeyType="done"
             onSubmitEditing={commitRename}
           />
-          <Pressable onPress={commitRename} hitSlop={8}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.save', 'Save')} onPress={commitRename} hitSlop={8}>
             <Feather name="check" size={18} color={theme.colors.accent} />
           </Pressable>
-          <Pressable
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.cancel', 'Cancel')}
             onPress={() => { setRenaming(false); setNameInput(room.title || ''); }}
             hitSlop={8}
           >
@@ -201,11 +201,11 @@ export default function RoomInfoSheet({
             <Text style={s.title} numberOfLines={1}>
               {room.title || t('room.info.untitled', 'Room')}
             </Text>
-            <Pressable onPress={() => setRenaming(true)} hitSlop={10} style={s.editBtn}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tx('common.rename', 'Rename')} onPress={() => setRenaming(true)} hitSlop={10} style={s.editBtn}>
               <Feather name="edit-2" size={14} color={theme.colors.textSecondary} />
             </Pressable>
           </View>
-          <Pressable onPress={onClose} hitSlop={10} style={s.closeBtn}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={s.closeBtn}>
             <Feather name="x" size={19} color={theme.colors.textSecondary} />
           </Pressable>
         </>

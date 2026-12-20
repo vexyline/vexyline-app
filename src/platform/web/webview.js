@@ -39,9 +39,16 @@ export const WebView = forwardRef(function WebView({ source, style, onMessage, o
     reload: () => { try { frame.current.src = frame.current.src; } catch { /* gone */ } },
     goBack: () => {}, goForward: () => {}, stopLoading: () => {},
   }), []);
+  // Round 156 — a SITE at its own https address (a hosted project, your own domain) keeps ITS origin: without
+  // it the shop could not remember its age check, sign-in or cart (no cookies, no storage). It is another
+  // origin than this app's, so it still cannot reach the app's data. Pages given as html (blob:) stay
+  // without one — theirs would be this app's. Its popups (a payment page) open as normal windows.
+  const own = isOtherSite(src);
   return React.createElement('iframe', {
     ref: frame, src, title: 'app',
-    sandbox: 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock',
+    sandbox: own
+      ? 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock allow-same-origin allow-popups-to-escape-sandbox'
+      : 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock',
     allow: 'autoplay; fullscreen; clipboard-write',
     style: { border: 0, width: '100%', height: '100%', flex: 1, ...flatStyle(style) },
     tabIndex: autoFocus ? 0 : undefined,
@@ -53,6 +60,14 @@ export const WebView = forwardRef(function WebView({ source, style, onMessage, o
   });
 });
 export default WebView;
+
+/** An https page of ANOTHER origin than this app's. Pure — tested. */
+export function isOtherSite(src, here = (typeof window !== 'undefined' ? window.location?.origin : null)) {
+  try {
+    const u = new URL(String(src || ''));
+    return u.protocol === 'https:' && !!here && u.origin !== here;
+  } catch { return false; }
+}
 
 /**
  * A React Native style (an object, a registered id, or arrays of them — NESTED arrays too) as one

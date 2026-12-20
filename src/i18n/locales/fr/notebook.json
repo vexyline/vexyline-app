@@ -83,6 +83,7 @@
     "noWebView": "Les apps ont besoin de la vue web, absente de cette version.",
     "onePage": "Cette app tient en une page",
     "onePageHint": "Faites-en un projet pour la voir sous forme de fichiers, garder ses modifications et points de contrôle, cartographier son code et lancer des workflows dessus. Sa page devient index.html ; les assistants la modifient ensuite fichier par fichier.",
+    "openBrowser": "Ouvrir dans le navigateur",
     "projectFailed": "Impossible d’en faire un projet",
     "published": "« {{name}} » est publiée",
     "puttingTogether": "Assemblage…",
@@ -129,6 +130,7 @@
       "useSvg": "Utiliser icon.svg",
       "useTitle": "Utiliser"
     },
+    "sourceFiles": "Son projet",
     "start": "Lancer",
     "starting": "Lancement de {{name}}",
     "storageCleared": "Les données enregistrées de l’app ont été effacées",
@@ -149,6 +151,8 @@
     "title": "Supprimer cet artefact ?"
   },
   "empty": {
+    "ask": "Demandez à {{name}} de créer quelque chose",
+    "askDraft": "Fais-moi une petite app : ",
     "subtitle": "Les documents, photos, audios et ce que les assistants écrivent pour vous apparaissent ici.",
     "title": "Rien d’enregistré pour l’instant"
   },

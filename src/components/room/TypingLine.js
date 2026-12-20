@@ -2,13 +2,16 @@
 import React, { memo, useEffect, useRef } from 'react';
 import { View, Text, Animated, StyleSheet } from 'react-native';
 
+import { useReduceMotion } from '../../ui/motion';
 function Dots({ color }) {
   const v = useRef(new Animated.Value(0)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
+    if (calm) { v.setValue(0.5); return undefined; }   // round 139: one dot lit, still
     const loop = Animated.loop(Animated.timing(v, { toValue: 3, duration: 900, useNativeDriver: true, isInteraction: false }));
     loop.start();
     return () => loop.stop();
-  }, [v]);
+  }, [v, calm]);
   return (
     <View style={st.dots}>
       {[0, 1, 2].map(i => (

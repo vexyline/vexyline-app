@@ -3,8 +3,8 @@
  * disappear completely … just open right away the bottom sheet with all info"). Its state and address,
  * Deploy / Stop, the log, variables (sealed on the host), data, domains, size, Delete.
  */
-import React, { useEffect, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator, Linking } from 'react-native';
+import React, { useEffect, useState, useRef } from 'react';
+import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import Feather from '@expo/vector-icons/Feather';
 import BottomSheet from '../ui/BottomSheet';
@@ -15,6 +15,8 @@ import * as P from '../../services/server/projects';
 import { stepSize, gbText, cloudMachines } from '../../services/machines/cloudMachines';
 import { serverText } from '../../services/server/protocol';
 
+import { openWeb } from '../../utils/safeLink';
+import { celebrate } from '../ui/Celebrate';
 export const stateColor = (c, s) => ({ running: c.success || '#30a46c', deploying: c.accent, failed: c.danger }[s] || c.textGhost);
 
 export function ProjectSheet({ p, c, t, busy, instanceId, appsDomain, compute, onClose, onDeploy, onStop, onCancel, onDelete, onOpenInApp, onNewMachine, reload, run }) {
@@ -121,6 +123,12 @@ export function ProjectSheet({ p, c, t, busy, instanceId, appsDomain, compute, o
   // Round 116 ("make hosting available only through the machine… more consistent, intuitive and
   // straightforward"): on Vexyline Cloud a project runs in one of your machines. Containers of its own
   // stay only for a project already running that way (until you move it) and on hosts without machines.
+  // Round 139: deployed and answering — a short burst of confetti (once; never with reduce motion).
+  const lastState = useRef(p.state);
+  useEffect(() => {
+    if (lastState.current === 'deploying' && p.state === 'running') celebrate();
+    lastState.current = p.state;
+  }, [p.state]);
   const choices = P.whereChoices(machines || [], p, t('projects.whereOwnNow', 'Its own containers (as now)'));
   const needsMachine = cloud && !p.machine && !choices.some(x => x.id === null);
   const place = (machine) => {
@@ -150,7 +158,7 @@ export function ProjectSheet({ p, c, t, busy, instanceId, appsDomain, compute, o
             <Feather name="link" size={14} color={c.textSecondary} />
             <Text style={[st.addrText, { color: c.textPrimary }]} numberOfLines={1}>{address.replace(/^https:\/\//, '')}</Text>
             <Pressable onPress={() => copy(address)} hitSlop={8} accessibilityLabel={t('common.copy', 'Copy')}><Feather name="copy" size={16} color={c.textSecondary} /></Pressable>
-            <Pressable onPress={() => Linking.openURL(address)} hitSlop={8} accessibilityLabel={t('projects.openBrowser', 'Open in the browser')}><Feather name="external-link" size={16} color={c.textSecondary} /></Pressable>
+            <Pressable onPress={() => openWeb(address)} hitSlop={8} accessibilityLabel={t('projects.openBrowser', 'Open in the browser')}><Feather name="external-link" size={16} color={c.textSecondary} /></Pressable>
           </View>
         ) : null}
 

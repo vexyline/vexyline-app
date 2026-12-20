@@ -8,8 +8,122 @@ const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: '
   mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', m4a: 'audio/mp4', aac: 'audio/aac', mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg',
   wasm: 'application/wasm', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', md: 'text/markdown; charset=utf-8', json: 'application/json', html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript' };
 
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+/*
+ * Round 142 — THE APP OPENS WITHOUT A CONNECTION, and a second visit starts from disk: this worker also
+ * keeps the app's own files (only this site's, only plain GETs — never anything with an account in it).
+ *  - files named by their content (/_expo/static/…, /assets/…<md5>.…, /locales/<code>.<hash>.json) are
+ *    answered from the keep at once;
+ *  - the page itself and the files that keep their name (canvaskit.wasm, fonts, preload.js) are asked
+ *    for from the network first, as before (the browser's own cache still applies), and the kept copy
+ *    is used only when there is no connection — so an update is never held back by the keep;
+ *  - when the worker starts, and whenever the page names a new bundle (an update), everything that
+ *    version uses is kept (its chunks, the database's worker and wasm, icons, sounds: ~3 MB beside the
+ *    bundle — languages only when used) and whatever no longer belongs to it is let go.
+ * Opening a room address with no connection gives the kept page; the app works on what it has.
+ */
+const SHELL = 'vx-shell-1';
+const HASHED = /^\/(?:_expo\/static\/.+-[0-9a-f]{16,}\.\w+|assets\/.+\.[0-9a-f]{32}\.\w+|locales\/[a-z-]+\.[0-9a-f]{12}\.json)$/;
+const PLAIN = /^\/(?:canvaskit\.wasm|locales\/preload\.js|fonts\/[\w.-]+\.ttf|favicon\.ico)$/;
+const LOCALE = /^\/locales\/[a-z-]+\.[0-9a-f]{12}\.json$/;
+const SCRIPT = /^\/_expo\/static\/js\/.+\.js$/;
+
+function shellKind(request) {
+  if (request.method !== 'GET' || request.headers.get('range')) return null;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/__vxfs/')) return null;
+  // The app's own addresses (/, /rooms/…) — not its other pages (sign-in, call window: never kept).
+  if (request.mode === 'navigate') return /\.\w+$/.test(url.pathname) ? null : 'page';
+  if (url.search) return null;
+  if (HASHED.test(url.pathname)) return 'hashed';
+  if (PLAIN.test(url.pathname)) return 'plain';
+  return null;
+}
+
+/** Only a whole, plain answer from this site is kept. */
+const keepable = (res) => !!res && res.ok && res.status === 200 && res.type === 'basic' && !res.redirected;
+
+/** The bundle(s) a page starts. */
+const bundlesOf = (html) => [...html.matchAll(/<script[^>]+src="(\/_expo\/static\/js\/[^"?#]+\.js)"/g)].map((m) => m[1]).sort().join(' ');
+
+/** Keeps what the version this page starts uses, and lets go of what it does not. */
+async function keepVersion(cache, html) {
+  const want = new Set();
+  const scripts = [];
+  let whole = true;
+  const take = (p) => { if (!HASHED.test(p) && !PLAIN.test(p)) return; if (!want.has(p) && SCRIPT.test(p)) scripts.push(p); want.add(p); };
+  for (const m of html.matchAll(/(?:src|href)="(\/[^"?#]+)"/g)) take(m[1]);
+  // The bundle names its chunks, the database's worker, icons, sounds and wasm; a chunk can name more.
+  // Round 163: each screen is a file of its own on the web now (~55 files) — all of them are read.
+  for (let i = 0; i < scripts.length && i < 120; i++) {
+    let res = await cache.match(scripts[i]);
+    if (!res) { res = await fetch(scripts[i]).catch(() => null); if (!keepable(res)) { whole = false; continue; } await cache.put(scripts[i], res.clone()); }
+    for (const m of (await res.text()).matchAll(/["'](\/(?:_expo|assets|locales)\/[^"'\s?#]+)["']/g)) take(m[1]);
+  }
+  for (const p of want) {
+    if (LOCALE.test(p) || (await cache.match(p))) continue; // a language is kept when it is used
+    try { const res = await fetch(p); if (keepable(res)) await cache.put(p, res); } catch { /* kept on its next use */ }
+  }
+  if (!whole) return; // not all of it could be read: nothing is let go on a guess
+  for (const old of await cache.keys()) {
+    const p = new URL(old.url).pathname;
+    if (HASHED.test(p) && !want.has(p)) await cache.delete(old);
+  }
+}
+
+/** The page is kept under one key: any app address opens it when there is no connection. When it names
+ *  a different bundle than the kept one, the app was updated: its files are kept, the old ones go. */
+async function keepPage(res) {
+  const cache = await caches.open(SHELL);
+  const before = await cache.match('/');
+  const html = await res.clone().text();
+  await cache.put('/', res);
+  if (!before || bundlesOf(await before.text()) !== bundlesOf(html)) await keepVersion(cache, html);
+}
+
+async function answer(event, kind) {
+  const { request } = event;
+  const cache = await caches.open(SHELL);
+  if (kind === 'hashed') {
+    const hit = await cache.match(request);
+    if (hit) return hit;
+    const res = await fetch(request);
+    if (keepable(res)) event.waitUntil(cache.put(request, res.clone()).catch(() => {}));
+    return res;
+  }
+  try {
+    const res = await fetch(request);
+    if (keepable(res)) event.waitUntil((kind === 'page' ? keepPage(res.clone()) : cache.put(request, res.clone())).catch(() => {}));
+    return res;
+  } catch (err) {
+    const hit = await cache.match(kind === 'page' ? '/' : request);
+    if (hit) return hit;
+    throw err;
+  }
+}
+
+/** The page names what it loaded once it has drawn (src/platform/web/file-system.js): the files its
+ *  first visit fetched before this worker was there (fonts, for one). */
+async function keepLoaded(paths) {
+  const cache = await caches.open(SHELL);
+  for (const p of paths.slice(0, 200)) {
+    if (typeof p !== 'string' || !(HASHED.test(p) || PLAIN.test(p)) || (await cache.match(p))) continue;
+    try { const res = await fetch(p); if (keepable(res)) await cache.put(p, res); } catch { /* kept on its next use */ }
+  }
+}
+self.addEventListener('message', (e) => {
+  if (e.data?.type === 'vx-keep' && Array.isArray(e.data.paths)) e.waitUntil(keepLoaded(e.data.paths).catch(() => {}));
+});
+
+// On install the page and its version are kept at once (mostly from the browser's cache: the page that
+// installs this has just loaded them) — so even the next visit can be without a connection.
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(fetch('/').then((res) => (keepable(res) ? keepPage(res) : null)).catch(() => {}));
+});
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('vx-shell-') && k !== SHELL) await caches.delete(k);
+  await self.clients.claim();
+})()));
 
 function fromDb(path) {
   return new Promise((resolve) => {
@@ -41,6 +155,8 @@ async function fromPage(path, clientId) {
 }
 
 self.addEventListener('fetch', (event) => {
+  const kind = shellKind(event.request);
+  if (kind) { event.respondWith(answer(event, kind)); return; }
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith('/__vxfs/')) return;
   event.respondWith((async () => {

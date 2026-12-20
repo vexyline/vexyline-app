@@ -112,12 +112,14 @@
     "seen": "Ostatnio widziane: {{d}}",
     "since": "Zalogowane: {{d}}"
   },
+  "devicesMore": "Pokaż jeszcze {{n}}",
   "displayName": "Twoje imię",
   "err": {
     "closed": "Połączenie zostało zamknięte.",
     "disconnected": "Rozłączono.",
     "fingerprint": "Ten link prowadzi do innego serwera niż ten, który go utworzył. Nic nie zostało wysłane.",
     "hostOld": "{{name}} działa na starszym Vexyline (wersja {{v}}) bez serwerów — zaktualizuj go i uruchom ponownie.",
+    "mixedWeb": "Ta strona jest bezpieczna (https), więc przeglądarka blokuje serwer o zwykłym adresie http, takim jak {{host}}. Użyj aplikacji Vexyline albo nadaj serwerowi adres https.",
     "noAnswer": "Brak odpowiedzi od serwera.",
     "notAddress": "To nie jest adres serwera (na przykład 192.168.1.20:7480).",
     "notConnected": "Brak połączenia.",
@@ -129,7 +131,8 @@
     "protocolUpdate": "Ten serwer używa protokołu v{{v}}; zaktualizuj aplikację.",
     "revoked": "To urządzenie zostało wylogowane.",
     "timeout": "Brak odpowiedzi od {{host}} w ciągu {{s}} s.",
-    "unreachable": "Nie można połączyć się z {{host}}. Czy serwer działa i czy ten telefon jest w tej samej sieci (lub VPN)?"
+    "unreachable": "Nie można połączyć się z {{host}}. Czy serwer działa i czy ten telefon jest w tej samej sieci (lub VPN)?",
+    "unreachableWeb": "Nie można połączyć się z {{host}} z tej przeglądarki. Czy serwer działa i jest aktualny? Starszy serwer akceptuje tę aplikację webową tylko, gdy VEXYLINE_WEB_ORIGINS zawiera {{origin}}."
   },
   "forget": {
     "body": "Jego host jest nieosiągalny, więc nie można go tam opuścić ani usunąć. To usuwa go, jego pokoje i kopie Biblioteki tylko z tego telefonu. Jeśli host wróci, a ty nadal będziesz członkiem, pojawi się ponownie.",

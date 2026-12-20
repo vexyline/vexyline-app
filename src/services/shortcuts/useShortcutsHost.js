@@ -23,6 +23,7 @@ import { useCurrentCall, useRoomCall, useRoomSpeaking, peopleIn } from '../calls
 import { callMedia } from '../calls/mediaEngine';
 import { nextLayout } from '../calls/callLayout';
 import { rgbOf } from '../../utils/colors';
+import { nativeCallsAvailable, setAudioChoice } from '../../platform/desktop/nativeRtc';
 
 const WEB = Platform.OS === 'web';
 let globalState = { failed: {}, wayland: false };
@@ -56,6 +57,7 @@ export function overlayState({ call, speaking, me, meDevice, muted, title, color
   };
 }
 
+let ptt = false;   // the microphone is on because push to talk is held
 function callActions(dispatch, getState) {
   // Lazy: calls.js pulls in the whole call stack, only needed once a key is pressed.
   // eslint-disable-next-line global-require
@@ -66,6 +68,13 @@ function callActions(dispatch, getState) {
     onShortcut('toggleCam', () => { const id = inCall(); if (id) calls().setCallState(id, { cam: !callMedia().cam }).catch(() => {}); }),
     onShortcut('toggleScreen', () => { const id = inCall(); if (id) calls().setCallState(id, { screen: !callMedia().screen }).catch(() => {}); }),
     onShortcut('leaveCall', () => { const id = inCall(); if (id) calls().leaveCall(id).catch(() => {}); }),
+    // Round 139: push to talk — on while held; let go: off again (only if it was this key that turned it on).
+    onShortcut('pushToTalk', (phase) => {
+      const id = inCall();
+      if (!id) { ptt = false; return; }
+      if (phase === 'down' && !callMedia().mic) { ptt = true; calls().setCallState(id, { mic: true }).catch(() => {}); }
+      else if (phase === 'up' && ptt) { ptt = false; calls().setCallState(id, { mic: false }).catch(() => {}); }
+    }),
     onShortcut('toggleOverlay', () => { if (IS_DESKTOP) dispatch(setCallOverlay(!getState().ui.callOverlay)); }),
     onShortcut('cycleLayout', () => dispatch(setCallLayout(nextLayout(getState().ui.callLayout)))),
     onShortcut('search', () => { if (navRef.isReady()) navRef.navigate('Tabs', { screen: 'Home', params: { screen: 'HomeMain', params: { search: Date.now() } } }); }),
@@ -85,6 +94,10 @@ export function useShortcutsHost() {
 
   useEffect(() => { if (WEB) installShortcuts(); return callActions(dispatch, () => ({ ui: ui.current })); }, [dispatch]);
   useEffect(() => { setBindings(b); }, [b]);
+  // Round 139: the Linux app's call microphone and speakers, as chosen in Settings → Calls.
+  const callMic = useSelector(st => st.ui.callMic) || null;
+  const callSpeakers = useSelector(st => st.ui.callSpeakers) || null;
+  useEffect(() => { if (nativeCallsAvailable()) setAudioChoice(callMic, callSpeakers); }, [callMic, callSpeakers]);
   // The desktop: global ones registered with the system; its events (and --action) → the actions.
   useEffect(() => {
     if (!IS_DESKTOP) return undefined;
@@ -93,7 +106,7 @@ export function useShortcutsHost() {
     invoke('shortcuts_global', { map }).then((r) => { globalState = { failed: r?.failed || {}, wayland: !!r?.wayland }; globalSubs.forEach(f => f()); }).catch(() => {});
     return undefined;
   }, [b]);
-  useEffect(() => (IS_DESKTOP ? listen('vx-shortcut', (p) => { if (p?.action) fire(p.action); }) : undefined), []);
+  useEffect(() => (IS_DESKTOP ? listen('vx-shortcut', (p) => { if (p?.action) fire(p.action, p.phase === 'down' || p.phase === 'up' ? p.phase : undefined); }) : undefined), []);
 }
 
 /** The overlay window: on while in a call (and switched on), always up to date. Desktop only. */

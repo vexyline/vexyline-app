@@ -161,6 +161,7 @@
     "missing": "ein Text verschwindet",
     "new": "neue Einträge (ein Feed oder eine Liste)"
   },
+  "whenLabel": "Wie oft es prüft",
   "whenTextHint": "Auf Lager",
   "who": "Wer"
 }

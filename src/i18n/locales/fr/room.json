@@ -42,6 +42,7 @@
     "folderTop": "Dossier racine · maintenez pour choisir",
     "hint": "Part avec votre prochain message. Demandez ce que vous voulez savoir à son sujet.",
     "hintN": "{{n}} partent avec votre prochain message",
+    "hintPeople": "Part avec votre prochain message.",
     "pages": "{{n}} page(s)",
     "remove": "Retirer la photo",
     "removeAudio": "Retirer l’audio",
@@ -421,6 +422,12 @@
     "onlyYou": "vous seul",
     "title": "Demander en privé"
   },
+  "start": {
+    "app": "Fais-moi une petite app : un calculateur de pourboire",
+    "can": "Que sais-tu faire ?",
+    "plan": "Aide-moi à organiser un week-end à Lisbonne",
+    "translate": "Traduis « À demain ! » en japonais"
+  },
   "steps": {
     "failed": "échec",
     "few": "étapes",
@@ -521,12 +528,23 @@
     "chatInput": {
       "askNamePrivatelyLongPress": "Demander à {{name}} en privé. Appui long pour changer.",
       "askingNameTapToStop": "Question à {{name}}. Touchez pour arrêter.",
+      "attach": "Joindre",
+      "cancelEdit": "Arrêter de modifier",
+      "closeAttach": "Fermer les pièces jointes",
+      "collapse": "Réduire la zone de message",
       "editingMessage": "Modification du message",
       "handsOff": "Mains libres · touchez pour commencer",
       "handsOn": "Écoute · chaque pause envoie",
+      "mic": "Micro",
       "releaseToCancel": "Relâchez pour annuler",
+      "saveEdit": "Enregistrer la modification",
+      "send": "Envoyer",
       "slideUpToCancel": "Glissez vers le haut pour annuler",
-      "stopGenerating": "Arrêter la génération"
+      "speechLang": "La langue que vous parlez : {{name}}",
+      "speechLangPick": "Choisir la langue que vous parlez",
+      "stopGenerating": "Arrêter la génération",
+      "typeInstead": "Écrire plutôt",
+      "voiceMode": "Mode vocal"
     },
     "dockedPlayerBar": {
       "pause": "Pause",

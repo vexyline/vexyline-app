@@ -26,6 +26,7 @@ function nameOf(id, t) {
     case 'toggleOverlay': return t('shortcuts.toggleOverlay', 'Call overlay on / off');
     case 'cycleLayout': return t('shortcuts.cycleLayout', 'Call layout: auto, grid, speaker');
     case 'leaveCall': return t('shortcuts.leaveCall', 'Leave the call');
+    case 'pushToTalk': return t('shortcuts.pushToTalk', 'Push to talk (hold)');
     case 'search': return t('shortcuts.search', 'Search');
     case 'settings': return t('shortcuts.settings', 'Settings');
     case 'shortcuts': return t('shortcuts.shortcuts', 'This list of shortcuts');

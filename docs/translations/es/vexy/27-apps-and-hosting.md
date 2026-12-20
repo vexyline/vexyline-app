@@ -22,6 +22,8 @@ Un asistente que responde en un host también puede responder dentro de cualquie
     comandos, como tú y con tus permisos. Todos en el servidor ven cada paso en directo arriba de su Biblioteca.
     Los conectores de claude.ai usan una dirección en vez de una cabecera: la pestaña también da
     `https://YOUR-HOST/v1/mcp/k/vxm_…`, que contiene la clave: guárdala como la clave.
+    También da forma al servidor: espacios, salas (con asistentes en ellas), roles, **asistentes nuevos** que responden en el host como este, con su propio nombre e instrucciones —nunca su máquina ni Comandos— y sus objetivos. Cada cosa necesita el mismo permiso que en la app (Añadir asistentes para un asistente nuevo; un agente crea como mucho 24 en un servidor); solo cambia tus propios asistentes.
+    Puede conectar uno de tus asistentes a una app alojada (el chat de una tienda con sus herramientas): la clave y los secretos de las herramientas van directo a las variables del proyecto, sin mostrarse a nadie. Solo elimina lo que hizo un agente del mismo asistente, y carpetas vacías.
 
   Los grupos desactivados y el límite por minuto se aplican como en cualquier clave. Tras crear la clave, la pestaña muestra el comando para pegar (`claude mcp add --transport http … --header "Authorization: Bearer vxm_…"`) y el JSON para otros clientes. Las conversaciones de agentes también son salas: léelas o intervén.
 
@@ -34,6 +36,28 @@ Cada conversación que llega de una app también es una de tus salas, con el nom
 ### Las herramientas propias de la app
 
 **Añadir una herramienta** da al asistente una acción en el servidor de tu app: un nombre (`search_products`), qué hace, su dirección y sus parámetros (JSON Schema). Cuando el asistente la necesita, el host envía `{ tool, arguments, conversation }` a la dirección con `X-Vexyline-Timestamp` y `X-Vexyline-Signature: sha256=HMAC(secreto, "timestamp.body")`; comprueba la firma con el secreto que se mostró al añadir la herramienta. Lo que responde tu servidor es lo que lee el asistente. En Vexyline Cloud la dirección debe ser https y pública.
+
+## Apps que hacen cosas por ti
+
+Una app de tu Biblioteca puede ofrecer acciones: un creador de tarjetas dibuja una tarjeta, un conversor convierte. Pídelo en una conversación, por ejemplo «haz una tarjeta que diga Lo lanzamos»: la app se ejecuta sin mostrarse y la imagen aparece en la respuesta y en tu Biblioteca. La app solo ve lo que se pidió, nada más tuyo. Para empezar, pide una app creadora de tarjetas. Su información muestra lo que puede hacer. Para desactivarlo en una app, abre sus ajustes y apaga **Los asistentes pueden leer los datos compartidos**.
+
+## Cada cambio de un proyecto se guarda
+
+En un host, cada cambio de un proyecto en la Biblioteca de un servidor se guarda: un paso por cada
+respuesta de un asistente o sesión de edición de una persona. Pídele a un asistente:
+
+- "¿Qué cambió hoy en la tienda?": cada cambio, quién lo hizo y qué archivos.
+- "Muéstrame qué cambió en cart.js": línea por línea.
+- "Deja cart.js como estaba esta mañana", o el proyecto entero. Volver atrás es un cambio más: no se
+  pierde nada.
+- "Prueba un diseño nuevo en una rama": una rama es una copia que cambia aparte del proyecto; la app
+  publicada sigue igual. "Fusiona la rama" trae sus cambios, archivo por archivo y línea por línea, y
+  conserva lo que cambió mientras tanto. Si ambos cambiaron las mismas líneas, el asistente dice dónde y
+  pregunta qué conservar.
+
+En la app, el menú ⋯ del proyecto → **Historial** muestra la misma línea de tiempo: toca un cambio para ver sus líneas y recuperar esa versión, o fusiona una rama desde su pestaña. Un cambio que salió mal se puede deshacer por sí solo: tócalo → **Deshacer este cambio**. Lo que hizo se deshace y todo lo que cambió después se queda; si un cambio posterior tocó las mismas líneas, no cambia nada y la app dice en qué archivos. Un asistente hace lo mismo si se lo pides: «Deshaz lo que hiciste en el pago». En una rama, **Ver qué cambia** muestra lo que traería fusionarla; en cualquier cambio, **Comparar con ahora** muestra todo lo que cambió desde esa versión; y un archivo que un cambio borró se puede recuperar por sí solo desde ese cambio.
+
+Al borrar un proyecto se borra también su historial.
 
 ## Poner en línea
 
@@ -85,7 +109,11 @@ Un proyecto hecho en cualquier sitio (en Claude Code, en otro editor, por un asi
 - la app debe escuchar en `$PORT` (8080), en todas las direcciones (`0.0.0.0`); sus variables están en su entorno;
 - una máquina ejecuta **una** app: los demás servicios de un `docker-compose.yml` (una base de datos) no se inician allí; pon la dirección de una base de datos en las variables;
 - usa el tamaño de la máquina; la máquina no se duerme mientras aloja un proyecto en marcha; **Mostrar las últimas líneas** muestra lo que escribió la app;
-- un despliegue tiene 30 minutos; uno interrumpido por un reinicio del host lo dice, y **Desplegar** vuelve a funcionar.
+- un despliegue tiene 30 minutos; uno interrumpido por un reinicio del host lo dice, y **Desplegar** vuelve a funcionar;
+- **su compilación**: `"build"` en `vexyline.json` (`{ "build": "npm ci && npm run build", "start": "npm start" }`) se ejecuta primero, con hasta 25 minutos; después el inicio solo inicia. Una compilación que falla dice lo que escribió;
+- **una base de datos en la máquina**: PostgreSQL y Redis vienen instalados (y Node 22, Python 3). El comando de inicio arranca los que necesita — `vexy-service postgres --port 5432 --user store --password "$DB_PASSWORD" --db store`, `vexy-service redis --port 6379` — solo en 127.0.0.1, Postgres con su contraseña incluso ahí;
+- **sus datos**: `$VEXY_DATA` es la carpeta propia del proyecto en la máquina, fuera de sus archivos — sus bases de datos, subidas, lo que guarde. Se mantiene con **Desplegar de nuevo** y **Detener**; **Eliminar** la borra;
+- **dentro de Vexyline**: **Abrir en Vexyline** en su ficha lo añade a tu Biblioteca como app; un agente que construye en un servidor lo añade a la Biblioteca del servidor, para todos allí (`hosting_app`).
 
 En un host que administras tú (sin máquinas en la nube) un proyecto se ejecuta en sus propios contenedores, con su `docker-compose.yml`, como arriba.
 

@@ -15,3 +15,5 @@ Chaque réponse a aussi sa propre **Chronologie** dans Infos du message.
 ## À propos
 
 Paramètres → **À propos** indique la version et le build que vous avez (et sa date), la version de la base de données, et ce sur quoi l’app tourne : sur un téléphone, l’app installée ; sur le web, le navigateur, l’adresse depuis laquelle elle a été ouverte et si le navigateur garde vos données. **Copier les détails** met le tout dans le presse-papiers — joignez-le quand vous signalez un problème.
+
+**L'app web sans connexion** : une fois l'app web ouverte, votre navigateur garde l'app elle-même — elle se rouvre sans connexion (vos salons et votre Bibliothèque sont sur cet appareil ; les réponses, la synchronisation et les appels attendent la connexion), et les visites suivantes démarrent plus vite. Une mise à jour arrive la prochaine fois que vous l'ouvrez en ligne.

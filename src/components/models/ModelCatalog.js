@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import Feather from '@expo/vector-icons/Feather';
 import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
+import { t as tx } from '../../i18n';
 import SettingsPage from '../settings/SettingsPage';
 import { SectionHeader, Card, Row, Footnote, Toggle } from '../settings/SettingsPrimitives';
 import ConfirmDialogService from '../ui/ConfirmDialogService';
@@ -287,7 +288,7 @@ function Controls({ entry, st, isActive, linked, theme, onDelete, selfInstall = 
     // Nothing else fetches this kind (embeddings): offer the download instead
     // of a spinner that never ends.
     if (selfInstall && (st.status === 'absent' || st.status === 'error')) {
-      return <IconBtn icon={st.status === 'error' ? 'refresh-cw' : 'download'} color={theme.colors.accent} onPress={() => modelManager.install(entry.id)} />;
+      return <IconBtn icon={st.status === 'error' ? 'refresh-cw' : 'download'} label={st.status === 'error' ? tx('common.retry', 'Try again') : tx('models.download', 'Download')} color={theme.colors.accent} onPress={() => modelManager.install(entry.id)} />;
     }
     return <View style={s.btn}><ActivityIndicator size="small" color={theme.colors.accent} /></View>;
   }
@@ -301,8 +302,8 @@ function Controls({ entry, st, isActive, linked, theme, onDelete, selfInstall = 
             backgroundColor: theme.colors.accent,
           }]} />
         </View>
-        <IconBtn icon="pause" color={theme.colors.textSecondary} onPress={() => modelManager.pause(entry.id)} />
-        <IconBtn icon="x" color={theme.colors.danger} onPress={() => modelManager.cancel(entry.id)} />
+        <IconBtn icon="pause" label={tx('common.pause', 'Pause')} color={theme.colors.textSecondary} onPress={() => modelManager.pause(entry.id)} />
+        <IconBtn icon="x" label={tx('common.cancel', 'Cancel')} color={theme.colors.danger} onPress={() => modelManager.cancel(entry.id)} />
       </View>
     );
   }
@@ -310,8 +311,8 @@ function Controls({ entry, st, isActive, linked, theme, onDelete, selfInstall = 
   if (st.status === 'paused') {
     return (
       <View style={s.row}>
-        <IconBtn icon="play" color={theme.colors.accent} onPress={() => modelManager.resume(entry.id)} />
-        <IconBtn icon="x" color={theme.colors.danger} onPress={() => modelManager.cancel(entry.id)} />
+        <IconBtn icon="play" label={tx('models.resume', 'Resume')} color={theme.colors.accent} onPress={() => modelManager.resume(entry.id)} />
+        <IconBtn icon="x" label={tx('common.cancel', 'Cancel')} color={theme.colors.danger} onPress={() => modelManager.cancel(entry.id)} />
       </View>
     );
   }
@@ -320,7 +321,7 @@ function Controls({ entry, st, isActive, linked, theme, onDelete, selfInstall = 
     // Deleting what the engine is running leaves a loaded model with no file.
     return isActive
       ? <ActiveMark theme={theme} />
-      : <IconBtn icon="trash-2" color={theme.colors.textGhost} onPress={onDelete} />;
+      : <IconBtn icon="trash-2" label={tx('common.delete', 'Delete')} color={theme.colors.textGhost} onPress={onDelete} />;
   }
 
   if (st.status === 'unavailable') {
@@ -330,6 +331,7 @@ function Controls({ entry, st, isActive, linked, theme, onDelete, selfInstall = 
   return (
     <IconBtn
       icon={st.status === 'error' ? 'refresh-cw' : 'download'}
+      label={st.status === 'error' ? tx('common.retry', 'Try again') : tx('models.download', 'Download')}
       color={theme.colors.accent}
       onPress={() => modelManager.install(entry.id)}
     />
@@ -341,9 +343,9 @@ function ActiveMark({ theme }) {
   return <View style={s.btn}><Feather name="check-circle" size={17} color={theme.colors.accent} /></View>;
 }
 
-function IconBtn({ icon, color, onPress }) {
+function IconBtn({ icon, label, color, onPress }) {
   return (
-    <Pressable onPress={onPress} hitSlop={10} style={({ pressed }) => [s.btn, pressed && { opacity: 0.6 }]}>
+    <Pressable onPress={onPress} hitSlop={10} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [s.btn, pressed && { opacity: 0.6 }]}>
       <Feather name={icon} size={17} color={color} />
     </Pressable>
   );

@@ -1,0 +1,104 @@
+{
+  "action": "Historia",
+  "branch": {
+    "body": "Zmieniana osobno od projektu na żywo — zmian od początku: {{n}}. Opublikowana aplikacja zostaje bez zmian, dopóki gałąź nie zostanie scalona."
+  },
+  "branchDelete": {
+    "action": "Usuń gałąź",
+    "body": "Jej zmiany zostaną usunięte razem z nią. Projekt na żywo zostaje bez zmian.",
+    "title": "Usunąć gałąź „{{branch}}”?"
+  },
+  "change": {
+    "cut": "Pozostałe zmiany tego pliku nie są pokazane.",
+    "first": "Pierwsza wersja: wszystko, co zawiera.",
+    "lead": "Dodane: {{added}} · zmienione: {{changed}} · usunięte: {{removed}} — w porównaniu z poprzednią wersją.",
+    "more": "Zmieniło się więcej plików, niż pokazano tutaj.",
+    "none": "W tym kroku nie zmienił się żaden plik.",
+    "notShown": "Zbyt wiele zmian, by pokazać tu wszystkie.",
+    "notText": "To nie tekst (albo jest za duży, by go pokazać) — zmienił się."
+  },
+  "clash": {
+    "choose": "Którą wersję tych plików ma zachować projekt na żywo?",
+    "deletedBranch": "Zmieniony w projekcie na żywo, usunięty na gałęzi",
+    "deletedLive": "Usunięty w projekcie na żywo, zmieniony na gałęzi",
+    "keepBranch": "Z gałęzi",
+    "keepLive": "Na żywo",
+    "lines": "Obie strony zmieniły te same wiersze (wiersz {{line}})",
+    "notText": "Obie strony go zmieniły i to nie jest tekst",
+    "title": "Obie strony zmieniły te same miejsca:"
+  },
+  "empty": "Nie ma jeszcze żadnych zmian. Każda zmiana — twoja, twoich telefonów, twoich asystentów — pojawi się tutaj.",
+  "heading": "Historia",
+  "justNow": "przed chwilą",
+  "live": "Na żywo",
+  "merge": {
+    "action": "Scal",
+    "body": "Jej zmiany trafią do projektu na żywo, plik po pliku i wiersz po wierszu; to, co tam się w międzyczasie zmieniło, zostaje. To nowa zmiana: możesz przywrócić wersję sprzed niej.",
+    "done": "Scalono — zmienione pliki w projekcie na żywo: {{n}}.",
+    "nothing": "Gałąź nie ma zmian do scalenia.",
+    "title": "Scalić „{{branch}}” z projektem na żywo?"
+  },
+  "offline": "Serwer nie jest połączony — otwórz go i spróbuj ponownie.",
+  "older": "Pokaż wcześniejsze zmiany",
+  "preview": {
+    "lead": "Dodane: {{added}} · zmienione: {{changed}} · usunięte: {{removed}} od oddzielenia gałęzi od działającego projektu — scalenie wprowadzi właśnie to.",
+    "open": "Zobacz, co zmienia",
+    "subtitle": "Od oddzielenia od działającego projektu",
+    "title": "Co zmienia „{{branch}}”"
+  },
+  "restore": {
+    "action": "Przywróć",
+    "all": "Przywróć tę wersję",
+    "body": "To nowa zmiana: zastąpiona wersja zostaje w historii, więc możesz wrócić.",
+    "deleted": "Przywróć ten usunięty plik",
+    "deletedBody": "Taki, jaki był tuż przed tym, jak ta zmiana go usunęła. To nowa zmiana, więc można się cofnąć.",
+    "deletedTitle": "Przywrócić {{file}}?",
+    "done": "Przywrócono — zmienione pliki: {{n}}.",
+    "file": "Przywróć ten plik do stanu z tego miejsca",
+    "fileTitle": "Przywrócić {{file}} do stanu: {{when}}?",
+    "same": "Już tak jest.",
+    "title": "Przywrócić projekt do stanu: {{when}}?"
+  },
+  "row": {
+    "branches": "gałęzie: {{n}}",
+    "hint": "Każda zmiana — kto, kiedy, które wiersze",
+    "steps": "Kroki: {{n}}"
+  },
+  "since": {
+    "lead": "Dodane: {{added}} · zmienione: {{changed}} · usunięte: {{removed}} od tamtej wersji do działającego projektu.",
+    "none": "Od tamtej pory nic się nie zmieniło.",
+    "open": "Porównaj z obecnym",
+    "subtitle": "Od tamtej wersji ({{when}}) do działającego projektu",
+    "title": "Od „{{what}}”"
+  },
+  "title": {
+    "broughtIn": "Pobrano zmiany z projektu na żywo",
+    "filesMore": "{{files}} i jeszcze {{n}}",
+    "merged": "Scalono „{{branch}}”",
+    "none": "Bez zmian w plikach",
+    "restoredAll": "Przywrócono wcześniejszą wersję",
+    "restoredFile": "Przywrócono {{file}}",
+    "start": "Początek historii",
+    "undid": "Wycofano zmianę",
+    "undidOf": "Cofnięto „{{what}}”",
+    "untracked": "Zmiany zapisane w międzyczasie"
+  },
+  "today": "Dziś",
+  "undo": {
+    "action": "Cofnij tę zmianę",
+    "already": "Z tej zmiany nic już nie zostało do wycofania.",
+    "body": "To, co zrobiła, zostanie wycofane; wszystko, co zmieniło się później, zostaje. To nowa zmiana — ją też można cofnąć.",
+    "clash": "Późniejsze zmiany dotknęły tych samych wierszy w {{files}} — nic nie zmieniono. Przywróć te pliki albo zmień je ręcznie.",
+    "done": "Wycofano — zmienione pliki: {{n}}.",
+    "title": "Cofnąć tę zmianę?"
+  },
+  "undone": {
+    "note": "Ta zmiana została cofnięta {{when}}.",
+    "tag": "cofnięte"
+  },
+  "who": {
+    "for": "{{assistant}} dla {{person}}",
+    "nobody": "Przed historią"
+  },
+  "yesterday": "Wczoraj"
+}

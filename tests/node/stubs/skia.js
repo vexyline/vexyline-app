@@ -19,6 +19,6 @@ export const matchFont = (o = {}) => { if (typeof o.fontFamily !== 'string') thr
 const paint = () => ({ setAntiAlias() {}, setColor() {}, setAlphaf() {}, setStyle() {}, setStrokeWidth() {} });
 export const Skia = { Paint: paint, Color: c => c, XYWHRect: (x, y, w, h) => ({ x, y, width: w, height: h }), RRectXY: (r, rx, ry) => ({ ...r, rx, ry }), Matrix: () => ({ translate() {}, scale() {} }), Path: { Make: () => ({ moveTo() {}, lineTo() {} }) } };
 export const RoundedRect = node; export const Image = node; export const BlurMask = node;
-export const BlendMode = { DstIn: 6, DstOut: 8 }; export const TileMode = { Clamp: 0, Decal: 3 }; export const FilterMode = { Nearest: 0, Linear: 1 }; export const MipmapMode = { None: 0, Nearest: 1, Linear: 2 };
+export const TextDirection = { RTL: 0, LTR: 1 }; export const TextAlign = { Left: 0, Right: 1, Center: 2 }; export const BlendMode = { DstIn: 6, DstOut: 8 }; export const TileMode = { Clamp: 0, Decal: 3 }; export const FilterMode = { Nearest: 0, Linear: 1 }; export const MipmapMode = { None: 0, Nearest: 1, Linear: 2 };
 export const BlurStyle = { Normal: 0 };
 export const FractalNoise = node; export const ColorMatrix = node; export const RadialGradient = node;

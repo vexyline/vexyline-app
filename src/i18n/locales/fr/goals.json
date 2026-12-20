@@ -161,6 +161,7 @@
     "missing": "un texte disparaît",
     "new": "nouveaux éléments (un flux ou une liste)"
   },
+  "whenLabel": "À quelle fréquence il vérifie",
   "whenTextHint": "En stock",
   "who": "Qui"
 }

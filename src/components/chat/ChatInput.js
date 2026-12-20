@@ -51,6 +51,7 @@ import { useTheme } from '../../theme';
 import { resolveInputActions } from '../../features/room/inputActions';
 import { useKeyboardOverlapSV } from './KeyboardShell';
 
+import { useReduceMotion } from '../../ui/motion';
 const CANCEL_SLOP = 90;
 const MIN_HOLD_MS = 250;
 
@@ -93,6 +94,8 @@ function LangButton({ lang, onPress, theme }) {
     <Pressable
       onPress={onPress}
       hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel={info ? tx('room.ui.chatInput.speechLang', 'The language you speak: {{name}}', { name: info.nativeName || info.name || lang }) : tx('room.ui.chatInput.speechLangPick', 'Choose the language you speak')}
       style={[s.circleBtn, {
         backgroundColor: theme.colors.bgElevated,
         borderWidth: 1,
@@ -124,12 +127,14 @@ const MicButton = memo(function MicButton({
   const btnRef = useNoFocusSteal();   // web: the keyboard stays up (round 84)
   // A soft ring breathing round the button while hands-free listens (on the native driver).
   const ring = useRef(new RNAnimated.Value(0)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
     if (!(hands && isRecording)) { ring.stopAnimation(); ring.setValue(0); return undefined; }
+    if (calm) { ring.setValue(0.4); return undefined; }
     const loop = RNAnimated.loop(RNAnimated.timing(ring, { toValue: 1, duration: 1600, easing: Easing.out(Easing.quad), useNativeDriver: true, isInteraction: false }));
     loop.start();
     return () => loop.stop();
-  }, [hands, isRecording, ring]);
+  }, [hands, isRecording, ring, calm]);
 
   const handlers = hold ? {
     onPressIn: (e) => {
@@ -192,6 +197,9 @@ const MicButton = memo(function MicButton({
         {...handlers}
         hitSlop={8}
         focusable={false}
+        accessibilityRole="button"
+        accessibilityLabel={tx('room.ui.chatInput.mic', 'Microphone')}
+        accessibilityState={{ busy: !!isRecording }}
         style={[s.micBtn, {
           backgroundColor: active ? tint + '22' : theme.colors.bgElevated,
           borderColor: isRecording ? tint : theme.colors.borderStrong,
@@ -257,6 +265,7 @@ const AttachRow = memo(function AttachRow({ actions, context, theme, spirit }) {
         <Pressable
           key={a.id}
           onPress={() => a.run?.(context)}
+          accessibilityRole="button"
           style={({ pressed }) => [
             s.chip,
             {
@@ -493,7 +502,7 @@ export default function ChatInput({
               {editing.originalText}
             </Text>
           </View>
-          <Pressable onPress={onCancelEdit} hitSlop={10}>
+          <Pressable onPress={onCancelEdit} hitSlop={10} accessibilityRole="button" accessibilityLabel={tx('room.ui.chatInput.cancelEdit', 'Stop editing')}>
             <Feather name="x" size={16} color={theme.colors.textSecondary} />
           </Pressable>
         </View>
@@ -523,6 +532,8 @@ export default function ChatInput({
                   ? theme.colors.accentMuted : theme.colors.bgElevated,
               }]}
               onPress={expanded ? collapse : onAttach}
+              accessibilityRole="button"
+              accessibilityLabel={expanded ? tx('room.ui.chatInput.collapse', 'Make the message box smaller') : showAttach ? tx('room.ui.chatInput.closeAttach', 'Close the attachments') : tx('room.ui.chatInput.attach', 'Attach')}
             >
               <Feather
                 name={expanded ? 'chevron-down' : showAttach ? 'x' : 'plus'}
@@ -606,6 +617,9 @@ export default function ChatInput({
                 style={[s.circleBtn, { backgroundColor: canSend ? color : theme.colors.bgElevated }]}
                 onPress={sendOnce}
                 disabled={!canSend}
+                accessibilityRole="button"
+                accessibilityLabel={editing ? tx('room.ui.chatInput.saveEdit', 'Save the change') : tx('room.ui.chatInput.send', 'Send')}
+                accessibilityState={{ disabled: !canSend }}
               >
                 <Feather
                   name={editing ? 'check' : 'arrow-up'}
@@ -623,6 +637,8 @@ export default function ChatInput({
               ) : <Pressable
                 style={[s.circleBtn, { backgroundColor: theme.colors.bgElevated }]}
                 onPress={() => { Keyboard.dismiss(); onModeChange?.('voice'); }}
+                accessibilityRole="button"
+                accessibilityLabel={tx('room.ui.chatInput.voiceMode', 'Voice mode')}
               >
                 <Feather name="mic" size={18} color={color} />
               </Pressable>
@@ -650,6 +666,8 @@ export default function ChatInput({
             <Pressable
               style={[s.circleBtn, { backgroundColor: theme.colors.bgElevated }]}
               onPress={switchToText}
+              accessibilityRole="button"
+              accessibilityLabel={tx('room.ui.chatInput.typeInstead', 'Type instead')}
             >
               <Feather name="type" size={17} color={theme.colors.textSecondary} />
             </Pressable>

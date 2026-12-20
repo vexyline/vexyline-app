@@ -7,16 +7,19 @@ import { View, Text, Animated, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import FastImage from '../ui/FastImage';
 
+import { useReduceMotion } from '../../ui/motion';
 function Pulse({ children }) {
   const v = useRef(new Animated.Value(0.55)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
+    if (calm) { v.setValue(0.85); return undefined; }
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(v, { toValue: 1, duration: 700, useNativeDriver: true, isInteraction: false }),
       Animated.timing(v, { toValue: 0.55, duration: 700, useNativeDriver: true, isInteraction: false }),
     ]));
     loop.start();
     return () => loop.stop();
-  }, [v]);
+  }, [v, calm]);
   return <Animated.View style={{ opacity: v }}>{children}</Animated.View>;
 }
 

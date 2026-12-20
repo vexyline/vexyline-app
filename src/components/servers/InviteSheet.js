@@ -23,6 +23,7 @@ import { useT } from '../../i18n/useT';
 import { can, createInvite, permanentInvite, addMember, addServerAssistant, membersOf, useServerMembers } from '../../services/server/serverSync';
 import { serverText } from '../../services/server/protocol';
 import { notify } from '../../ui/notifyStore';
+import { t as tx } from '../../i18n';
 
 const EMPTY = [];
 
@@ -89,7 +90,7 @@ function Search({ c, t, q, setQ }) {
       <Feather name="search" size={15} color={c.textGhost} />
       <TextInput value={q} onChangeText={setQ} placeholder={t('common.search', 'Search')} placeholderTextColor={c.textGhost}
         style={{ flex: 1, fontSize: 15, color: c.textPrimary, paddingVertical: 0 }} returnKeyType="search" />
-      {!!q && <Pressable onPress={() => setQ('')} hitSlop={8}><Feather name="x" size={15} color={c.textGhost} /></Pressable>}
+      {!!q && <Pressable accessibilityRole="button" accessibilityLabel={tx('common.clear', 'Clear')} onPress={() => setQ('')} hitSlop={8}><Feather name="x" size={15} color={c.textGhost} /></Pressable>}
     </View>
   );
 }

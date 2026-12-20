@@ -20,6 +20,7 @@ import { saveExport } from '../../../services/workspace/transfer';
 import { notify } from '../../../ui/notifyStore';
 import BottomSheet from '../../../components/ui/BottomSheet';
 
+import { appNavigation } from '../../../utils/safeLink';
 let WebView = null;
 try { WebView = require('react-native-webview').WebView; } catch { WebView = null; }   // eslint-disable-line global-require
 
@@ -82,6 +83,7 @@ function Viewer({ data, theme, tr, style, onStats, viewerRef, autoFocus, onFull,
     // page drew), and drawn on the GPU's own layer there.
     <WebView ref={ref} source={{ html, baseUrl: 'https://app.vexyline.local/' }} originWhitelist={['*']} javaScriptEnabled domStorageEnabled
       setSupportMultipleWindows={false} allowFileAccess={false} onMessage={onMessage} autoFocus={autoFocus}
+      onShouldStartLoadWithRequest={(r) => appNavigation(r?.url) === 'load'}
       style={[style, { backgroundColor: theme.colors.bgBase }]} containerStyle={{ backgroundColor: theme.colors.bgBase }}
       androidLayerType="hardware" />
   );

@@ -83,6 +83,7 @@
     "noWebView": "应用需要网页视图，而此版本不包含它。",
     "onePage": "此应用是单页",
     "onePageHint": "转为项目后可以以文件形式查看它、保留更改和检查点、映射代码并在其上运行工作流。它的页面会变成 index.html；之后助手会逐个文件修改它。",
+    "openBrowser": "在浏览器中打开",
     "projectFailed": "无法转为项目",
     "published": "“{{name}}”已发布",
     "puttingTogether": "正在组装……",
@@ -129,6 +130,7 @@
       "useSvg": "使用 icon.svg",
       "useTitle": "使用"
     },
+    "sourceFiles": "它的项目",
     "start": "启动",
     "starting": "正在启动 {{name}}",
     "storageCleared": "应用的已保存数据已清除",
@@ -149,6 +151,8 @@
     "title": "删除此作品？"
   },
   "empty": {
+    "ask": "让 {{name}} 做点东西",
+    "askDraft": "帮我做个小应用：",
     "subtitle": "文档、照片、音频以及助手为你写的内容都会出现在这里。",
     "title": "还没有保存任何内容"
   },

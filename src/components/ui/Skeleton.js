@@ -14,16 +14,19 @@ import React, { memo, useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, View, StyleSheet } from 'react-native';
 import { useTheme } from '../../theme';
 
+import { useReduceMotion } from '../../ui/motion';
 export function usePulse() {
   const v = useRef(new Animated.Value(0.55)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
+    if (calm) { v.setValue(0.8); return undefined; }   // round 139: still with reduce motion
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(v, { toValue: 1, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true, isInteraction: false }),
       Animated.timing(v, { toValue: 0.55, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true, isInteraction: false }),
     ]));
     loop.start();
     return () => loop.stop();
-  }, [v]);
+  }, [v, calm]);
   return v;
 }
 

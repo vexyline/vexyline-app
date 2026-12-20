@@ -297,7 +297,7 @@ export default function SettingsScreen({ navigation, route }) {
             onPress={() => navigation.navigate('SettingsMachinesProjects')}
           />
           <Row
-            icon="server"
+            icon="tool"
             label={t('settings.nav.mcp', 'MCP servers')}
             value={mcpCount ? t('settings.nav.mcpCount', '{{n}} server(s) · tools for assistants', { n: mcpCount }) : t('settings.nav.mcpEmpty', 'Give assistants tools on other services')}
             onPress={handlers.mcp}

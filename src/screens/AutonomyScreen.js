@@ -87,6 +87,7 @@ export default function AutonomyScreen() {
   const toRoomGoals = (roomId, extra) => { setOpenKey(null); setPicking(false); navigation.navigate('Goals', { roomId, ...extra }); };
   return (
     <SettingsPage title={server ? t('autonomy.ofServer', 'Autonomy of {{name}}', { name: server.name }) : t('autonomy.title', 'Autonomy')} icon="activity"
+      subtitle={server ? t('autonomy.serverRow', 'Goals in its rooms, and what waits for your OK') : t('autonomy.rowHint', 'All goals, missions and watches — what runs and what it used')}
       right={<PillButton theme={theme} icon="check-square" badge={waiting} label={t('approvals.title', 'Approvals')} onPress={openApprovals} />}>
       {goals === null ? <ActivityIndicator style={{ marginTop: 24 }} color={c.accent} /> : (<>
         <View style={st.tiles}>

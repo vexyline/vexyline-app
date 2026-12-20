@@ -70,6 +70,7 @@
     "newRoom": "与 {{name}} 新建房间",
     "settings": "助手设置"
   },
+  "sayHiTo": "跟 {{name}} 打个招呼",
   "search": "搜索房间",
   "searchAppsHint": "在你的主机上发布的应用——输入名称。",
   "searchAppsPublic": "在 Vexyline Cloud 上发布的应用——输入名称。",

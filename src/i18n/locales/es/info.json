@@ -80,6 +80,8 @@
     "structure": "Encabezados",
     "sync": "Sincronización",
     "synced": "Vino de un host vinculado",
+    "toolActions": "Pueden pedirle: {{list}}",
+    "toolFor": "Una herramienta para asistentes",
     "transcript": "{{n}} frases · {{w}} palabras",
     "transcriptPlain": "Transcripción",
     "transcriptSub": "Transcripción (sincronizada)",

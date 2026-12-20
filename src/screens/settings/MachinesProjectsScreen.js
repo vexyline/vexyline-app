@@ -19,7 +19,7 @@
  */
 import { onProjectsChanged } from '../../services/server/projects';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Text, View, Linking, Pressable, StyleSheet } from 'react-native';
+import { Text, View, Pressable, StyleSheet } from 'react-native';
 import { useSelector } from 'react-redux';
 import SettingsPage from '../../components/settings/SettingsPage';
 import { SectionHeader, Card, Row } from '../../components/settings/SettingsPrimitives';
@@ -43,6 +43,7 @@ import * as Sites from '../../services/server/sites';
 import { hostedRows } from '../../services/machines/hostedRows';
 import { openProject } from '../../components/projects/ProjectSheetHost';
 
+import { openWeb } from '../../utils/safeLink';
 const cloudState = (s, t) => ({ running: t('machines.state.running', 'Running'), stopped: t('machines.state.stopped', 'Asleep'), creating: t('machines.state.creating', 'Starting…'), failed: t('machines.state.failed', 'Did not start') }[s] || s);
 
 export default function MachinesProjectsScreen({ navigation, route }) {
@@ -178,7 +179,7 @@ function SiteSheet({ site, onClose, onGone }) {
           <Action icon="layout" label={t('site.openArtifact', 'Open the artifact')} hint={entry ? entry.title : t('site.noArtifact', 'Not in your Library on this device')}
             onPress={entry ? () => { onClose(); navigation.navigate('ArtifactView', { artifactId: entry.id }); } : null} />
           <Action icon="external-link" label={t('site.openPage', 'Open the page')} hint={site.url ? site.url.replace(/^https?:\/\//, '') : null}
-            onPress={site.url ? () => Linking.openURL(site.url).catch(() => {}) : null} />
+            onPress={site.url ? () => openWeb(site.url) : null} />
           <Action icon="cloud-off" label={t('site.takeOffline', 'Take offline')} hint={t('site.takeOfflineHint', 'The address stops working; the artifact stays')} onPress={offline} danger />
         </View>
       </View>

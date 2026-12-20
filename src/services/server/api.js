@@ -24,7 +24,7 @@ export async function call(base, path, { method = 'GET', body = null, token = nu
     const host = (() => { try { return new URL(base).host; } catch { return base; } })();
     throw new ServerError('network', e?.name === 'AbortError'
       ? tx('servers.err.timeout', 'No answer from {{host}} in {{s}} s.', { host, s: Math.round(timeoutMs / 1000) })
-      : tx('servers.err.unreachable', 'Can\'t reach {{host}}. Is the server running, and is this phone on the same network (or VPN)?', { host }));
+      : unreachableText(base, host));
   } finally { if (timer) clearTimeout(timer); }
   if (res.status === 204) return null;
   let data = null;
@@ -51,3 +51,18 @@ export const resetPassword = (base, who, code, password, o) => call(base, '/v1/p
 export const previewInvite = (base, code, o) => call(base, `/v1/invites/${encodeURIComponent(code)}`, o);
 /** Signed in (token): join. Not signed in: { handle, password, displayName? } makes the account too → { session, instance, serverId }. */
 export const acceptInvite = (base, body, token, o) => call(base, '/v1/invites/accept', { ...o, method: 'POST', body, token });
+
+/**
+ * Why a server cannot be reached, said for where we are (round 159). In a BROWSER the network is rarely the
+ * reason: an https page may not call an http:// server at all, and a server must accept the page's address
+ * (every server accepts app.vexyline.com from 19 Dec 2026; an older one needs VEXYLINE_WEB_ORIGINS).
+ */
+export function unreachableText(base, host, page = (typeof document !== 'undefined' && typeof location !== 'undefined') ? location : null) {
+  if (page) {
+    if (page.protocol === 'https:' && /^http:\/\//i.test(String(base || ''))) {
+      return tx('servers.err.mixedWeb', 'This page is secure (https), so the browser blocks a server at a plain http address like {{host}}. Use the Vexyline app, or give the server an https address.', { host });
+    }
+    return tx('servers.err.unreachableWeb', "Can't reach {{host}} from this browser. Is the server running and up to date? An older server accepts this web app only when VEXYLINE_WEB_ORIGINS includes {{origin}}.", { host, origin: page.origin });
+  }
+  return tx('servers.err.unreachable', 'Can\'t reach {{host}}. Is the server running, and is this phone on the same network (or VPN)?', { host });
+}

@@ -80,6 +80,8 @@
     "structure": "Nagłówki",
     "sync": "Synchronizacja",
     "synced": "Pochodzi z połączonego hosta",
+    "toolActions": "Mogą je poprosić o: {{list}}",
+    "toolFor": "Narzędzie dla asystentów",
     "transcript": "{{n}} zdań · {{w}} słów",
     "transcriptPlain": "Transkrypcja",
     "transcriptSub": "Transkrypcja (zsynchronizowana)",

@@ -76,7 +76,7 @@ const Pill = memo(function Pill({ item, theme }) {
             <Pressable hitSlop={8} onPress={() => setOpen(false)} style={st.cornerBtn} accessibilityLabel={item.text}>
               <Feather name="chevron-up" size={15} color={c.textGhost} />
             </Pressable>
-            <Pressable hitSlop={8} onPress={() => dismiss(item.id)} style={st.cornerBtn}>
+            <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} hitSlop={8} onPress={() => dismiss(item.id)} style={st.cornerBtn}>
               <Feather name="x" size={15} color={c.textGhost} />
             </Pressable>
           </View>

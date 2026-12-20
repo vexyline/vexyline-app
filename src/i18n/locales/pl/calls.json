@@ -6,6 +6,14 @@
     "topLeft": "Lewy górny róg",
     "topRight": "Prawy górny róg"
   },
+  "device": {
+    "gone": "Teraz niepodłączone",
+    "mic": "Mikrofon",
+    "speakers": "Głośniki",
+    "system": "Systemowe"
+  },
+  "devices": "Mikrofon i głośniki",
+  "devicesNote": "Do rozmów, wiadomości głosowych i dyktowania. Trwająca rozmowa od razu się przełącza; gdy urządzenie zostanie odłączone, używane jest systemowe.",
   "keyboard": "Klawiatura",
   "layout": "Układ",
   "layoutAuto": "We dwoje: druga osoba duża, ty w rogu. Kilka osób: siatka dopasowana do ekranu. Wiele: ci, którzy mówili ostatnio. Udostępniony ekran albo ktoś, kogo dotkniesz: na scenie.",

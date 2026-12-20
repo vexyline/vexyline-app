@@ -121,6 +121,7 @@ function ServerMcpEdit({ navigation, serverId, existing }) {
   };
   return (
     <SettingsPage title={existing ? t('settings.mcp.edit', 'MCP server') : t('settings.mcp.add', 'Add an MCP server')} icon="server"
+      subtitle={server ? t('serverAi.mcpSub', 'Tools {{server}}\'s assistants may use on the host', { server: server.name }) : null}
       right={<PillButton theme={theme} icon="check" tint={c.accent} onPress={save} disabled={!valid || busy} label={t('common.save', 'Save')} />}>
       <SectionHeader title={t('settings.mcp.details', 'Details')} />
       <View style={st.fields}>

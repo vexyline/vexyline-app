@@ -73,3 +73,11 @@ export function flagOf(cc) {
   if (!/^[A-Z]{2}$/.test(c)) return '';
   return String.fromCodePoint(...[...c].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65));
 }
+
+/** Round 162: a host's devices in the order a person looks for them — this one first, then the most recently
+ *  seen, never-seen last (stable otherwise). Pure — tested. */
+export function devicesInOrder(list) {
+  const seen = (d) => { const at = Date.parse(d?.lastSeenAt || d?.createdAt || ''); return Number.isFinite(at) ? at : 0; };
+  return (list || []).map((d, i) => [d, i]).sort(([a, i], [b, j]) =>
+    (b.current ? 1 : 0) - (a.current ? 1 : 0) || seen(b) - seen(a) || i - j).map(([d]) => d);
+}

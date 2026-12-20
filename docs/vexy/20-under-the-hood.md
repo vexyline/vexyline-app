@@ -15,3 +15,5 @@ Each reply also has its own **Timeline** in Message info.
 ## About
 
 Settings → **About** shows which version and build you have (and its date), the database version, and what the app runs on: on a phone, the installed app; on the web, the browser, the address it was opened from and whether the browser keeps your data. **Copy details** puts it all on the clipboard — include it when you report a problem.
+
+**The web app without a connection**: once you have opened the web app, your browser keeps the app itself — it opens again with no connection (your rooms and Library are on this device; replies, syncing and calls wait for the connection), and later visits start faster. An update arrives the next time you open it online.

@@ -22,6 +22,11 @@ import { appGetState } from '../../appState';
 import { scaffoldFiles, scaffoldCanvasFiles } from '../../apps/buildApp';
 import { createAppProject } from '../../apps/appProject';
 import { templateFiles } from '../../apps/templates';
+import { celebrate } from '../../../ui/celebrate';
+
+/** Round 140: the very first app made on this device gets a little confetti (once; reduce motion: none). */
+const noAppsYet = () => !(appGetState().notebook?.artifacts || []).some(x => x.type === 'app');
+
 import { checkScene, parseScene, sceneContent, modelOf, stepScene } from '../../model3d/scene';
 import { requestViews, requestMap, cleanViews, viewLabel } from '../../model3d/snapshots';
 
@@ -140,12 +145,14 @@ export default {
         if (!/<(html|body|div|script|canvas|svg|main|style)\b/i.test(html)) return `This is not HTML: ${html.length} characters arrived, starting "${html.slice(0, 60).replace(/\s+/g, ' ')}…". Send a page (<!doctype html>…).`;
         const id = generateLocalId();
         const place = placeFor(ctx, args.folder || null);   // round 42 A7/A8
+        const first = noAppsYet();
         appDispatchAction(addArtifact({
           id, type: 'app', title: String(args.title || 'App').slice(0, 80), content: html,
           createdAt: new Date().toISOString(), roomId: ctx.roomId, assistantId: ctx.assistant?.id || null, origin: 'assistant',
           ...(place.serverId ? { serverId: place.serverId } : {}), ...(place.folderId ? { folderId: place.folderId } : {}),
         }));
         turn?.attach?.([id]);
+        if (first) celebrate();
         return `Saved the app "${args.title}" (entry ${id}, ${html.length} characters) — it is on your reply. Add more with append_to_entry(id, text). Link it as [${args.title}](entry:${id}).`;
       },
     },
@@ -182,7 +189,7 @@ export default {
     {
       name: 'create_app_project', brief: 'Start a modular app (React + modules, no build step) in its own workspace.',
       description: 'Start an app made of MODULES: a workspace with app.json (libraries by exact version), index.html, src/main.js, src/App.js, src/html.js (htm: JSX-like templates without a compiler) and src/styles.css — and an App entry that runs it. Then add or replace modules with write_file (workspace_id from the result), ONE module per call. Modules import each other as "@app/src/…"; libraries by name. Read the "Building apps" guide.',
-      parameters: O({ title: { type: 'string' }, folder: { type: 'string', description: 'Optional: an existing Library folder (name or id — list_folders)' }, engine: { type: 'string', enum: ['web', 'canvas', 'bevy'], description: 'web (default): React modules in a web view — forms, text, documents. canvas: drawn by the app (Skia) — 2D games, animation, custom visuals. bevy: a Rust game (Bevy engine → WebAssembly, WebGL2) — 3D, physics, many entities; compiled on a computer or the host, never on the phone (read the "Bevy games" skill first).' }, template: { type: 'string', enum: ['blank', 'game', 'board', 'synth', 'bevy'], description: 'A working start: game (canvas loop, sprites, score), board (canvas 8×8 with moves — chess, checkers), synth (web audio keyboard), bevy (a Bevy 3D scene with a tap). Sets the engine.' } }, ['title']),
+      parameters: O({ title: { type: 'string' }, folder: { type: 'string', description: 'Optional: an existing Library folder (name or id — list_folders)' }, engine: { type: 'string', enum: ['web', 'canvas', 'bevy'], description: 'web (default): React modules in a web view — forms, text, documents. canvas: drawn by the app (Skia) — 2D games, animation, custom visuals. bevy: a Rust game (Bevy engine → WebAssembly, WebGL2) — 3D, physics, many entities; compiled on a computer or the host, never on the phone (read the "Bevy games" skill first).' }, template: { type: 'string', enum: ['blank', 'game', 'board', 'synth', 'card', 'bevy'], description: 'A working start: game (canvas loop, sprites, score), board (canvas 8×8 with moves — chess, checkers), synth (web audio keyboard), card (a text card maker — headline, looks, sizes — that is also a tool: use_app make_card), bevy (a Bevy 3D scene with a tap). Sets the engine.' } }, ['title']),
       activity: (a) => tx('steps.startingApp', 'Starting the app {{p1}}', { p1: a?.title || '' }),
       async run(args, turn) {
         const title = String(args.title || 'App').slice(0, 80);
@@ -192,13 +199,16 @@ export default {
         const canvas = tpl ? /"engine": "canvas"/.test(tpl['app.json'] || '') : args.engine === 'canvas';
         const { wsId, projectId } = await createAppProject(id, title, tpl || (canvas ? scaffoldCanvasFiles(title) : scaffoldFiles(title)), { actor: ctx.assistant?.name || 'assistant', label: `${ctx.assistant?.name || 'Assistant'}: new app` });
         const place = placeFor(ctx, args.folder || null);   // round 42 A7/A8: a server room → the server's Library
+        const first = noAppsYet();
         appDispatchAction(addArtifact({
           id, type: 'app', title, content: '', workspaceId: wsId, projectId,
           createdAt: new Date().toISOString(), roomId: ctx.roomId, assistantId: ctx.assistant?.id || null, origin: 'assistant',
           ...(place.serverId ? { serverId: place.serverId } : {}), ...(place.folderId ? { folderId: place.folderId } : {}),
         }));
         turn?.attach?.([id]);
+        if (first) celebrate();
         if (isBevy) return `Started the BEVY game "${title}" (entry ${id}, workspace_id=${wsId}): ${Object.keys(tpl).join(', ')}. Bevy is pinned in Cargo.toml and app.json — write for THAT version (the "Bevy games" skill and its branches). It does not run until it is built: on a computer or a host task, node server/agent-worker/bevy-build.mjs --dir <project> writes game/game.js and game/game_bg.wasm; then the app opens it. check_app checks the Rust project statically.`;
+        if (args.template === 'card') return `Started the card maker "${title}" (entry ${id}, workspace_id=${wsId}): one page, index.html — it already runs, and it is also a TOOL: use_app(app="${title}", action="make_card", args={ headline, line?, label?, kind? quote|check, look? aurora|ocean|sunset|forest|mono|violet, size? 16x9|1x1|4x5|9x16, name?, handle?, footer? }) draws a card off screen and puts the picture on your reply. Its name, @handle and footer are remembered from the app when the person types them there.`;
         if (tpl) return `Started "${title}" from the ${args.template} template (entry ${id}, workspace_id=${wsId}, ${canvas ? 'canvas' : 'web'}): ${Object.keys(tpl).join(', ')}. It already runs. Grow it file by file with write_file / edit_file (one file per call, rules and logic in src/lib/); check_app after changes.`;
         if (canvas) return `Started the CANVAS app "${title}" (entry ${id}, workspace_id=${wsId}) with app.json (engine: canvas), src/theme.js, src/main.js — it already runs (a counter, drawn by Skia). Its logic uses ui.app(state, view) and h(type, props, ...children); see the "Building apps" guide, canvas section. Write modules with write_file(workspace_id="${wsId}", path, content), one per call; import them as "@app/src/…".`;
         return `Started the app "${title}" (entry ${id}, workspace_id=${wsId}) with: app.json, index.html, src/main.js, src/App.js, src/html.js, src/styles.css — it already runs (a counter). Now write the real modules with write_file(workspace_id="${wsId}", path, content), one per call; import them as "@app/src/…". Libraries go in app.json "imports" by exact version (esm.sh URLs).`;

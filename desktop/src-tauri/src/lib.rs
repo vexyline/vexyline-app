@@ -131,6 +131,8 @@ pub fn run() {
             #[cfg(target_os = "linux")] calls::rtc_mic_open,
             #[cfg(target_os = "linux")] calls::rtc_mic_close,
             #[cfg(target_os = "linux")] calls::rtc_mic_level,
+            #[cfg(target_os = "linux")] calls::rtc_audio_devices,
+            #[cfg(target_os = "linux")] calls::rtc_audio_choose,
             #[cfg(target_os = "linux")] calls::rec_start,
             #[cfg(target_os = "linux")] calls::rec_stop,
             #[cfg(target_os = "linux")] calls::rtc_video_sink,

@@ -9,20 +9,23 @@ import { navRef } from '../../navigation/navRef';
 import { useCurrentCall } from '../../services/calls/callStore';
 import { t as tx } from '../../i18n';
 
+import { useReduceMotion } from '../../ui/motion';
 export function useInCall() { return useCurrentCall(); }
 
 export default function CallMark({ size = 28, theme, style = null }) {
   const call = useCurrentCall();
   const pulse = useRef(new Animated.Value(0)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
     if (!call) return undefined;
+    if (calm) { pulse.setValue(0.6); return undefined; }
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.out(Easing.quad), useNativeDriver: true, isInteraction: false }),
       Animated.timing(pulse, { toValue: 0, duration: 900, easing: Easing.in(Easing.quad), useNativeDriver: true, isInteraction: false }),
     ]));
     loop.start();
     return () => loop.stop();
-  }, [call, pulse]);
+  }, [call, pulse, calm]);
   if (!call) return null;
   const live = theme.colors.accent;
   return (

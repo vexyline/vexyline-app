@@ -34,6 +34,8 @@ and answer. The assistant has to be one of that server's assistants.
     your permissions. Everyone in the server sees each step live at the top of its Library.
     claude.ai's connectors take an address instead of a header: the tab also gives
     `https://YOUR-HOST/v1/mcp/k/vxm_…`, which holds the key — keep it like the key.
+    It also gives the server its shape: spaces, rooms, roles, **more assistants** answering on the host with this one's model — each with its own name and instructions, never its machine or Commands — and their goals. Each step needs its permission from the app (Add assistants for a new one; at most 24 per server by an agent), and it changes only what is yours.
+    It can connect one of your assistants to a hosted app (a store's chat with its tools): the key and the tools' secrets go straight into the project's variables, shown to no one. It deletes only what an agent of the same assistant made, and empty folders.
 
   The switched-off groups and the per-minute limit apply as for any key. After you make the key,
   the tab shows the command to paste (`claude mcp add --transport http … --header "Authorization:
@@ -60,6 +62,31 @@ does, its address and its parameters (JSON Schema). When the assistant needs it,
 `X-Vexyline-Signature: sha256=HMAC(secret, "timestamp.body")` — check the signature with the secret
 shown when you added the tool. What your server answers is what the assistant reads. On Vexyline
 Cloud the address must be https and public.
+
+## Apps that do things for you
+
+An app in your Library can offer actions: a card maker draws a card, a converter converts. Write what
+you want, for example "make a card that says We shipped": the app runs out of sight, and the
+picture appears in the reply and in your Library. The app sees only what was asked, nothing else of
+yours. To start, ask for a card maker app. Its info shows what it can do. To stop this for one app,
+open the app's settings and turn off **Assistants can read shared data**.
+
+## Every change of a project is kept
+
+On a host, every change to a project in a server's Library is kept — one step for each reply of an
+assistant or editing session of a person. Ask an assistant:
+
+- "What changed in the store today?" — each change, who made it and which files.
+- "Show what changed in cart.js" — line by line.
+- "Bring cart.js back to how it was this morning" — or the whole project. Bringing it back is a change
+  of its own: nothing is lost.
+- "Try a new design on a branch" — a branch is a copy changed apart from the project; the live app stays
+  as it is. "Merge the branch" brings its changes in, file by file and line by line, keeping what changed
+  meanwhile. If both changed the same lines, the assistant says where and asks which to keep.
+
+In the app, the project's ⋯ menu → **History** shows the same timeline: tap a change to see its lines and bring that version back, or merge a branch from its tab. A change that went wrong can be taken back on its own: tap it → **Undo this change**. What it did is undone and everything changed since stays; if a later change touched the same lines, nothing changes and the app says which files. An assistant does the same when asked: "Undo what you did to the checkout". On a branch, **See what it changes** shows what merging it would bring in; on any change, **Compare with now** shows everything changed since that version; and a file a change deleted can be brought back by itself from that change.
+
+Deleting a project deletes its history too.
 
 ## Go online
 
@@ -136,10 +163,15 @@ address answers from there:
 - the app must listen on `$PORT` (8080), on all addresses (`0.0.0.0`); its variables are in its
   environment;
 - a machine runs **one** app: the other services of a `docker-compose.yml` (a database) do not start
-  there — put a database's address in the variables;
+  there by themselves — start PostgreSQL or Redis in the machine (below), or put a database's address
+  in the variables;
 - it uses the machine's size; the machine is not put to sleep while it hosts a running project;
   **Show the latest lines** shows what the app wrote;
-- a deploy has 30 minutes; one cut short by a restart of the host says so, and **Deploy** works again.
+- a deploy has 30 minutes; one cut short by a restart of the host says so, and **Deploy** works again;
+- **its build**: `"build"` in `vexyline.json` (`{ "build": "npm ci && npm run build", "start": "npm start" }`) runs first, with up to 25 minutes; the start then only starts. A build that fails says what it wrote;
+- **a database in the machine**: PostgreSQL and Redis are installed (and Node 22, Python 3). The start command starts the ones it needs — `vexy-service postgres --port 5432 --user store --password "$DB_PASSWORD" --db store`, `vexy-service redis --port 6379` — on 127.0.0.1 only, Postgres with its password even there;
+- **its data**: `$VEXY_DATA` is the project's own folder in the machine, outside its files — its databases, uploads, anything it keeps. It stays through **Deploy again** and **Stop**; **Delete** removes it;
+- **inside Vexyline**: **Open in Vexyline** on its sheet adds it to your Library as an app; an agent building in a server adds it to the server's Library, for everyone there (`hosting_app`).
 
 On a host you run yourself (no Cloud machines) a project runs in containers of its own, from its
 `docker-compose.yml`, as described above.

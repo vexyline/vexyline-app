@@ -112,12 +112,14 @@
     "seen": "最后在线：{{d}}",
     "since": "登录于：{{d}}"
   },
+  "devicesMore": "再显示 {{n}} 个",
   "displayName": "你的名字",
   "err": {
     "closed": "连接已关闭。",
     "disconnected": "已断开连接。",
     "fingerprint": "此链接指向的服务器与生成它的服务器不同。没有发送任何内容。",
     "hostOld": "{{name}} 运行的是没有服务器功能的旧版 Vexyline（版本 {{v}}）——请更新并重新启动它。",
+    "mixedWeb": "此页面是安全的（https），因此浏览器会阻止像 {{host}} 这样的普通 http 地址的服务器。请使用 Vexyline 应用，或为服务器设置 https 地址。",
     "noAnswer": "服务器没有响应。",
     "notAddress": "这不是服务器地址（例如 192.168.1.20:7480）。",
     "notConnected": "未连接。",
@@ -129,7 +131,8 @@
     "protocolUpdate": "此服务器使用协议 v{{v}}；请更新应用。",
     "revoked": "此设备已被退出登录。",
     "timeout": "{{host}} 在 {{s}} 秒内没有响应。",
-    "unreachable": "无法连接 {{host}}。服务器是否在运行？这部手机是否在同一网络（或 VPN）中？"
+    "unreachable": "无法连接 {{host}}。服务器是否在运行？这部手机是否在同一网络（或 VPN）中？",
+    "unreachableWeb": "无法从此浏览器连接到 {{host}}。服务器是否在运行且已更新？较旧的服务器仅在 VEXYLINE_WEB_ORIGINS 包含 {{origin}} 时才接受此网页应用。"
   },
   "forget": {
     "body": "无法连接其主机，因此无法在那里离开或删除它。这只会从这部手机上移除它、它的房间和资料库副本。如果主机恢复且你仍是成员，它会再次出现。",

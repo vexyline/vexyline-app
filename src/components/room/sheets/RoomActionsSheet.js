@@ -58,7 +58,7 @@ export default function RoomActionsSheet({ visible, onClose, context }) {
   const header = (
     <View style={s.header}>
       {page ? (
-        <Pressable onPress={() => setPage(null)} hitSlop={10} style={s.headerBtn}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.back', 'Back')} onPress={() => setPage(null)} hitSlop={10} style={s.headerBtn}>
           <Feather name="chevron-left" size={20} color={theme.colors.textSecondary} />
         </Pressable>
       ) : <View style={s.headerBtn} />}
@@ -81,7 +81,7 @@ export default function RoomActionsSheet({ visible, onClose, context }) {
           <Feather name="check" size={20} color={picked ? theme.colors.accent : theme.colors.textGhost} />
         </Pressable>
       ) : (
-        <Pressable onPress={onClose} hitSlop={10} style={s.headerBtn}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={s.headerBtn}>
           <Feather name="x" size={19} color={theme.colors.textSecondary} />
         </Pressable>
       )}

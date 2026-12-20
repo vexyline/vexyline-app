@@ -1,5 +1,6 @@
 {
   "exit": "退出服务器模式",
-  "notebookEdit": "{{name}} 的资料库——保存在其主机上，与其成员共享。用 + 从你的资料库添加条目。",
-  "notebookView": "{{name}} 的资料库——与其成员共享。你可以阅读。"
+  "libraryEmpty": "{{name}} 的资料库是空的",
+  "libraryEmptyEdit": "它保存在服务器的主机上，与成员共享。用 + 从你的资料库添加条目，或让它的助手保存。",
+  "libraryEmptyView": "它与成员共享：他们添加的内容会出现在这里。"
 }

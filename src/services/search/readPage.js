@@ -227,6 +227,33 @@ export function siteAdapter(raw) {
   return null;
 }
 
+// Round 157 ("some pages are hard to access because it returns 403"): what a browser sends, and — when a
+// site refuses automated reading — its copy in the Internet Archive, said with its date.
+export const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+/** Statuses with which a site refuses AUTOMATED reading (not "gone", not "broken"). */
+export const REFUSED = new Set([401, 403, 406, 429, 451, 503]);
+/** The archive's answer → { raw, at } — the page as it was (no toolbar) and its date — or null. Pure — tested. */
+export function archivePick(j) {
+  const c = j?.archived_snapshots?.closest;
+  if (!c || c.available !== true || (c.status && !String(c.status).startsWith('2'))) return null;
+  const ts = String(c.timestamp || '');
+  if (!/^\d{8,14}$/.test(ts) || typeof c.url !== 'string') return null;
+  const mark = `/web/${ts}/`;
+  const i = c.url.indexOf(mark);
+  if (i < 0) return null;
+  const raw = `${c.url.slice(0, i)}/web/${ts}id_/${c.url.slice(i + mark.length)}`.replace(/^http:\/\/web\.archive\.org/, 'https://web.archive.org');
+  return { raw, at: `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}` };
+}
+export const archivedNote = (at) => `The site refuses automated reading, so this is its copy in the Internet Archive from ${at} — it may be older than the live page; say so.`;
+async function archivedCopy(url, signal, headers) {
+  const look = await fetch(`https://archive.org/wayback/available?url=${encodeURIComponent(url)}`, { signal, headers: { Accept: 'application/json' } });
+  if (!look.ok) return null;
+  const pick = archivePick(await look.json());
+  if (!pick) return null;
+  const res = await fetch(pick.raw, { signal, headers });
+  return res.ok ? { res, at: pick.at } : null;
+}
+
 export async function readPage(url, { signal, maxChars = 12000, timeoutMs = 20000 } = {}) {
   if (!/^https?:\/\//i.test(url)) throw Object.assign(new Error('bad_url'), { detail: 'Only http(s) pages can be read.' });
   const ctl = new AbortController();
@@ -234,13 +261,14 @@ export async function readPage(url, { signal, maxChars = 12000, timeoutMs = 2000
   signal?.addEventListener?.('abort', onAbort);
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
-    const baseHeaders = { Accept: 'text/html,application/xhtml+xml,application/pdf,text/plain;q=0.9,*/*;q=0.5', 'User-Agent': 'Mozilla/5.0 (Vexyline reader)' };
+    const baseHeaders = { Accept: 'text/html,application/xhtml+xml,application/pdf,text/plain;q=0.9,*/*;q=0.5', 'Accept-Language': 'en-US,en;q=0.9,es;q=0.8', ...(WEB ? {} : { 'User-Agent': BROWSER_UA }) };
+    let archivedAt = null;
     // A site with a JavaScript-free endpoint (Reddit, Wikipedia, GitHub).
     const adapter = siteAdapter(url);
     const fetchUrl = adapter?.url || url;
     let finalUrl = null;
     const relay = WEB && !browserReadable(fetchUrl) ? await cloudRelay() : null;
-    const res = relay ? await (async () => {
+    let res = relay ? await (async () => {
       let r;
       try {
         r = await fetch(`${relay.base}/v1/cloud/fetch?url=${encodeURIComponent(fetchUrl)}`, { signal: ctl.signal, headers: { Authorization: `Bearer ${relay.key}`, Accept: baseHeaders.Accept } });
@@ -254,6 +282,7 @@ export async function readPage(url, { signal, maxChars = 12000, timeoutMs = 2000
         throw Object.assign(new Error(`cloud_fetch_${r.status}`), { status: r.status, detail: why || `Reading through Vexyline Cloud answered HTTP ${r.status}.` });
       }
       finalUrl = r.headers?.get?.('x-final-url') || null;
+      archivedAt = r.headers?.get?.('x-archived') || null;   // the Cloud read the archived copy
       return r;
     })() : await throughPool(fetchUrl, baseHeaders, async (routed) => {
       let r;
@@ -270,6 +299,11 @@ export async function readPage(url, { signal, maxChars = 12000, timeoutMs = 2000
       }
       return r;
     });
+    if (!res.ok && REFUSED.has(res.status) && !WEB) {
+      const copy = await archivedCopy(fetchUrl, ctl.signal, baseHeaders).catch((e) => { if (e?.name === 'AbortError') throw e; return null; });
+      if (copy) { res = copy.res; archivedAt = copy.at; finalUrl = url; }
+      else throw Object.assign(new Error(`http_${res.status}`), { status: res.status, detail: `The site refuses automated reading (HTTP ${res.status}), and the Internet Archive has no copy of this page.` });
+    }
     if (!res.ok) throw Object.assign(new Error(`http_${res.status}`), { status: res.status, detail: `The page returned HTTP ${res.status}.` });
     const type = (res.headers?.get?.('content-type') || '').toLowerCase();
     const buf = new Uint8Array(await res.arrayBuffer());
@@ -308,10 +342,11 @@ export async function readPage(url, { signal, maxChars = 12000, timeoutMs = 2000
       chars: text.length,
       links,
       thin,
+      archived: archivedAt,
       // Said plainly, so the model reports it instead of inventing content.
-      note: thin && !adapter
+      note: [archivedAt ? archivedNote(archivedAt) : null, thin && !adapter
         ? 'This page returned almost no text: it builds itself in the browser and this app runs no JavaScript. Search for the content instead, or try another source.'
-        : null,
+        : null].filter(Boolean).join(' ') || null,
     };
   } finally {
     clearTimeout(timer);

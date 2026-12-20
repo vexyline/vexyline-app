@@ -25,6 +25,7 @@
 
 import { t as tx } from '../../i18n';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { onShortcut } from '../../services/shortcuts/shortcuts';
 import {
   Animated,
   Modal,
@@ -114,6 +115,9 @@ export default function ConfirmDialogHost() {
       opts?.onCancel?.();
     });
   }, [animateOut, opts]);
+
+  // Round 162: Esc is Cancel (web and desktop) — the newest of what is open closes first.
+  useEffect(() => (visible && opts ? onShortcut('escape', handleCancel) : undefined), [visible, opts, handleCancel]);
 
   // input.mustMatch (round 44 D1): Confirm stays off until the text is exactly that (any case).
   const inputOk = !opts?.input || (opts.input.mustMatch

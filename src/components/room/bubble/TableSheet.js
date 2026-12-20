@@ -16,7 +16,7 @@ function TableSheet({ table, theme, onClose }) {
   const header = (
     <View style={st.head}>
       <Text style={[st.title, { color: c.textPrimary }]}>{tx('room.ui.tableSheet.tableLengthRowsColsColumns', 'Table · {{length}} rows × {{cols}} columns', { length: table.rows.length, cols })}</Text>
-      <Pressable onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
     </View>
   );
   return (

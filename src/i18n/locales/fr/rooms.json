@@ -70,6 +70,7 @@
     "newRoom": "Nouveau salon avec {{name}}",
     "settings": "Paramètres de l’assistant"
   },
+  "sayHiTo": "Dites bonjour à {{name}}",
   "search": "Rechercher des salons",
   "searchAppsHint": "Apps publiées sur vos hôtes — saisissez un nom.",
   "searchAppsPublic": "Apps publiées sur Vexyline Cloud — saisissez un nom.",

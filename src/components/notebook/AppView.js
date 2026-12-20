@@ -49,6 +49,7 @@ import { openRoomById } from '../../features/jobs/openJob';
 import { runWorkflow } from '../../services/workflows/engine';
 import { saveExport } from '../../services/workspace/transfer';
 import { strToU8 } from 'fflate';
+import { appNavigation, openExternal } from '../../utils/safeLink';
 import { createAppNet } from '../../services/apps/appNet';
 import { connectionOf, onServerEvent, linkedInstance } from '../../services/server/instances';
 import ActionSheet from '../ui/ActionSheet';
@@ -217,6 +218,11 @@ const AppWeb = memo(function AppWeb({ html, uri = null, remote = false, style, b
     try { r = await handleAppMessage(raw, bridge); } catch { r = null; }
     if (r) ref.current?.injectJavaScript(replyScript(r.id, r.ok, r.value));
   }, [bridge, onLog, gameFiles]);
+  const onNavigate = useCallback((r) => {
+    const how = appNavigation(r?.url, uri);
+    if (how === 'open') openExternal(r.url);
+    return how === 'load';
+  }, [uri]);
   return (
     <View style={{ flex: 1 }}>
     <WebView
@@ -237,6 +243,8 @@ const AppWeb = memo(function AppWeb({ html, uri = null, remote = false, style, b
       // page like in a browser. Apps built in the Library keep window.vexy.
       injectedJavaScriptBeforeContentLoaded={remote ? undefined : inject}
       onMessage={onMessage}
+      // Round 139: the web and its own folder only (no intent:, no other app's scheme, no file elsewhere).
+      onShouldStartLoadWithRequest={onNavigate}
       androidLayerType="hardware"
       overScrollMode="never"
       // The web view's own process died (memory): show the starter again, never crash.
@@ -300,6 +308,7 @@ function Sheet({ title, icon, c, onClose, closeLabel, children }) {
 let lastAreaH = 0;
 
 export default function AppView({ artifact, theme, tr, bottomInset = 0, prev = null, next = null, onGo, onFullChange, openSheet = null }) {
+  const navigation = useNavigation();   // round 156: a web app's project opens from its panel
   const c = theme.colors;
   const dispatch = useDispatch();
   const insets = useSafeAreaInsets();
@@ -400,19 +409,29 @@ export default function AppView({ artifact, theme, tr, bottomInset = 0, prev = n
   // link, not a server's app without the right to change its Library.
   const mayEdit = mayChange(artifact, artifact.serverId ? (store.getState().contacts?.servers || []).find(x => x.id === artifact.serverId) : null);
   const owned = (list) => (mayEdit ? list : list.filter(b => b.id !== 'files' && b.id !== 'settings'));
+  // Round 156: a WEB app (a hosted project) has no files of its own — its Files are its project's in the
+  // Library (sourceId, written by hosting_app); without one there is nothing to show. And it can always
+  // open in the browser (a site that may not be shown inside another page, a payment, sharing its address).
+  const web = isWebApp(artifact);
+  const filesBtn = web
+    ? (artifact.sourceId ? [{ id: 'files', icon: 'folder', label: tr('notebook.app.sourceFiles', 'Its project'), onPress: () => navigation.push('Artifact', { artifactId: artifact.sourceId }) }] : [])
+    : [{ id: 'files', icon: 'folder', label: tr('notebook.app.tabFiles', 'Files'), onPress: () => setSheet('files') }];
+  const browserBtn = web ? [{ id: 'browser', icon: 'external-link', label: tr('notebook.app.openBrowser', 'Open in the browser'), onPress: () => openExternal(artifact.url) }] : [];
   const panelButtons = owned(running ? [
     { id: 'exit', icon: 'power', label: tr('notebook.app.exit', 'Exit the app'), onPress: exit },
     full
       ? { id: 'unfull', icon: 'minimize', label: tr('notebook.app.exitFull', 'Exit full screen'), onPress: exitFull }
       : { id: 'full', icon: 'maximize', label: tr('notebook.app.fullScreen', 'Full screen'), onPress: enterFull },
     { id: 'reload', icon: 'refresh-cw', label: tr('notebook.app.reload', 'Reload the app'), onPress: reload },
+    ...browserBtn,
     ...(full ? [] : [
-      { id: 'files', icon: 'folder', label: tr('notebook.app.tabFiles', 'Files'), onPress: () => setSheet('files') },
+      ...filesBtn,
       { id: 'settings', icon: 'sliders', label: tr('notebook.app.tabSettings', 'Settings'), onPress: () => setSheet('settings') },
     ]),
   ] : [
     { id: 'start', icon: 'play', label: tr('notebook.app.start', 'Start'), onPress: start },
-    { id: 'files', icon: 'folder', label: tr('notebook.app.tabFiles', 'Files'), onPress: () => setSheet('files') },
+    ...browserBtn,
+    ...filesBtn,
     { id: 'settings', icon: 'sliders', label: tr('notebook.app.tabSettings', 'Settings'), onPress: () => setSheet('settings') },
   ]);
 

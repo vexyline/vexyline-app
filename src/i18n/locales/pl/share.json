@@ -16,6 +16,8 @@
     "noEnd": "Aktywny, dopóki go nie wyłączysz",
     "noPeople": "Brak kontaktów na tym hoście — pojawią się tu osoby, z którymi tam rozmawiasz.",
     "off": "Link jest wyłączony",
+    "preview": "Wklejony w X, Telegramie lub Slacku link pokaże to",
+    "previewLabel": "Obrazek linku",
     "saveAudience": "Zapisz, kto otwiera",
     "serverHost": "Opublikowane przez host tego serwera — {{host}}",
     "turnOff": "Wyłącz",

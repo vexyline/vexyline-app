@@ -153,7 +153,7 @@ export function AvatarPickerBody({
             <Text style={s.sectionLabel}>{tx('room.ui.avatarPicker.icon', 'Icon')}</Text>
             <View style={s.iconGrid}>
               {ICONS.map(ic => (
-                <Pressable
+                <Pressable accessibilityRole="radio" accessibilityLabel={ic} accessibilityState={{ selected: icon === ic }}
                   key={ic}
                   style={[s.iconCell, icon === ic && { borderColor: theme.colors.accent, borderWidth: 2, backgroundColor: theme.colors.accentMuted }]}
                   onPress={() => setIcon(ic)}

@@ -6,12 +6,14 @@
  *   board   canvas · an 8×8 board with drag-to-move pieces (chess, checkers…)
  *           — the rules go in src/lib/rules.js, an engine/AI in src/lib/ai.js
  *   synth   web · a keyboard that plays notes (Web Audio), React + htm
+ *   card    web page · a text card maker that is also a TOOL (vexy.actions 'make_card' — use_app)
  *   bevy    Bevy (Rust → WebAssembly) · a 3D scene with a tap — for games
  *           that need 3D, physics, many entities; built on a computer or
  *           the host (server/agent-worker/bevy-build.mjs), skills bevy-*
  */
 import { scaffoldFiles, scaffoldCanvasFiles } from './buildApp';
 import { scaffoldBevyFiles } from './bevy';
+import { CARD_MAKER_HTML } from './templates/cardMaker';
 
 const theme = (files) => files['src/theme.js'];
 
@@ -158,7 +160,8 @@ export default function App() {
 }
 
 const bevy = (title) => scaffoldBevyFiles(title);
-export const TEMPLATES = { game, board, synth, bevy };
+const card = (title) => ({ 'index.html': CARD_MAKER_HTML.replace('<title>Card maker</title>', `<title>${String(title || 'Card maker').replace(/[<&]/g, '')}</title>`) });
+export const TEMPLATES = { game, board, synth, card, bevy };
 export function templateFiles(name, title) {
   const f = TEMPLATES[name];
   return f ? f(title) : null;

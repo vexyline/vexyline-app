@@ -12,6 +12,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { useTheme } from '../../theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardOverlap } from '../../hooks/useKeyboardHeight';
+import { onShortcut } from '../../services/shortcuts/shortcuts';
 
 const MENU_W = 176;   // was 210
 const ITEM_H = 42;    // was 56
@@ -52,6 +53,9 @@ export default function ContextMenu({
       Animated.timing(opacity, { toValue: 0, duration: 100, useNativeDriver: true }),
     ]).start();
   }, [scale, opacity, onClose, onSelect]);
+
+  // Round 162: Esc closes the menu on the web and desktop (it stayed open; the next click landed behind it).
+  useEffect(() => (visible && onClose ? onShortcut('escape', onClose) : undefined), [visible, onClose]);
 
   if (!visible) return null;
 

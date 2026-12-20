@@ -33,6 +33,10 @@
       /* …and a text field with no alignment of its own (its placeholder too) starts on the right. */
       :where(html[dir="rtl"] input[dir="auto"], html[dir="rtl"] textarea[dir="auto"]) { text-align: right; }
       #root { display: flex; height: 100%; flex: 1; }
+      /* Round 162: moving with the keyboard shows where you are in the theme's colour, rounded — not the
+         browser's thin box; a tap or a click shows nothing. (Text fields keep their own look.) */
+      :focus-visible:not(input):not(textarea) { outline: 2px solid var(--vx-accent, #00E5A0); outline-offset: 2px; border-radius: 10px; }
+      :focus:not(:focus-visible) { outline: none; }
     </style>
     <!-- Round 77: the page is dark (or the theme last used) with the logo AT ONCE, while the app loads —
          no white page. The app removes #vx-boot once it has drawn. -->
@@ -45,6 +49,8 @@
       @keyframes vxpulse { 0%, 100% { opacity: .55; transform: scale(.97); } 50% { opacity: 1; transform: scale(1); } }
       @media (prefers-reduced-motion: reduce) { #vx-boot svg { animation: none; } }
     </style>
+    <!-- Round 140/141: the language file starts downloading now, beside the app's bundle. -->
+    <script src="/locales/preload.js"></script>
     <script>
       try {
         var b = JSON.parse(localStorage.getItem('vx.boot') || 'null');

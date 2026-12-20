@@ -239,6 +239,20 @@ pub async fn rec_stop(app: AppHandle, id: u64) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || mic_apply(&a, None, Some((id, false)))).await.map_err(|e| e.to_string())?
 }
 
+/// The computer's microphones and speakers (round 139: Settings → Calls chooses).
+#[tauri::command]
+pub async fn rtc_audio_devices(app: AppHandle) -> serde_json::Value {
+    let choice = with_devices(&app, |d| d.choice());
+    tauri::async_runtime::spawn_blocking(move || devices::list(&choice)).await.unwrap_or_default()
+}
+
+/// Use this microphone / these speakers (None or "": the system's). Bounded: ids are short text.
+#[tauri::command]
+pub async fn rtc_audio_choose(app: AppHandle, input: Option<String>, output: Option<String>) {
+    let ok = |v: Option<String>| v.filter(|s| !s.is_empty() && s.len() < 512);
+    with_devices(&app, |d| d.choose(devices::Choice { input: ok(input), output: ok(output) }));
+}
+
 /// getStats' audioLevel (0..1) of the open microphone, after noise suppression.
 #[tauri::command]
 pub async fn rtc_mic_level(app: AppHandle) -> f32 { engine(&app).mic.level() }

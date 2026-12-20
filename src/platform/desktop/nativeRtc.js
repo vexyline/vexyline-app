@@ -14,6 +14,19 @@ import { invoke, listen, channel, isDesktop, desktopInfo } from '../desktop';
 /** The Linux desktop app (where the webview has no WebRTC of its own). */
 export const nativeCallsAvailable = () => isDesktop() && desktopInfo()?.os === 'linux';
 
+/**
+ * Round 139: the microphone and speakers chosen in Settings → Calls (cpal ids; none = the system's).
+ * Told to the engine before it opens either — it only moves streams over when the choice changed.
+ */
+let chosen = { mic: null, speakers: null };
+export function setAudioChoice(mic, speakers) {
+  chosen = { mic: mic || null, speakers: speakers || null };
+  return invoke('rtc_audio_choose', { input: chosen.mic, output: chosen.speakers }).catch(() => {});
+}
+/** The computer's microphones and speakers: { inputs: [{ id, name }], outputs: [...], input, output }. */
+export const audioDevices = () => invoke('rtc_audio_devices').catch(() => ({ inputs: [], outputs: [] }));
+const applyChoice = () => invoke('rtc_audio_choose', { input: chosen.mic, output: chosen.speakers }).catch(() => {});
+
 const pcs = new Map();
 let unlisten = null;
 function ensureListening() {
@@ -128,7 +141,7 @@ export class NativePeerConnection extends Events {
     this._firstMid = null; this._closed = false;
     pcs.set(this._id, this);
     const iceServers = (config.iceServers || []).map(s => ({ urls: s.urls, username: s.username, credential: s.credential }));
-    this._q = invoke('rtc_new', { id: this._id, iceServers });
+    this._q = applyChoice().then(() => invoke('rtc_new', { id: this._id, iceServers }));
   }
 
   /** Operations run one after another, like a browser's operations chain. */
@@ -254,7 +267,10 @@ export class NativePeerConnection extends Events {
         break;
       case 'track': {
         const track = new NativeTrack(e.kind || 'audio', e.track, { remote: true });
-        const tx = this._tx.find(t => t.kind === track.kind && t.receiver._placeholder) || null;
+        // Round 139: the slot it came in on (a camera and a screen are two video slots); an engine that
+        // doesn't say: the first free one of its kind, as before.
+        const tx = (e.index != null && this._tx.find(t => t.index === e.index && t.kind === track.kind))
+          || this._tx.find(t => t.kind === track.kind && t.receiver._placeholder) || null;
         if (tx) tx.receiver = { track };
         const stream = new NativeStream([track]);
         this._dispatch('track', { track, streams: [stream], receiver: tx?.receiver || { track }, transceiver: tx });
@@ -287,6 +303,7 @@ export const mediaDevices = {
     if (!c.audio && !c.video) throw Object.assign(new Error('nothing asked for'), { name: 'TypeError' });
     const tracks = [];
     if (c.audio) {
+      await applyChoice();
       try { await invoke('rtc_mic_open'); } catch (e) { throw failed(e, 'NotFoundError'); }
       const t = new NativeTrack('audio', null);
       micTracks.add(t);

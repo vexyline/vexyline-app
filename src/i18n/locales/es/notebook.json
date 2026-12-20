@@ -83,6 +83,7 @@
     "noWebView": "Las apps necesitan la vista web, y no está en esta versión.",
     "onePage": "Esta app es una sola página",
     "onePageHint": "Conviértela en proyecto para verla como archivos, conservar sus cambios y puntos de control, mapear su código y ejecutar flujos sobre ella. Su página pasa a ser index.html; los asistentes la cambian archivo por archivo.",
+    "openBrowser": "Abrir en el navegador",
     "projectFailed": "No se pudo convertir en proyecto",
     "published": "\"{{name}}\" está publicada",
     "puttingTogether": "Montándola…",
@@ -129,6 +130,7 @@
       "useSvg": "Usar icon.svg",
       "useTitle": "Uso"
     },
+    "sourceFiles": "Su proyecto",
     "start": "Iniciar",
     "starting": "Iniciando {{name}}",
     "storageCleared": "Se borraron los datos guardados de la app",
@@ -149,6 +151,8 @@
     "title": "¿Eliminar este artefacto?"
   },
   "empty": {
+    "ask": "Pídele a {{name}} que haga algo",
+    "askDraft": "Hazme una pequeña app: ",
     "subtitle": "Aquí aparecen los documentos, fotos, audios y lo que los asistentes escriben para ti.",
     "title": "Aún no hay nada guardado"
   },

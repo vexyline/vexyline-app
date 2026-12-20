@@ -34,6 +34,8 @@ et auxquelles elles répondent. L’assistant doit être l’un des assistants d
     des commandes — en votre nom, avec vos autorisations. Tout le serveur voit chaque étape en direct en haut de sa Bibliothèque.
     Les connecteurs de claude.ai prennent une adresse plutôt qu’un en-tête : l’onglet donne aussi
     `https://YOUR-HOST/v1/mcp/k/vxm_…`, qui contient la clé — gardez-la comme la clé.
+    Il donne aussi sa forme au serveur : espaces, salons (avec des assistants dedans), rôles, **nouveaux assistants** qui répondent sur l'hôte comme celui-ci, avec leur propre nom et leurs instructions — jamais sa machine ni ses Commandes — et leurs objectifs. Chaque action demande la même permission que dans l'app (Ajouter des assistants pour un nouvel assistant ; un agent en crée au plus 24 dans un serveur) ; il ne modifie que vos propres assistants.
+    Il peut connecter l'un de vos assistants à une app hébergée (le chat d'une boutique et ses outils) : la clé et les secrets des outils vont directement dans les variables du projet, montrés à personne. Il ne supprime que ce qu'un agent du même assistant a créé, et les dossiers vides.
 
   Les groupes désactivés et la limite par minute s’appliquent comme pour toute clé. Une fois la clé créée,
   l’onglet affiche la commande à coller (`claude mcp add --transport http … --header "Authorization:
@@ -60,6 +62,29 @@ fait, son adresse et ses paramètres (JSON Schema). Quand l’assistant en a bes
 `X-Vexyline-Signature: sha256=HMAC(secret, "timestamp.body")` — vérifiez la signature avec le secret
 affiché lors de l’ajout de l’outil. Ce que votre serveur répond est ce que l’assistant lit. Sur Vexyline
 Cloud, l’adresse doit être en https et publique.
+
+## Des apps qui agissent pour vous
+
+Une app de votre Bibliothèque peut proposer des actions : un créateur de cartes dessine une carte, un convertisseur convertit. Demandez-le dans une conversation, par exemple « fais une carte qui dit C’est lancé » : l’app s’exécute sans s’afficher, et l’image apparaît dans la réponse et dans votre Bibliothèque. L’app ne voit que ce qui a été demandé, rien d’autre de vous. Pour commencer, demandez une app de création de cartes. Ses informations montrent ce qu’elle sait faire. Pour l’arrêter pour une app, ouvrez ses réglages et désactivez **Les assistants peuvent lire les données partagées**.
+
+## Chaque changement d’un projet est conservé
+
+Sur un hôte, chaque changement d’un projet de la Bibliothèque d’un serveur est conservé : une étape par
+réponse d’un assistant ou par séance de modification d’une personne. Demandez à un assistant :
+
+- « Qu’est-ce qui a changé dans la boutique aujourd’hui ? » — chaque changement, qui l’a fait et quels
+  fichiers.
+- « Montre ce qui a changé dans cart.js » — ligne par ligne.
+- « Remets cart.js comme ce matin » — ou tout le projet. Revenir en arrière est un changement de plus :
+  rien n’est perdu.
+- « Essaie un nouveau design dans une branche » — une branche est une copie modifiée à part du projet ;
+  l’app en ligne reste telle quelle. « Fusionne la branche » apporte ses changements, fichier par fichier
+  et ligne par ligne, en gardant ce qui a changé entre-temps. Si les deux ont modifié les mêmes lignes,
+  l’assistant dit où et demande lesquelles garder.
+
+Dans l’app, le menu ⋯ du projet → **Historique** montre la même chronologie : touchez un changement pour voir ses lignes et récupérer cette version, ou fusionnez une branche depuis son onglet. Un changement raté peut être annulé à lui seul : touchez-le → **Annuler ce changement**. Ce qu’il a fait est défait et tout ce qui a changé depuis reste ; si un changement plus récent a touché les mêmes lignes, rien ne change et l’app indique quels fichiers. Un assistant fait de même si on le lui demande : « Annule ce que tu as fait au paiement ». Sur une branche, **Voir ce qu’elle change** montre ce que la fusion apporterait ; sur n’importe quel changement, **Comparer avec maintenant** montre tout ce qui a changé depuis cette version ; et un fichier supprimé par un changement peut être récupéré seul depuis ce changement.
+
+Supprimer un projet supprime aussi son historique.
 
 ## Mettre en ligne
 
@@ -139,7 +164,11 @@ répond depuis là :
   pas — mettez l’adresse d’une base de données dans les variables ;
 - il utilise la taille de la machine ; la machine n’est pas mise en veille tant qu’elle héberge un projet en cours ;
   **Afficher les dernières lignes** montre ce que l’app a écrit ;
-- un déploiement dispose de 30 minutes ; un déploiement interrompu par un redémarrage de l’hôte le signale, et **Déployer** fonctionne de nouveau.
+- un déploiement dispose de 30 minutes ; un déploiement interrompu par un redémarrage de l’hôte le signale, et **Déployer** fonctionne de nouveau;
+- **son build** : `"build"` dans `vexyline.json` (`{ "build": "npm ci && npm run build", "start": "npm start" }`) s'exécute d'abord, avec jusqu'à 25 minutes ; le démarrage ne fait ensuite que démarrer. Un build qui échoue montre ce qu'il a écrit ;
+- **une base de données dans la machine** : PostgreSQL et Redis sont installés (ainsi que Node 22 et Python 3). La commande de démarrage lance ceux dont elle a besoin — `vexy-service postgres --port 5432 --user store --password "$DB_PASSWORD" --db store`, `vexy-service redis --port 6379` — sur 127.0.0.1 seulement, Postgres avec son mot de passe même là ;
+- **ses données** : `$VEXY_DATA` est le dossier propre du projet dans la machine, hors de ses fichiers — ses bases de données, ses envois, tout ce qu'il garde. Il reste avec **Redéployer** et **Arrêter** ; **Supprimer** l'efface ;
+- **dans Vexyline** : **Ouvrir dans Vexyline** sur sa fiche l'ajoute à votre Bibliothèque comme app ; un agent qui construit dans un serveur l'ajoute à la Bibliothèque du serveur, pour tous ceux qui y sont (`hosting_app`).
 
 Sur un hôte que vous gérez vous-même (sans machines cloud), un projet tourne dans ses propres conteneurs, à partir de son
 `docker-compose.yml`, comme décrit plus haut.

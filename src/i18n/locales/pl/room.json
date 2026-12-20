@@ -42,6 +42,7 @@
     "folderTop": "Folder główny · przytrzymaj, aby wybrać",
     "hint": "Pójdzie z twoją następną wiadomością. Zapytaj, czego chcesz się o tym dowiedzieć.",
     "hintN": "Pójdą z twoją następną wiadomością: {{n}}",
+    "hintPeople": "Pójdzie z twoją następną wiadomością.",
     "pages": "Strony: {{n}}",
     "remove": "Usuń zdjęcie",
     "removeAudio": "Usuń dźwięk",
@@ -421,6 +422,12 @@
     "onlyYou": "tylko ty",
     "title": "Zapytaj prywatnie"
   },
+  "start": {
+    "app": "Zrób mi małą aplikację: kalkulator napiwków",
+    "can": "Co potrafisz?",
+    "plan": "Pomóż mi zaplanować weekend w Lizbonie",
+    "translate": "Przetłumacz „Do jutra!” na japoński"
+  },
   "steps": {
     "failed": "błąd",
     "few": "kroki",
@@ -521,12 +528,23 @@
     "chatInput": {
       "askNamePrivatelyLongPress": "Zapytaj {{name}} prywatnie. Przytrzymaj, aby zmienić.",
       "askingNameTapToStop": "Pytasz {{name}}. Stuknij, aby zatrzymać.",
+      "attach": "Załącz",
+      "cancelEdit": "Przestań edytować",
+      "closeAttach": "Zamknij załączniki",
+      "collapse": "Zmniejsz pole wiadomości",
       "editingMessage": "Edycja wiadomości",
       "handsOff": "Bez użycia rąk · stuknij, aby zacząć",
       "handsOn": "Słucham · każda pauza wysyła",
+      "mic": "Mikrofon",
       "releaseToCancel": "Puść, aby anulować",
+      "saveEdit": "Zapisz zmianę",
+      "send": "Wyślij",
       "slideUpToCancel": "Przesuń w górę, aby anulować",
-      "stopGenerating": "Zatrzymaj generowanie"
+      "speechLang": "Język, w którym mówisz: {{name}}",
+      "speechLangPick": "Wybierz język, w którym mówisz",
+      "stopGenerating": "Zatrzymaj generowanie",
+      "typeInstead": "Pisz zamiast tego",
+      "voiceMode": "Tryb głosowy"
     },
     "dockedPlayerBar": {
       "pause": "Pauza",

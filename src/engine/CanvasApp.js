@@ -17,15 +17,17 @@ import { t as tx } from '../i18n';
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
+import { withSkia } from '../ui/skiaGate';
 import { Canvas, Picture } from '@shopify/react-native-skia';
 import { createEngine, formatDiagnostic } from '../../packages/vexy-canvas/src/index';
 import { measureText, drawList } from './skiaDraw';
 import { handleAppMessage, replyScript, bridgeScript } from '../services/apps/bridge';
 
+import { appNavigation } from '../utils/safeLink';
 let WebView = null;
 try { WebView = require('react-native-webview').WebView; } catch { WebView = null; }   // eslint-disable-line global-require
 
-export default function CanvasApp({ html, bridge, themeObj, theme, style, onLog, debug = null, errorBottom = 12 }) {
+function CanvasApp({ html, bridge, themeObj, theme, style, onLog, debug = null, errorBottom = 12 }) {
   const c = theme.colors;
   const eng = useMemo(() => createEngine({ measureText }), []);
   const web = useRef(null);
@@ -185,7 +187,7 @@ export default function CanvasApp({ html, bridge, themeObj, theme, style, onLog,
       {/* The logic: isolated, invisible (1 px, so it is never throttled as hidden). */}
       <View style={st.logic} pointerEvents="none">
         <WebView ref={web} source={source} originWhitelist={['*']} javaScriptEnabled domStorageEnabled={false}
-          setSupportMultipleWindows={false} allowFileAccess={false}
+          setSupportMultipleWindows={false} allowFileAccess={false} onShouldStartLoadWithRequest={(r) => appNavigation(r?.url) === 'load'}
           mediaPlaybackRequiresUserAction={false} allowsInlineMediaPlayback injectedJavaScriptBeforeContentLoaded={inject}
           onMessage={onMessage} style={{ width: 1, height: 1, opacity: 0 }} />
       </View>
@@ -199,3 +201,6 @@ const st = StyleSheet.create({
   fps: { position: 'absolute', top: 8, left: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
   logic: { position: 'absolute', width: 1, height: 1, left: 0, top: 0, opacity: 0.01 },
 });
+
+// Round 143: on the web drawn once CanvasKit is in (ui/skiaGate) — its place kept until then.
+export default withSkia(CanvasApp, ({ style }) => <View style={[{ flex: 1 }, style]} />);

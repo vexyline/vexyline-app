@@ -2,13 +2,14 @@
  * CALLS (round 137): the sounds, how people are laid out, the desktop's call overlay — and the way to
  * your keyboard shortcuts when this device has a keyboard.
  */
-import React, { useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
 import SettingsPage from '../../components/settings/SettingsPage';
 import { SectionHeader, Card, Row, Footnote, ChoiceLine, Toggle } from '../../components/settings/SettingsPrimitives';
-import { setCallSounds, setCallLayout, setCallOverlay, setCallOverlayCorner } from '../../store/slices/uiSlice';
+import { setCallSounds, setCallLayout, setCallOverlay, setCallOverlayCorner, setCallAudioDevice } from '../../store/slices/uiSlice';
+import { nativeCallsAvailable, audioDevices } from '../../platform/desktop/nativeRtc';
 import { IS_DESKTOP, IS_WEB } from '../../platform/capabilities';
 import { playCallSound } from '../../services/calls/callSounds';
 import { MODES } from '../../services/calls/callLayout';
@@ -30,6 +31,19 @@ export default function CallsSettingsScreen({ navigation }) {
   const layoutName = (m) => ({ auto: t('call.layout.autoShort', 'Auto'), grid: t('call.layout.gridShort', 'Grid'), speaker: t('call.layout.speakerShort', 'Speaker') }[m] || m);
   const cornerName = (k) => ({ 'top-left': t('calls.corner.topLeft', 'Top left'), 'top-right': t('calls.corner.topRight', 'Top right'), 'bottom-left': t('calls.corner.bottomLeft', 'Bottom left'), 'bottom-right': t('calls.corner.bottomRight', 'Bottom right'), custom: t('calls.corner.custom', 'Where you put it') }[k] || k);
   const moving = useSyncExternalStore(onOverlayMoving, overlayMoving);
+  // Round 139: the Linux app's microphone and speakers (the app runs calls itself there).
+  const native = nativeCallsAvailable();
+  const callMic = useSelector(s => s.ui.callMic) || '';
+  const callSpeakers = useSelector(s => s.ui.callSpeakers) || '';
+  const [devs, setDevs] = useState(null);
+  useEffect(() => {
+    if (!native) return undefined;
+    let live = true;
+    audioDevices().then((d) => { if (live) setDevs(d || { inputs: [], outputs: [] }); });
+    return () => { live = false; };
+  }, [native]);
+  const systemName = t('calls.device.system', 'The system\'s');
+  const nameIn = (list) => (id) => (!id ? systemName : (list || []).find(x => x.id === id)?.name || t('calls.device.gone', 'Not connected now'));
   return (
     <SettingsPage title={t('settings.nav.calls', 'Calls')} subtitle={t('calls.subtitle', 'Sounds, layout, overlay and shortcuts')} icon="phone">
       <SectionHeader title={t('calls.sounds', 'Sounds')} />
@@ -53,6 +67,17 @@ export default function CallsSettingsScreen({ navigation }) {
           : layout === 'speaker' ? t('calls.layoutSpeaker', 'Whoever talks takes the stage (it waits a moment before switching, so a cough doesn\'t), everyone else in a strip beside it.')
             : t('calls.layoutAuto', 'Two of you: the other person large, you in a corner. A few: a grid sized to the screen. Many: the ones who spoke last. A shared screen or someone you tap: on the stage.')}
       </Footnote>
+
+      {native && devs ? (<>
+        <SectionHeader title={t('calls.devices', 'Microphone and speakers')} />
+        <Card>
+          <ChoiceLine first icon="mic" label={t('calls.device.mic', 'Microphone')} options={['', ...(devs.inputs || []).map(x => x.id)].concat(callMic && !(devs.inputs || []).some(x => x.id === callMic) ? [callMic] : [])}
+            value={callMic} onChange={(v) => dispatch(setCallAudioDevice({ kind: 'mic', id: v || null }))} format={nameIn(devs.inputs)} />
+          <ChoiceLine icon="volume-2" label={t('calls.device.speakers', 'Speakers')} options={['', ...(devs.outputs || []).map(x => x.id)].concat(callSpeakers && !(devs.outputs || []).some(x => x.id === callSpeakers) ? [callSpeakers] : [])}
+            value={callSpeakers} onChange={(v) => dispatch(setCallAudioDevice({ kind: 'speakers', id: v || null }))} format={nameIn(devs.outputs)} />
+        </Card>
+        <Footnote>{t('calls.devicesNote', 'For calls, voice messages and dictation. A call in progress moves to the new one at once; one that is unplugged falls back to the system\'s.')}</Footnote>
+      </>) : null}
 
       {IS_DESKTOP ? (<>
         <SectionHeader title={t('calls.overlay', 'Overlay')} />

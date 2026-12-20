@@ -17,6 +17,7 @@ import { onRemote, roomForServer } from '../../services/server/roomSync';
 import { serverText } from '../../services/server/protocol';
 import { notify } from '../../ui/notifyStore';
 import { ensureEncryption } from '../../services/e2e/e2e';
+import { t as tx } from '../../i18n';
 
 const NO_HOSTS = [];
 
@@ -82,7 +83,7 @@ export default function JoinRoomScreen({ navigation }) {
     <View style={[s.container, { paddingBottom: insets.bottom, paddingTop: insets.top }]}>
       {/* Header */}
       <View style={s.header}>
-        <Pressable onPress={() => instantBack(navigation)} hitSlop={10}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={() => instantBack(navigation)} hitSlop={10}>
           <Feather name="x" size={22} color={theme.colors.textSecondary} />
         </Pressable>
         <Text style={s.headerTitle}>{t('room.join.title', 'Join a room')}</Text>

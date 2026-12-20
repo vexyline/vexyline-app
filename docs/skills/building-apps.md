@@ -251,6 +251,7 @@ Every call returns a Promise.
 | `vexy.board.result({ game, opponent, outcome })` | a game's result for the host's LEADERBOARD (the server's, or the conversation's): `opponent` = the other player's id from vexy.net, `outcome` win / loss / draw. It counts only when both players' apps report it and agree → `{ state: waiting \| counted \| disputed \| already }` (asks once) |
 | `vexy.board.top({ limit })` | the leaderboard: `{ rows: [{ rank, name, rating, wins, losses, draws, games, me }], mine, place }` |
 | `vexy.app.stats()` | how the person uses this app here: `{ launches, firstOpened, lastOpened, totalSeconds }` |
+| `vexy.actions.define(name, { description, parameters }, fn)` | what the app can do for an assistant (use_app) — see **Actions for assistants** |
 **Remembering the person:** keep what the app learns about how it is used —
 settings, progress, high scores, recent items, preferences — in
 `vexy.storage` (one key per concern, e.g. `settings`, `progress`, `history`
@@ -265,6 +266,24 @@ WRITE that key (send_to_app) — the app checks it every second or so, applies
 what it understands, removes it, and saves its new state in a shared key. Put
 what a request may contain in the shared state (`"accepts": { "style": [...] }`)
 so an assistant knows. Data only, never code.
+**Actions for assistants (an app as a TOOL):** `vexy.actions.define(name,
+{ description, parameters }, async (args) => result)` says what the app can do
+for an assistant — a card maker's `make_card`, a converter's `convert`, a
+calculator's `quote`. An assistant then uses it with `use_app(app, action,
+args)`: the app runs OFF SCREEN (a stand-in window.vexy, storage in memory, no
+data of the person's), the action runs, and its result comes back — return a
+canvas, a Blob or a `data:image/png;base64,…` URL (`{ image: canvas, title }`)
+and the picture is saved to the Library and shown on the reply; `{ text }` or
+`{ data }` come back as they are. `parameters` is a JSON Schema, so the
+assistant knows what to pass. Keep the action pure: draw on a NEW canvas from
+`args`, never from what is on screen; await what it needs (images, fonts). The
+`card` template (create_app_project) is a working example.
+```js
+vexy.actions?.define('make_card', {
+  description: 'Draw a card with a headline',
+  parameters: { type: 'object', properties: { headline: { type: 'string' } }, required: ['headline'] },
+}, async ({ headline }) => { const cv = document.createElement('canvas'); draw(cv, headline); return { image: cv, title: headline }; });
+```
 **Online play:** read the part **App networking** before a multiplayer game.
 A refused call rejects with a reason: catch it and say so in the app.
 ```js
@@ -292,6 +311,18 @@ workspace: change it with read_file / edit_file (base_revision) / write_file, an
 split it into files — local `<link rel="stylesheet" href="x.css">` and
 `<script src="x.js">` are inlined when the app runs. append_to_entry is refused
 for a project.
+
+## History and branches (projects on a host)
+Every change to a server's project is kept — one commit per reply. Use it:
+- Before a risky or large change (a redesign, a refactor across files):
+  `workspace_branch { id, name }`, then pass `branch` to workspace_write /
+  workspace_edit / workspace_read. The live project (and its deployed app) stays
+  as it is. When it works: `workspace_merge { id, branch }`. If it stops on lines
+  both changed, say where and ask the person which to keep (`prefer`).
+- "What changed?" → `workspace_history`, then `workspace_diff` (a commit, a
+  branch, or the live project; `path` for one file).
+- "Undo that" → `workspace_restore { id, commit, path? }` — itself a new change.
+- Name a working state before the next step: `workspace_checkpoint`.
 
 ## Always
 - Tell the truth about the state: created → written → checked → VERIFIED. Say

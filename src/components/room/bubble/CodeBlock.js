@@ -9,6 +9,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useT } from '../../../i18n/useT';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { stylesFor } from './styles';
+import { t as tx } from '../../../i18n';
 
 /**
  * `closed` is false while the closing fence is still streaming in. The copy
@@ -111,7 +112,7 @@ function CodeBlock({ lang, text, closed, theme, expanded = false }) {
             <View style={[s.codeHead, { backgroundColor: theme.colors.bgElevated }]}>
               <Text style={[s.codeLang, { color: theme.colors.textGhost }]}>{`${lang || t('room.code.plain', 'code')} · ${t('room.code.lines', '{{n}} lines', { n: total })}`}</Text>
               <View style={{ flexDirection: 'row', gap: 18 }}>
-                <Pressable hitSlop={10} onPress={copy}><Feather name={copied ? 'check' : 'copy'} size={16} color={copied ? theme.colors.accent : theme.colors.textSecondary} /></Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel={tx('common.copy', 'Copy')} hitSlop={10} onPress={copy}><Feather name={copied ? 'check' : 'copy'} size={16} color={copied ? theme.colors.accent : theme.colors.textSecondary} /></Pressable>
                 <Pressable hitSlop={10} onPress={() => setFull(false)} accessibilityLabel={t('common.close', 'Close')}><Feather name="x" size={18} color={theme.colors.textSecondary} /></Pressable>
               </View>
             </View>

@@ -6,6 +6,7 @@ import ProgressRing from './ProgressRing';
 import { jobKind } from '../../features/jobs/jobKind';
 import { hexToRgba } from '../../utils/colors';
 
+import { reduceMotion } from '../../ui/motion';
 const MAX_RINGS = 4;
 const MAX_ROWS = 4;
 const isRunning = (j) => j.status === 'running' || j.status === 'queued';
@@ -28,7 +29,7 @@ export default memo(function JobsDock({ jobs, theme, tr, onOpenAll, onOpenJob, o
   const leadPct = pctOf(lead);
 
   const toggle = () => {
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    if (!reduceMotion()) LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setOpen(o => !o);
   };
 

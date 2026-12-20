@@ -29,6 +29,10 @@ import { ensureProjectMap } from '../../map';
 import { bindProjectWorkspace } from '../projectContinuation';
 import { revisionOf } from '../../workspace/journal';
 import { readSharedAppData, readAppStats, writeAppRequest } from '../../apps/bridge';
+import { appDispatchAction } from '../../appState';
+import { patchArtifact } from '../../../store/slices/notebookSlice';
+import { appActionsIn, listAppActions, runAppAction } from '../../apps/appActions';
+import { saveGenerated } from './images';
 
 const appsFor = (ctx) => (appGetState().notebook?.artifacts || [])
   .filter(a => a.type === 'app' && canAccess(a, { assistantId: ctx.assistant?.id, roomId: ctx.roomId }))
@@ -84,7 +88,11 @@ export default {
       async run() {
         const list = appsFor(ctx);
         if (!list.length) return 'No apps yet. create_app_project starts one.';
-        return list.slice(0, 30).map(a => `${a.id} · ${a.title} · ${a.workspaceId ? `project (workspace_id=${a.workspaceId})` : 'one page'}${a.roomId === ctx.roomId ? ' · from this conversation' : ''}`).join('\n');
+        // Round 157: a one-page app's actions show at once (read from its text); a project's — use_app lists them.
+        return list.slice(0, 30).map(a => {
+          const acts = a.workspaceId ? [] : appActionsIn(a.content);
+          return `${a.id} · ${a.title} · ${a.workspaceId ? `project (workspace_id=${a.workspaceId})` : a.url ? 'a site' : 'one page'}${acts.length ? ` · actions: ${acts.join(', ')} (use_app)` : ''}${a.roomId === ctx.roomId ? ' · from this conversation' : ''}`;
+        }).join('\n');
       },
     },
     {
@@ -126,6 +134,46 @@ ${text.length > 8000 ? `${text.slice(0, 8000)}\n… (cut; ask for one key)` : te
         if (r.why === 'off') return `The person turned off assistant access to "${app.title}"'s data.`;
         if (r.why === 'notAccepted') { const acc = readSharedAppData(app).accepts || []; return `"${app.title}" does not take requests in "${args.key}"${acc.length ? ` — it accepts: ${acc.join(', ')}` : ' (it accepts none)'}.`; }
         return r.why === 'tooBig' ? 'That request is too big for an app (20 000 characters at most).' : 'The request must be JSON.';
+      },
+    },
+    {
+      // Round 157 — "I ask some assistant that have access to this artifact app to generate such card with some
+      // text and it just uses this app": an app's own actions (vexy.actions.define), run off screen.
+      name: 'use_app', brief: "Use an app's own actions (make a card with it, convert, calculate…) — off screen.",
+      description: "Use what an app can do for you: it declares actions with vexy.actions.define (list_apps shows them). Without `action`: the app's actions and what each takes. With `action` and `args`: the app runs OFF SCREEN (nothing opens; it cannot reach the person's data), the action runs, and you get its result — a PICTURE is saved to the Library and shown on your reply; text or data comes back to you. Use the app's own words for the args (read its actions first). To give an app an action it lacks, change the app (open_app) to call vexy.actions.define.",
+      parameters: { type: 'object', properties: { app: { type: 'string', description: 'App entry id or title' }, action: { type: 'string' }, args: { type: 'object', description: 'What the action takes (its parameters)' } }, required: ['app'] },
+      activity: (a) => tx('steps.usingApp', 'Using {{p1}}', { p1: a?.app || '' }),
+      async run(args, turn) {
+        const app = findApp(ctx, args.app);
+        if (!app) return `No app "${args.app || ''}". list_apps shows the ones you can see.`;
+        if (app.appPermissions?.assistantData === false) return `The person turned off assistant access to "${app.title}".`;
+        if (app.url && !app.workspaceId) return `"${app.title}" is a site (${app.url}), not an app that runs here — its actions cannot be used.`;
+        let built;
+        try { built = await appPage(app); } catch (e) { return `Could not build "${app.title}": ${e?.message || e}`; }
+        if (built.engine && built.engine !== 'web') return `"${app.title}" is a ${built.engine} app — actions run only in web apps (a page or React project).`;
+        if (!args.action) {
+          const l = await listAppActions(built.html);
+          if (!l.ok) return `Could not run "${app.title}" off screen: ${l.why}.`;
+          // A project's actions are known once it ran: its info sheet says it is a tool.
+          if (app.workspaceId) { const names = l.actions.map(x => x.name); if (JSON.stringify(names) !== JSON.stringify(app.toolActions || [])) appDispatchAction(patchArtifact({ id: app.id, toolActions: names })); }
+          if (!l.actions.length) return `"${app.title}" declares no actions${l.errors?.length ? ` (it showed errors: ${l.errors.join('; ')})` : ''}. To give it one: open_app, then in its code vexy.actions.define('name', { description, parameters }, async (args) => ({ image: canvas, text })) — see "Actions for assistants" in Building apps.`;
+          return `"${app.title}" can do:\n${l.actions.map(a => `- ${a.name}: ${a.description || '(no description)'}${a.parameters ? ` — takes ${JSON.stringify(a.parameters).slice(0, 600)}` : ''}`).join('\n')}`;
+        }
+        let a = args.args;
+        if (typeof a === 'string') { try { a = JSON.parse(a); } catch { a = { text: a }; } }
+        const r = await runAppAction(built.html, String(args.action), a && typeof a === 'object' ? a : {}, { signal: turn?.signal });
+        if (!r.ok) return `"${app.title}" → ${args.action}: not done — ${r.why}${r.actions?.length ? ` (its actions: ${r.actions.join(', ')})` : ''}${r.errors?.length ? `; errors: ${r.errors.join('; ')}` : ''}.`;
+        const parts = [];
+        if (r.image) {
+          const title = r.title || `${app.title} — ${args.action}`;
+          const id = saveGenerated({ b64: r.image.b64, ext: r.image.ext, title, roomId: ctx.roomId, assistantId: ctx.assistant?.id || null,
+            generation: { model: `app: ${app.title}`, prompt: JSON.stringify(a || {}).slice(0, 1500), app: app.id, action: String(args.action) } });
+          turn?.attach?.([id]);
+          parts.push(`a picture (${Math.round(r.image.bytes / 1024)} KB), saved to the Library as "${title}" (${id}) and shown on your reply`);
+        }
+        if (r.text) parts.push(`text:\n${r.text}`);
+        if (r.data) parts.push(`data: ${r.data}`);
+        return `"${app.title}" → ${args.action}: ${parts.length ? parts.join('\n') : 'done (it returned nothing)'}.`;
       },
     },
     {

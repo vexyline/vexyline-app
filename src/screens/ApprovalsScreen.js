@@ -97,7 +97,7 @@ export default function ApprovalsScreen() {
   const done = items.filter(a => a.state !== 'pending');
   const nameOf = (a) => localRoomOf(rooms, a.instanceId, a.room)?.title || '';
   return (
-    <SettingsPage title={t('approvals.title', 'Approvals')} icon="check-square">
+    <SettingsPage title={t('approvals.title', 'Approvals')} subtitle={t('approvals.rowHint', 'What assistants asked to do')} icon="check-square">
       {loading && !at && <ActivityIndicator style={{ marginTop: 24 }} color={c.accent} />}
       {!!at && !pending.length && (
         <Footnote>{t('approvals.empty', 'Nothing is waiting. When an assistant needs your OK — a command, a post in another room, a decision — it shows here and on your phone, with Approve and Reject.')}</Footnote>

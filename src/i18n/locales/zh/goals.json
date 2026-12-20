@@ -161,6 +161,7 @@
     "missing": "某段文字消失",
     "new": "新条目（订阅源或列表）"
   },
+  "whenLabel": "检查频率",
   "whenTextHint": "有货",
   "who": "由谁"
 }

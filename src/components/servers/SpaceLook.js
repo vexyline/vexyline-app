@@ -18,7 +18,7 @@ export default function SpaceLook({ icon, color, onChange, disabled = false, c, 
         {SPACE_ICONS.map(name => {
           const on = (icon || 'hash') === name;
           return (
-            <Pressable key={name} disabled={disabled} onPress={() => onChange({ icon: name })} accessibilityRole="radio" accessibilityState={{ selected: on }}
+            <Pressable accessibilityLabel={name} key={name} disabled={disabled} onPress={() => onChange({ icon: name })} accessibilityRole="radio" accessibilityState={{ selected: on }}
               style={[st.icon, { borderColor: on ? tint : c.border, backgroundColor: on ? `${tint}22` : 'transparent' }]}>
               <Feather name={name} size={17} color={on ? tint : c.textSecondary} />
             </Pressable>

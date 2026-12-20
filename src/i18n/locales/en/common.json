@@ -15,6 +15,8 @@
   "listenSelection": "Listen to selection",
   "loading": "Loading…",
   "more": "More",
+  "moveDown": "Move down",
+  "moveUp": "Move up",
   "off": "Off",
   "ok": "OK",
   "on": "On",
@@ -22,6 +24,7 @@
   "or": "or",
   "pause": "Pause",
   "remove": "Remove",
+  "rename": "Rename",
   "retry": "Try again",
   "save": "Save",
   "saved": "Saved",
@@ -30,6 +33,7 @@
   "send": "Send",
   "share": "Share",
   "showMore": "Show more",
+  "stillLoading": "Still loading — try again in a moment.",
   "stop": "Stop",
   "ui": {
     "barKit": {

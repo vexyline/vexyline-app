@@ -264,6 +264,70 @@ impl Receiver {
     }
 }
 
+/// Is this VP8 frame a keyframe? (The frame tag's first bit: 0 = key.) Pure — tested.
+pub fn is_vp8_keyframe(frame: &[u8]) -> bool { frame.first().is_some_and(|b| b & 1 == 0) }
+
+/// What a decoding thread hands back.
+pub enum Decoded { Show(Vec<u8>), WantKey }
+
+/// DECODING OFF THE ASYNC RUNTIME (round 137's "next", done in round 139): a 1080p screen decoded and
+/// turned into JPEGs on a tokio worker held up every other call task (audio included) on a slow
+/// machine. Each remote picture now has its own thread; the network side only hands it frames. When it
+/// falls behind (`push` → false: the queue is full) frames are dropped up to the next keyframe — a
+/// frozen moment, never a smeared picture or a growing delay.
+pub struct DecodeWorker {
+    tx: Option<std::sync::mpsc::SyncSender<Vec<u8>>>,
+    skip: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    handle: Option<std::thread::JoinHandle<u64>>,
+}
+
+pub const DECODE_QUEUE: usize = 24;
+
+impl DecodeWorker {
+    /// `look()`: (is anyone looking, the size it is shown at); `out`: a JPEG to show, or "a keyframe, please".
+    pub fn start(look: impl Fn() -> (bool, (u32, u32)) + Send + 'static, out: impl Fn(Decoded) + Send + 'static) -> Self {
+        use std::sync::atomic::Ordering;
+        let (tx, rx) = std::sync::mpsc::sync_channel::<Vec<u8>>(DECODE_QUEUE);
+        let skip = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let skip2 = skip.clone();
+        let handle = std::thread::Builder::new().name("vx-video-decode".into()).spawn(move || {
+            let mut r = Receiver::new();
+            while let Ok(data) = rx.recv() {
+                if skip2.load(Ordering::Relaxed) {
+                    if !is_vp8_keyframe(&data) { continue; }
+                    skip2.store(false, Ordering::Relaxed);
+                }
+                let (shown, view) = look();
+                match r.frame(&data, shown, view) {
+                    Ok(Some(jpg)) => out(Decoded::Show(jpg)),
+                    Ok(None) => {}
+                    Err(()) => out(Decoded::WantKey),
+                }
+                if r.decoded == 0 { out(Decoded::WantKey); }
+            }
+            r.decoded
+        }).ok();
+        Self { tx: Some(tx), skip, handle }
+    }
+    /// A frame to decode. → false when it had to be dropped (the thread is behind): ask for a keyframe.
+    pub fn push(&self, data: Vec<u8>) -> bool {
+        let Some(tx) = &self.tx else { return false };
+        match tx.try_send(data) {
+            Ok(()) => true,
+            Err(_) => { self.skip.store(true, std::sync::atomic::Ordering::Relaxed); false }
+        }
+    }
+    /// Stop and wait for the thread. → how many frames it decoded (tests).
+    pub fn finish(mut self) -> u64 {
+        self.tx = None;
+        self.handle.take().and_then(|h| h.join().ok()).unwrap_or(0)
+    }
+}
+
+impl Drop for DecodeWorker {
+    fn drop(&mut self) { self.tx = None; }   // the thread ends once its queue is empty
+}
+
 /// Who listens for pictures in the webview: (picture id, JPEG).
 pub type FrameSink = Arc<dyn Fn(&str, &[u8]) + Send + Sync>;
 
@@ -334,6 +398,34 @@ mod tests {
         // A changed size makes a new stream, starting with a keyframe.
         let (_, key) = s.encode(&gradient(160, 120, 1), 160, 120, false).unwrap();
         assert!(key);
+    }
+
+    #[test]
+    fn decoding_runs_on_its_own_thread_and_skips_to_a_keyframe_when_behind() {
+        use std::sync::{Arc, Mutex};
+        let (w, h) = (320, 240);
+        let mut s = Sender::new(24, 500_000, 48);
+        let frames: Vec<(Bytes, bool)> = (0..12).map(|t| s.encode(&gradient(w, h, t), w, h, false).expect("a frame")).collect();
+        assert!(is_vp8_keyframe(&frames[0].0) && !is_vp8_keyframe(&frames[1].0), "the frame tag tells a keyframe");
+        let got: Arc<Mutex<(u32, u32)>> = Arc::new(Mutex::new((0, 0)));   // (shown, keyframe asks)
+        let g = got.clone();
+        let worker = DecodeWorker::start(|| (true, (640, 480)), move |d| { let mut x = g.lock().unwrap(); match d { Decoded::Show(j) => { assert_eq!(&j[..2], &[0xFF, 0xD8]); x.0 += 1; } Decoded::WantKey => x.1 += 1 } });
+        for (f, _) in &frames { assert!(worker.push(f.to_vec())); }
+        assert_eq!(worker.finish(), 12, "every frame decoded on the worker");
+        assert!(got.lock().unwrap().0 >= 1, "and shown");
+        assert_eq!(got.lock().unwrap().1, 0, "nothing to ask for");
+        // Joining mid-stream: interframes first → it asks for a keyframe.
+        let g2 = Arc::new(Mutex::new(0u32));
+        let g3 = g2.clone();
+        let late = DecodeWorker::start(|| (true, (640, 480)), move |d| if let Decoded::WantKey = d { *g3.lock().unwrap() += 1; });
+        late.push(frames[3].0.to_vec());
+        late.finish();
+        assert!(*g2.lock().unwrap() >= 1, "an interframe with nothing before it: a keyframe is asked for");
+        // A full queue: dropped (→ false) and everything up to the next keyframe is skipped.
+        let slow = DecodeWorker::start(|| { std::thread::sleep(Duration::from_millis(30)); (true, (640, 480)) }, |_| {});
+        let dropped = (0..(DECODE_QUEUE * 3)).filter(|i| !slow.push(frames[i % 12].0.to_vec())).count();
+        assert!(dropped > 0, "a thread that is behind drops frames rather than queueing a delay");
+        drop(slow);
     }
 
     #[test]

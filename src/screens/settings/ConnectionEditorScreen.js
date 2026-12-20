@@ -314,6 +314,7 @@ const isSearch = preset?.purpose === 'search' || isRunner;
       title={existing
         ? t('settings.providers.edit', 'Edit provider')
         : t('settings.providers.add', 'Add a provider')}
+      subtitle={server ? t('settings.providers.serverSubtitle', 'What {{server}}\'s assistants use — keys sealed on its host', { server: server.name || '' }) : t('settings.providers.subtitle', 'Your keys stay on this device')}
       right={serverId && kind === 'vexyline' ? (
         // The ✓ in the header, as on every settings page (round 87 — it was a row at the bottom).
         <PillButton theme={theme} icon="check" tint={theme.colors.accent} onPress={() => cloudSaveRef.current?.()} accessibilityLabel={t('common.save', 'Save')} />

@@ -1,0 +1,104 @@
+{
+  "action": "History",
+  "branch": {
+    "body": "Changed apart from the live project — {{n}} changes since it started. The live app stays as it is until the branch is merged."
+  },
+  "branchDelete": {
+    "action": "Delete branch",
+    "body": "Its changes are deleted with it. The live project stays as it is.",
+    "title": "Delete the branch “{{branch}}”?"
+  },
+  "change": {
+    "cut": "The rest of this file’s changes are not shown.",
+    "first": "The first version: everything in it.",
+    "lead": "{{added}} added · {{changed}} changed · {{removed}} deleted, compared with the version before.",
+    "more": "More files changed than are shown here.",
+    "none": "No file changed in this step.",
+    "notShown": "Too many changes to show them all here.",
+    "notText": "Not text (or too big to show) — it changed."
+  },
+  "clash": {
+    "choose": "Which version of those files should the live project keep?",
+    "deletedBranch": "Changed in the live project, deleted on the branch",
+    "deletedLive": "Deleted in the live project, changed on the branch",
+    "keepBranch": "The branch’s",
+    "keepLive": "The live one’s",
+    "lines": "Both changed the same lines (line {{line}})",
+    "notText": "Both changed it, and it is not text",
+    "title": "Both sides changed the same places:"
+  },
+  "empty": "No changes recorded yet. Every change — yours, your phones’, your assistants’ — will show here.",
+  "heading": "History",
+  "justNow": "just now",
+  "live": "Live",
+  "merge": {
+    "action": "Merge",
+    "body": "Its changes go into the live project, file by file and line by line; what changed there meanwhile stays. It is a new change: you can bring back the version before it.",
+    "done": "Merged — {{n}} files changed in the live project.",
+    "nothing": "The branch has no changes to merge.",
+    "title": "Merge “{{branch}}” into the live project?"
+  },
+  "offline": "The server is not connected — open it and try again.",
+  "older": "Show earlier changes",
+  "preview": {
+    "lead": "{{added}} added · {{changed}} changed · {{removed}} deleted since the branch split from the live project — merging brings these in.",
+    "open": "See what it changes",
+    "subtitle": "Since it split from the live project",
+    "title": "What “{{branch}}” changes"
+  },
+  "restore": {
+    "action": "Bring back",
+    "all": "Bring back this version",
+    "body": "It is a new change: the version it replaces stays in the history, so you can go back.",
+    "deleted": "Bring back this deleted file",
+    "deletedBody": "As it was just before this change deleted it. It is a new change of its own, so you can go back.",
+    "deletedTitle": "Bring back {{file}}?",
+    "done": "Brought back — {{n}} files changed.",
+    "file": "Bring back this file as it was here",
+    "fileTitle": "Bring back {{file}} as it was {{when}}?",
+    "same": "It is already like this.",
+    "title": "Bring back the project as it was {{when}}?"
+  },
+  "row": {
+    "branches": "{{n}} branches",
+    "hint": "Every change — who made it, when, which lines",
+    "steps": "{{n}} steps"
+  },
+  "since": {
+    "lead": "{{added}} added · {{changed}} changed · {{removed}} deleted from that version to the live project.",
+    "none": "Nothing has changed since then.",
+    "open": "Compare with now",
+    "subtitle": "From that version ({{when}}) to the live project",
+    "title": "Since “{{what}}”"
+  },
+  "title": {
+    "broughtIn": "Brought in the live changes",
+    "filesMore": "{{files}} and {{n}} more",
+    "merged": "Merged “{{branch}}”",
+    "none": "No file changes",
+    "restoredAll": "Brought back an earlier version",
+    "restoredFile": "Brought back {{file}}",
+    "start": "Where the history starts",
+    "undid": "Took back a change",
+    "undidOf": "Took back “{{what}}”",
+    "untracked": "Changes saved meanwhile"
+  },
+  "today": "Today",
+  "undo": {
+    "action": "Undo this change",
+    "already": "There is nothing of this change left to take back.",
+    "body": "What it did is taken back; everything changed since stays. It is a new change itself, so it can be undone too.",
+    "clash": "Later changes touched the same lines in {{files}} — nothing changed. Bring those files back instead, or change them by hand.",
+    "done": "Taken back — {{n}} files changed.",
+    "title": "Undo this change?"
+  },
+  "undone": {
+    "note": "This change was taken back {{when}}.",
+    "tag": "taken back"
+  },
+  "who": {
+    "for": "{{assistant}} for {{person}}",
+    "nobody": "Before history"
+  },
+  "yesterday": "Yesterday"
+}

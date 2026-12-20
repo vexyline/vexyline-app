@@ -35,13 +35,9 @@ if (__DEV__) {
   const path = 'react-native/Libraries/Utilities/deepFreezeAndThrowOnMutationInDev';
   require.cache?.[require.resolve?.(path)] && delete require.cache[require.resolve(path)];
 }
-// Skia's CanvasKit first on the web (src/platform/loadSkia.web.js); phones start at once. If it can't
-// load, the app still starts — only the drawings are missing.
-// Phones register synchronously, as before.
+// Skia's CanvasKit loads on the web (src/platform/loadSkia.web.js) BESIDE the app since round 143: the
+// first screen no longer waits for its 7.8 MB — drawings wait for it themselves (src/ui/skiaGate.js).
+// If it can't load, the app works on — only the drawings are missing. Phones have Skia natively.
 const skia = loadSkia();
-if (skia) {
-  skia.catch((e) => console.warn('[skia] CanvasKit did not load', e?.message))
-    .finally(() => registerRootComponent(App));
-} else {
-  registerRootComponent(App);
-}
+if (skia) skia.catch((e) => console.warn('[skia] CanvasKit did not load', e?.message));
+registerRootComponent(App);

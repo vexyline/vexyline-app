@@ -42,6 +42,7 @@
     "folderTop": "Top folder · hold to choose",
     "hint": "Goes with your next message. Ask what you want to know about it.",
     "hintN": "{{n}} go with your next message",
+    "hintPeople": "Goes with your next message.",
     "pages": "{{n}} page(s)",
     "remove": "Remove photo",
     "removeAudio": "Remove audio",
@@ -421,6 +422,12 @@
     "onlyYou": "only you",
     "title": "Ask privately"
   },
+  "start": {
+    "app": "Make me a small app: a tip calculator",
+    "can": "What can you do?",
+    "plan": "Help me plan a weekend in Lisbon",
+    "translate": "Translate “See you tomorrow!” into Japanese"
+  },
   "steps": {
     "failed": "failed",
     "few": "steps",
@@ -521,12 +528,23 @@
     "chatInput": {
       "askNamePrivatelyLongPress": "Ask {{name}} privately. Long-press to change.",
       "askingNameTapToStop": "Asking {{name}}. Tap to stop.",
+      "attach": "Attach",
+      "cancelEdit": "Stop editing",
+      "closeAttach": "Close the attachments",
+      "collapse": "Make the message box smaller",
       "editingMessage": "Editing message",
       "handsOff": "Hands-free · tap to start",
       "handsOn": "Listening · each pause sends",
+      "mic": "Microphone",
       "releaseToCancel": "Release to cancel",
+      "saveEdit": "Save the change",
+      "send": "Send",
       "slideUpToCancel": "Slide up to cancel",
-      "stopGenerating": "Stop generating"
+      "speechLang": "The language you speak: {{name}}",
+      "speechLangPick": "Choose the language you speak",
+      "stopGenerating": "Stop generating",
+      "typeInstead": "Type instead",
+      "voiceMode": "Voice mode"
     },
     "dockedPlayerBar": {
       "pause": "Pause",

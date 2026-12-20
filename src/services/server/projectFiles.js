@@ -23,6 +23,21 @@ import { uploadFile, downloadTo } from './blobs';
 import { listFiles, fileUri, fileUriForWrite, deleteFile, readFile, writeFile } from '../workspace/storage';
 
 export const MAX_FILES = 1200;   // the manifest rides in one frame (256 KB)
+const PARTIAL = '.vexyline/server-files.partial';
+
+// Round 155 — a server project lost 301 of its 470 files: a device whose download had stopped part-way
+// sent what it had as the project. While a project is downloading here it is BUSY (its file writes are
+// not changes to send), and one whose download did not finish is PARTIAL until a download completes.
+const busy = new Set();
+export const isBusy = (wsId) => busy.has(wsId);
+export function isPartial(wsId) { try { return !!fileUri(wsId, PARTIAL); } catch { return false; } }
+/** What this device got or sent last (path → hash): a file gone from it since was deleted HERE. */
+export async function lastManifest(wsId) { return readState(wsId); }
+/** Paths of the last manifest no longer here: deleted by the person. Pure — tested. */
+export function droppedSince(had = {}, files = []) {
+  const now = new Set((files || []).map(f => f.path));
+  return Object.keys(had || {}).filter(p => !now.has(p));
+}
 export const MAX_FILE_MB = 256;
 const STATE = '.vexyline/server-files.json';
 
@@ -68,6 +83,10 @@ export async function materialize(inst, wsId, files = []) {
   const exists = (p) => (fileUri(wsId, p) ? 'here' : 'missing');
   const { fetch, drop } = diffManifest(had, files, exists);
   const next = { ...had };
+  if (!fetch.length && !drop.length) { try { if (isPartial(wsId)) deleteFile(wsId, PARTIAL); } catch { /* */ } return { fetched: 0, dropped: 0 }; }
+  busy.add(wsId);
+  writeFile(wsId, PARTIAL, String(Date.now()));
+  try {
   for (const f of fetch) {
     const dest = fileUriForWrite(wsId, f.path);
     // Into a temporary file first: a failed download never leaves half a file.
@@ -81,7 +100,13 @@ export async function materialize(inst, wsId, files = []) {
   }
   for (const p of drop) { try { deleteFile(wsId, p); } catch { /* */ } delete next[p]; }
   writeFile(wsId, STATE, JSON.stringify(next));
+  try { deleteFile(wsId, PARTIAL); } catch { /* */ }
   return { fetched: fetch.length, dropped: drop.length };
+  } catch (e) {
+    // What did come is remembered (the next try fetches the rest); the project stays PARTIAL.
+    try { writeFile(wsId, STATE, JSON.stringify(next)); } catch { /* */ }
+    throw e;
+  } finally { busy.delete(wsId); }
 }
 
 /** After sending: what this phone has IS the manifest (so it is not fetched back). */

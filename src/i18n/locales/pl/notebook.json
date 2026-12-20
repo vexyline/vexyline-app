@@ -83,6 +83,7 @@
     "noWebView": "Aplikacje potrzebują widoku WWW, którego nie ma w tej wersji.",
     "onePage": "Ta aplikacja to jedna strona",
     "onePageHint": "Zrób z niej projekt, aby widzieć ją jako pliki, zachowywać zmiany i punkty kontrolne, mapować jej kod i uruchamiać na niej przepływy pracy. Jej strona staje się index.html; asystenci zmieniają ją potem plik po pliku.",
+    "openBrowser": "Otwórz w przeglądarce",
     "projectFailed": "Nie udało się zrobić z niej projektu",
     "published": "„{{name}}” jest opublikowana",
     "puttingTogether": "Składanie…",
@@ -129,6 +130,7 @@
       "useSvg": "Użyj icon.svg",
       "useTitle": "Użyj"
     },
+    "sourceFiles": "Jego projekt",
     "start": "Uruchom",
     "starting": "Uruchamianie {{name}}",
     "storageCleared": "Zapisane dane aplikacji zostały wyczyszczone",
@@ -149,6 +151,8 @@
     "title": "Usunąć ten artefakt?"
   },
   "empty": {
+    "ask": "Poproś {{name}}, żeby coś zrobił",
+    "askDraft": "Zrób mi małą aplikację: ",
     "subtitle": "Dokumenty, zdjęcia, dźwięk i to, co asystenci dla ciebie piszą, pojawiają się tutaj.",
     "title": "Nic jeszcze nie zapisano"
   },

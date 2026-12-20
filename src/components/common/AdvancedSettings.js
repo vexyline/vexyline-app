@@ -6,6 +6,7 @@ import {
 import Feather from '@expo/vector-icons/Feather';
 import { useTheme } from '../../theme';
 
+import { reduceMotion } from '../../ui/motion';
 // Enable LayoutAnimation on Android
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -31,7 +32,7 @@ export default function AdvancedSettings({ label = 'Advanced', defaultOpen = fal
   const rotation = useRef(new Animated.Value(defaultOpen ? 1 : 0)).current;
 
   const toggle = useCallback(() => {
-    LayoutAnimation.configureNext(ANIMATION_CONFIG);
+    if (!reduceMotion()) LayoutAnimation.configureNext(ANIMATION_CONFIG);
     Animated.timing(rotation, {
       toValue: open ? 0 : 1,
       duration: 200,

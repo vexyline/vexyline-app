@@ -34,7 +34,7 @@ import { bodyOf, FIELDS, takeMeant } from './notebookSync';
 import { canon, hashOf } from './roomSync';
 import { can } from './serverSync';
 import { generateLocalId } from '../../utils/guestId';
-import { manifestOf, materialize, markSent } from './projectFiles';
+import { manifestOf, materialize, markSent, isBusy, isPartial, lastManifest, droppedSince } from './projectFiles';
 import { onWorkspaceChange } from '../workspace/journal';
 import { workspaceDir, copyWorkspace } from '../workspace/storage';
 import { t as tx } from '../../i18n';
@@ -78,8 +78,13 @@ async function sendEntry(server, id) {
   if (!cur) return;
   const body = await bodyOf(server.instanceId, cur);
   if (cur.workspaceId) {
+    // Round 155: never what this device only partly has — downloading now, or a download that stopped.
+    if (isBusy(cur.workspaceId) || isPartial(cur.workspaceId)) return;
     try {
+      const had = await lastManifest(cur.workspaceId);
       body.files = await manifestOf(server.instanceId, cur.workspaceId);
+      // Files gone since the last manifest were deleted here, by the person: said, so the host lets them go.
+      if (droppedSince(had, body.files).length) body.filesDropped = true;
       markSent(cur.workspaceId, body.files);
     } catch (e) { console.warn('[server library] files', e?.message); return; }   // next change tries again
   }
@@ -88,7 +93,7 @@ async function sendEntry(server, id) {
 
 /** A file of a project changed: the server entries on that project go again. */
 function onProjectChange(ws) {
-  if (!storeRef || applying) return;
+  if (!storeRef || applying || isBusy(ws)) return;   // its own download writing files is not a change
   for (const a of storeRef.getState().notebook?.artifacts || []) {
     if (!a.serverId || a.workspaceId !== ws || a.writing) continue;
     const server = serverOf(a.serverId);

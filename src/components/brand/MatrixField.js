@@ -7,6 +7,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Animated, StyleSheet, Dimensions } from 'react-native';
 
+import { useReduceMotion } from '../../ui/motion';
 const { width: screenW, height: screenH } = Dimensions.get('window');
 const CHARS = '01アイウエオABCDEF∆≈∫∑πλΩβ'.split('');
 const NUM_CHARS = 28;
@@ -22,7 +23,10 @@ function MatrixField({ theme, height: areaH = null, count = NUM_CHARS }) {
     size: 10 + Math.random() * 8,
   }))).current;
 
+  const calm = useReduceMotion();
   useEffect(() => {
+    // Round 139: with reduce motion the letters rest, faint, where they are.
+    if (calm) { anims.forEach(a => { a.stopAnimation(); a.setValue(0.35); }); return undefined; }
     anims.forEach((anim, i) => {
       const loop = Animated.loop(
         Animated.sequence([
@@ -38,10 +42,11 @@ function MatrixField({ theme, height: areaH = null, count = NUM_CHARS }) {
       loop.start();
     });
     return () => anims.forEach(a => a.stopAnimation());
-  }, []);
+  }, [calm]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    // Decoration only: hidden from screen readers (they read every drifting letter before the name).
+    <View style={StyleSheet.absoluteFill} pointerEvents="none" accessible={false} aria-hidden importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {positions.map((pos, i) => (
         <Animated.Text
           key={i}

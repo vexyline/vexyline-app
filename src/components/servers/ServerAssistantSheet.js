@@ -100,7 +100,7 @@ export default function ServerAssistantSheet({ server, assistant: a, onClose, st
           avatar={<HeroAvatar c={c} color={a.color || c.llm} icon={mine?.avatarUri || a.avatarUri ? null : (a.icon || 'zap')} uri={mine?.avatarUri || a.avatarUri || null} />}
           // Icon buttons, as on every profile (round 41 E2/E3): notes (yours), contact, message.
           buttons={<>
-            {isOwn && <HeroIconButton c={c} icon="bookmark" label={t('profile.notes', 'Notes')} onPress={() => go(() => navigation.navigate({ name: 'NotesAbout', params: { assistantId: a.id }, pop: true }))} />}
+            {isOwn && <HeroIconButton c={c} icon="bookmark" label={t('profile.notes', 'Notes')} onPress={() => go(() => navigation.navigate('NotesAbout', { assistantId: a.id }, { pop: true }))} />}
             {!isOwn && <HeroIconButton c={c} icon={inContacts ? 'user-check' : 'user-plus'} active={inContacts} color={a.color || c.llm}
               label={inContacts ? t('servers.assistantSheet.inContacts', 'In your contacts') : t('servers.assistantSheet.addContact', 'Add to contacts')} onPress={toggleContact} />}
             {!!onMention && <HeroIconButton c={c} color={a.color || c.llm} filled icon="message-circle" label={t('profile.message', 'Message')} onPress={() => go(() => onMention(a))} />}

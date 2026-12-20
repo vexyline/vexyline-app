@@ -6,6 +6,14 @@
     "topLeft": "Top left",
     "topRight": "Top right"
   },
+  "device": {
+    "gone": "Not connected now",
+    "mic": "Microphone",
+    "speakers": "Speakers",
+    "system": "The system's"
+  },
+  "devices": "Microphone and speakers",
+  "devicesNote": "For calls, voice messages and dictation. A call in progress moves to the new one at once; one that is unplugged falls back to the system's.",
   "keyboard": "Keyboard",
   "layout": "Layout",
   "layoutAuto": "Two of you: the other person large, you in a corner. A few: a grid sized to the screen. Many: the ones who spoke last. A shared screen or someone you tap: on the stage.",

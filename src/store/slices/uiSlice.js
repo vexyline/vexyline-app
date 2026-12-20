@@ -31,6 +31,9 @@ const initialState = {
   callLayout: 'auto',
   callOverlay: false,
   callOverlayCorner: 'top-right',
+  // Round 139: the Linux app's microphone and speakers for calls (cpal device ids; null = the system's).
+  callMic: null,
+  callSpeakers: null,
   shortcuts: {},
   ownProviderFor: {},            // '<server>:<assistant>' → ask that server assistant with your own provider (round 39)
   translationTiers: { cache: true, local: true, hosted: false },
@@ -66,6 +69,10 @@ const uiSlice = createSlice({
     setCallSounds(state, { payload }) { state.callSounds = payload !== false; },
     setCallLayout(state, { payload }) { state.callLayout = ['auto', 'grid', 'speaker'].includes(payload) ? payload : 'auto'; },
     setCallOverlay(state, { payload }) { state.callOverlay = !!payload; },
+    setCallAudioDevice(state, { payload }) {
+      const id = typeof payload?.id === 'string' && payload.id.length < 512 ? payload.id : null;
+      if (payload?.kind === 'mic') state.callMic = id; else if (payload?.kind === 'speakers') state.callSpeakers = id;
+    },
     setCallOverlayCorner(state, { payload }) { state.callOverlayCorner = ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'custom'].includes(payload) ? payload : 'top-right'; },
     /** { action, combo } — combo null: no shortcut; undefined: back to the default. */
     setShortcut(state, { payload }) {
@@ -150,6 +157,7 @@ export const {
   setCallSounds,
   setCallLayout,
   setCallOverlay,
+  setCallAudioDevice,
   setCallOverlayCorner,
   setShortcut,
   resetShortcuts,

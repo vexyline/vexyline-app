@@ -8,15 +8,16 @@
  * Negotiation is the standard "perfect negotiation": either side may offer
  * at any time (a camera turned on, a screen shared); on a clash the POLITE
  * side (the smaller device id) rolls back and answers. Every connection
- * carries one audio and one video transceiver from the start, so turning the
- * camera or the screen on is a `replaceTrack` — no renegotiation, instant.
- * The screen replaces the camera while shared (one video per person).
+ * carries one audio and TWO video transceivers from the start (camera, screen — round 139),
+ * so turning the camera or the screen on is a `replaceTrack` — no renegotiation, instant.
+ * Camera and screen go out at the same time; a connection to an older app (one video slot)
+ * gets the screen in place of the camera while it is shared, as before.
  *
  * Speaking: the microphone's level (getStats) → `call.state { speaking }`
  * on change; the others' rings light up from the host's call state.
  *
  * The UI reads `useCallMedia()`: { local (stream URL), mic, cam, screen,
- * remotes: { "account:device": { url, video } } }.
+ * localScreen, remotes: { "account:device": { url, video, screenUrl, screenVideo } } }.
  */
 import { setLocalSpeaking } from './callStore';
 import { useSyncExternalStore } from 'react';
@@ -41,7 +42,7 @@ export const rtcView = () => webrtc()?.RTCView || null;
 
 // ── state the UI reads ──────────────────────────────────────────────────
 const subs = new Set();
-let state = { roomId: null, local: null, mic: false, cam: false, screen: false, front: true, remotes: {}, error: null };
+let state = { roomId: null, local: null, localScreen: null, mic: false, cam: false, screen: false, front: true, remotes: {}, error: null };
 const set = (patch) => { state = { ...state, ...patch }; subs.forEach((l) => { try { l(); } catch { /* */ } }); };
 export function useCallMedia() {
   return useSyncExternalStore((l) => { subs.add(l); return () => subs.delete(l); }, () => state);
@@ -73,17 +74,17 @@ export const __micLevel = () => micLevel;
 let S = null;
 /*
  * S = { roomId, me, meDevice, iceServers, send(to, toDevice, data), report(patch),
- *       audio: MediaStreamTrack|null, video: MediaStreamTrack|null (camera or screen),
+ *       audio: MediaStreamTrack|null, video: MediaStreamTrack|null (the camera), screen: …|null,
  *       peers: Map<key, Peer>, levelTimer, speaking }
- * Peer = { key, account, device, pc, polite, makingOffer, ignoreOffer, audioTx, videoTx, stream }
+ * Peer = { key, account, device, pc, polite, makingOffer, ignoreOffer, audioTx, videoTx, screenTx, stream, screenStream }
  */
 const keyOf = (account, device) => `${account}:${device}`;
 
 function publishLocal() {
-  const v = S?.video;
-  let url = null;
-  if (v && S.localStream) url = S.localStream.toURL();
-  set({ local: url });
+  const cam = S?.video && S.localStream ? S.localStream.toURL() : null;
+  const scr = S?.screen && S.screenStream ? S.screenStream.toURL() : null;
+  // `local` is what your own tile shows: the camera, or the screen when the camera is off (as before).
+  set({ local: cam || scr, localScreen: scr });
 }
 
 /**
@@ -95,13 +96,15 @@ function publishLocal() {
 function makePeer(account, device, offerer = false) {
   const k = webrtc();
   const pc = new k.RTCPeerConnection({ iceServers: S.iceServers?.length ? S.iceServers : [{ urls: 'stun:stun.l.google.com:19302' }] });
-  const p = { key: keyOf(account, device), account, device, pc, polite: String(S.meDevice) < String(device), makingOffer: false, ignoreOffer: false, stream: null, audioTx: null, videoTx: null, pending: [], joinedAt: S.joinedOf?.get(keyOf(account, device)) || null };
+  const p = { key: keyOf(account, device), account, device, pc, polite: String(S.meDevice) < String(device), makingOffer: false, ignoreOffer: false, stream: null, screenStream: null, audioTx: null, videoTx: null, screenTx: null, pending: [], joinedAt: S.joinedOf?.get(keyOf(account, device)) || null };
   if (offerer) {
     // Muted: the audio slot only RECEIVES (round 52). With no track it was still a sending slot, and
     // phones were heard "muted" — a receive-only slot has no sending stream at all.
     p.audioTx = pc.addTransceiver((state.mic && S.wantMic && S.audio) || 'audio', { direction: audioDirection() });
     if (!state.mic) setSending(p.audioTx.sender, false);
     p.videoTx = pc.addTransceiver(S.video || 'video', { direction: 'sendrecv' });
+    // Round 139: the screen's own slot — camera and screen at the same time.
+    p.screenTx = pc.addTransceiver(S.screen || 'video', { direction: 'sendrecv' });
   }
 
   pc.addEventListener('negotiationneeded', async () => {
@@ -115,6 +118,15 @@ function makePeer(account, device, offerer = false) {
     if (candidate) S?.send(account, device, { candidate: { candidate: candidate.candidate, sdpMid: candidate.sdpMid, sdpMLineIndex: candidate.sdpMLineIndex } });
   });
   pc.addEventListener('track', (ev) => {
+    // The screen's slot (the second video one) is shown on its own: never mixed into the camera's stream.
+    if (isScreenTrack(p, ev.track)) {
+      p.screenStream = new k.MediaStream([ev.track]);
+      try { if (p.stream?.getTracks?.().includes(ev.track)) p.stream.removeTrack(ev.track); } catch { /* */ }
+      remoteChanged(p);
+      ev.track.addEventListener?.('unmute', () => remoteChanged(p));
+      ev.track.addEventListener?.('ended', () => remoteChanged(p));
+      return;
+    }
     const stream = ev.streams?.[0] || p.stream || new k.MediaStream();
     if (!ev.streams?.[0] && !stream.getTracks().includes(ev.track)) stream.addTrack(ev.track);
     p.stream = stream;
@@ -130,12 +142,36 @@ function makePeer(account, device, offerer = false) {
   return p;
 }
 
+/** A connection's video slots in order: [camera, screen] (an older app's offer has the camera's only). */
+const videoSlots = (pc) => (pc.getTransceivers?.() || []).filter(t => (t.receiver?.track?.kind || t.sender?.track?.kind) === 'video');
+
+/** Is this incoming track the screen's slot (the second video one)? */
+function isScreenTrack(p, track) {
+  if (track?.kind !== 'video') return false;
+  if (p.screenTx) return p.screenTx.receiver?.track === track || p.screenTx.receiver?.track?.id === track.id;
+  const v = videoSlots(p.pc);
+  return v.length > 1 && (v[1].receiver?.track === track || v[1].receiver?.track?.id === track.id);
+}
+
+/**
+ * What each video slot sends (round 139): the camera on the camera's slot, the screen on its own. A
+ * connection with one video slot (an older app) sends the screen in place of the camera while it is
+ * shared — what that app knows how to show.
+ */
+function videoFor(p) {
+  if (p.screenTx) return [[p.videoTx, S.video || null], [p.screenTx, S.screen || null]];
+  return [[p.videoTx, S.screen || S.video || null]];
+}
+
 /** The answering side: the offer's audio and video slots become ours to send on too. */
 async function bindSlots(p) {
   const ts = p.pc.getTransceivers();
   if (!p.audioTx) p.audioTx = ts.find(t => t.receiver?.track?.kind === 'audio') || null;
-  if (!p.videoTx) p.videoTx = ts.find(t => t.receiver?.track?.kind === 'video') || null;
-  for (const [tx, track, dir] of [[p.audioTx, state.mic && S.wantMic ? S.audio : null, audioDirection()], [p.videoTx, S.video, 'sendrecv']]) {
+  const vids = videoSlots(p.pc);
+  if (!p.videoTx) p.videoTx = vids[0] || null;
+  if (!p.screenTx && vids[1]) p.screenTx = vids[1];
+  const pairs = [[p.audioTx, state.mic && S.wantMic ? S.audio : null, audioDirection()], ...videoFor(p).map(([tx, tr]) => [tx, tr, 'sendrecv'])];
+  for (const [tx, track, dir] of pairs) {
     if (!tx) continue;
     try { if (tx.direction !== dir) tx.direction = dir; } catch { /* */ }
     if (track && tx.sender.track !== track) await tx.sender.replaceTrack(track).catch(() => {});
@@ -152,8 +188,11 @@ function audioDirection() { return 'sendrecv'; }
 
 function remoteChanged(p) {
   // Whether they show video is their call state (camera / screen on); here: is there a video track.
-  const video = !!p.stream?.getVideoTracks?.().some(t => t.readyState !== 'ended');
-  set({ remotes: { ...state.remotes, [p.key]: { url: p.stream ? p.stream.toURL() : null, video } } });
+  const live = (st) => !!st?.getVideoTracks?.().some(t => t.readyState !== 'ended');
+  set({ remotes: { ...state.remotes, [p.key]: {
+    url: p.stream ? p.stream.toURL() : null, video: live(p.stream),
+    screenUrl: p.screenStream ? p.screenStream.toURL() : null, screenVideo: live(p.screenStream),
+  } } });
 }
 
 function closePeer(key) {
@@ -320,8 +359,8 @@ export async function startMedia(o) {
   if (!k) { set({ error: 'no_webrtc' }); return false; }
   if (S && S.roomId !== o.roomId) stopMedia();
   if (S?.roomId === o.roomId) { onCall(o.roomId, o.call); return true; }
-  S = { ...o, peers: new Map(), queues: new Map(), joinedOf: new Map(), audio: null, video: null, localStream: null, speaking: false, wantMic: false, paused: false };
-  set({ roomId: o.roomId, mic: false, cam: false, screen: false, remotes: {}, local: null, error: null });
+  S = { ...o, peers: new Map(), queues: new Map(), joinedOf: new Map(), audio: null, video: null, screen: null, localStream: null, screenStream: null, speaking: false, wantMic: false, paused: false };
+  set({ roomId: o.roomId, mic: false, cam: false, screen: false, remotes: {}, local: null, localScreen: null, error: null });
   // The microphone is NOT opened until you unmute (round 49): muted, nothing
   // records and nothing can be sent — whatever state anything else is in
   // (people heard someone "muted" who had just joined).
@@ -339,8 +378,9 @@ export function stopMedia() {
   for (const key of [...S.peers.keys()]) closePeer(key);
   closeMic();
   try { S.video?.stop(); } catch { /* */ }
+  try { S.screen?.stop(); } catch { /* */ }
   S = null;
-  set({ roomId: null, local: null, mic: false, cam: false, screen: false, remotes: {} });
+  set({ roomId: null, local: null, localScreen: null, mic: false, cam: false, screen: false, remotes: {} });
 }
 
 /**
@@ -523,12 +563,45 @@ export function micLeaks() {
   return audioSenders().filter(sn => sn.track).length + (S.audio && !S.warmTimer ? 1 : 0);
 }
 
-async function putVideo(track, stream) {
-  try { if (S.video && S.video !== track) S.video.stop(); } catch { /* */ }
-  S.video = track;
-  S.localStream = stream;
-  await Promise.all([...S.peers.values()].filter(p => p.videoTx).map(p => p.videoTx.sender.replaceTrack(track).catch(() => {})));
+/** Every connection's video slots made to carry what they should now (videoFor). */
+async function applyVideo() {
+  await Promise.all([...S.peers.values()].flatMap(p => videoFor(p).filter(([tx]) => tx)
+    .map(([tx, tr]) => (tx.sender.track === tr ? null : tx.sender.replaceTrack(tr).catch(() => {})))));
+  await limitCamera();
   publishLocal();
+}
+
+/**
+ * The camera, or the screen (round 139: each in its own place; turning one on leaves the other alone).
+ * kind: 'cam' | 'screen'.
+ */
+async function putVideo(kind, track, stream) {
+  const key = kind === 'screen' ? 'screen' : 'video';
+  const sKey = kind === 'screen' ? 'screenStream' : 'localStream';
+  try { if (S[key] && S[key] !== track) S[key].stop(); } catch { /* */ }
+  S[key] = track;
+  S[sKey] = stream;
+  await applyVideo();
+}
+
+/**
+ * Camera and screen together (round 139): the camera steps down (a face needs little) so the screen
+ * — text that must stay readable — gets the bandwidth; back to normal when the screen stops.
+ */
+export const CAM_WITH_SCREEN_BPS = 300000;
+async function limitCamera() {
+  const both = !!(S?.video && S?.screen);
+  await Promise.all([...(S?.peers.values() || [])].filter(p => p.videoTx && p.screenTx).map(async (p) => {
+    try {
+      const sn = p.videoTx.sender;
+      const params = sn.getParameters?.();
+      if (!params?.encodings?.length) return;
+      const want = both ? CAM_WITH_SCREEN_BPS : undefined;
+      if (params.encodings.every(e => e.maxBitrate === want)) return;
+      params.encodings.forEach((e) => { if (want) e.maxBitrate = want; else delete e.maxBitrate; });
+      await sn.setParameters(params);
+    } catch { /* a build without it: both at full rate */ }
+  }));
 }
 
 /** The cameras this phone has (round 48 C5): [{ id, label, facing }]. */
@@ -544,13 +617,13 @@ export async function listCameras() {
 export async function setCam(on, deviceId = null) {
   const k = webrtc();
   if (!k || !S) return false;
-  if (!on) { if (state.cam) await putVideo(null, null); set({ cam: false }); return true; }
+  if (!on) { if (state.cam) await putVideo('cam', null, null); set({ cam: false }); return true; }
   try {
     const video = deviceId ? { deviceId, width: 640, height: 480, frameRate: 24 } : { facingMode: state.front ? 'user' : 'environment', width: 640, height: 480, frameRate: 24 };
     const s = await k.mediaDevices.getUserMedia({ audio: false, video });
     if (deviceId) S.cameraId = deviceId;
-    await putVideo(s.getVideoTracks()[0], s);
-    set({ cam: true, screen: false });
+    await putVideo('cam', s.getVideoTracks()[0], s);
+    set({ cam: true });
     return true;
   } catch (e) { console.warn('[call] camera', e?.message); failedWith('cam', e); return false; }
 }
@@ -565,13 +638,13 @@ export function switchCamera() {
 export async function setScreen(on) {
   const k = webrtc();
   if (!k || !S) return false;
-  if (!on) { if (state.screen) await putVideo(null, null); set({ screen: false }); return true; }
+  if (!on) { if (state.screen) await putVideo('screen', null, null); set({ screen: false }); return true; }
   try {
     const s = await k.mediaDevices.getDisplayMedia();
     const track = s.getVideoTracks()[0];
     track?.addEventListener?.('ended', () => { if (state.screen) { setScreen(false); S?.report({ screen: false }); } });
-    await putVideo(track, s);
-    set({ screen: true, cam: false });
+    await putVideo('screen', track, s);
+    set({ screen: true });
     return true;
   } catch (e) { console.warn('[call] screen', e?.message); failedWith('screen', e); return false; }
 }

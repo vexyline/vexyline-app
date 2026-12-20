@@ -497,7 +497,7 @@ export default function RoomsScreen({ navigation, route }) {
     // After the actions sheet has closed: a dialog window opening while the
     // sheet's window closes flickered (and can confuse Android's windows).
     if (id === 'delete_assistant') { const e = scope.entity; setTimeout(() => deleteAssistant(e), 300); return; }
-    if (id === 'open_notes' && scope.entity) { navigation.navigate({ name: 'NotesAbout', params: { assistantId: scope.entity.id }, pop: true }); return; }
+    if (id === 'open_notes' && scope.entity) { navigation.navigate('NotesAbout', { assistantId: scope.entity.id }, { pop: true }); return; }
     if (id === 'duplicate_assistant' && scope.entity) { navigation.navigate('AssistantEditor', { cloneFrom: scope.entity.id }); return; }
     if (id === 'server_invite' && scope.entity) { const e = scope.entity; setTimeout(() => setInviteFor({ server: e, start: 'menu' }), 300); return; }
     if (id === 'server_manage' && scope.entity) { navigation.navigate('Settings', { screen: 'ServerPeople', params: { serverId: scope.entity.id }, initial: false }); return; }
@@ -516,7 +516,7 @@ export default function RoomsScreen({ navigation, route }) {
     onDuplicate: (e) => { closeInfo(); navigation.navigate('AssistantEditor', { cloneFrom: e.id }); },
     onOpenNotes: (e) => {
       closeInfo();
-      navigation.navigate({ name: 'NotesAbout', params: { assistantId: e.id }, pop: true });
+      navigation.navigate('NotesAbout', { assistantId: e.id }, { pop: true });
     },
   }), [closeInfo, createRoomWith, navigation]);
   const bar = useCollapsibleBar();

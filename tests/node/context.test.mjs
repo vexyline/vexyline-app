@@ -535,7 +535,7 @@ const ok = (m) => console.log('  ✓', m);
   assert.match(map, /● research:/);
   assert.match(map, /○ maps: map_find/);
   assert.match(map, /app_help is only for questions about using the app/);
-  assert(map.length < 1800, `the map is compact (${map.length} chars)`);   // 12 groups (photos, files; goals in round 74; 3D in round 87)
+  assert(map.length < 1960, `the map is compact (${map.length} chars)`);   // 14 groups (photos, files; goals in round 74; 3D in round 87; makeAssistants in round 156; serverSetup in round 157)
   assert.deepEqual(resolveGroupNames(['artifact', 'writing']), ['documents']);
   assert.deepEqual(resolveGroupNames(['map_related']), ['maps']);
   let seen = null;

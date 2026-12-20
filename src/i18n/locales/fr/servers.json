@@ -112,12 +112,14 @@
     "seen": "Vu pour la dernière fois : {{d}}",
     "since": "Connecté depuis : {{d}}"
   },
+  "devicesMore": "Afficher {{n}} de plus",
   "displayName": "Votre nom",
   "err": {
     "closed": "La connexion s’est fermée.",
     "disconnected": "Déconnecté.",
     "fingerprint": "Ce lien mène à un autre serveur que celui qui l’a créé. Rien n’a été envoyé.",
     "hostOld": "{{name}} fait tourner une ancienne version de Vexyline (version {{v}}) sans serveurs — mettez-le à jour et redémarrez-le.",
+    "mixedWeb": "Cette page est sécurisée (https) : le navigateur bloque donc un serveur à une simple adresse http comme {{host}}. Utilisez l’app Vexyline, ou donnez au serveur une adresse https.",
     "noAnswer": "Pas de réponse du serveur.",
     "notAddress": "Ce n’est pas une adresse de serveur (par exemple 192.168.1.20:7480).",
     "notConnected": "Non connecté.",
@@ -129,7 +131,8 @@
     "protocolUpdate": "Ce serveur parle le protocole v{{v}} ; mettez l’app à jour.",
     "revoked": "Cet appareil a été déconnecté.",
     "timeout": "Pas de réponse de {{host}} en {{s}} s.",
-    "unreachable": "Impossible de joindre {{host}}. Le serveur tourne-t-il, et ce téléphone est-il sur le même réseau (ou VPN) ?"
+    "unreachable": "Impossible de joindre {{host}}. Le serveur tourne-t-il, et ce téléphone est-il sur le même réseau (ou VPN) ?",
+    "unreachableWeb": "Impossible de joindre {{host}} depuis ce navigateur. Le serveur est-il lancé et à jour ? Un serveur plus ancien n’accepte cette app web que si VEXYLINE_WEB_ORIGINS contient {{origin}}."
   },
   "forget": {
     "body": "Son hôte est injoignable, il ne peut donc pas être quitté ni supprimé là-bas. Ceci le retire, ainsi que ses salons et ses copies de Bibliothèque, de ce téléphone uniquement. Si l’hôte revient et que vous en faites toujours partie, il réapparaît.",

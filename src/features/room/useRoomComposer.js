@@ -7,6 +7,16 @@ import { addArtifact } from '../../store/slices/notebookSlice';
 import { generateLocalId } from '../../utils/guestId';
 import { ownTargets } from '../servers/ownProvider';
 import { answerWithOwnProvider } from '../../services/chat/assistantTurns';
+import { Platform } from 'react-native';
+
+/**
+ * A keyboard and a mouse (a computer: the web app or the desktop app) — rooms open ready to type
+ * (round 148). Phones, and a phone's browser, keep voice first. Pure but for `window`.
+ */
+export function typesFirst(os = Platform.OS, w = typeof window !== 'undefined' ? window : null) {
+  if (os !== 'web') return false;
+  try { return !!w?.matchMedia?.('(pointer: fine) and (hover: hover)')?.matches; } catch { return false; }
+}
 
 /**
  * The input bar's state machine: text vs voice, editing, and "improve" mode
@@ -21,7 +31,7 @@ export function useRoomComposer({
   roomId, page, draft, liveStore, llm,
   isAssistantRoom, assistant, assistantChat, pipeline, spirit,
 }) {
-  const [inputMode, setInputMode] = useState(isAssistantRoom ? 'text' : 'voice');
+  const [inputMode, setInputMode] = useState(() => (isAssistantRoom || typesFirst() ? 'text' : 'voice'));
   const [improving, setImproving] = useState(false);
 
   const draftRef = useRef(draft);

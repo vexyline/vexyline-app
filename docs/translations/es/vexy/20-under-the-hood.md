@@ -14,3 +14,5 @@ Cada respuesta también tiene su propia **Cronología** en Info del mensaje.
 ## Acerca de
 
 Ajustes → **Acerca de** muestra qué versión y compilación tienes (y su fecha), la versión de la base de datos y en qué se ejecuta la app: en el teléfono, la app instalada; en la web, el navegador, la dirección desde la que se abrió y si el navegador conserva tus datos. **Copiar detalles** lo pone todo en el portapapeles: inclúyelo cuando informes de un problema.
+
+**La app web sin conexión**: después de abrir la app web una vez, tu navegador guarda la propia app — vuelve a abrirse sin conexión (tus salas y tu Biblioteca están en este dispositivo; las respuestas, la sincronización y las llamadas esperan a la conexión), y las siguientes visitas arrancan más rápido. Las actualizaciones llegan la próxima vez que la abras con conexión.

@@ -49,8 +49,10 @@ import files from './files';
 import mcp from './mcp';
 import apps from './apps';
 import goals from './goals';
+import assistants from './assistants';
+import serverSetup from './serverSetup';
 
-export const INJECTORS = [app, permissions, continuation, skills, roomAside, forwarded, previousWork, material, pronunciation, reminders, goals, time, facts, assistantMemory, contextCard, handoff, maps, runner, mcp, apps, workflows, files, artifacts, images, roomPosts, vision, web, document, recall, knowledge];
+export const INJECTORS = [app, permissions, continuation, skills, roomAside, forwarded, previousWork, material, pronunciation, reminders, goals, assistants, serverSetup, time, facts, assistantMemory, contextCard, handoff, maps, runner, mcp, apps, workflows, files, artifacts, images, roomPosts, vision, web, document, recall, knowledge];
 
 /**
  * How much of the window the instructions may take, and what goes first when
@@ -63,7 +65,7 @@ export const INJECTORS = [app, permissions, continuation, skills, roomAside, for
 // 'assistantMemory', which ranked it last, so the user's notes were the
 // first thing dropped when the budget was tight — the assistant stopped
 // seeing them at all.
-const PRIORITY = ['permissions', 'continuation', 'skills', 'roomAside', 'forwarded', 'previousWork', 'material', 'pronunciation', 'reminders', 'goals', 'assistantMemory', 'facts', 'app', 'time', 'vision', 'runner', 'mcp', 'apps', 'maps', 'handoff', 'contextCard', 'artifacts', 'files', 'images', 'recall', 'document', 'web', 'knowledge'];
+const PRIORITY = ['permissions', 'continuation', 'skills', 'roomAside', 'forwarded', 'previousWork', 'material', 'pronunciation', 'reminders', 'goals', 'assistants', 'serverSetup', 'assistantMemory', 'facts', 'app', 'time', 'vision', 'runner', 'mcp', 'apps', 'maps', 'handoff', 'contextCard', 'artifacts', 'files', 'images', 'recall', 'document', 'web', 'knowledge'];
 export const PINNED = new Set(['permissions', 'continuation']);
 const TRIMMABLE = new Set(['knowledge']);
 const rank = (id) => { const i = PRIORITY.indexOf(id); return i < 0 ? PRIORITY.length : i; };

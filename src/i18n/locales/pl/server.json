@@ -225,6 +225,19 @@
     "noForm": "Ten formularz jest niedostępny.",
     "noRequest": "Nie znaleziono tego zgłoszenia (sprawdź link)."
   },
+  "history": {
+    "badBranchName": "Nazwa gałęzi: litery, cyfry i - _ . / (najwyżej 40), nie „main”.",
+    "badPath": "Tego pliku nie ma w żadnej z wersji.",
+    "branchExists": "Gałąź o tej nazwie już istnieje.",
+    "needName": "Nadaj mu nazwę.",
+    "noAccess": "Ten projekt jest w folderze, którego nie możesz używać.",
+    "noBranch": "Ten projekt nie ma takiej gałęzi.",
+    "noProject": "Tego projektu nie ma już w Bibliotece serwera.",
+    "noVersion": "Tej wersji nie ma w historii projektu.",
+    "notProject": "Ten wpis nie jest projektem z plików.",
+    "notSaved": "Nie zapisano — projekt w międzyczasie się zmienił albo nie możesz go zmieniać. Spróbuj ponownie.",
+    "nothing": "Nie ma jeszcze czego nazwać."
+  },
   "invite": {
     "bad": "To zaproszenie zostało wykorzystane, wygasło lub zostało unieważnione. Poproś o nowe.",
     "needAccount": "Wybierz nazwę użytkownika i hasło, aby utworzyć konto na tym serwerze."
@@ -240,6 +253,8 @@
   "machine": {
     "failed": "Nie udało się uruchomić maszyny — spróbuj za chwilę.",
     "failedWhy": "Nie udało się uruchomić maszyny. Silnik kontenerów zgłosił: {{detail}}",
+    "imageBuilding": "Obraz maszyn jest tworzony na hoście (kilka minut, jednorazowo) — potem uruchom maszynę ponownie.",
+    "imageFailed": "Obraz maszyn się nie zbudował: {{detail}} — host spróbuje ponownie; uruchom maszynę za kilka minut.",
     "notFound": "Tej maszyny już nie ma.",
     "off": "Maszyny w chmurze nie są dostępne na tym hoście.",
     "plan": "Moc obliczeniowa w chmurze (maszyny i hostowane projekty) jest częścią Plus i Pro.",

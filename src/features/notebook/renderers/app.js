@@ -7,6 +7,7 @@ import React, { memo, useState } from 'react';
 import { View, Text, Pressable, Modal, StyleSheet, useWindowDimensions } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { appNavigation, openExternal } from '../../../utils/safeLink';
 
 let WebView = null;
 try { WebView = require('react-native-webview').WebView; } catch { WebView = null; }   // eslint-disable-line global-require
@@ -15,6 +16,9 @@ export const normalize = (artifact) => {
   const html = typeof artifact.content === 'string' ? artifact.content : '';
   return { html, isEmpty: !html.trim() };
 };
+
+// Round 139: the web only inside it; mail / phone links to the system; nothing else (intent:, files).
+const guardNav = (r) => { const how = appNavigation(r?.url); if (how === 'open') openExternal(r.url); return how === 'load'; };
 
 const Page = ({ html, style }) => (WebView ? (
   <WebView
@@ -25,6 +29,7 @@ const Page = ({ html, style }) => (WebView ? (
     setSupportMultipleWindows={false}
     allowFileAccess={false}
     mediaPlaybackRequiresUserAction
+    onShouldStartLoadWithRequest={guardNav}
     style={style}
   />
 ) : null);

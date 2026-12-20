@@ -16,6 +16,8 @@
     "noEnd": "オフにするまで有効",
     "noPeople": "このホストにはまだ連絡先がいません — そこで話した人がここに表示されます。",
     "off": "リンクはオフです",
+    "preview": "X・Telegram・Slack に貼ると、リンクはこう表示されます",
+    "previewLabel": "リンクの画像",
     "saveAudience": "開ける人を保存",
     "serverHost": "このサーバーのホストが公開 — {{host}}",
     "turnOff": "オフにする",

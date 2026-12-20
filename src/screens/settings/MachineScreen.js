@@ -12,7 +12,7 @@
  */
 import { onProjectsChanged } from '../../services/server/projects';
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, Linking } from 'react-native';
+import { View, Text } from 'react-native';
 import { useSelector } from 'react-redux';
 import SettingsPage from '../../components/settings/SettingsPage';
 import { SectionHeader, Card, Row, Footnote } from '../../components/settings/SettingsPrimitives';
@@ -28,6 +28,7 @@ import * as Projects from '../../services/server/projects';
 import { instantBack } from '../../features/navigation/instantBack';
 import { openProject } from '../../components/projects/ProjectSheetHost';
 
+import { openWeb } from '../../utils/safeLink';
 export default function MachineScreen({ navigation, route }) {
   const c = useTheme().colors;
   const t = useT();
@@ -85,7 +86,7 @@ export default function MachineScreen({ navigation, route }) {
           <Row key={r.id} icon={r.kind === 'site' ? 'globe' : 'box'} label={r.name} value={[stateWord(r), r.url].filter(Boolean).join(' · ')}
             onPress={() => {
               if (r.kind === 'project') { openProject({ instanceId, serverId: r.server, entryId: r.entry, projectId: r.id }); return; }
-              if (r.url) Linking.openURL(r.url).catch(() => {});
+              if (r.url) openWeb(r.url);
             }} />
         ))}
       </Card>}

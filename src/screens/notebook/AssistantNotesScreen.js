@@ -27,6 +27,7 @@ import MessageInfoSheet from '../../components/room/MessageInfoSheet';
 import { onMemoryChanged, notifyMemoryChanged } from '../../services/context/memoryWriter';
 import { blueprintOf } from '../../features/assistants/blueprint';
 import { openRoomById } from '../../features/jobs/openJob';
+import { t as tx } from '../../i18n';
 
 export default function AssistantNotesScreen({ route, navigation }) {
   const theme = useTheme();
@@ -220,7 +221,7 @@ export default function AssistantNotesScreen({ route, navigation }) {
             maxLength={200}
             returnKeyType="done"
           />
-          <Pressable onPress={add} hitSlop={8} disabled={!adding.trim()}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.add', 'Add')} onPress={add} hitSlop={8} disabled={!adding.trim()}>
             <Feather name="plus" size={20} color={adding.trim() ? c.accent : c.textGhost} />
           </Pressable>
         </View>

@@ -86,7 +86,8 @@ export function layoutCall({ people, me = null, w, h, mode = 'auto', pinned = nu
   if (!n || w <= 0 || h <= 0) return { kind: 'grid', tiles: [], more: 0, pip: null };
   const aspect = w >= h ? 16 / 9 : 0.9;
   const byKey = new Map(people.map(p => [p.key, p]));
-  const sharing = people.filter(p => p.screen && p.key !== me).map(p => p.key);
+  // Your own screen (its own tile since round 139) is not put on your stage: you know what you share.
+  const sharing = people.filter(p => p.screen && p.key !== me && ownerOf(p.key) !== me).map(p => p.key);
   const others = people.filter(p => p.key !== me);
   // Round 138 ("the display mode changes in the Linux app but not in the browser on a computer"): a tile
   // clicked with a mouse pinned it, and a pin outranked every mode — Grid now means everyone tiled.
@@ -144,4 +145,26 @@ export function layoutCall({ people, me = null, w, h, mode = 'auto', pinned = nu
     return { key, x: rowX + (i % g.cols) * (g.tileW + GAP), y: y0 + row * (g.tileH + GAP), w: g.tileW, h: g.tileH };
   });
   return { kind: 'grid', tiles, more, pip: null };
+}
+
+/**
+ * CAMERA AND SCREEN AT THE SAME TIME (round 139). Someone who shares a screen with the camera on
+ * becomes two tiles: their face (`key`) and their screen (`key#screen`, which takes the stage like any
+ * shared screen). Only for those whose screen really comes separately (`twoVideos`: keys) — an older
+ * app sends the screen in place of the camera, and stays one tile. Pure — tested.
+ */
+export const SCREEN = '#screen';
+export function screenKey(key) { return `${key}#screen`; }
+export function isScreenKey(key) { return typeof key === 'string' && key.endsWith('#screen'); }
+export function ownerOf(key) { return isScreenKey(key) ? key.slice(0, -'#screen'.length) : key; }
+
+export function splitScreens(people, twoVideos = new Set()) {
+  const out = [];
+  for (const p of people) {
+    if (p.screen && p.cam && twoVideos.has(p.key)) {
+      out.push({ ...p, screen: false });
+      out.push({ ...p, key: screenKey(p.key), cam: false, screen: true });
+    } else out.push(p);
+  }
+  return out;
 }

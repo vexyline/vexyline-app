@@ -61,7 +61,7 @@ function ForwardSheet({ visible, artifact, onClose, onSend }) {
 
   const header = (
     <View style={st.head}>
-      <Pressable onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
       <View style={{ flex: 1 }}>
         <Text style={[st.title, { color: c.textPrimary }]}>{t('forward.title', 'Forward')}</Text>
         <Text style={[st.sub, { color: c.textGhost }]} numberOfLines={1}>{artifact?.title || ''}</Text>

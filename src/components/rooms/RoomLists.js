@@ -21,6 +21,7 @@ function Layer({ visible, hiddenStyle, children }) {
       pointerEvents={visible ? 'auto' : 'none'}
       accessibilityElementsHidden={!visible}
       importantForAccessibility={visible ? 'auto' : 'no-hide-descendants'}
+      aria-hidden={!visible}   // round 159: the web reads only this (the hidden list's "No rooms yet" was read twice)
     >
       {children}
     </View>

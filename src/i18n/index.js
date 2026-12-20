@@ -30,9 +30,9 @@
 import { I18n } from 'i18n-js';
 import * as Localization from 'expo-localization';
 import { useSelector } from 'react-redux';
-import { useMemo } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { makeT } from './safeT';
-import { LOCALE_LOADERS, LOCALES } from './locales/loaders.generated';
+import { LOCALE_LOADERS, LOCALES, REMOTE } from './locales/loaders.generated';
 import { applyDirection } from './rtl';
 import { isStepKey, rememberOrigin, originOf, wordAgain } from './stepOrigin';
 
@@ -73,13 +73,50 @@ const i18n = new I18n({
 // locales/registry.json) — adding a language needs no code change here.
 const LOADERS = Object.fromEntries(Object.entries(LOCALE_LOADERS).filter(([code]) => code !== 'en').map(([code, load]) => [code, () => buildLocale(load())]));
 const loaded = new Set(['en']);
-function ensureLocale(code) {
-  if (loaded.has(code) || !LOADERS[code]) return;
-  i18n.store({ [code]: LOADERS[code]() });
-  loaded.add(code);
+
+// Round 140 — the web: a language that is not in the bundle is fetched (REMOTE: { code: url }); the
+// screens showing it re-render once it is in (`rev`). Until then English shows — the boot screen waits
+// for it (whenLocaleReady), so a first visit opens straight in its language.
+let rev = 0;
+const revSubs = new Set();
+const fetching = new Map();
+function fetchLocale(code) {
+  if (fetching.has(code)) return fetching.get(code);
+  const url = REMOTE?.[code];
+  // Round 141: index.html's preload may have started this very file already.
+  const early = typeof window !== 'undefined' && window.__vxLocale?.code === code ? window.__vxLocale.data : null;
+  const p = (early || (url && typeof fetch === 'function' ? fetch(url).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null)))
+    .then((data) => {
+      if (data && typeof data === 'object' && !loaded.has(code)) {
+        i18n.store({ [code]: data });
+        loaded.add(code);
+        rev += 1;
+        revSubs.forEach((l) => { try { l(); } catch { /* */ } });
+      }
+      return loaded.has(code);
+    })
+    .catch(() => false)
+    .finally(() => fetching.delete(code));
+  fetching.set(code, p);
+  return p;
 }
+function ensureLocale(code) {
+  if (loaded.has(code)) return;
+  if (LOADERS[code]) { i18n.store({ [code]: LOADERS[code]() }); loaded.add(code); return; }
+  if (REMOTE?.[code]) fetchLocale(code);
+}
+/** Resolves once the language shown is in (at once on phones; on the web after its file, or a miss). */
+export function whenLocaleReady() {
+  const code = i18n.locale;
+  if (loaded.has(code) || !REMOTE?.[code]) return Promise.resolve(true);
+  return fetching.get(code) || fetchLocale(code);
+}
+const onRev = (l) => { revSubs.add(l); return () => revSubs.delete(l); };
+const getRev = () => rev;
 const applyLocale = (code) => {
   const c = APP_LOCALES.some(l => l.code === code) ? code : 'en';
+  // The web: remembered for index.html's early fetch next time (round 141).
+  if (REMOTE) { try { globalThis.localStorage?.setItem('vx.lang', c); } catch { /* private mode */ } }
   ensureLocale(c);
   i18n.locale = c;
   return applyDirection(c);   // round 120: Arabic right to left
@@ -104,14 +141,16 @@ export function useTranslation() {
   const appLanguage = useSelector(state => state.ui.appLanguage);
   const locale = appLanguage || deviceLocale;
   applyLocale(locale);
+  // The web: a fetched language arriving re-renders whoever shows text (round 140).
+  const r = useSyncExternalStore(onRev, getRev, getRev);
   // One resolver for the whole app (i18n/safeT.js): honours the English
   // fallback — t(key, 'English') — which the old (key, opts) signature took
   // as options and ignored.
-  return useMemo(() => makeT((key, opts) => i18n.t(key, opts)), [locale]);
+  return useMemo(() => makeT((key, opts) => i18n.t(key, opts), { locale: () => i18n.locale }), [locale, r]);   // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** t() — for use outside components (services, utils). */
-const safeGlobalT = makeT((key, opts) => i18n.t(key, opts));
+const safeGlobalT = makeT((key, opts) => i18n.t(key, opts), { locale: () => i18n.locale });
 export function t(key, fallbackOrOpts, opts) {
   const out = safeGlobalT(key, fallbackOrOpts, opts);
   // Round 122: a step's words remember what they were made from (stepOrigin.js).

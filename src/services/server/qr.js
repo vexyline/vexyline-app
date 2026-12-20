@@ -7,6 +7,8 @@ import qrcode from 'qrcode-generator';
 import { File, Paths } from 'expo-file-system';
 import { Skia, ImageFormat } from '@shopify/react-native-skia';
 import { parsePairLink, parseInviteLink, extractLink } from './pairLink';
+import { skiaReady } from '../../ui/skiaGate';
+import { t } from '../../i18n';
 
 /** text → boolean[][] (true = dark), error correction M (H when a mark covers the middle — round 98). */
 export function qrMatrix(text, level = 'M') {
@@ -34,6 +36,8 @@ export function qrPath(matrix) {
 
 /** A PNG file of the code (white margin, black modules) → file uri. */
 export function qrPngFile(text, { px = 768, name = 'vexyline-link' } = {}) {
+  // Round 143: on the web, Skia may not have arrived yet (ui/skiaGate) — touching it now would break it.
+  if (!skiaReady()) throw new Error(t('common.stillLoading', 'Still loading — try again in a moment.'));
   const m = qrMatrix(text);
   const quiet = 4;
   const cells = m.length + quiet * 2;

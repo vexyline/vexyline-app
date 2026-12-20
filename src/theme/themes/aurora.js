@@ -11,7 +11,7 @@ const aurora = {
     accentMuted:       '#1E1550',
     textPrimary:       '#EDE9FE',
     textSecondary:     '#9E98C8',
-    textGhost:         '#615F83',
+    textGhost:         '#6A678D',
     border:            '#1F1F45',
     borderStrong:      '#2D2D60',
     danger:            '#F87171',

@@ -26,3 +26,6 @@ desktop/src-tauri/gen/
 desktop/src-tauri/llama/*
 !desktop/src-tauri/llama/README.md
 desktop/src-tauri/tauri.updater.conf.json
+
+# Written at bundling time from src/i18n/locales (scripts/build-web-locales.js)
+public/locales/

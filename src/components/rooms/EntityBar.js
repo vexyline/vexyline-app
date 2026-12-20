@@ -231,9 +231,13 @@ function EntityBar({ contacts, servers, sections: sectionsProp = null, mode = 'm
               keyExtractor={i => i.key}
               renderItem={renderItem}
               getItemLayout={getItemLayout}
-              initialNumToRender={8}
-              maxToRenderPerBatch={8}
-              windowSize={3}
+              // Round 156 ("only 3 out of 8 servers … I have to enter some server and exit"): the bar drew its
+              // first 8 rows (add, assistants, people, a divider, 3 servers) and, on the web and desktop, not the
+              // rest until it was mounted again. It is short — long sections fold to a few and "+N" — so every
+              // row is drawn at once.
+              initialNumToRender={Math.max(items.length, 8)}
+              maxToRenderPerBatch={Math.max(items.length, 8)}
+              windowSize={21}
               updateCellsBatchingPeriod={40}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={s.barScroll}

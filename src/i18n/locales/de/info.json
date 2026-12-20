@@ -80,6 +80,8 @@
     "structure": "Überschriften",
     "sync": "Synchronisation",
     "synced": "Kam von einem verknüpften Host",
+    "toolActions": "Sie können es bitten: {{list}}",
+    "toolFor": "Ein Werkzeug für Assistenten",
     "transcript": "{{n}} Sätze · {{w}} Wörter",
     "transcriptPlain": "Transkript",
     "transcriptSub": "Transkript (synchronisiert)",

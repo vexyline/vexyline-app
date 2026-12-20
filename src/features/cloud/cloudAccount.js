@@ -2,12 +2,12 @@
  * Your Vexyline Cloud account (round 64 → 73): its page on vexyline.com and deleting it. Used by the
  * profile sheet's Cloud account — Settings no longer has a separate section for it.
  */
-import { Linking } from 'react-native';
 import { connectionOf, unlink } from '../../services/server/instances';
 import { notify } from '../../ui/notifyStore';
 import { serverText } from '../../services/server/protocol';
 import ConfirmDialogService from '../../components/ui/ConfirmDialogService';
 
+import { openWeb } from '../../utils/safeLink';
 /** Delete the Vexyline Cloud account (round 64): the password, then the host removes it and this phone unlinks. */
 export function askDeleteCloudAccount(entry, t) {
   ConfirmDialogService.show({
@@ -34,7 +34,7 @@ export function askDeleteCloudAccount(entry, t) {
 export async function openCloudAccountOnWeb(entry, t) {
   try {
     const r = await connectionOf(entry.id).request('account.webLink', {});
-    if (r?.url) await Linking.openURL(r.url);
+    if (r?.url && !openWeb(r.url)) throw new Error('not a web address');
   } catch (e) { notify({ kind: 'error', icon: 'alert-triangle', text: serverText(e) || t('cloudAccount.webFailed', 'The website could not be opened') }); }
 }
 

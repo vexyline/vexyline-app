@@ -11,7 +11,7 @@ const sakura = {
     accentMuted:       '#FFE4E6',
     textPrimary:       '#1F0510',
     textSecondary:     '#825C6C',
-    textGhost:         '#A58A92',
+    textGhost:         '#9B7D87',
     border:            '#F0D5DB',
     borderStrong:      '#DBA8B5',
     danger:            '#BE123C',

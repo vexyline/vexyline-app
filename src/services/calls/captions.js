@@ -127,6 +127,17 @@ function pcmLevel(pcm) {
   return Math.max(0, Math.min(1, Math.sqrt(sum / Math.ceil(pcm.length / 2)) * 6));
 }
 const concat = (a, b) => { const o = new Float32Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; };
+/** base64 16-bit little-endian PCM → Float32 in [-1, 1] (the Linux app's microphone tap). Pure — tested. */
+export function pcm16(b64) {
+  const bin = globalThis.atob ? globalThis.atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+  const out = new Float32Array(bin.length >> 1);
+  for (let i = 0; i < out.length; i += 1) {
+    let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8);
+    if (v >= 0x8000) v -= 0x10000;
+    out[i] = v / 32768;
+  }
+  return out;
+}
 
 async function startWriter(localRoomId) {
   // eslint-disable-next-line global-require
@@ -141,7 +152,19 @@ async function startWriter(localRoomId) {
   }
   const w = { localRoomId, chunks: [], levels: [], seg: 0, sent: 0, lineNo: 0, busy: false, buf: null, stop: null, started: Date.now() };
   W = w;
-  if (Platform.OS === 'web') {
+  // eslint-disable-next-line global-require
+  const { nativeCallsAvailable } = require('../../platform/desktop/nativeRtc');
+  if (Platform.OS === 'web' && nativeCallsAvailable()) {
+    // Round 139: the Linux app — its microphone lives in the Rust engine (no web audio track to read):
+    // the engine's own cleaned microphone, 16 kHz, through the same tap voice messages use.
+    // eslint-disable-next-line global-require
+    const { invoke, channel } = require('../../platform/desktop');
+    const ch = channel((b64) => { if (W === w) pushPcm(w, pcm16(b64)); });
+    let id = null;
+    try { id = await invoke('rec_start', { rate: RATE, chunk: CHUNK, onData: ch }); } catch { if (W === w) W = null; return; }
+    w.stop = () => { if (id != null) invoke('rec_stop', { id }).catch(() => {}); };
+    if (W !== w) { w.stop(); return; }
+  } else if (Platform.OS === 'web') {
     // eslint-disable-next-line global-require
     const { micTrack } = require('./mediaEngine');
     const track = micTrack();

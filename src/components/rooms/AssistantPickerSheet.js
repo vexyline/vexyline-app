@@ -14,6 +14,7 @@ import AssistantAvatar from '../assistants/AssistantAvatar';
 import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
 import useScreenInsets from '../../navigation/useScreenInsets';
+import { t as tx } from '../../i18n';
 
 const SEARCH_FROM = 6;   // show the field only when it helps
 
@@ -69,7 +70,7 @@ function AssistantPickerSheet({ visible, assistants, selectedId, title, subtitle
         <Text style={[st.title, { color: c.textPrimary }]}>{title}</Text>
         {!!subtitle && <Text style={[st.sub, { color: c.textGhost }]}>{subtitle}</Text>}
       </View>
-      <Pressable onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
     </View>
   ), [c, title, subtitle, onClose]);
 
@@ -91,7 +92,7 @@ function AssistantPickerSheet({ visible, assistants, selectedId, title, subtitle
             placeholder={t('rooms.searchAssistants', 'Search assistants')}
             placeholderTextColor={c.textGhost}
           />
-          {!!query && <Pressable onPress={() => setQuery('')} hitSlop={8}><Feather name="x" size={15} color={c.textGhost} /></Pressable>}
+          {!!query && <Pressable accessibilityRole="button" accessibilityLabel={tx('common.clear', 'Clear')} onPress={() => setQuery('')} hitSlop={8}><Feather name="x" size={15} color={c.textGhost} /></Pressable>}
         </View>
       )}
       <FlatList

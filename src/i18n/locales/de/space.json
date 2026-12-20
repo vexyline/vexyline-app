@@ -1,5 +1,6 @@
 {
   "exit": "Servermodus verlassen",
-  "notebookEdit": "Bibliothek von {{name}} — auf seinem Host gespeichert, mit seinen Mitgliedern geteilt. Füge mit + Einträge aus deiner hinzu.",
-  "notebookView": "Bibliothek von {{name}} — mit seinen Mitgliedern geteilt. Du darfst sie lesen."
+  "libraryEmpty": "Die Bibliothek von {{name}} ist leer",
+  "libraryEmptyEdit": "Sie liegt auf dem Host des Servers und wird mit seinen Mitgliedern geteilt. Füge Einträge aus deiner Bibliothek mit + hinzu oder lass die Assistenten des Servers sie speichern.",
+  "libraryEmptyView": "Sie wird mit den Mitgliedern des Servers geteilt: Was sie hinzufügen, erscheint hier."
 }

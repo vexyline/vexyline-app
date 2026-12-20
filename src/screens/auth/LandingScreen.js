@@ -15,7 +15,7 @@ import { setAppLanguage, setDefaultLanguages } from '../../store/slices/uiSlice'
 import { generateGuestId } from '../../utils/guestId';
 import { useTranslation, setLocale, APP_LOCALES } from '../../i18n';
 import { LANGUAGES } from '../../constants/languages';
-import { APP_NAME, APP_TAGLINE } from '../../constants/brand';
+import { APP_NAME, APP_TAGLINE, TAGLINE_IS_OWN } from '../../constants/brand';
 
 
 // Many matrix chars for full background effect
@@ -107,7 +107,7 @@ export default function LandingScreen({ navigation }) {
             <Glitch strength={5}><LogoLoader size={112} theme={theme} /></Glitch>
 
             <Text style={s.appName}>{APP_NAME}</Text>
-            <Text style={s.tagline}>{APP_TAGLINE}</Text>
+            <Text style={s.tagline}>{TAGLINE_IS_OWN ? APP_TAGLINE : t('about.tagline', 'People and AI assistants, working together.')}</Text>
           </Animated.View>
         </View>
 

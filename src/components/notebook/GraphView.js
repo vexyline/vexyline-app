@@ -24,6 +24,7 @@ import LogoLoader from '../brand/LogoLoader';
 import { View, Text, Pressable, ScrollView, StyleSheet, Platform } from 'react-native';
 import { Canvas, Group, Picture, createPicture, Skia, PaintStyle } from '@shopify/react-native-skia';
 import { skiaFont } from '../../ui/skiaFonts';
+import { withSkia } from '../../ui/skiaGate';
 import Animated, {
   useAnimatedStyle,
   useSharedValue, useDerivedValue, withTiming, withRepeat, withSequence, Easing, runOnJS, cancelAnimation,
@@ -43,7 +44,7 @@ const CELL_W = 64; const CELL_H = 16;   // label collision grid (screen px)
  * Mounted early (Notebook idle): the first Skia canvas and font lookup are
  * the slow part of the first switch to graph mode — done before it.
  */
-export function SkiaWarmup() {
+function SkiaWarmupDrawn() {
   useMemo(() => { try { skiaFont(12.5, '600'); skiaFont(11, '400'); } catch { /* warm-up only */ } }, []);
   return <Canvas style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} pointerEvents="none" />;
 }
@@ -77,7 +78,7 @@ function backdropPicture(w, h, color, seed0 = 9) {
   }, Skia.XYWHRect(0, 0, w, h));
 }
 
-export default function GraphView({ artifacts, visibleIds, theme, tr, bottomInset = 0, lift = null, onOpenArtifact, active = true, busy = false }) {
+function GraphView({ artifacts, visibleIds, theme, tr, bottomInset = 0, lift = null, onOpenArtifact, active = true, busy = false }) {
   // The folder strip slid away: bottom overlays come back down by as much
   // (bottomInset counts the strip; the graph's box ends that much lower).
   const zeroLift = useSharedValue(0);
@@ -587,3 +588,7 @@ const st = StyleSheet.create({
   card: { position: 'absolute', left: 12, right: 12, padding: 14, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 8 },
   open: { paddingHorizontal: 16, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
 });
+
+// Round 143: on the web drawn once CanvasKit is in (ui/skiaGate) — its place kept until then.
+export const SkiaWarmup = withSkia(SkiaWarmupDrawn);
+export default withSkia(GraphView, () => <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><LogoLoader /></View>);

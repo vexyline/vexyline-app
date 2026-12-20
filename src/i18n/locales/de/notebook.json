@@ -83,6 +83,7 @@
     "noWebView": "Apps brauchen die Web-Ansicht, die in diesem Build fehlt.",
     "onePage": "Diese App ist eine Seite",
     "onePageHint": "Mach sie zu einem Projekt, um sie als Dateien zu sehen, ihre Änderungen und Checkpoints zu behalten, ihren Code zu kartieren und Workflows darüber laufen zu lassen. Ihre Seite wird zu index.html; Assistenten ändern sie dann Datei für Datei.",
+    "openBrowser": "Im Browser öffnen",
     "projectFailed": "Konnte kein Projekt daraus machen",
     "published": "„{{name}}“ ist veröffentlicht",
     "puttingTogether": "Wird zusammengesetzt…",
@@ -129,6 +130,7 @@
       "useSvg": "icon.svg verwenden",
       "useTitle": "Verwenden"
     },
+    "sourceFiles": "Sein Projekt",
     "start": "Starten",
     "starting": "{{name}} wird gestartet",
     "storageCleared": "Die gespeicherten Daten der App wurden gelöscht",
@@ -149,6 +151,8 @@
     "title": "Dieses Artefakt löschen?"
   },
   "empty": {
+    "ask": "Bitte {{name}}, etwas zu bauen",
+    "askDraft": "Bau mir eine kleine App: ",
     "subtitle": "Dokumente, Fotos, Audio und was Assistenten für dich schreiben, erscheinen hier.",
     "title": "Noch nichts gespeichert"
   },

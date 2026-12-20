@@ -161,6 +161,7 @@
     "missing": "un texto desaparece",
     "new": "elementos nuevos (un feed o una lista)"
   },
+  "whenLabel": "Con qué frecuencia comprueba",
   "whenTextHint": "Disponible",
   "who": "Quién"
 }

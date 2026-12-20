@@ -416,6 +416,17 @@ impl Engine {
         Ok(self.transceivers(&p).await)
     }
 
+    /// The slot (transceiver index) a remote track came in on, if it can be found.
+    async fn slot_of(&self, id: &str, track: &Arc<dyn TrackRemote>) -> Option<usize> {
+        let p = self.peer(id).ok()?;
+        let want = track.track_id().await;
+        for (index, t) in p.pc.get_transceivers().await.into_iter().enumerate() {
+            let Some(r) = t.receiver().await.ok().flatten() else { continue };
+            if Arc::ptr_eq(r.track(), track) || r.track().track_id().await == want { return Some(index); }
+        }
+        None
+    }
+
     async fn transceivers(&self, p: &Peer) -> Vec<TxInfo> {
         let mut out = vec![];
         for (index, t) in p.pc.get_transceivers().await.into_iter().enumerate() {
@@ -566,16 +577,15 @@ impl Engine {
 
     /// Someone's camera or screen: depacketised, decoded, shown (when the call shows it), and a
     /// keyframe asked for whenever one is needed — at the start, and after a loss it can't hide.
-    fn on_remote_video(self: &Arc<Self>, id: &str, track: Arc<dyn TrackRemote>) {
+    fn on_remote_video(self: &Arc<Self>, id: &str, track: Arc<dyn TrackRemote>, index: Option<usize>) {
         let key = format!("{id}/{}", self.remote_n.fetch_add(1, Ordering::Relaxed));
-        (self.emit)(json!({ "pc": id, "type": "track", "track": key, "kind": "video" }));
+        (self.emit)(json!({ "pc": id, "type": "track", "track": key, "kind": "video", "index": index }));
         let weak = Arc::downgrade(self);
         let id = id.to_string();
         tokio::spawn(async move {
             use rtc::media::io::sample_builder::SampleBuilder;
             use rtc::rtp::codec::vp8::Vp8Packet;
             let mut builder = SampleBuilder::new(256, Vp8Packet::default(), 90_000).with_max_time_delay(Duration::from_millis(400));
-            let mut rx = video::Receiver::new();
             let mut last_pli: Option<Instant> = None;
             let ask = |last: &mut Option<Instant>, track: &Arc<dyn TrackRemote>| {
                 let due = last.is_none_or(|t| t.elapsed() >= Duration::from_millis(800));
@@ -588,38 +598,50 @@ impl Engine {
                     let _ = track.write_rtcp(vec![Box::new(pli)]).await;
                 }
             };
-            while let Some(ev) = track.poll().await {
-                match ev {
-                    TrackRemoteEvent::OnRtcpPacket(p) => { if let Some(me) = weak.upgrade() { if p.iter().any(is_keyframe_request) { me.keyframe_asked(&id); } } }
-                    TrackRemoteEvent::OnRtpPacket(pkt) => {
-                        let Some(me) = weak.upgrade() else { break };
-                        builder.push(Instant::now(), pkt);
-                        while let Some(sample) = builder.pop(Instant::now()) {
-                            let look = me.has_video_sink() && me.remote_shown(&key);
-                            match rx.frame(&sample.data, look, video::view_box(me.view_of(&key))) {
-                                Ok(Some(jpg)) => me.show_frame(&key, &jpg),
-                                Ok(None) => {}
-                                Err(()) => ask(&mut last_pli, &track).await,
+            // Round 139: decoding and JPEGs on their own thread (video::DecodeWorker), not on this runtime.
+            let (want_key, mut wanted) = tokio::sync::mpsc::unbounded_channel::<()>();
+            let (w1, w2, k1, k2) = (weak.clone(), weak.clone(), key.clone(), key.clone());
+            let worker = video::DecodeWorker::start(
+                move || w1.upgrade().map(|me| (me.has_video_sink() && me.remote_shown(&k1), video::view_box(me.view_of(&k1)))).unwrap_or((false, (0, 0))),
+                move |d| match d {
+                    video::Decoded::Show(jpg) => { if let Some(me) = w2.upgrade() { me.show_frame(&k2, &jpg); } }
+                    video::Decoded::WantKey => { let _ = want_key.send(()); }
+                },
+            );
+            ask(&mut last_pli, &track).await;   // start from a keyframe
+            loop {
+                tokio::select! {
+                    ev = track.poll() => {
+                        let Some(ev) = ev else { break };
+                        match ev {
+                            TrackRemoteEvent::OnRtcpPacket(p) => { if let Some(me) = weak.upgrade() { if p.iter().any(is_keyframe_request) { me.keyframe_asked(&id); } } }
+                            TrackRemoteEvent::OnRtpPacket(pkt) => {
+                                if weak.upgrade().is_none() { break; }
+                                builder.push(Instant::now(), pkt);
+                                while let Some(sample) = builder.pop(Instant::now()) {
+                                    if !worker.push(sample.data.to_vec()) { ask(&mut last_pli, &track).await; }
+                                }
                             }
+                            TrackRemoteEvent::OnEnded => break,
+                            _ => {}
                         }
-                        if rx.decoded == 0 { ask(&mut last_pli, &track).await; }
                     }
-                    TrackRemoteEvent::OnEnded => break,
-                    _ => {}
+                    Some(()) = wanted.recv() => ask(&mut last_pli, &track).await,
                 }
             }
+            drop(worker);
             if let Some(me) = weak.upgrade() { (me.emit)(json!({ "pc": id, "type": "trackended", "track": key })); }
         });
     }
 
-    fn on_remote_audio(self: &Arc<Self>, id: &str, track: Arc<dyn TrackRemote>) {
+    fn on_remote_audio(self: &Arc<Self>, id: &str, track: Arc<dyn TrackRemote>, index: Option<usize>) {
         let key = format!("{id}/{}", self.remote_n.fetch_add(1, Ordering::Relaxed));
         {
             let mut m = self.mixer.lock().unwrap();
             m.add(&key);
             if let Some(on) = self.remote_on.lock().unwrap().get(&key) { m.set_enabled(&key, *on); }
         }
-        (self.emit)(json!({ "pc": id, "type": "track", "track": key, "kind": "audio" }));
+        (self.emit)(json!({ "pc": id, "type": "track", "track": key, "kind": "audio", "index": index }));
         let weak = Arc::downgrade(self);
         let id = id.to_string();
         tokio::spawn(async move {
@@ -721,7 +743,10 @@ impl PeerConnectionEventHandler for Events {
     }
     async fn on_track(&self, track: Arc<dyn TrackRemote>) {
         let Some(e) = self.engine.upgrade() else { return };
-        if track.kind().await == RtpCodecKind::Audio { e.on_remote_audio(&self.id, track); } else { e.on_remote_video(&self.id, track); }
+        // Round 139: which slot it came in on — with a camera AND a screen, the web side must tell them apart
+        // (the first track to arrive is not always the camera's).
+        let index = e.slot_of(&self.id, &track).await;
+        if track.kind().await == RtpCodecKind::Audio { e.on_remote_audio(&self.id, track, index); } else { e.on_remote_video(&self.id, track, index); }
     }
 }
 

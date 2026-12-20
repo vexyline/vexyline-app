@@ -297,6 +297,20 @@ export const ARTIFACT_ACTIONS = [
     },
   },
   {
+    // HISTORY (round 161): every change to a project of a server's Library — who, when, which lines —
+    // and its branches (copies changed apart from the live project, merged back line by line). Anyone
+    // who may read the Library sees it; bringing a version back or merging is for who may change it.
+    id: 'history',
+    icon: 'clock',
+    section: 'primary',
+    label: (c) => c.t('history.action', 'History'),
+    visible: (c) => !!c.navigation && !!c.artifact.serverId && (c.artifact.type === 'workspace' || c.artifact.type === 'app') && !!serverOfEntry(c.artifact) && !c.artifact.previewing,
+    run: (c) => {
+      c.ui.close();
+      setTimeout(() => c.navigation.navigate('ProjectHistory', { serverId: c.artifact.serverId, entryId: c.artifact.id, title: c.artifact.title || null }), 250);
+    },
+  },
+  {
     // BUILD (round 39 G3): one action for a game project, always shown — the
     // sheet lists every host and machine, with why one cannot (premium on a
     // hosted service, builds off on a host), and release / debug.

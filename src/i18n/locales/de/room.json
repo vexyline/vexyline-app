@@ -42,6 +42,7 @@
     "folderTop": "Oberster Ordner · gedrückt halten zum Wählen",
     "hint": "Geht mit deiner nächsten Nachricht mit. Frag, was du darüber wissen willst.",
     "hintN": "{{n}} gehen mit deiner nächsten Nachricht mit",
+    "hintPeople": "Geht mit deiner nächsten Nachricht mit.",
     "pages": "{{n}} Seite(n)",
     "remove": "Foto entfernen",
     "removeAudio": "Audio entfernen",
@@ -421,6 +422,12 @@
     "onlyYou": "nur du",
     "title": "Privat fragen"
   },
+  "start": {
+    "app": "Bau mir eine kleine App: einen Trinkgeldrechner",
+    "can": "Was kannst du?",
+    "plan": "Hilf mir, ein Wochenende in Lissabon zu planen",
+    "translate": "Übersetze „Bis morgen!“ ins Japanische"
+  },
   "steps": {
     "failed": "fehlgeschlagen",
     "few": "Schritte",
@@ -521,12 +528,23 @@
     "chatInput": {
       "askNamePrivatelyLongPress": "{{name}} privat fragen. Lange drücken zum Ändern.",
       "askingNameTapToStop": "{{name}} wird gefragt. Tippe zum Stoppen.",
+      "attach": "Anhängen",
+      "cancelEdit": "Bearbeiten beenden",
+      "closeAttach": "Anhänge schließen",
+      "collapse": "Nachrichtenfeld verkleinern",
       "editingMessage": "Nachricht wird bearbeitet",
       "handsOff": "Freihändig · tippe zum Starten",
       "handsOn": "Hört zu · jede Pause sendet",
+      "mic": "Mikrofon",
       "releaseToCancel": "Loslassen zum Abbrechen",
+      "saveEdit": "Änderung speichern",
+      "send": "Senden",
       "slideUpToCancel": "Nach oben wischen zum Abbrechen",
-      "stopGenerating": "Erzeugung stoppen"
+      "speechLang": "Die Sprache, die du sprichst: {{name}}",
+      "speechLangPick": "Die Sprache wählen, die du sprichst",
+      "stopGenerating": "Erzeugung stoppen",
+      "typeInstead": "Stattdessen tippen",
+      "voiceMode": "Sprachmodus"
     },
     "dockedPlayerBar": {
       "pause": "Pause",

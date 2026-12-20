@@ -1,0 +1,104 @@
+{
+  "action": "Historique",
+  "branch": {
+    "body": "Modifiée à part du projet en ligne — {{n}} changements depuis sa création. L’app publiée reste telle quelle jusqu’à la fusion de la branche."
+  },
+  "branchDelete": {
+    "action": "Supprimer la branche",
+    "body": "Ses changements sont supprimés avec elle. Le projet en ligne reste tel quel.",
+    "title": "Supprimer la branche « {{branch}} » ?"
+  },
+  "change": {
+    "cut": "Le reste des changements de ce fichier n’est pas affiché.",
+    "first": "La première version : tout ce qu’elle contient.",
+    "lead": "{{added}} ajoutés · {{changed}} modifiés · {{removed}} supprimés, par rapport à la version précédente.",
+    "more": "Plus de fichiers ont changé que ceux affichés ici.",
+    "none": "Aucun fichier n’a changé à cette étape.",
+    "notShown": "Trop de changements pour tous les afficher ici.",
+    "notText": "Pas du texte (ou trop grand pour être affiché) — il a changé."
+  },
+  "clash": {
+    "choose": "Quelle version de ces fichiers le projet en ligne doit-il garder ?",
+    "deletedBranch": "Modifié dans le projet en ligne, supprimé sur la branche",
+    "deletedLive": "Supprimé dans le projet en ligne, modifié sur la branche",
+    "keepBranch": "Celle de la branche",
+    "keepLive": "Celle en ligne",
+    "lines": "Les deux ont modifié les mêmes lignes (ligne {{line}})",
+    "notText": "Les deux l’ont modifié, et ce n’est pas du texte",
+    "title": "Les deux côtés ont modifié les mêmes endroits :"
+  },
+  "empty": "Aucun changement enregistré pour l’instant. Chaque changement — le vôtre, celui de vos téléphones, de vos assistants — apparaîtra ici.",
+  "heading": "Historique",
+  "justNow": "à l’instant",
+  "live": "En ligne",
+  "merge": {
+    "action": "Fusionner",
+    "body": "Ses changements entrent dans le projet en ligne, fichier par fichier et ligne par ligne ; ce qui y a changé entre-temps reste. C’est un nouveau changement : vous pouvez récupérer la version d’avant.",
+    "done": "Fusionné — {{n}} fichiers modifiés dans le projet en ligne.",
+    "nothing": "La branche n’a pas de changements à fusionner.",
+    "title": "Fusionner « {{branch}} » dans le projet en ligne ?"
+  },
+  "offline": "Le serveur n’est pas connecté — ouvrez-le et réessayez.",
+  "older": "Afficher les changements précédents",
+  "preview": {
+    "lead": "{{added}} ajoutés · {{changed}} modifiés · {{removed}} supprimés depuis que la branche s’est séparée du projet en ligne — la fusionner apporte tout cela.",
+    "open": "Voir ce qu’elle change",
+    "subtitle": "Depuis qu’elle s’est séparée du projet en ligne",
+    "title": "Ce que change « {{branch}} »"
+  },
+  "restore": {
+    "action": "Récupérer",
+    "all": "Récupérer cette version",
+    "body": "C’est un nouveau changement : la version remplacée reste dans l’historique, vous pouvez donc revenir en arrière.",
+    "deleted": "Récupérer ce fichier supprimé",
+    "deletedBody": "Tel qu’il était juste avant que ce changement le supprime. C’est un nouveau changement, vous pouvez donc revenir en arrière.",
+    "deletedTitle": "Récupérer {{file}} ?",
+    "done": "Récupéré — {{n}} fichiers modifiés.",
+    "file": "Récupérer ce fichier tel qu’il était ici",
+    "fileTitle": "Récupérer {{file}} tel qu’il était {{when}} ?",
+    "same": "C’est déjà comme ça.",
+    "title": "Récupérer le projet tel qu’il était {{when}} ?"
+  },
+  "row": {
+    "branches": "{{n}} branches",
+    "hint": "Chaque changement — qui, quand, quelles lignes",
+    "steps": "{{n}} étapes"
+  },
+  "since": {
+    "lead": "{{added}} ajoutés · {{changed}} modifiés · {{removed}} supprimés de cette version au projet en ligne.",
+    "none": "Rien n’a changé depuis.",
+    "open": "Comparer avec maintenant",
+    "subtitle": "De cette version ({{when}}) au projet en ligne",
+    "title": "Depuis « {{what}} »"
+  },
+  "title": {
+    "broughtIn": "Changements en ligne récupérés",
+    "filesMore": "{{files}} et {{n}} de plus",
+    "merged": "« {{branch}} » fusionnée",
+    "none": "Aucun fichier modifié",
+    "restoredAll": "Une version antérieure récupérée",
+    "restoredFile": "{{file}} récupéré",
+    "start": "Le début de l’historique",
+    "undid": "Un changement retiré",
+    "undidOf": "Annulé « {{what}} »",
+    "untracked": "Changements enregistrés entre-temps"
+  },
+  "today": "Aujourd’hui",
+  "undo": {
+    "action": "Annuler ce changement",
+    "already": "Il ne reste plus rien de ce changement à retirer.",
+    "body": "Ce qu’il a fait est retiré ; tout ce qui a changé depuis reste. C’est un nouveau changement, qu’on peut aussi annuler.",
+    "clash": "Des changements plus récents ont touché les mêmes lignes dans {{files}} — rien n’a changé. Récupérez ces fichiers, ou modifiez-les à la main.",
+    "done": "Retiré — {{n}} fichiers modifiés.",
+    "title": "Annuler ce changement ?"
+  },
+  "undone": {
+    "note": "Ce changement a été annulé {{when}}.",
+    "tag": "annulé"
+  },
+  "who": {
+    "for": "{{assistant}} pour {{person}}",
+    "nobody": "Avant l’historique"
+  },
+  "yesterday": "Hier"
+}

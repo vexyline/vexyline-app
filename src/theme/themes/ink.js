@@ -11,7 +11,7 @@ const ink = {
     accentMuted:       '#EBEBEB',
     textPrimary:       '#1A1A1A',
     textSecondary:     '#686868',
-    textGhost:         '#8F8F8F',
+    textGhost:         '#898989',
     border:            '#E2E0DC',
     borderStrong:      '#C8C6C2',
     danger:            '#CC2200',

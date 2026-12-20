@@ -6,6 +6,7 @@
  */
 import React, { useCallback, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { withSkia } from '../../ui/skiaGate';
 import { Canvas, RoundedRect, Circle, LinearGradient, vec } from '@shopify/react-native-skia';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useSharedValue, useDerivedValue, useAnimatedStyle, runOnJS } from 'react-native-reanimated';
@@ -14,7 +15,7 @@ import { hsvHex, hexHsv } from '../../features/notebook/drawColors';
 const HUES = ['#ff0000', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#ff00ff', '#ff0000'];
 
 /** A horizontal 0..1 slider on a SHARED VALUE; `onEnd(v)` once, on release. */
-export function Track({ sv, onEnd, children, height = 28 }) {
+function TrackDrawn({ sv, onEnd, children, height = 28 }) {
   const Wd = useSharedValue(1);
   const pick = (x) => { 'worklet'; return Math.max(0, Math.min(1, x / Math.max(1, Wd.value))); };
   const g = Gesture.Pan().minDistance(0)
@@ -32,7 +33,7 @@ export function Track({ sv, onEnd, children, height = 28 }) {
   );
 }
 
-export default function ColorPicker({ initial = '#7B6EF6', width, height = 150, onLive = null, onPick, hint = null, hintColor = '#888' }) {
+function ColorPicker({ initial = '#7B6EF6', width, height = 150, onLive = null, onPick, hint = null, hintColor = '#888' }) {
   const start = useMemo(() => hexHsv(initial), [initial]);
   const hue = useSharedValue(start.h / 360);
   const sat = useSharedValue(start.s);
@@ -85,3 +86,7 @@ const st = StyleSheet.create({
   previewRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   preview: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: '#fff' },
 });
+
+// Round 143: on the web drawn once CanvasKit is in (ui/skiaGate) — its place kept until then.
+export const Track = withSkia(TrackDrawn, ({ height = 28 }) => <View style={{ height }} />);
+export default withSkia(ColorPicker, ({ width, height = 150 }) => <View style={{ width, height: height + 40 }} />);

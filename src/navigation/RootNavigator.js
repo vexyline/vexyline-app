@@ -59,6 +59,7 @@ import SnapshotHost from '../components/model3d/SnapshotHost';
 import ReportSheet from '../components/moderation/ReportSheet';
 import BootScreen from '../components/brand/BootScreen';
 import NotifyHost from '../components/ui/NotifyHost';
+import CelebrateHost from '../components/ui/Celebrate';
 import WalletEngineHost from '../components/wallet/WalletEngineHost';
 import SayPanel from '../components/speech/SayPanel';
 import ThemedStatusBar from '../components/chrome/ThemedStatusBar';
@@ -306,6 +307,8 @@ export default function RootNavigator() {
       <SayPanel />
       {/* The notification pills (exports, saves, results). */}
       <NotifyHost />
+      {/* Round 139: confetti when something you made goes live (off with reduce motion). */}
+      <CelebrateHost />
       <WalletEngineHost />
       {/* Over everything while the app is locked (PIN). */}
       {opened && <ReportSheet />}

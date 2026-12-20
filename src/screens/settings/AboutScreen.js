@@ -17,7 +17,7 @@ import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
 import { BUILD_INFO } from '../../generated/buildInfo';
 import { MIGRATIONS } from '../../db/migrations';
-import { APP_NAME as BRAND_NAME, APP_TAGLINE } from '../../constants/brand';
+import { APP_NAME as BRAND_NAME, APP_TAGLINE, TAGLINE_IS_OWN } from '../../constants/brand';
 import { PLATFORM, IS_WEB, IS_DESKTOP } from '../../platform/capabilities';
 import { updatesSnapshot, subscribeUpdates, checkUpdates, installUpdate, openReleases, updateOffer } from '../../services/desktop/updates';
 import { aboutRows } from '../../platform/aboutInfo';
@@ -69,7 +69,7 @@ export default function AboutScreen() {
         <Logo size={64} theme={theme} />
         <Text style={[st.name, { color: c.textPrimary }]}>{BRAND_NAME}</Text>
         <Text style={[st.tag, { color: c.textSecondary }]}>
-          {APP_TAGLINE}
+          {TAGLINE_IS_OWN ? APP_TAGLINE : t('about.tagline', 'People and AI assistants, working together.')}
         </Text>
         {/* Round 87: an early version, said plainly. */}
         <View style={[st.beta, { borderColor: c.warning || c.accent }]}>

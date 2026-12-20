@@ -5,7 +5,7 @@
  * to what runs more than files: Cloud machines, and projects with containers (a server's).
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, TextInput, Pressable, ActivityIndicator, Linking, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import * as Clipboard from 'expo-clipboard';
 import BottomSheet from '../ui/BottomSheet';
@@ -19,6 +19,7 @@ import { serverText } from '../../services/server/protocol';
 import { handleProblem, projectHome } from '../../services/server/projects';
 import * as S from '../../services/server/sites';
 
+import { openWeb } from '../../utils/safeLink';
 export default function PutOnlineSheet({ visible, onClose, artifact, onMachines, onProjects }) {
   const theme = useTheme();
   const c = theme.colors;
@@ -156,7 +157,7 @@ export default function PutOnlineSheet({ visible, onClose, artifact, onMachines,
                       <Text style={{ color: c.textPrimary, fontSize: 15, fontWeight: '600' }} numberOfLines={1}>{site.url?.replace(/^https:\/\//, '')}</Text>
                       <Text style={{ color: c.textGhost, fontSize: 12.5 }}>{S.sizeWords(site, t)}</Text>
                     </View>
-                    <Pressable onPress={() => Linking.openURL(site.url)} hitSlop={8} accessibilityLabel={t('site.open', 'Open')} style={st.icon}>
+                    <Pressable onPress={() => openWeb(site.url)} hitSlop={8} accessibilityLabel={t('site.open', 'Open')} style={st.icon}>
                       <Feather name="external-link" size={18} color={c.accent} />
                     </Pressable>
                     <Pressable onPress={copy} hitSlop={8} accessibilityLabel={t('site.copy', 'Copy link')} style={st.icon}>

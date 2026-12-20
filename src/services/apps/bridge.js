@@ -97,6 +97,11 @@ window.vexy = {
     stats: function(){ return call('app.stats', []); }
   },
   user: { me: function(){ return call('user.me', []); } },
+  // Round 157: what this app can do for an assistant (use_app runs it off screen); here, on screen, kept only.
+  actions: {
+    define: function(name, spec, fn){ if (typeof spec === 'function') { fn = spec; spec = {}; } (window.__vexyActions || (window.__vexyActions = {}))[name] = { spec: spec || {}, fn: fn }; },
+    list: function(){ return Object.keys(window.__vexyActions || {}); }
+  },
   locale: ${JSON.stringify(currentLocale() || 'en')},
   board: {
     result: function(o){ return call('board.result', [o || {}]); },

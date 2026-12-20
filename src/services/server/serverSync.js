@@ -39,6 +39,7 @@ const pictureMime = (uri) => {
 
 let storeRef = null;
 const timers = new Map();
+const retries = new Map();   // instance → refreshes in a row with a failed server (round 156)
 const colorOf = colorOfId;   // one colour per id everywhere (round 60)
 
 const servers = () => storeRef?.getState().contacts?.servers || [];
@@ -77,30 +78,39 @@ export async function refreshServers(instanceId) {
   const list = r.servers || [];
   const seen = new Set();
   const seenRooms = new Set();
+  let failed = 0;
   for (const sv of list) {
     seen.add(sv.id);
-    const entry = {
-      id: sv.id, name: sv.name, type: 'server', instanceId, ownerId: sv.ownerId,
-      isOwner: !!sv.isOwner, perms: sv.perms || [], avatarColor: colorOf(sv.id), avatarIcon: 'hash',
-      description: sv.description || null, spaces: sv.spaces || [], createdAt: sv.createdAt || null,
-      avatar: sv.avatar || null, assistants: withAssistantPics(instanceId, sv.id, sv.assistants || []), everyone: sv.everyone || [],
-      handle: sv.handle || null, open: !!sv.open, defaultAssistants: sv.defaultAssistants || [],
-      banner: sv.banner || null,
-      maturity: Number(sv.maturity) || 0,   // round 43 M2
-    };
-    const had = servers().find(x => x.id === sv.id);
-    // The picture: the copy on the phone (documents, kept — round 41 S4);
-    // fetchAvatar checks it is still there and downloads it once if not.
-    if (!sv.avatar) entry.avatarUri = null;
-    else fetchAvatar(instanceId, sv.id, sv.avatar, had?.avatar === sv.avatar ? had.avatarUri : null);
-    if (servers().some(x => x.id === sv.id)) storeRef.dispatch(updateServer(entry));
-    else storeRef.dispatch(addServer(entry));
-    for (const room of sv.rooms || []) {
-      seenRooms.add(room.id);
-      adoptServerRoom(instanceId, sv.id, room);
-    }
-    loadNames(instanceId, sv.id);
+    // Round 156: one server that fails here (a room, a picture) never keeps the others off the bar — the
+    // refresh on connect swallowed the error and every server after it stayed away until the next refresh.
+    try {
+      const entry = {
+        id: sv.id, name: sv.name, type: 'server', instanceId, ownerId: sv.ownerId,
+        isOwner: !!sv.isOwner, perms: sv.perms || [], avatarColor: colorOf(sv.id), avatarIcon: 'hash',
+        description: sv.description || null, spaces: sv.spaces || [], createdAt: sv.createdAt || null,
+        avatar: sv.avatar || null, assistants: withAssistantPics(instanceId, sv.id, sv.assistants || []), everyone: sv.everyone || [],
+        handle: sv.handle || null, open: !!sv.open, defaultAssistants: sv.defaultAssistants || [],
+        banner: sv.banner || null,
+        maturity: Number(sv.maturity) || 0,   // round 43 M2
+      };
+      const had = servers().find(x => x.id === sv.id);
+      // The picture: the copy on the phone (documents, kept — round 41 S4);
+      // fetchAvatar checks it is still there and downloads it once if not.
+      if (!sv.avatar) entry.avatarUri = null;
+      else fetchAvatar(instanceId, sv.id, sv.avatar, had?.avatar === sv.avatar ? had.avatarUri : null);
+      if (servers().some(x => x.id === sv.id)) storeRef.dispatch(updateServer(entry));
+      else storeRef.dispatch(addServer(entry));
+      for (const room of sv.rooms || []) {
+        seenRooms.add(room.id);
+        try { adoptServerRoom(instanceId, sv.id, room); } catch (e) { failed += 1; console.warn('[servers] room', room?.id, e?.message); }
+      }
+      loadNames(instanceId, sv.id);
+    } catch (e) { failed += 1; console.warn('[servers] server', sv?.id, e?.message); }
   }
+  // What failed is tried again soon — three times, then at the next connect or change.
+  const n = failed ? (retries.get(instanceId) || 0) + 1 : 0;
+  retries.set(instanceId, n);
+  if (failed && n <= 3) later(instanceId, 5000 * n);
   // Gone: servers left / kicked from, rooms deleted or now hidden.
   for (const sv of servers()) {
     if (sv.instanceId === instanceId && !seen.has(sv.id)) storeRef.dispatch(removeServer(sv.id));

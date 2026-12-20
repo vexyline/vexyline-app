@@ -13,3 +13,18 @@ Thank you for helping. A few things keep the app what it is:
 - `npm run check` passes before a pull request.
 
 By contributing you agree that your contribution is licensed under the AGPL-3.0, like the rest.
+
+## Updating from the Vexyline project (maintainers)
+
+This repository is published from the Vexyline project as `vexyline-app.zip`. To apply a new one exactly —
+files added, changed **and deleted**, one commit named after the round:
+
+```bash
+cd vexyline-app                                         # this checkout, with nothing uncommitted
+git pull                                      # anything newer on GitHub first
+scripts/update-from-zip.sh ~/Downloads/vexyline-app.zip --push
+```
+
+It refuses a zip meant for the other repository or older than what is here, and it never touches or
+commits files git does not track (`node_modules`, a local `.env`, build output). `--no-commit` stages
+the change for you to review (`git diff --cached`) instead.

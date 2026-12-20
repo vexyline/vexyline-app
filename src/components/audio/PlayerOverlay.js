@@ -161,10 +161,10 @@ function PlayerBody({ accent, ready, onClose, dragHandlers }) {
   return (
     <View style={[s.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }]}>
       <View style={s.topRow} {...dragHandlers}>
-        <Pressable onPress={onClose} hitSlop={12}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={12}>
           <Feather name="chevron-down" size={24} color={theme.colors.textSecondary} />
         </Pressable>
-        <Pressable onPress={stop} hitSlop={12}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.stop', 'Stop')} onPress={stop} hitSlop={12}>
           <Feather name="x" size={22} color={theme.colors.textSecondary} />
         </Pressable>
       </View>

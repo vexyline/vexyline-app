@@ -24,7 +24,7 @@ const OVER = { AssistantNotes: 'NotesAbout', Artifact: 'ArtifactView', Jobs: 'Jo
  * of room → entry → room … slowed everything down).
  */
 export function navigateTo(navigation, name, params) {
-  navigation.navigate({ name, params, pop: true });
+  navigation.navigate(name, params, { pop: true });
 }
 
 export function openOver(navigation, screen, params) {

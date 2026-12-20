@@ -38,6 +38,18 @@ function FolderBar({ folders, counts, selectedId, onSelect, onAdd, onLongPress, 
       {!!f.access && <Feather name="lock" size={11} color={c.textGhost} />}
     </Pressable>
   );
+  // Round 159: no folders yet → a plain row, so the hint WRAPS (in the scrolling strip it ran past the edge).
+  if (!matching && !here && !kids.length && onAdd) {
+    return (
+      <View style={[st.wrap, st.row, st.flat]}>
+        <Pressable onPress={onAdd} style={({ pressed }) => [st.add, { borderColor: c.border }, pressed && { opacity: 0.7 }]}
+          accessibilityRole="button" accessibilityLabel={tr('notebook.folders.new', 'New folder')}>
+          <Feather name="plus" size={18} color={c.textSecondary} />
+        </Pressable>
+        <Pressable onPress={onAdd} hitSlop={6} style={st.hint}><Text style={{ color: c.textGhost, fontSize: 13 }}>{tr('notebook.folders.hint', 'Folders keep your work in order — tap + to make one')}</Text></Pressable>
+      </View>
+    );
+  }
   return (
     <View style={st.wrap}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.row} keyboardShouldPersistTaps="handled">
@@ -65,9 +77,6 @@ function FolderBar({ folders, counts, selectedId, onSelect, onAdd, onLongPress, 
         {matching && !matching.length && (
           <Text style={{ color: c.textGhost, fontSize: 13 }}>{tr('notebook.folders.noMatch', 'No folder with "{{q}}"', { q: query })}</Text>
         )}
-        {!matching && !here && !kids.length && onAdd && (
-          <Pressable onPress={onAdd} hitSlop={6}><Text style={{ color: c.textGhost, fontSize: 13 }}>{tr('notebook.folders.hint', 'Folders keep your work in order — tap + to make one')}</Text></Pressable>
-        )}
       </ScrollView>
     </View>
   );
@@ -76,6 +85,8 @@ function FolderBar({ folders, counts, selectedId, onSelect, onAdd, onLongPress, 
 const st = StyleSheet.create({
   wrap: { paddingVertical: 6 },
   row: { gap: 8, paddingHorizontal: 16, alignItems: 'center' },
+  flat: { flexDirection: 'row' },
+  hint: { flex: 1, minWidth: 0 },
   add: { width: 38, height: 38, borderRadius: 19, borderWidth: 1, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
   back: { width: 38, height: 38, borderRadius: 19, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   crumb: { flexDirection: 'row', alignItems: 'center', gap: 2, maxWidth: 120 },

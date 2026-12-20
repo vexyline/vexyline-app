@@ -16,6 +16,8 @@
     "noEnd": "一直有效，直到你关闭",
     "noPeople": "此主机上还没有联系人——你在那里交谈过的人会出现在这里。",
     "off": "链接已关闭",
+    "preview": "粘贴到 X、Telegram 或 Slack 时，链接会显示这张图",
+    "previewLabel": "链接的图片",
     "saveAudience": "保存谁可以打开",
     "serverHost": "由此服务器的主机发布——{{host}}",
     "turnOff": "关闭",

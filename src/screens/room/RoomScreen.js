@@ -27,7 +27,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { usePendingAttachments, addPendingText } from '../../features/room/attachments';
 import { MediaViewerContext } from '../../features/room/roomMedia';
 import RoomMediaViewer from '../../components/room/RoomMediaViewer';
-import { View, Text, Dimensions, Keyboard, StyleSheet } from 'react-native';
+import { View, Text, Dimensions, Keyboard, StyleSheet, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Feather from '@expo/vector-icons/Feather';
 import Animated from 'react-native-reanimated';
@@ -750,6 +750,20 @@ export default function RoomScreen({ route, navigation }) {
           <Text style={s.emptyChatText}>
             {t('room.session.noMessages', 'No messages yet')}
           </Text>
+          {/* Round 140: a room with an assistant starts with a few things to ask — one tap sends it. */}
+          {isAssistantRoom && answersAll && !!assistant && !activeRoom?.e2e && (
+            <View style={{ marginTop: 16, gap: 8, alignItems: 'center', maxWidth: 340, alignSelf: 'center' }}>
+              {[t('room.start.can', 'What can you do?'),
+                t('room.start.translate', 'Translate “See you tomorrow!” into Japanese'),
+                t('room.start.app', 'Make me a small app: a tip calculator'),
+                t('room.start.plan', 'Help me plan a weekend in Lisbon')].map(q => (
+                <Pressable key={q} onPress={() => autoSendRef.current?.(q)} accessibilityRole="button"
+                  style={({ pressed }) => [{ paddingHorizontal: 14, paddingVertical: 9, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth * 2, borderColor: theme.colors.border, backgroundColor: theme.colors.bgElevated }, pressed && { opacity: 0.75 }]}>
+                  <Text style={{ color: theme.colors.textPrimary, fontSize: 14 }}>{q}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
           {/* Round 96: what an encrypted room means, where it starts. */}
           {activeRoom?.e2e && (
             <Text style={[s.emptyChatText, { fontSize: 12.5, maxWidth: 280, textAlign: 'center', marginTop: 6 }]}>
@@ -762,7 +776,7 @@ export default function RoomScreen({ route, navigation }) {
     // Known non-empty but rows haven't landed → skeleton, not a flash.
     if (page.loading) return <MessageSkeleton theme={theme} />;
     return null;
-  }, [emptyHint, page.loading, s, theme, t, activeRoom?.e2e]);
+  }, [emptyHint, page.loading, s, theme, t, activeRoom?.e2e, isAssistantRoom, answersAll, assistant]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   // "My" language is what I last actually spoke — never a stored claim about
   // what I speak. Falls back to the app locale until the first detection.
@@ -927,7 +941,8 @@ export default function RoomScreen({ route, navigation }) {
                 ListEmptyComponent={listEmpty}
               />
               </View>
-              <AttachmentTray roomId={roomId} theme={theme} t={t} />
+              {/* Round 150: "ask about it" only where an assistant can answer — not between people. */}
+              <AttachmentTray roomId={roomId} theme={theme} t={t} ask={isAssistantRoom || !!activeRoom?.assistantIds?.length} />
               {spirit?.asking && (
                 <SpiritBanner name={spirit.name} color={spirit.color} theme={theme} t={t}
                   onCancel={() => stopAsking(roomId)} />
@@ -1023,7 +1038,7 @@ export default function RoomScreen({ route, navigation }) {
             // Opened from room info: closing the profile goes back there.
             if (returnToInfo.current) { returnToInfo.current = false; setTimeout(() => sheets.openInfo(), 300); }
           }}
-          onOpenNotes={(a) => { setProfileFor(null); navigation.navigate({ name: 'NotesAbout', params: { assistantId: a.id }, pop: true }); }}
+          onOpenNotes={(a) => { setProfileFor(null); navigation.navigate('NotesAbout', { assistantId: a.id }, { pop: true }); }}
           // ⋯ (round 43 S2): what you may do with it from here — a new room,
           // its notes, its settings (yours; opened at once, on its first tab).
           onlyActions={['new_with_entity', 'open_notes', 'edit_assistant', 'duplicate_assistant']}
@@ -1039,7 +1054,7 @@ export default function RoomScreen({ route, navigation }) {
               return;
             }
             if (id === 'duplicate_assistant') { navigation.navigate('AssistantEditor', { cloneFrom: e.id }); setProfileFor(null); return; }
-            if (id === 'open_notes') { setProfileFor(null); navigation.navigate({ name: 'NotesAbout', params: { assistantId: e.id }, pop: true }); return; }
+            if (id === 'open_notes') { setProfileFor(null); navigation.navigate('NotesAbout', { assistantId: e.id }, { pop: true }); return; }
             if (id === 'new_with_entity') { setProfileFor(null); openDirectRoom(e, { rooms: store.getState().rooms.rooms, dispatch: store.dispatch, navigation, replace: true, fresh: true }); }
           }}
           // "Message": the direct conversation with this assistant (it had no

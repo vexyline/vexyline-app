@@ -24,6 +24,7 @@ import { ModelChooser, useConnectionLabel, useDownloadedLLMs, localModelLabel } 
 import { assistantStyles } from './styles';
 import FolderPicker from '../settings/FolderPicker';
 import { modelWeight, weightName, WEIGHTS } from '../../services/llm/routing';
+import { t as tx } from '../../i18n';
 
 const label = (c) => c?.label || c?.kind || '?';
 const SIZE_LABEL = (w, t) => (w === 'light' ? t('assistant.tiers.sizeLight', 'Light') : w === 'strong' ? t('assistant.tiers.sizeStrong', 'Strong') : t('assistant.tiers.sizeNormal', 'Normal'));
@@ -158,10 +159,10 @@ export default function ModelTiers({
                   </Pressable>
                 );
               })()}
-              <Pressable onPress={() => move(i, -1)} disabled={disabled || i === 0} hitSlop={6}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tx('common.moveUp', 'Move up')} onPress={() => move(i, -1)} disabled={disabled || i === 0} hitSlop={6}>
                 <Feather name="arrow-up" size={16} color={i === 0 ? c.border : c.textSecondary} />
               </Pressable>
-              <Pressable onPress={() => set(tiers.filter((_, j) => j !== i))} disabled={disabled} hitSlop={6}>
+              <Pressable accessibilityRole="button" accessibilityLabel={tx('common.remove', 'Remove')} onPress={() => set(tiers.filter((_, j) => j !== i))} disabled={disabled} hitSlop={6}>
                 <Feather name="x" size={16} color={c.textGhost} />
               </Pressable>
             </View>

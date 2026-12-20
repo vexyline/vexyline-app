@@ -6,8 +6,11 @@
  */
 const { getDefaultConfig } = require('expo/metro-config');
 const { buildVexyDocs, watchVexyDocs } = require('./scripts/build-vexy-docs');
+const { buildWebLocales } = require('./scripts/build-web-locales');
 
 buildVexyDocs();
+// Round 140: the web app's languages as files beside it (public/locales), fetched when shown.
+try { buildWebLocales({ quiet: true }); } catch (e) { console.warn('[web-locales]', e.message); }
 if (process.env.NODE_ENV !== 'production' && !process.env.CI) watchVexyDocs();
 
 const config = getDefaultConfig(__dirname);

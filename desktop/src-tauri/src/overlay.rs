@@ -33,6 +33,13 @@ pub fn fire(app: &AppHandle, action: &str) {
     if let Some(w) = app.get_webview_window("main") { let _ = w.emit("vx-shortcut", json!({ "action": action })); }
 }
 
+/// Round 139: actions that are held (push to talk) — only as global shortcuts, never from the command line.
+pub const HOLD: [&str; 1] = ["pushToTalk"];
+/// A held action's key went down / up.
+pub fn fire_phase(app: &AppHandle, action: &str, down: bool) {
+    if let Some(w) = app.get_webview_window("main") { let _ = w.emit("vx-shortcut", json!({ "action": action, "phase": if down { "down" } else { "up" } })); }
+}
+
 /// Where the overlay goes in a work area (x, y, w, h) for a corner. Pure — tested.
 pub fn corner_spot(corner: &str, area: (i32, i32, u32, u32), size: (u32, u32), margin: i32) -> (i32, i32) {
     let (ax, ay, aw, ah) = area;
@@ -175,10 +182,12 @@ pub async fn shortcuts_global(app: AppHandle, map: HashMap<String, String>) -> V
     let _ = gs.unregister_all();
     let mut failed = serde_json::Map::new();
     for (action, accel) in map {
-        if !ACTIONS.contains(&action.as_str()) || accel.len() > 64 { continue; }
+        let hold = HOLD.contains(&action.as_str());
+        if (!ACTIONS.contains(&action.as_str()) && !hold) || accel.len() > 64 { continue; }
         let a = action.clone();
         let r = gs.on_shortcut(accel.as_str(), move |app, _sc, ev| {
-            if ev.state == ShortcutState::Pressed { fire(app, &a); }
+            if hold { fire_phase(app, &a, ev.state == ShortcutState::Pressed); }
+            else if ev.state == ShortcutState::Pressed { fire(app, &a); }
         });
         if let Err(e) = r { failed.insert(action, Value::String(e.to_string())); }
     }
@@ -198,6 +207,7 @@ mod tests {
         assert_eq!(a(&["vexyline", "--action", "rm -rf"]), None, "only the known actions");
         assert_eq!(a(&["vexyline", "vexyline://room/1"]), None);
         assert_eq!(a(&["vexyline", "--action"]), None);
+        assert_eq!(a(&["vexyline", "--action", "pushToTalk"]), None, "a held action has no command line (nothing to let go of)");
     }
 
     #[test]

@@ -42,6 +42,7 @@
     "folderTop": "顶层文件夹 · 长按以选择",
     "hint": "随你的下一条消息发送。问问你想了解的内容。",
     "hintN": "{{n}} 项将随你的下一条消息发送",
+    "hintPeople": "会随你的下一条消息一起发送。",
     "pages": "{{n}} 页",
     "remove": "移除照片",
     "removeAudio": "移除音频",
@@ -421,6 +422,12 @@
     "onlyYou": "仅你可见",
     "title": "私下询问"
   },
+  "start": {
+    "app": "帮我做个小应用：小费计算器",
+    "can": "你能做什么？",
+    "plan": "帮我规划一个里斯本周末",
+    "translate": "把“明天见！”翻译成日语"
+  },
   "steps": {
     "failed": "失败",
     "few": "个步骤",
@@ -521,12 +528,23 @@
     "chatInput": {
       "askNamePrivatelyLongPress": "私下询问 {{name}}。长按以更改。",
       "askingNameTapToStop": "正在询问 {{name}}。点按以停止。",
+      "attach": "添加附件",
+      "cancelEdit": "停止编辑",
+      "closeAttach": "关闭附件",
+      "collapse": "缩小消息框",
       "editingMessage": "正在编辑消息",
       "handsOff": "免提 · 点按开始",
       "handsOn": "正在聆听 · 每次停顿即发送",
+      "mic": "麦克风",
       "releaseToCancel": "松开以取消",
+      "saveEdit": "保存更改",
+      "send": "发送",
       "slideUpToCancel": "上滑以取消",
-      "stopGenerating": "停止生成"
+      "speechLang": "你说的语言：{{name}}",
+      "speechLangPick": "选择你说的语言",
+      "stopGenerating": "停止生成",
+      "typeInstead": "改为打字",
+      "voiceMode": "语音模式"
     },
     "dockedPlayerBar": {
       "pause": "暂停",

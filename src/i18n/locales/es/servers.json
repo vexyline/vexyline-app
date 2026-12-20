@@ -112,12 +112,14 @@
     "seen": "Visto por última vez: {{d}}",
     "since": "Sesión iniciada: {{d}}"
   },
+  "devicesMore": "Mostrar {{n}} más",
   "displayName": "Tu nombre",
   "err": {
     "closed": "La conexión se cerró.",
     "disconnected": "Desconectado.",
     "fingerprint": "Este enlace lleva a un servidor distinto del que lo creó. No se envió nada.",
     "hostOld": "{{name}} usa un Vexyline antiguo (versión {{v}}) sin servidores: actualízalo y vuelve a arrancarlo.",
+    "mixedWeb": "Esta página es segura (https), así que el navegador bloquea un servidor con una dirección http simple como {{host}}. Usa la app de Vexyline o dale al servidor una dirección https.",
     "noAnswer": "El servidor no responde.",
     "notAddress": "Eso no es una dirección de servidor (por ejemplo 192.168.1.20:7480).",
     "notConnected": "Sin conexión.",
@@ -129,7 +131,8 @@
     "protocolUpdate": "Este servidor habla el protocolo v{{v}}; actualiza la app.",
     "revoked": "Se cerró la sesión en este dispositivo.",
     "timeout": "{{host}} no respondió en {{s}} s.",
-    "unreachable": "No se puede llegar a {{host}}. ¿Está funcionando el servidor y está este teléfono en la misma red (o VPN)?"
+    "unreachable": "No se puede llegar a {{host}}. ¿Está funcionando el servidor y está este teléfono en la misma red (o VPN)?",
+    "unreachableWeb": "No se puede conectar con {{host}} desde este navegador. ¿Está el servidor en marcha y actualizado? Un servidor más antiguo solo acepta esta app web si VEXYLINE_WEB_ORIGINS incluye {{origin}}."
   },
   "forget": {
     "body": "No se puede llegar a su host, así que no se puede salir de él ni eliminarlo ahí. Esto lo quita, junto con sus salas y las copias de su Biblioteca, solo de este teléfono. Si el host vuelve y sigues perteneciendo, aparecerá de nuevo.",

@@ -15,6 +15,8 @@
   "listenSelection": "選択範囲を読み上げ",
   "loading": "読み込み中…",
   "more": "その他",
+  "moveDown": "下へ移動",
+  "moveUp": "上へ移動",
   "off": "オフ",
   "ok": "OK",
   "on": "オン",
@@ -22,6 +24,7 @@
   "or": "または",
   "pause": "一時停止",
   "remove": "削除",
+  "rename": "名前を変更",
   "retry": "再試行",
   "save": "保存",
   "saved": "保存しました",
@@ -30,6 +33,7 @@
   "send": "送信",
   "share": "共有",
   "showMore": "さらに表示",
+  "stillLoading": "まだ読み込み中です — 少ししてからもう一度お試しください。",
   "stop": "停止",
   "ui": {
     "barKit": {

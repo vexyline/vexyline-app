@@ -8,11 +8,11 @@ person reads every message in their own language.
 The phone is the primary computer: models can run on the device, knowledge is indexed on the device,
 and a server is something you choose to connect — Vexyline Cloud, or a host you run yourself.
 
-Website, downloads and help: **[vexyline.com](https://vexyline.com)**.
+Website, downloads and help: **[vexyline.com](https://vexyline.com)** · try it in your browser, no account needed: **[app.vexyline.com](https://app.vexyline.com)**.
 
 This repository is the **app** — Android, iOS and the web — and everything it runs on the device:
 
-- rooms, servers, calls, translation, assistants and their tools, notebooks, projects and apps
+- rooms, servers, calls (voice, video, your camera and your screen at the same time, live captions, push to talk), translation, assistants and their tools, notebooks, projects and apps
 - end-to-end encrypted rooms (X25519 + ML-KEM-768 keys made from your 12 words)
 - a non-custodial wallet: Bitcoin-family, Ethereum and EVM networks, Solana, Monero and Wownero
   (scanned and signed on the device — keys never leave it)

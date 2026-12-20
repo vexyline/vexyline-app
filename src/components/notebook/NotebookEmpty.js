@@ -2,16 +2,23 @@ import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 
-/** No artifacts at all. */
-export function NotebookEmpty({ theme, tr, bottomInset = 0 }) {
+/** No artifacts at all. A server's Library says its own title and subtitle (round 156). */
+export function NotebookEmpty({ theme, tr, bottomInset = 0, onAsk = null, askName = 'Vexy', title = null, subtitle = null, icon = 'book' }) {
   const s = makeStyles(theme);
   return (
     <View style={[s.empty, { paddingBottom: bottomInset }]}>
       <View style={s.icon}>
-        <Feather name="book" size={32} color={theme.colors.textGhost} />
+        <Feather name={icon} size={32} color={theme.colors.textGhost} />
       </View>
-      <Text style={s.title}>{tr('notebook.empty.title', "Nothing saved yet")}</Text>
-      <Text style={s.subtitle}>{tr('notebook.empty.subtitle', "Documents, photos, audio and what assistants write for you appear here.")}</Text>
+      <Text style={s.title}>{title || tr('notebook.empty.title', "Nothing saved yet")}</Text>
+      <Text style={s.subtitle}>{subtitle || tr('notebook.empty.subtitle', "Documents, photos, audio and what assistants write for you appear here.")}</Text>
+      {/* Round 141: the first thing to put here — ask the assistant to make something (the request is left for you to finish). */}
+      {!!onAsk && (
+        <Pressable onPress={onAsk} accessibilityRole="button" style={({ pressed }) => [s.ask, pressed && { opacity: 0.85 }]}>
+          <Feather name="zap" size={16} color={theme.colors.bgBase} />
+          <Text style={s.askText}>{tr('notebook.empty.ask', 'Ask {{name}} to make something', { name: askName })}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -56,6 +63,8 @@ function makeStyles(theme) {
       noMatch: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 40, gap: 12 },
       actions: { flexDirection: 'row', gap: 20 },
       link: { fontSize: ty.sizeSm, fontWeight: '600', color: c.accent },
+      ask: { marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 18, minHeight: 44, borderRadius: 22, backgroundColor: c.accent },
+      askText: { color: c.bgBase, fontWeight: '700', fontSize: 15 },
     });
     styleCache.set(theme, s);
   }

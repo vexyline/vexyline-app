@@ -42,6 +42,7 @@
     "folderTop": "最上位フォルダー · 長押しで選択",
     "hint": "次のメッセージと一緒に送られます。知りたいことを質問してください。",
     "hintN": "次のメッセージと一緒に {{n}} 件送られます",
+    "hintPeople": "次のメッセージと一緒に送られます。",
     "pages": "{{n}} ページ",
     "remove": "写真を外す",
     "removeAudio": "音声を外す",
@@ -421,6 +422,12 @@
     "onlyYou": "あなただけ",
     "title": "非公開で質問"
   },
+  "start": {
+    "app": "小さなアプリを作って：チップ計算機",
+    "can": "何ができるの？",
+    "plan": "リスボンでの週末の計画を手伝って",
+    "translate": "「また明日！」を英語に訳して"
+  },
   "steps": {
     "failed": "失敗",
     "few": "ステップ",
@@ -521,12 +528,23 @@
     "chatInput": {
       "askNamePrivatelyLongPress": "{{name}} に非公開で質問。長押しで変更。",
       "askingNameTapToStop": "{{name}} に質問中。タップで停止。",
+      "attach": "添付",
+      "cancelEdit": "編集をやめる",
+      "closeAttach": "添付を閉じる",
+      "collapse": "メッセージ欄を小さくする",
       "editingMessage": "メッセージを編集中",
       "handsOff": "ハンズフリー · タップで開始",
       "handsOn": "聞き取り中 · 間を空けるたびに送信",
+      "mic": "マイク",
       "releaseToCancel": "指を離してキャンセル",
+      "saveEdit": "変更を保存",
+      "send": "送信",
       "slideUpToCancel": "上にスライドしてキャンセル",
-      "stopGenerating": "生成を停止"
+      "speechLang": "話す言語：{{name}}",
+      "speechLangPick": "話す言語を選ぶ",
+      "stopGenerating": "生成を停止",
+      "typeInstead": "文字で入力する",
+      "voiceMode": "音声モード"
     },
     "dockedPlayerBar": {
       "pause": "一時停止",

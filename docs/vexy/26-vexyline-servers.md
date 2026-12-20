@@ -431,6 +431,14 @@ open it, and the addresses cannot be changed on the way (the page shows the
 host's key fingerprint; the host prints the same when it starts). To use a
 key somewhere else, save it again with the new address.
 
+### Set up a server by asking
+
+In a room of your server, write what you need, for example "set this server up for a shop with a
+support space". Your helper reads the server first, then makes the spaces, rooms and roles, adds
+your own helpers and puts them in rooms. It does only what you could do yourself, and only for your
+own messages. It never makes a second space or room with the same name. Roles it makes never include
+Administrator, Manage server or Manage roles: you give those yourself.
+
 ### The server's providers, routing and MCP servers
 
 They are the **same screens** as your own Settings, for the server: **Providers**
@@ -636,6 +644,10 @@ Its video is sharp: cameras go out in HD (1280×720, 30 frames a second) and sha
 **The call overlay** (desktop app): Settings → Calls → **Call overlay** puts a small see-through window over games and other apps while you are in a call — who is there, who speaks, who is muted. The mouse goes through it; **Ctrl+Shift+O** turns it on and off, also from inside a game; you choose its corner.
 
 **Since round 138**: the call's spoken lines appear in the call's own chat box among the messages, marked with a microphone (and translated under them when they are in another language) — no separate box. Lines are written down only when there is real speech in them, in the language you set for speech (or the one your last lines were in), and the phrases speech models invent from silence are dropped. The overlay is exactly as big as what it shows, nearly see-through, hidden while Vexyline itself is in front; Settings → Calls → **Move it** lets you drag it anywhere (it stays there). On Linux and Windows the desktop app has no system frame: drag the window by its top, double-click to maximize, resize from its edges; the buttons appear in the top-right corner (Settings → About brings the system frame back).
+
+**Since round 139**: you can share your screen with your camera on — the others see your screen on the stage and your face beside it (someone on an older version of the app sees your screen in place of your camera while you share). In the Linux desktop app, Settings → Calls → **Microphone and speakers** chooses which ones calls, voice messages and dictation use; a call in progress moves over at once. A translation that has just arrived inks into its bubble, an assistant at work shows a light running down the edge of its reply, and a project that goes live or a payment that goes through gets a short burst of confetti — none of it when your system asks for reduced motion. Live captions now write down your own words in the Linux app too. **Push to talk**: Settings → Keyboard shortcuts → Push to talk — pick a key (with Ctrl, ⌘ or Alt, or a function key alone); hold it to speak, let go and you are muted again. In the desktop app it works with Vexyline in the background too, in a game, say (not on Wayland).
+
+**Since round 144**: a link you share (Library → ⋯ → Share link) shows what it is when pasted into X, Telegram, Slack, Discord and the like — its title and first words, a picture as itself, an app with its description. A link kept for people you chose, or turned off, shows nothing of it. The web app also opens without a connection once you have used it, and its first screen no longer waits for the drawing engine. Apps, documents and 3D models also get a picture of their own, drawn by your device when you make the link — titles in any language on phones; on the web, titles in Latin, Cyrillic or Greek letters.
 
 **The call's words in the chat**: while captions are on, what you say is also saved in the room as
 your messages, marked with a small microphone. Its message info (hold the message → Info) says

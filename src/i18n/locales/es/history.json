@@ -1,0 +1,104 @@
+{
+  "action": "Historial",
+  "branch": {
+    "body": "Cambia aparte del proyecto en vivo: {{n}} cambios desde que empezó. La app publicada sigue igual hasta que se fusione la rama."
+  },
+  "branchDelete": {
+    "action": "Borrar rama",
+    "body": "Sus cambios se borran con ella. El proyecto en vivo sigue igual.",
+    "title": "¿Borrar la rama «{{branch}}»?"
+  },
+  "change": {
+    "cut": "El resto de los cambios de este archivo no se muestran.",
+    "first": "La primera versión: todo lo que contiene.",
+    "lead": "{{added}} añadidos · {{changed}} cambiados · {{removed}} borrados, comparado con la versión anterior.",
+    "more": "Cambiaron más archivos de los que se muestran aquí.",
+    "none": "En este paso no cambió ningún archivo.",
+    "notShown": "Demasiados cambios para mostrarlos todos aquí.",
+    "notText": "No es texto (o es demasiado grande para mostrarlo): cambió."
+  },
+  "clash": {
+    "choose": "¿Qué versión de esos archivos debe quedarse en el proyecto en vivo?",
+    "deletedBranch": "Cambiado en el proyecto en vivo, borrado en la rama",
+    "deletedLive": "Borrado en el proyecto en vivo, cambiado en la rama",
+    "keepBranch": "La de la rama",
+    "keepLive": "La en vivo",
+    "lines": "Ambos cambiaron las mismas líneas (línea {{line}})",
+    "notText": "Ambos lo cambiaron y no es texto",
+    "title": "Ambos lados cambiaron los mismos sitios:"
+  },
+  "empty": "Aún no hay cambios registrados. Cada cambio —tuyo, de tus teléfonos, de tus asistentes— aparecerá aquí.",
+  "heading": "Historial",
+  "justNow": "ahora mismo",
+  "live": "En vivo",
+  "merge": {
+    "action": "Fusionar",
+    "body": "Sus cambios pasan al proyecto en vivo, archivo por archivo y línea por línea; lo que cambió allí mientras tanto se queda. Es un cambio nuevo: puedes recuperar la versión anterior.",
+    "done": "Fusionado: {{n}} archivos cambiados en el proyecto en vivo.",
+    "nothing": "La rama no tiene cambios que fusionar.",
+    "title": "¿Fusionar «{{branch}}» con el proyecto en vivo?"
+  },
+  "offline": "El servidor no está conectado: ábrelo y vuelve a intentarlo.",
+  "older": "Ver cambios anteriores",
+  "preview": {
+    "lead": "{{added}} añadidos · {{changed}} cambiados · {{removed}} borrados desde que la rama se separó del proyecto en vivo: fusionarla trae esto.",
+    "open": "Ver qué cambia",
+    "subtitle": "Desde que se separó del proyecto en vivo",
+    "title": "Qué cambia «{{branch}}»"
+  },
+  "restore": {
+    "action": "Recuperar",
+    "all": "Recuperar esta versión",
+    "body": "Es un cambio nuevo: la versión que reemplaza queda en el historial, así que puedes volver.",
+    "deleted": "Recuperar este archivo borrado",
+    "deletedBody": "Tal como estaba justo antes de que este cambio lo borrara. Es un cambio nuevo, así que puedes volver atrás.",
+    "deletedTitle": "¿Recuperar {{file}}?",
+    "done": "Recuperado: {{n}} archivos cambiados.",
+    "file": "Recuperar este archivo como estaba aquí",
+    "fileTitle": "¿Recuperar {{file}} como estaba {{when}}?",
+    "same": "Ya está así.",
+    "title": "¿Recuperar el proyecto como estaba {{when}}?"
+  },
+  "row": {
+    "branches": "{{n}} ramas",
+    "hint": "Cada cambio: quién lo hizo, cuándo y qué líneas",
+    "steps": "{{n}} pasos"
+  },
+  "since": {
+    "lead": "{{added}} añadidos · {{changed}} cambiados · {{removed}} borrados de esa versión al proyecto en vivo.",
+    "none": "Nada ha cambiado desde entonces.",
+    "open": "Comparar con ahora",
+    "subtitle": "De esa versión ({{when}}) al proyecto en vivo",
+    "title": "Desde «{{what}}»"
+  },
+  "title": {
+    "broughtIn": "Se trajeron los cambios en vivo",
+    "filesMore": "{{files}} y {{n}} más",
+    "merged": "Fusionada «{{branch}}»",
+    "none": "Sin cambios en archivos",
+    "restoredAll": "Se recuperó una versión anterior",
+    "restoredFile": "Se recuperó {{file}}",
+    "start": "Donde empieza el historial",
+    "undid": "Se retiró un cambio",
+    "undidOf": "Deshecho «{{what}}»",
+    "untracked": "Cambios guardados mientras tanto"
+  },
+  "today": "Hoy",
+  "undo": {
+    "action": "Deshacer este cambio",
+    "already": "Ya no queda nada de este cambio que retirar.",
+    "body": "Se retira lo que hizo; todo lo que cambió después se queda. Es un cambio nuevo, así que también se puede deshacer.",
+    "clash": "Cambios posteriores tocaron las mismas líneas en {{files}}: no se cambió nada. Recupera esos archivos o cámbialos a mano.",
+    "done": "Retirado: {{n}} archivos cambiados.",
+    "title": "¿Deshacer este cambio?"
+  },
+  "undone": {
+    "note": "Este cambio se deshizo {{when}}.",
+    "tag": "deshecho"
+  },
+  "who": {
+    "for": "{{assistant}} para {{person}}",
+    "nobody": "Antes del historial"
+  },
+  "yesterday": "Ayer"
+}

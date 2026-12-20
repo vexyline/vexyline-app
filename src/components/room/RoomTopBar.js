@@ -5,6 +5,7 @@ import {
   useSelectionActive, useSelectionCount,
 } from '../../features/room/selectionStore';
 import { useRoomCall, peopleIn } from '../../services/calls/callStore';
+import { t as tx } from '../../i18n';
 
 /**
  * Two bars in one slot, swapped by selection state.
@@ -30,17 +31,17 @@ function RoomTopBar({
   if (active) {
     return (
       <View style={s.topBar}>
-        <Pressable style={s.pillBtn} onPress={onClearSelection} hitSlop={8}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.cancel', 'Cancel')} style={s.pillBtn} onPress={onClearSelection} hitSlop={8}>
           <Feather name="x" size={18} color={theme.colors.textSecondary} />
         </Pressable>
         <Text style={s.selectionCount}>
           {t('room.selection.count', '{{count}} selected', { count })}
         </Text>
       <View style={s.actions}>
-          <Pressable style={s.pillBtn} onPress={onCopySelection} hitSlop={8} disabled={!count}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.copy', 'Copy')} style={s.pillBtn} onPress={onCopySelection} hitSlop={8} disabled={!count}>
             <Feather name="copy" size={18} color={theme.colors.textSecondary} />
           </Pressable>
-          <Pressable style={s.pillBtn} onPress={onDeleteSelection} hitSlop={8} disabled={!count}>
+          <Pressable accessibilityRole="button" accessibilityLabel={tx('common.delete', 'Delete')} style={s.pillBtn} onPress={onDeleteSelection} hitSlop={8} disabled={!count}>
             <Feather name="trash-2" size={18} color={theme.colors.danger} />
           </Pressable>
         </View>
@@ -50,7 +51,7 @@ function RoomTopBar({
 
   return (
     <View style={s.topBar}>
-      <Pressable style={s.pillBtn} onPress={onLeave} hitSlop={8}>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.back', 'Back')} style={s.pillBtn} onPress={onLeave} hitSlop={8}>
         <Feather name="chevron-left" size={18} color={theme.colors.textSecondary} />
       </Pressable>
 
@@ -77,7 +78,7 @@ function RoomTopBar({
           <Feather name={live ? 'phone-call' : 'phone'} size={17} color={live ? theme.colors.accent : theme.colors.textSecondary} />
         </Pressable>
       )}
-      <Pressable style={s.pillBtn} hitSlop={8} onPress={onOpenActions}>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.more', 'More')} style={s.pillBtn} hitSlop={8} onPress={onOpenActions}>
         <Feather name="more-vertical" size={18} color={theme.colors.textSecondary} />
       </Pressable>
     </View>

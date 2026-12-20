@@ -95,6 +95,13 @@ const tplHits = [...walk(SRC), path.join(root, 'App.js')].flatMap(f => (fs.readF
 if (tplHits.length) problems.push(`${tplHits.length} translation(s) with a \`…\${value}…\` fallback (use '… {{value}} …', { value }):\n  ${[...new Set(tplHits)].join('\n  ')}`);
 if (bare.length) problems.push(`${bare.length} call(s) without an English fallback:\n  ${bare.slice(0, 20).join('\n  ')}`);
 if (conflicts.length) problems.push(`${conflicts.length} key(s) with two different English texts:\n  ${conflicts.slice(0, 20).join('\n  ')}`);
+// Round 161: a key that is a text AND a group (goals.when and goals.when.above) — one JSON file can't hold
+// both, so the text was never translated (it showed in English in every language).
+{
+  const all = [...keys.keys()].sort();
+  const both = all.filter((k, i) => all.slice(i + 1).some(o => o.startsWith(`${k}.`)));
+  if (both.length) problems.push(`${both.length} key(s) both a text and a group of keys (rename the text, e.g. …Label):\n  ${both.slice(0, 20).join('\n  ')}`);
+}
 
 // Stale check / write.
 let stale = false;

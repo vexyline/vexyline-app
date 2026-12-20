@@ -80,6 +80,8 @@
     "structure": "כותרות",
     "sync": "סנכרון",
     "synced": "הגיע ממארח מקושר",
+    "toolActions": "הם יכולים לבקש ממנו: {{list}}",
+    "toolFor": "כלי לעוזרים",
     "transcript": "{{n}} משפטים · {{w}} מילים",
     "transcriptPlain": "תמלול",
     "transcriptSub": "תמלול (מסונכרן)",

@@ -245,7 +245,7 @@ export default function MessageInfoSheet({ visible, message, assistant, onClose,
     <View style={s.header}>
       <Feather name="info" size={17} color={c.textSecondary} />
       <Text style={s.title}>{t('room.messageInfo.title', 'Message info')}</Text>
-      <Pressable onPress={onClose} hitSlop={10} style={s.close}>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={s.close}>
         <Feather name="x" size={19} color={c.textSecondary} />
       </Pressable>
     </View>

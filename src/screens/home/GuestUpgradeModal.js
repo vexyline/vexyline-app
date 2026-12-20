@@ -56,7 +56,7 @@ export default function GuestUpgradeSheet({ visible, onClose, reason = null, onL
   const header = (
     <View style={s.header}>
       <View style={{ flex: 1 }} />
-      <Pressable onPress={onClose} hitSlop={10} style={s.close}>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={s.close}>
         <Feather name="x" size={19} color={theme.colors.textSecondary} />
       </Pressable>
     </View>

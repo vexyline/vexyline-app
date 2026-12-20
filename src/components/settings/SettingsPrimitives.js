@@ -12,6 +12,7 @@ import { View, Text, StyleSheet, Pressable, FlatList, Animated, ScrollView, Plat
 import Feather from '@expo/vector-icons/Feather';
 import { useTheme } from '../../theme';
 import BottomSheet from '../ui/BottomSheet';
+import { t as tx } from '../../i18n';
 
 /**
  * Round 133: where these blocks sit inside another screen's own layout (the assistant editor), their
@@ -222,7 +223,7 @@ export function PickerSheet({
           <Text style={[s.sheetSub, { color: theme.colors.textGhost }]}>{subtitle}</Text>
         )}
       </View>
-      <Pressable onPress={onClose} hitSlop={10} style={s.sheetClose}>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={s.sheetClose}>
         <Feather name="x" size={19} color={theme.colors.textSecondary} />
       </Pressable>
     </View>

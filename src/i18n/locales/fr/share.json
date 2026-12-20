@@ -16,6 +16,8 @@
     "noEnd": "Actif jusqu’à ce que vous le désactiviez",
     "noPeople": "Pas encore de contacts sur cet hôte — les personnes avec qui vous y parlez apparaissent ici.",
     "off": "Le lien est désactivé",
+    "preview": "Collé dans X, Telegram ou Slack, le lien montre ceci",
+    "previewLabel": "L'image du lien",
     "saveAudience": "Enregistrer qui l’ouvre",
     "serverHost": "Publié par l’hôte de ce serveur — {{host}}",
     "turnOff": "Désactiver",

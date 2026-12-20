@@ -11,7 +11,7 @@ const forest = {
     accentMuted:       '#0D2E14',
     textPrimary:       '#ECFDF5',
     textSecondary:     '#75987C',
-    textGhost:         '#596D5F',
+    textGhost:         '#5F7665',
     border:            '#1C3020',
     borderStrong:      '#2A4830',
     danger:            '#F87171',

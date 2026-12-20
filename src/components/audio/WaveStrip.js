@@ -16,8 +16,9 @@
  * No blur, no shadows; nothing runs when paused.
  */
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Canvas, Group, Picture, Path, LinearGradient, createPicture, Skia, vec } from '@shopify/react-native-skia';
+import { withSkia } from '../../ui/skiaGate';
 import { useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 
 const STEP = 5;      // px per bar (bar + gap)
@@ -190,4 +191,5 @@ function WaveStrip({ seed, width, height, progress, playing, tint, tintEnd, base
   );
 }
 
-export default memo(WaveStrip);
+// Round 143: on the web drawn once CanvasKit is in (ui/skiaGate) — its place kept until then.
+export default memo(withSkia(WaveStrip, ({ width, height }) => <View style={{ ...StyleSheet.absoluteFillObject, width, height }} pointerEvents="none" />));

@@ -27,7 +27,7 @@ import { View, Text, StyleSheet, Keyboard, BackHandler, Pressable } from 'react-
 import Feather from '@expo/vector-icons/Feather';
 import Skeleton from '../../components/ui/Skeleton';
 import { ROW_H as ARTIFACT_ROW_H } from '../../components/notebook/ArtifactCard';
-import { useSelector, useStore } from 'react-redux';
+import { useDispatch, useSelector, useStore } from 'react-redux';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useSearchKeys } from '../../services/shortcuts/useSearchKeys';
 
@@ -102,6 +102,8 @@ import { cancelJob } from '../../services/jobs/jobs';
 import { openJob as openJobTarget } from '../../features/jobs/openJob';
 import { cmp } from '../../utils/compare';
 
+import { useRoomListActions } from '../../features/rooms/useRoomListActions';
+import { setDraft } from '../../store/slices/roomsSlice';
 /** The card's content line: duration / words / dimensions, with an icon. */
 // Per entry OBJECT (redux replaces it when the entry changes): counting the
 // words of a long document on every row render made scrolling stutter, and a
@@ -135,6 +137,15 @@ export default function NotebookScreen({ navigation }) {
   const screenFocused = useIsFocused();   // the graph never rebuilds while another tab is shown
   const theme = useTheme();
   const tr = useTranslation();
+  // Round 141: an empty Library offers to ask the built-in assistant to make something — its room opens
+  // with the request started in the composer, for you to finish.
+  const brand = useSelector(st => (st.contacts?.contacts || []).find(x => x.id === 'assistant_brand') || null);
+  const { createRoomWith: startWith } = useRoomListActions({ navigation });
+  const dispatchDraft = useDispatch();
+  const askBrand = useCallback(() => {
+    const room = brand ? startWith(brand) : null;
+    if (room) dispatchDraft(setDraft({ roomId: room.id, text: tr('notebook.empty.askDraft', 'Make me a small app: ') }));
+  }, [brand, startWith, dispatchDraft, tr]);
   const insets = useScreenInsets();
   const s = makeStyles(theme);
 
@@ -539,7 +550,17 @@ export default function NotebookScreen({ navigation }) {
   if (!artifacts.length) {
     // Centred in what is VISIBLE (round 58): the tab bar floats over the bottom of the screen.
     // Round 95: also the folder strip's height when it shows (the list block reaches that far below).
-    body = <NotebookEmpty theme={theme} tr={tr} bottomInset={insets.bottom + (showStrip ? folderBarH : 0)} />;
+    // Round 156: a server's Library says whose it is and how to add to it only while it is EMPTY — and how
+    // to add only to those who may (it was a banner over every server Library, full ones included).
+    body = space ? (
+      <NotebookEmpty theme={theme} tr={tr} bottomInset={insets.bottom + (showStrip ? folderBarH : 0)} icon="globe"
+        title={tr('space.libraryEmpty', '{{name}}\'s Library is empty', { name: space.name })}
+        subtitle={canEditHere
+          ? tr('space.libraryEmptyEdit', 'It is kept on its host and shared with its members. Add entries from your Library with +, or let its assistants save them.')
+          : tr('space.libraryEmptyView', 'It is shared with its members: what they add appears here.')} />
+    ) : (
+      <NotebookEmpty theme={theme} tr={tr} bottomInset={insets.bottom + (showStrip ? folderBarH : 0)} onAsk={brand ? askBrand : null} askName={brand?.name || 'Vexy'} />
+    );
   } else if (!data.length) {
     body = (
       <NotebookNoMatches
@@ -627,18 +648,6 @@ export default function NotebookScreen({ navigation }) {
         />
         </View>
         </GestureDetector>
-
-        {/* Server mode: whose Notebook this is, and what you may do in it. */}
-        {!!space && (
-          <View style={{ marginHorizontal: 16, marginBottom: 6, padding: 10, borderRadius: 12, backgroundColor: theme.colors.bgElevated, flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <Feather name={canEditHere ? 'edit-3' : 'eye'} size={14} color={theme.colors.textSecondary} />
-            <Text style={{ flex: 1, fontSize: 12.5, color: theme.colors.textSecondary }}>
-              {canEditHere
-                ? tr('space.notebookEdit', '{{name}}\'s Library — kept on its host, shared with its members. Add entries from yours with +.', { name: space.name })
-                : tr('space.notebookView', '{{name}}\'s Library — shared with its members. You may read it.', { name: space.name })}
-            </Text>
-          </View>
-        )}
 
         {/* Round 136: an agent building here (Claude over MCP) — live, for every member. */}
         {!!space && spaceCanView && <AgentLivePill server={space} theme={theme} t={tr} />}

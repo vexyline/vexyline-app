@@ -70,6 +70,7 @@
     "newRoom": "New room with {{name}}",
     "settings": "Assistant settings"
   },
+  "sayHiTo": "Say hi to {{name}}",
   "search": "Search rooms",
   "searchAppsHint": "Apps published on your hosts — type a name.",
   "searchAppsPublic": "Apps published on Vexyline Cloud — type a name.",

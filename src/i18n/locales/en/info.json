@@ -80,6 +80,8 @@
     "structure": "Headings",
     "sync": "Sync",
     "synced": "Came from a linked host",
+    "toolActions": "They can ask it: {{list}}",
+    "toolFor": "A tool for assistants",
     "transcript": "{{n}} sentences · {{w}} words",
     "transcriptPlain": "Transcript",
     "transcriptSub": "Transcript (synced)",

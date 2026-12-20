@@ -70,6 +70,7 @@
     "newRoom": "חדר חדש עם {{name}}",
     "settings": "הגדרות העוזר"
   },
+  "sayHiTo": "תגידו שלום ל{{name}}",
   "search": "חיפוש חדרים",
   "searchAppsHint": "אפליקציות שפורסמו במארחים שלך — הקלידו שם.",
   "searchAppsPublic": "אפליקציות שפורסמו ב-Vexyline Cloud — הקלידו שם.",

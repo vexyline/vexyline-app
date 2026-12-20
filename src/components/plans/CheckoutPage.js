@@ -8,7 +8,7 @@
  *   done      what arrived
  * services/payments/shop.js talks to the Cloud.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, Pressable, StyleSheet, ActivityIndicator, Linking, TextInput } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import * as Clipboard from 'expo-clipboard';
@@ -20,6 +20,8 @@ import { notify } from '../../ui/notifyStore';
 import { serverText } from '../../services/server/protocol';
 import { shopQuote, shopBuy, shopOrder, shopCancel, cryptoCoins, byCoin, timeLeft, NET_NAME, rememberOrder } from '../../services/payments/shop';
 
+import { openWeb, payHref } from '../../utils/safeLink';
+import { celebrate } from '../ui/Celebrate';
 function Method({ c, on, icon, title, sub, onPress }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: on }}
@@ -62,6 +64,9 @@ export default function CheckoutPage({ instanceId, item, title, price, providers
   const [email, setEmail] = useState('');
   const [needEmail, setNeedEmail] = useState(false);
   const stage = !order ? 'choose' : order.status === 'paid' ? 'done' : order.status === 'pending' ? (order.provider === 'flow' ? 'flow' : 'invoice') : 'failed';
+  // Round 139: paid — confetti, once, as the thank-you appears (never with reduce motion).
+  const lastStage = useRef(stage);
+  useEffect(() => { if (stage === 'done' && lastStage.current !== 'done' && lastStage.current !== 'choose') celebrate(); lastStage.current = stage; }, [stage]);
 
   useEffect(() => {
     if (order) return undefined;
@@ -97,7 +102,7 @@ export default function CheckoutPage({ instanceId, item, title, price, providers
       if (r.payUrl) {
         const o = { id: r.order, status: 'pending', provider: 'flow', item };
         setOrder(o); rememberOrder(instanceId, o);
-        Linking.openURL(r.payUrl).catch(() => {});
+        openWeb(r.payUrl);
       } else {
         const o = { id: r.order, status: 'pending', provider: 'crypto', item, charged: r.invoice };
         setOrder(o); setPick(0); rememberOrder(instanceId, o);
@@ -189,7 +194,7 @@ export default function CheckoutPage({ instanceId, item, title, price, providers
         <Pressable onPress={payWithWallet} accessibilityRole="button" style={({ pressed }) => [st.cta, { backgroundColor: c.accent }, pressed && { opacity: 0.85 }]}>
           <Text style={{ color: c.bgBase, fontWeight: '800', fontSize: 15.5 }}>{t('shop.payWallet', 'Pay with my Vexyline wallet')}</Text>
         </Pressable>
-        <Pressable onPress={() => Linking.openURL(o.uri).catch(() => notify({ kind: 'info', icon: 'info', text: t('shop.noWalletApp', 'No wallet app opened that link — copy the amount and address instead') }))} accessibilityRole="button"
+        <Pressable onPress={() => (payHref(o.uri) ? Linking.openURL(payHref(o.uri)) : Promise.reject(new Error('scheme'))).catch(() => notify({ kind: 'info', icon: 'info', text: t('shop.noWalletApp', 'No wallet app opened that link — copy the amount and address instead') }))} accessibilityRole="button"
           style={({ pressed }) => [st.cta2, { borderColor: c.border }, pressed && { opacity: 0.8 }]}>
           <Feather name="external-link" size={15} color={c.textPrimary} />
           <Text style={{ color: c.textPrimary, fontWeight: '700' }}>{t('shop.openWallet', 'Open in a wallet app')}</Text>

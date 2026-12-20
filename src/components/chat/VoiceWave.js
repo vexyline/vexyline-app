@@ -6,7 +6,9 @@
  * itself. Mounted only while recording, so its frame callback stops with it.
  */
 import React, { memo, useMemo } from 'react';
+import { View } from 'react-native';
 import { Canvas, Path, Skia } from '@shopify/react-native-skia';
+import { withSkia } from '../../ui/skiaGate';
 import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { micLevel, micLevelAt } from '../../services/speech/micLevel';
 
@@ -49,4 +51,5 @@ function VoiceWave({ width = 34, height = 24, color }) {
   );
 }
 
-export default memo(VoiceWave);
+// Round 143: on the web drawn once CanvasKit is in (ui/skiaGate) — its place kept until then.
+export default memo(withSkia(VoiceWave, ({ width = 34, height = 24 }) => <View style={{ width, height }} />));

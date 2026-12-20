@@ -42,6 +42,7 @@ import { maxSyncBytes } from './hostRuns';
 import { connectionOf, onServerEvent } from './instances';
 import { uploadFile, localFile } from './blobs';
 import { isLocalFile } from '../../utils/localUri';
+import { entryText, textInFile } from '../../utils/entryText';
 import { canon, hashOf, fileThere } from './roomSync';
 import { t as tx } from '../../i18n';
 import { startJob } from '../jobs/jobs';
@@ -54,9 +55,14 @@ const TEXT_INLINE = 300000;   // longer text goes as a file (entries are ≤ 512
 export const FIELDS = ['title', 'kind', 'folderId', 'access', 'createdAt', 'origin', 'words', 'durationMillis', 'width', 'height', 'mime', 'cues', 'appIcon', 'appSettings', 'videoRatio', 'lang', 'summary', 'workspaceId', 'projectId', 'generation', 'fileCount', 'format', 'fileName', 'transcript',
   // Round 91: an app's engine (a Bevy game opened as its summary text elsewhere), the .zip it came from
   // (a newer one updates it, on any device), and where it is online.
-  'engine', 'archiveName', 'online'];
+  'engine', 'archiveName', 'online',
+  // Round 153: a web app's address (a hosted project opened inside Vexyline — "Open in Vexyline", or
+  // hosting_app for a whole server). Without it the entry arrived elsewhere as an app with nothing to open.
+  'url',
+  // Round 156: a web app's Library project (its Files open it).
+  'sourceId'];
 /** Bumped when FIELDS grows: entries are sent again once so the host has the new fields. */
-export const FIELDS_V = 91;
+export const FIELDS_V = 156;
 
 /** Which group an entry belongs to, for choosing what syncs. */
 export const SYNC_KINDS = ['notes', 'media', 'apps', 'workflows', 'projects', 'assistants'];
@@ -160,9 +166,11 @@ const wanted = (inst, a) => !skip(a) && inScope(scopeOf(inst), a);
 export async function bodyOf(inst, a) {
   const b = { type: a.type };
   for (const f of FIELDS) if (a[f] !== undefined && a[f] !== null) b[f] = a[f];
-  if (typeof a.content === 'string') {
-    if (a.content.length > TEXT_INLINE) b.contentBlob = await uploadText(inst, a.id, a.content);
-    else b.content = a.content;
+  // An imported document's text is in its own file (round 147 — it reached hosts as "no content").
+  const text = await entryText(a);
+  if (typeof text === 'string') {
+    if (text.length > TEXT_INLINE) b.contentBlob = await uploadText(inst, a.id, text);
+    else b.content = text;
   }
   if (a.uri && isLocalFile(a.uri)) b.blob = await uploadFile(inst, a.uri, a.mime || 'application/octet-stream');
   if (a.thumbUri && isLocalFile(a.thumbUri)) b.thumbBlob = await uploadFile(inst, a.thumbUri, 'image/jpeg');
@@ -564,6 +572,7 @@ export function sameAsHost(a, body) {
     if (a.content.length > TEXT_INLINE) { if (!body.contentBlob) return false; }
     else if (body.content !== a.content) return false;
   }
+  if (textInFile(a) && typeof body.content !== 'string' && !body.contentBlob) return false;
   if (a.uri && isLocalFile(a.uri) && !body.blob) return false;
   if (a.thumbUri && isLocalFile(a.thumbUri) && !body.thumbBlob) return false;
   return true;

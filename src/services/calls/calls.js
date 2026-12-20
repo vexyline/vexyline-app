@@ -218,8 +218,9 @@ export async function setCallState(localRoomId, patch) {
       // Round 137: your microphone off / on, heard (not when nothing changed).
       if (!!out.mic !== was) playCallSound(out.mic ? 'unmute' : 'mute');
     }
-    if ('cam' in patch) { const ok = await setCam(patch.cam, patch.deviceId || null); if (!ok && patch.cam) out.cam = false; if (patch.cam && ok) out.screen = false; }
-    if ('screen' in patch) { const ok = await setScreen(patch.screen); if (!ok && patch.screen) out.screen = false; if (patch.screen && ok) out.cam = false; }
+    // Round 139: the camera and the screen are independent — both can be on (each its own video slot).
+    if ('cam' in patch) { const ok = await setCam(patch.cam, patch.deviceId || null); if (!ok && patch.cam) out.cam = false; }
+    if ('screen' in patch) { const ok = await setScreen(patch.screen); if (!ok && patch.screen) out.screen = false; }
   }
   delete out.deviceId;
   await x.conn.request('call.state', { room: x.roomId, ...out });

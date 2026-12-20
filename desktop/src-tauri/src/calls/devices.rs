@@ -13,20 +13,61 @@ use cpal::{SampleFormat, SizedSample, Stream, StreamConfig};
 use std::sync::mpsc::{channel, sync_channel, Sender, SyncSender};
 use std::sync::{Arc, Mutex};
 
-enum Cmd { Speakers(bool), Mic(bool, SyncSender<Result<(), String>>), Quit }
+enum Cmd { Speakers(bool), Mic(bool, SyncSender<Result<(), String>>), Reopen, Quit }
+
+/// Round 139: which microphone and speakers (cpal device ids, as `DeviceId`'s text); None = the system's.
+#[derive(Default, Clone, Debug, PartialEq)]
+pub struct Choice { pub input: Option<String>, pub output: Option<String> }
+
+/// The device asked for, or the system's default when there is no choice or it is gone (unplugged).
+fn device_for(host: &cpal::Host, id: Option<&str>, input: bool) -> Option<cpal::Device> {
+    if let Some(id) = id.and_then(|s| s.parse::<cpal::DeviceId>().ok()) {
+        if let Some(d) = host.device_by_id(&id) { return Some(d); }
+    }
+    if input { host.default_input_device() } else { host.default_output_device() }
+}
+
+/// The computer's microphones and speakers: [{ id, name }] each, and which are in use. For Settings → Calls.
+pub fn list(choice: &Choice) -> serde_json::Value {
+    let host = cpal::default_host();
+    let of = |it: Option<Box<dyn Iterator<Item = cpal::Device>>>| -> Vec<serde_json::Value> {
+        it.map(|devs| devs.filter_map(|d| {
+            let id = d.id().ok()?.to_string();
+            let name = d.description().map(|x| x.to_string()).unwrap_or_else(|_| d.to_string());
+            Some(serde_json::json!({ "id": id, "name": name }))
+        }).take(64).collect()).unwrap_or_default()
+    };
+    let inputs = of(host.input_devices().ok().map(|x| Box::new(x) as Box<dyn Iterator<Item = cpal::Device>>));
+    let outputs = of(host.output_devices().ok().map(|x| Box::new(x) as Box<dyn Iterator<Item = cpal::Device>>));
+    serde_json::json!({ "inputs": inputs, "outputs": outputs, "input": choice.input, "output": choice.output })
+}
 
 /// The thread that holds the streams.
-pub struct Devices { tx: Sender<Cmd> }
+pub struct Devices { tx: Sender<Cmd>, choice: Arc<Mutex<Choice>> }
 
 impl Devices {
     pub fn start(engine: Arc<Engine>, on_error: Arc<dyn Fn(String) + Send + Sync>) -> Self {
         let (tx, rx) = channel::<Cmd>();
+        let choice = Arc::new(Mutex::new(Choice::default()));
+        let chosen = choice.clone();
         std::thread::Builder::new().name("vx-call-audio".into()).spawn(move || {
             let mut speakers: Option<Stream> = None;
             let mut mic: Option<(Stream, SyncSender<Vec<f32>>)> = None;
+            let pick = || chosen.lock().unwrap().clone();
             while let Ok(cmd) = rx.recv() {
                 match cmd {
-                    Cmd::Speakers(true) if speakers.is_none() => match open_speakers(&engine) {
+                    // Another device chosen while in use: closed and opened again on the new one.
+                    Cmd::Reopen => {
+                        if speakers.is_some() {
+                            speakers = None;
+                            match open_speakers(&engine, pick().output.as_deref()) { Ok(s) => speakers = Some(s), Err(e) => on_error(format!("speakers: {e}")) }
+                        }
+                        if mic.is_some() {
+                            mic = None;
+                            match open_mic(&engine, pick().input.as_deref()) { Ok(m) => mic = Some(m), Err(e) => on_error(format!("microphone: {e}")) }
+                        }
+                    }
+                    Cmd::Speakers(true) if speakers.is_none() => match open_speakers(&engine, pick().output.as_deref()) {
                         Ok(s) => speakers = Some(s),
                         Err(e) => on_error(format!("speakers: {e}")),
                     },
@@ -34,7 +75,7 @@ impl Devices {
                     Cmd::Speakers(true) => {}
                     Cmd::Mic(true, reply) => {
                         if mic.is_none() {
-                            match open_mic(&engine) { Ok(m) => { mic = Some(m); let _ = reply.send(Ok(())); } Err(e) => { let _ = reply.send(Err(e)); } }
+                            match open_mic(&engine, pick().input.as_deref()) { Ok(m) => { mic = Some(m); let _ = reply.send(Ok(())); } Err(e) => { let _ = reply.send(Err(e)); } }
                         } else { let _ = reply.send(Ok(())); }
                     }
                     Cmd::Mic(false, reply) => { mic = None; let _ = reply.send(Ok(())); }
@@ -42,8 +83,14 @@ impl Devices {
                 }
             }
         }).expect("audio thread");
-        Self { tx }
+        Self { tx, choice }
     }
+    /// The microphone and speakers to use (None: the system's); streams already open move over.
+    pub fn choose(&self, c: Choice) {
+        let changed = { let mut cur = self.choice.lock().unwrap(); let ch = *cur != c; *cur = c; ch };
+        if changed { let _ = self.tx.send(Cmd::Reopen); }
+    }
+    pub fn choice(&self) -> Choice { self.choice.lock().unwrap().clone() }
     pub fn speakers(&self, on: bool) { let _ = self.tx.send(Cmd::Speakers(on)); }
     /// Opens (or closes) the microphone; → once it is (or why it could not be).
     pub fn mic(&self, on: bool) -> Result<(), String> {
@@ -70,9 +117,9 @@ fn pick(configs: Vec<cpal::SupportedStreamConfigRange>, default: cpal::Supported
     (default.config(), fmt)
 }
 
-fn open_speakers(engine: &Arc<Engine>) -> Result<Stream, String> {
+fn open_speakers(engine: &Arc<Engine>, id: Option<&str>) -> Result<Stream, String> {
     let host = cpal::default_host();
-    let dev = host.default_output_device().ok_or("no speakers")?;
+    let dev = device_for(&host, id, false).ok_or("no speakers")?;
     let configs: Vec<_> = dev.supported_output_configs().map_err(|e| e.to_string())?.collect();
     let (config, fmt) = pick(configs, dev.default_output_config().map_err(|e| e.to_string())?);
     let stream = match fmt {
@@ -118,9 +165,9 @@ fn speakers_stream<T: SizedSample + cpal::FromSample<f32>>(dev: &cpal::Device, c
     ).map_err(|e| e.to_string())
 }
 
-fn open_mic(engine: &Arc<Engine>) -> Result<(Stream, SyncSender<Vec<f32>>), String> {
+fn open_mic(engine: &Arc<Engine>, id: Option<&str>) -> Result<(Stream, SyncSender<Vec<f32>>), String> {
     let host = cpal::default_host();
-    let dev = host.default_input_device().ok_or("no microphone")?;
+    let dev = device_for(&host, id, true).ok_or("no microphone")?;
     let configs: Vec<_> = dev.supported_input_configs().map_err(|e| e.to_string())?.collect();
     let (config, fmt) = pick(configs, dev.default_input_config().map_err(|e| e.to_string())?);
     // The processing thread: ~1 s of room, then the oldest is dropped rather than the device stalled.
@@ -151,4 +198,22 @@ where f32: cpal::FromSample<T> {
         |e| eprintln!("vexyline: microphone: {e}"),
         None,
     ).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod choice_tests {
+    use super::*;
+    #[test]
+    fn devices_are_listed_and_a_missing_choice_falls_back() {
+        // No sound card here: empty lists, never a panic; the shape the settings screen reads.
+        let v = list(&Choice { input: Some("alsa:nothing".into()), output: None });
+        assert!(v["inputs"].is_array() && v["outputs"].is_array());
+        assert_eq!(v["input"], "alsa:nothing");
+        assert!(v["output"].is_null());
+        // A chosen device that is gone (or an id that doesn't parse): the system's default instead.
+        let host = cpal::default_host();
+        let want = host.default_input_device().map(|d| d.id().ok().map(|i| i.to_string()));
+        let got = device_for(&host, Some("not an id at all"), true).map(|d| d.id().ok().map(|i| i.to_string()));
+        assert_eq!(got, want);
+    }
 }

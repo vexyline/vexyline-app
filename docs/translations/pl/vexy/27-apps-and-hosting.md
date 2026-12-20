@@ -34,6 +34,8 @@ Asystent musi być jednym z asystentów tego serwera.
     jako ty, z twoimi uprawnieniami. Wszyscy na serwerze widzą każdy krok na żywo na górze jego Biblioteki.
     Konektory claude.ai przyjmują adres zamiast nagłówka: karta podaje też
     `https://YOUR-HOST/v1/mcp/k/vxm_…` — zawiera klucz, więc chroń go jak klucz.
+    Nadaje też serwerowi kształt: przestrzenie, pokoje (z asystentami w nich), role, **nowych asystentów**, którzy odpowiadają na hoście jak ten, z własną nazwą i instrukcjami — nigdy z jego maszyną ani Poleceniami — oraz ich cele. Każda rzecz wymaga tego samego uprawnienia co w aplikacji (Dodawanie asystentów dla nowego asystenta; agent tworzy najwyżej 24 na serwer); zmienia tylko twoich własnych asystentów.
+    Może podłączyć jednego z twoich asystentów do hostowanej aplikacji (czat sklepu z jego narzędziami): klucz i sekrety narzędzi trafiają prosto do zmiennych projektu i nikt ich nie widzi. Usuwa tylko to, co zrobił agent tego samego asystenta, oraz puste foldery.
 
   Wyłączone grupy i limit na minutę obowiązują jak dla każdego klucza. Po utworzeniu klucza
   karta pokazuje polecenie do wklejenia (`claude mcp add --transport http … --header "Authorization:
@@ -60,6 +62,27 @@ robi, jej adres i parametry (JSON Schema). Gdy asystent jej potrzebuje, host wys
 `X-Vexyline-Signature: sha256=HMAC(secret, "timestamp.body")` – sprawdź podpis sekretem
 pokazanym przy dodawaniu narzędzia. To, co odpowie twój serwer, czyta asystent. Na Vexyline
 Cloud adres musi być https i publiczny.
+
+## Aplikacje, które robią coś za ciebie
+
+Aplikacja w twojej Bibliotece może oferować akcje: kreator kart rysuje kartę, konwerter konwertuje. Poproś w rozmowie, na przykład „zrób kartę z napisem Wydaliśmy”: aplikacja działa w tle, a obraz pojawia się w odpowiedzi i w Bibliotece. Aplikacja widzi tylko to, o co poproszono, nic więcej twojego. Na początek poproś o aplikację do tworzenia kart. Jej informacje pokazują, co potrafi. Aby to wyłączyć dla aplikacji, otwórz jej ustawienia i wyłącz **Asystenci mogą czytać udostępnione dane**.
+
+## Każda zmiana projektu jest zachowywana
+
+Na hoście zachowywana jest każda zmiana projektu w Bibliotece serwera — jeden krok na każdą odpowiedź
+asystenta lub sesję edycji osoby. Poproś asystenta:
+
+- „Co się dziś zmieniło w sklepie?” — każda zmiana, kto ją zrobił i jakie pliki.
+- „Pokaż, co się zmieniło w cart.js” — wiersz po wierszu.
+- „Przywróć cart.js do stanu z rana” — albo cały projekt. Przywrócenie to też zmiana: nic nie ginie.
+- „Wypróbuj nowy wygląd na gałęzi” — gałąź to kopia zmieniana osobno od projektu; działająca aplikacja
+  zostaje bez zmian. „Scal gałąź” przenosi jej zmiany, plik po pliku i wiersz po wierszu, zachowując to,
+  co zmieniło się w międzyczasie. Jeśli obie strony zmieniły te same wiersze, asystent powie gdzie i
+  zapyta, co zostawić.
+
+W aplikacji menu ⋯ projektu → **Historia** pokazuje tę samą oś czasu: stuknij zmianę, by zobaczyć jej wiersze i przywrócić tę wersję, albo scal gałąź z jej karty. Nieudaną zmianę można cofnąć osobno: stuknij ją → **Cofnij tę zmianę**. To, co zrobiła, zostaje cofnięte, a wszystko zmienione później zostaje; jeśli późniejsza zmiana dotknęła tych samych wierszy, nic się nie zmienia, a aplikacja podaje pliki. Asystent zrobi to samo na prośbę: „Cofnij to, co zmieniłeś w kasie”. Przy gałęzi **Zobacz, co zmienia** pokazuje, co wniesie scalenie; przy każdej zmianie **Porównaj z obecnym** pokazuje wszystko, co zmieniło się od tamtej wersji; a plik usunięty przez zmianę można przywrócić osobno — ze strony tej zmiany.
+
+Usunięcie projektu usuwa też jego historię.
 
 ## Opublikuj w sieci
 
@@ -139,7 +162,11 @@ odpowiada stamtąd:
   startują – wpisz adres bazy danych do zmiennych;
 - używa rozmiaru maszyny; maszyna nie jest usypiana, dopóki hostuje działający projekt;
   **Pokaż ostatnie wiersze** pokazuje, co napisała aplikacja;
-- wdrożenie ma 30 minut; przerwane przez restart hosta mówi o tym, a **Wdróż** znów działa.
+- wdrożenie ma 30 minut; przerwane przez restart hosta mówi o tym, a **Wdróż** znów działa;
+- **jego budowanie**: `"build"` w `vexyline.json` (`{ "build": "npm ci && npm run build", "start": "npm start" }`) uruchamia się najpierw, do 25 minut; start potem tylko startuje. Nieudane budowanie pokazuje, co wypisało;
+- **baza danych w maszynie**: zainstalowane są PostgreSQL i Redis (oraz Node 22 i Python 3). Polecenie startu uruchamia to, czego potrzebuje — `vexy-service postgres --port 5432 --user store --password "$DB_PASSWORD" --db store`, `vexy-service redis --port 6379` — tylko na 127.0.0.1, Postgres z hasłem nawet tam;
+- **jego dane**: `$VEXY_DATA` to własny folder projektu w maszynie, poza jego plikami — bazy danych, przesłane pliki, wszystko, co przechowuje. Zostaje przy **Wdróż ponownie** i **Zatrzymaj**; **Usuń** go kasuje;
+- **w Vexyline**: **Otwórz w Vexyline** na jego karcie dodaje go do twojej Biblioteki jako aplikację; agent budujący na serwerze dodaje go do Biblioteki serwera, dla wszystkich tam (`hosting_app`).
 
 Na hoście, który prowadzisz sam (bez maszyn w chmurze), projekt działa we własnych kontenerach, ze swojego
 `docker-compose.yml`, jak opisano wyżej.

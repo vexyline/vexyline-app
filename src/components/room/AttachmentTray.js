@@ -44,7 +44,7 @@ function SaveChip({ roomId, server, c, t }) {
   );
 }
 
-function AttachmentTray({ roomId, theme, t }) {
+function AttachmentTray({ roomId, theme, t, ask = true }) {
   const items = usePendingAttachments(roomId);
   const server = useSelector((st) => {
     const r = (st.rooms?.rooms || []).find(x => x.id === roomId);
@@ -115,8 +115,8 @@ function AttachmentTray({ roomId, theme, t }) {
           </Pressable>
         </View>
       )))}
-      <Text style={[st.hint, { color: c.textGhost }]} numberOfLines={2}>
-        {items.length > 2 ? t('room.attach.hintN', '{{n}} go with your next message', { n: items.length }) : t('room.attach.hint', 'Goes with your next message. Ask what you want to know about it.')}
+      <Text style={[st.hint, { color: c.textGhost }]} numberOfLines={3}>
+        {items.length > 2 ? t('room.attach.hintN', '{{n}} go with your next message', { n: items.length }) : (ask ? t('room.attach.hint', 'Goes with your next message. Ask what you want to know about it.') : t('room.attach.hintPeople', 'Goes with your next message.'))}
       </Text>
       </ScrollView>
     </View>
@@ -131,7 +131,8 @@ const st = StyleSheet.create({
   film: { alignItems: 'center', justifyContent: 'center' },
   play: { position: 'absolute', left: 16, top: 16, width: 20, height: 20, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   remove: { position: 'absolute', top: -6, right: -6, width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth },
-  hint: { width: 180, fontSize: 12 },
+  // Round 150: narrow enough to be seen whole beside the Library chip and a photo on a phone.
+  hint: { width: 150, fontSize: 12 },
   textChip: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 52, paddingHorizontal: 10, borderRadius: 10, borderWidth: StyleSheet.hairlineWidth },
 });
 

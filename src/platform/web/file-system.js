@@ -20,7 +20,15 @@ const INDEX_KEY = 'vxfs-index';      // path → [size, mtime] of files kept onl
 // Round 77: 32 KB (was 256 KB). localStorage is ≈5 MB for the whole site; bigger files filled it,
 // and then small ones (sync state) could no longer be saved there — an OLD copy came back on reload.
 const PERSIST_MAX = 32 * 1024;
-const HAS_SW = typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/.test(location.protocol);
+// Round 163: the worker must really be there — the property can exist (or throw when read, in a sandboxed
+// frame) while no worker can run; then files are shown through object URLs instead of /__vxfs/ addresses
+// nothing would answer.
+const HAS_SW = (() => {
+  try {
+    return typeof navigator !== 'undefined' && !!navigator.serviceWorker && typeof location !== 'undefined'
+      && /^https?:$/.test(location.protocol) && (typeof isSecureContext === 'undefined' || isSecureContext === true);
+  } catch { return false; }
+})();
 const ROOT = HAS_SW ? `${location.origin}/__vxfs/` : 'file:///';
 // Round 130: the DESKTOP app on Linux and macOS runs from tauri://localhost — no service worker there,
 // so a file's uri was file:///… and the window showed nothing (an avatar empty after signing in, a photo
@@ -162,6 +170,14 @@ export const hydrated = (async () => {
 if (HAS_SW) {
   try {
     navigator.serviceWorker.register('/vxfs-sw.js').catch(() => {});
+    // Round 142: the worker also keeps the app's own files so it opens without a connection — once the
+    // app has drawn, it is told what this first visit loaded before it was there.
+    navigator.serviceWorker.ready.then((reg) => setTimeout(() => {
+      try {
+        const paths = performance.getEntriesByType('resource').map((r) => new URL(r.name)).filter((u) => u.origin === location.origin && !u.search).map((u) => u.pathname);
+        reg.active?.postMessage({ type: 'vx-keep', paths: [...new Set(paths)] });
+      } catch { /* kept on their next use instead */ }
+    }, 8000)).catch(() => {});
     navigator.serviceWorker.addEventListener('message', (e) => {
       if (e.data?.type !== 'vxfs-get' || !e.ports?.[0]) return;
       const f = files.get(e.data.path);
@@ -184,6 +200,13 @@ function toPath(parts) {
 }
 const parentOf = (p) => p.slice(0, p.lastIndexOf('/')) || '/';
 const ensureDirs = (p) => { let cur = ''; for (const x of p.split('/').filter(Boolean)) { cur += `/${x}`; dirs.add(cur); } saveDirs(); };
+/** base64 text → its bytes (whitespace and other stray characters left out). */
+export function base64Bytes(b64) {
+  const bin = atob(String(b64 || '').replace(/[^A-Za-z0-9+/=]/g, ''));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
 const bytesOf = (v) => (typeof v === 'string' ? enc.encode(v) : v instanceof Uint8Array ? v : new Uint8Array(v || []));
 
 class FileHandle {
@@ -235,7 +258,13 @@ export class File {
     files.set(this.path, { data: new Uint8Array(), mtime: Date.now() });
     persist(this.path);
   }
-  write(content) { ensureDirs(parentOf(this.path)); files.set(this.path, { data: bytesOf(content), mtime: Date.now() }); persist(this.path); }
+  // Round 147: `{ encoding: 'base64' }` is honoured as on phones — it was stored as its text, so a
+  // QR code's or a link picture's PNG made here was base64 letters, not a picture.
+  write(content, opts) {
+    ensureDirs(parentOf(this.path));
+    const data = opts?.encoding === 'base64' && typeof content === 'string' ? base64Bytes(content) : bytesOf(content);
+    files.set(this.path, { data, mtime: Date.now() }); persist(this.path);
+  }
   textSync() { const f = files.get(this.path); if (!f) throw new Error(`File does not exist: ${this.uri}`); return dec.decode(f.data); }
   async text() { await this.loaded(); return this.textSync(); }
   /** A file kept only in IndexedDB comes back into memory. */

@@ -15,6 +15,8 @@
   "listenSelection": "Odsłuchaj zaznaczenie",
   "loading": "Wczytywanie…",
   "more": "Więcej",
+  "moveDown": "W dół",
+  "moveUp": "W górę",
   "off": "Wył.",
   "ok": "OK",
   "on": "Wł.",
@@ -22,6 +24,7 @@
   "or": "lub",
   "pause": "Pauza",
   "remove": "Usuń",
+  "rename": "Zmień nazwę",
   "retry": "Spróbuj ponownie",
   "save": "Zapisz",
   "saved": "Zapisano",
@@ -30,6 +33,7 @@
   "send": "Wyślij",
   "share": "Udostępnij",
   "showMore": "Pokaż więcej",
+  "stillLoading": "Jeszcze się wczytuje — spróbuj za chwilę.",
   "stop": "Zatrzymaj",
   "ui": {
     "barKit": {

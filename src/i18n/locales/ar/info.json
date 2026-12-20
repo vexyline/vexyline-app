@@ -80,6 +80,8 @@
     "structure": "العناوين",
     "sync": "المزامنة",
     "synced": "جاء من مضيف مرتبط",
+    "toolActions": "يمكنهم أن يطلبوا منه: {{list}}",
+    "toolFor": "أداة للمساعدين",
     "transcript": "{{n}} جملة · {{w}} كلمة",
     "transcriptPlain": "النص المفرّغ",
     "transcriptSub": "النص المفرّغ (متزامن)",

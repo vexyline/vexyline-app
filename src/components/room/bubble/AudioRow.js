@@ -4,17 +4,21 @@ import Feather from '@expo/vector-icons/Feather';
 import { useT } from '../../../i18n/useT';
 import { stylesFor } from './styles';
 
+import { useReduceMotion } from '../../../ui/motion';
+import { t as tx } from '../../../i18n';
 /** Sliding 35% sliver. Used until the engine reports real progress. */
 const Indeterminate = memo(function Indeterminate({ color }) {
   const x = useRef(new Animated.Value(0)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
+    if (calm) { x.setValue(0.5); return undefined; }   // round 139: the sliver rests in the middle
     const loop = Animated.loop(   // Endless loops are not "interactions" (they'd stall InteractionManager)
       Animated.timing(x, {
       toValue: 1, duration: 1100, easing: Easing.inOut(Easing.quad), isInteraction: false, useNativeDriver: true,
     }));
     loop.start();
     return () => loop.stop();
-  }, [x]);
+  }, [x, calm]);
   return (
     <Animated.View style={{
       position: 'absolute', left: 0, top: 0, bottom: 0, width: '35%',
@@ -62,7 +66,7 @@ function AudioRow({ audio, theme, onPlay, onCancel, isCurrent, isPlaying }) {
               ? `${Math.round(p * 100)}%`
               : t('room.audio.generating', 'Generating speech')}
         </Text>
-        <Pressable onPress={onCancel} hitSlop={8}>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.cancel', 'Cancel')} onPress={onCancel} hitSlop={8}>
           <Feather name="x" size={14} color={theme.colors.textGhost} />
         </Pressable>
       </View>

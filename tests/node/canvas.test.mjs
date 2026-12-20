@@ -229,7 +229,8 @@ const measureText = (t, s) => ({ width: String(t).length * (s.size || 15) * 0.5,
     const files = make('Test');
     const c = checkApp(files);
     assert.equal(c.ok, true, `${name}: ${c.problems.join('; ')}`);
-    assert.equal(buildAppHtml(files).engine, name === 'synth' ? 'web' : name === 'bevy' ? 'bevy' : 'canvas', name);
+    // Round 157: the card maker is a web page (and a tool) like synth.
+    assert.equal(buildAppHtml(files).engine, name === 'synth' || name === 'card' ? 'web' : name === 'bevy' ? 'bevy' : 'canvas', name);
   }
   // Run a canvas template's modules: inline the @app imports into one script.
   const runTemplate = (files) => {

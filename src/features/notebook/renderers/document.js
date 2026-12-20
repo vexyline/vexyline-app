@@ -2,6 +2,8 @@
  * Imported documents. The artifact holds only a preview; the full extracted
  * text is a file (artifact.textUri), read when the viewer opens. Very long
  * documents render their first part — the index covers all of it.
+ * Round 147: one that came from a host (another device's, or a shared link) has its text in
+ * `content` — shown as itself, not as "could not be displayed in its usual form".
  */
 import React, { memo, useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
@@ -15,6 +17,7 @@ import { readText } from '../../../services/documents/storage';
 export const normalize = (artifact) => ({
   preview: artifact.preview || '',
   textUri: artifact.textUri || null,
+  content: typeof artifact.content === 'string' && artifact.content ? artifact.content : null,
   warning: artifact.warning || null,
   needsOcr: !!artifact.needsOcr,
   meta: [
@@ -22,7 +25,7 @@ export const normalize = (artifact) => ({
     artifact.pages && `${artifact.pages} page${artifact.pages === 1 ? '' : 's'}`,
     artifact.words && `${artifact.words.toLocaleString()} words`,
   ].filter(Boolean).join(' · '),
-  isEmpty: !artifact.preview && !artifact.textUri && !artifact.warning,
+  isEmpty: !artifact.preview && !artifact.textUri && !artifact.warning && !(typeof artifact.content === 'string' && artifact.content),
 });
 
 export const Body = memo(function DocumentBody({ data, theme }) {
@@ -32,12 +35,12 @@ export const Body = memo(function DocumentBody({ data, theme }) {
 
   useEffect(() => {
     let alive = true;
-    if (!data.textUri) { setText(data.preview); return undefined; }
+    if (!data.textUri) { setText(data.content || data.preview); return undefined; }
     readText(data.textUri)
-      .then(t => { if (alive) setText(t || data.preview); })
-      .catch(() => { if (alive) setText(data.preview); });
+      .then(t => { if (alive) setText(t || data.content || data.preview); })
+      .catch(() => { if (alive) setText(data.content || data.preview); });
     return () => { alive = false; };
-  }, [data.textUri, data.preview]);
+  }, [data.textUri, data.preview, data.content]);
 
   return (
     <View style={{ gap: 14 }}>
@@ -55,4 +58,4 @@ export const Body = memo(function DocumentBody({ data, theme }) {
   );
 });
 
-export const toPlainText = (data) => data.preview || '';
+export const toPlainText = (data) => data.content || data.preview || '';

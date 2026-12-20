@@ -46,7 +46,7 @@ function SelectTextSheet({ visible, text, title, onClose }) {
         <Feather name="copy" size={15} color={c.accent} />
         <Text style={{ color: c.accent, fontWeight: '700', fontSize: 13 }}>{t('room.select.copyAll', 'Copy all')}</Text>
       </Pressable>
-      <Pressable onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
     </View>
   );
 

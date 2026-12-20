@@ -73,6 +73,7 @@
     "newRoom": "Nueva sala con {{name}}",
     "settings": "Ajustes del asistente"
   },
+  "sayHiTo": "Saluda a {{name}}",
   "search": "Buscar salas",
   "searchAppsHint": "Apps publicadas en tus hosts: escribe un nombre.",
   "searchAppsPublic": "Apps publicadas en Vexyline Cloud: escribe un nombre.",

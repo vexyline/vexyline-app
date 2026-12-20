@@ -70,6 +70,7 @@
     "newRoom": "Neuer Raum mit {{name}}",
     "settings": "Assistenteneinstellungen"
   },
+  "sayHiTo": "Sag {{name}} Hallo",
   "search": "Räume suchen",
   "searchAppsHint": "Auf deinen Hosts veröffentlichte Apps — gib einen Namen ein.",
   "searchAppsPublic": "Auf Vexyline Cloud veröffentlichte Apps — gib einen Namen ein.",

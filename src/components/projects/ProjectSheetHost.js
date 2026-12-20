@@ -9,7 +9,7 @@
  * Mounted once inside the navigator (AppStack), next to the other global hosts.
  */
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet, Pressable, Linking } from 'react-native';
+import { View, Text, ActivityIndicator, StyleSheet, Pressable } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import Feather from '@expo/vector-icons/Feather';
@@ -24,6 +24,7 @@ import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
 import { ProjectSheet } from './ProjectSheet';
 
+import { openWeb } from '../../utils/safeLink';
 let want = null;
 const subs = new Set();
 const emit = () => subs.forEach(f => { try { f(); } catch { /* */ } });
@@ -114,7 +115,7 @@ function Opened({ ask }) {
             {p.state === 'running' ? t('projects.state.running', 'Running') : p.state === 'deploying' ? t('projects.state.deploying', 'Starting…') : t('projects.state.stopped', 'Stopped')}
           </Text>
           {p.state === 'running' && p.url ? (
-            <Pressable onPress={() => Linking.openURL(p.url).catch(() => {})} style={[st.cta, { backgroundColor: c.accent }]} accessibilityRole="link">
+            <Pressable onPress={() => openWeb(p.url)} style={[st.cta, { backgroundColor: c.accent }]} accessibilityRole="link">
               <Feather name="external-link" size={17} color={c.bgBase} />
               <Text style={{ color: c.bgBase, fontWeight: '700', fontSize: 15 }} numberOfLines={1}>{p.url.replace(/^https?:\/\//, '')}</Text>
             </Pressable>

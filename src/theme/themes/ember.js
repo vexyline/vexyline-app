@@ -11,7 +11,7 @@ const ember = {
     accentMuted:       '#2C1A04',
     textPrimary:       '#FEF3C7',
     textSecondary:     '#96856E',
-    textGhost:         '#6B5D44',
+    textGhost:         '#74664D',
     border:            '#2B1E0F',
     borderStrong:      '#3D2A14',
     danger:            '#F87171',

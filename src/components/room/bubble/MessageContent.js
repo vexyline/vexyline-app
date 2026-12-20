@@ -76,6 +76,8 @@ const Inline = memo(function Inline({ text, style, theme, trail = null }) {
 // A small gap before the time (round 50: one figure space — round 49's two were too much).
 const TRAIL_GAP = '\u2007 ';
 const Trail = ({ trail }) => (trail ? <Text style={md.trail}>{`${TRAIL_GAP}${trail}`}</Text> : null);
+/** The same invisible room for the time, for text shown outside MessageContent (InkReveal, round 139). */
+export const TrailSpacer = Trail;
 /**
  * The time did not fit on the last line and went to a line of its own (round 50):
  * that line is a full text line tall — the space above the time looked like an
@@ -231,8 +233,10 @@ const MarkdownText = memo(function MarkdownText({ text, style, theme, trail = nu
           const openTable = () => setTableOpen(b);
           const width = Math.max(110, Math.round(260 / Math.min(3, cols)) + 40);
           return (
-            // Horizontal scroll: a wide table must not squash or clip.
-            <View key={i}>
+            // Horizontal scroll: a wide table must not squash or clip. Round 167: on the web the block is
+            // as wide as its table (up to the bubble), so "N columns · open" sits at the table's edge — on a
+            // desktop it was a whole screen away from a narrow table.
+            <View key={i} style={Platform.OS === 'web' ? md.tableBlockWeb : null}>
             <Pressable onPress={openTable} hitSlop={6} style={md.tableOpen} accessibilityRole="button"
               accessibilityLabel={tx('room.ui.messageContent.openTable', 'Open table')}>
               <Feather name="maximize-2" size={12} color={theme.colors.textGhost} />
@@ -328,6 +332,7 @@ const md = StyleSheet.create({
   math: { textAlign: 'center', fontStyle: 'italic', fontSize: 17, marginVertical: 6 },
   mathScript: { fontSize: 12 },
   tableScroll: { marginVertical: 4 },
+  tableBlockWeb: { alignSelf: 'flex-start', maxWidth: '100%' },
   tableOpen: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-end', paddingVertical: 2 },
   table: { paddingRight: 8 },
   trHead: { flexDirection: 'row', borderBottomWidth: 1, paddingBottom: 4 },

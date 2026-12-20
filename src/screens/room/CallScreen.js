@@ -21,6 +21,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExtern
 import { View, Text, Pressable, StyleSheet, ScrollView, Animated, Easing, FlatList, useWindowDimensions, PanResponder, LayoutAnimation, TextInput } from 'react-native';
 import { Canvas, Rect, LinearGradient, vec } from '@shopify/react-native-skia';
 import { Keyboard, Dimensions } from 'react-native';
+import { withSkia } from '../../ui/skiaGate';
 import { useFocusEffect } from '@react-navigation/native';
 import { useScreenInsets } from '../../navigation/useScreenInsets';
 import ContextMenu from '../../components/ui/ContextMenu';
@@ -28,7 +29,7 @@ import UserProfileSheet from '../../components/people/UserProfileSheet';
 import Feather from '@expo/vector-icons/Feather';
 import { useDispatch, useSelector } from 'react-redux';
 import { setCallLayout } from '../../store/slices/uiSlice';
-import { nextLayout } from '../../services/calls/callLayout';
+import { nextLayout, splitScreens, isScreenKey, ownerOf } from '../../services/calls/callLayout';
 import { useCallLayout } from '../../features/calls/useCallLayout';
 import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
@@ -51,6 +52,9 @@ import { messageStore } from '../../db/store';
 import { notify } from '../../ui/notifyStore';
 import { serverText } from '../../services/server/protocol';
 
+import { useReduceMotion, reduceMotion } from '../../ui/motion';
+import { currentBindings, display, isMac } from '../../services/shortcuts/shortcuts';
+import { t as tx } from '../../i18n';
 const EMPTY = [];
 /** The call's colour: the theme's accent (round 47 K6). */
 const live = (c) => c.accent;
@@ -67,15 +71,17 @@ function Face({ instanceId, account, name, avatar, size, me = false }) {
 /** A pulse around a circle: speaking (a quick glow) or ringing (a slow wave). */
 function usePulse(on, slow) {
   const v = useRef(new Animated.Value(0)).current;
+  const calm = useReduceMotion();
   useEffect(() => {
     if (!on) { v.stopAnimation(); v.setValue(0); return undefined; }
+    if (calm) { v.setValue(1); return undefined; }   // round 139: a steady ring, still meaning "speaking"
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(v, { toValue: 1, duration: slow ? 1100 : 420, easing: Easing.out(Easing.quad), useNativeDriver: true, isInteraction: false }),
       Animated.timing(v, { toValue: slow ? 0 : 0.45, duration: slow ? 300 : 520, easing: Easing.in(Easing.quad), useNativeDriver: true, isInteraction: false }),
     ]));
     loop.start();
     return () => loop.stop();
-  }, [on, slow, v]);
+  }, [on, slow, v, calm]);
   return v;
 }
 
@@ -110,10 +116,12 @@ function Tile({ p, me, instanceId, theme, w, h, url, mirror, ringing = false, t,
         </Pressable>
       )}
       <View style={st.tag}>
-        {!ringing && !p.mic && <Feather name="mic-off" size={12} color={RTCView ? '#fff' : c.danger} />}
+        {!ringing && !p.mic && !p.screenTile && <Feather name="mic-off" size={12} color={RTCView ? '#fff' : c.danger} />}
         {!ringing && p.screen && <Feather name="monitor" size={12} color={ink} />}
         <Text style={[st.tagText, { color: ink }, !RTCView && st.noShadow]} numberOfLines={1}>
-          {ringing ? t('call.ringingName', '{{name}} · ringing…', { name: p.name || '…' }) : `${p.name || '…'}${me ? ` · ${t('call.you', 'You')}` : ''}`}
+          {ringing ? t('call.ringingName', '{{name}} · ringing…', { name: p.name || '…' })
+            : p.screenTile ? t('call.screenOf', "{{name}}'s screen", { name: p.name || '…' })
+              : `${p.name || '…'}${me ? ` · ${t('call.you', 'You')}` : ''}`}
         </Text>
       </View>
     </Pressable>
@@ -135,17 +143,22 @@ const EDGE = 44;      // its top edge fades in over this many points
  * The chat's glass (round 49): a SMOOTH fade at its top edge (a Skia gradient
  * — no bands), then a see-through tint below; both follow the top as it grows.
  */
+// Round 143: drawn once CanvasKit is in on the web (ui/skiaGate); the tint below is there at once.
+const GlassEdge = withSkia(function GlassEdge({ color, solid, width }) {
+  return (
+    <Canvas style={{ position: 'absolute', top: 0, left: 0, width, height: EDGE }}>
+      <Rect x={0} y={0} width={width} height={EDGE}>
+        <LinearGradient start={vec(0, 0)} end={vec(0, EDGE)} colors={[alpha(color, 0), solid]} />
+      </Rect>
+    </Canvas>
+  );
+});
+
 function Glass({ color, width }) {
   const solid = alpha(color, GLASS);
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {width > 0 && (
-        <Canvas style={{ position: 'absolute', top: 0, left: 0, width, height: EDGE }}>
-          <Rect x={0} y={0} width={width} height={EDGE}>
-            <LinearGradient start={vec(0, 0)} end={vec(0, EDGE)} colors={[alpha(color, 0), solid]} />
-          </Rect>
-        </Canvas>
-      )}
+      {width > 0 && <GlassEdge color={color} solid={solid} width={width} />}
       <View style={{ position: 'absolute', top: EDGE, left: 0, right: 0, bottom: 0, backgroundColor: solid }} />
     </View>
   );
@@ -340,7 +353,7 @@ function CallActions({ visible, onClose, room, server, call, me, instanceId, the
   const header = (
     <View style={st.sheetHead}>
       {page !== 'main' ? (
-        <Pressable onPress={() => setPage('main')} hitSlop={10} style={st.sheetBtn}><Feather name="chevron-left" size={20} color={c.textSecondary} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.back', 'Back')} onPress={() => setPage('main')} hitSlop={10} style={st.sheetBtn}><Feather name="chevron-left" size={20} color={c.textSecondary} /></Pressable>
       ) : <View style={st.sheetBtn} />}
       <Text style={{ flex: 1, textAlign: 'center', fontSize: 15, fontWeight: '600', color: c.textPrimary }} numberOfLines={1}>
         {page === 'invite' ? t('call.inviteTitle', 'Invite to the call') : t('call.title', 'Call')}
@@ -350,7 +363,7 @@ function CallActions({ visible, onClose, room, server, call, me, instanceId, the
           <Feather name="check" size={20} color={picked.size ? c.accent : c.textGhost} />
         </Pressable>
       ) : (
-        <Pressable onPress={onClose} hitSlop={10} style={st.sheetBtn}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={tx('common.close', 'Close')} onPress={onClose} hitSlop={10} style={st.sheetBtn}><Feather name="x" size={19} color={c.textSecondary} /></Pressable>
       )}
     </View>
   );
@@ -456,7 +469,13 @@ export default function CallScreen({ route, navigation }) {
   const layoutMode = useSelector(s => s.ui.callLayout) || 'auto';
   const [area, setArea] = useState({ w: 0, h: 0 });
   const onArea = useCallback((e) => { const { width: aw, height: ah } = e.nativeEvent.layout; setArea(a => (Math.abs(a.w - aw) < 1 && Math.abs(a.h - ah) < 1 ? a : { w: Math.round(aw), h: Math.round(ah) })); }, []);
-  const tilePeople = useMemo(() => peopleIn(call).map(p => ({ key: `${p.account}:${p.device}`, cam: !!p.cam, screen: !!p.screen })), [call]);
+  // Round 139: someone sharing a screen with the camera on is two tiles (face + screen) when their screen
+  // comes on its own slot; an older app sends one picture and stays one tile.
+  const pttCombo = currentBindings().pushToTalk || null;
+  const pttKey = pttCombo ? display(pttCombo, isMac()) : null;
+  const twoVideosKey = Object.entries(media.remotes || {}).filter(([, r]) => r?.screenUrl).map(([k]) => k).sort().join('|');
+  const tilePeople = useMemo(() => splitScreens(peopleIn(call).map(p => ({ key: `${p.account}:${p.device}`, cam: !!p.cam, screen: !!p.screen })),
+    new Set(twoVideosKey ? twoVideosKey.split('|') : [])), [call, twoVideosKey]);
   const ringingList = call?.ringing || EMPTY;
   // In it on THIS run of the app (a call left by an earlier run is not ours to steer).
   const inIt = amIn(call, me, meDevice) && running?.localRoomId === roomId;
@@ -474,7 +493,7 @@ export default function CallScreen({ route, navigation }) {
   const [focus, setFocusRaw] = useState(null);
   const [full, setFullRaw] = useState(false);
   const layout = useCallLayout({ people: tilePeople, me: me && meDevice ? `${me}:${meDevice}` : null, speaking, mode: layoutMode, pinned: focus, w: area.w, h: area.h });
-  const animate = () => LayoutAnimation.configureNext(LayoutAnimation.create(180, 'easeInEaseOut', 'opacity'));
+  const animate = () => !reduceMotion() && LayoutAnimation.configureNext(LayoutAnimation.create(180, 'easeInEaseOut', 'opacity'));
   const cycleLayout = () => {
     animate();
     const next = nextLayout(layoutMode);
@@ -544,6 +563,14 @@ export default function CallScreen({ route, navigation }) {
             : t('call.noScreen', 'Screen sharing did not start') });
     }
   }), [act, roomId, media.mic, media.cam, media.screen, t]);
+  // Round 151: how many cameras — "Switch camera" only where there is another one (a computer with
+  // one camera showed it, and it did nothing).
+  const [camCount, setCamCount] = useState(null);
+  useEffect(() => {
+    let live = true;
+    if (media.cam) listCameras().then((cams) => { if (live) setCamCount(cams.length); }).catch(() => {});
+    return () => { live = false; };
+  }, [media.cam]);
   // The camera button (round 48 C5): off → which camera (when there is more than one).
   const onCam = useCallback(async (e) => {
     if (media.cam) { toggle('cam'); return; }
@@ -582,7 +609,14 @@ export default function CallScreen({ route, navigation }) {
     pickUp();
   }, [route.params?.answer, ring, rungMe, listed, pickUp]);
   // Full screen on someone whose video went (a shared screen stopped): back to the call (round 50).
-  const focusVideo = (() => { const fp = focus && people.find(p => `${p.account}:${p.device}` === focus); if (!fp) return null; return (fp.account === me && fp.device === inst?.deviceId) ? media.local : (media.remotes[`${fp.account}:${fp.device}`]?.video && (fp.cam || fp.screen) ? 'v' : null); })();
+  const focusVideo = (() => {
+    const fp = focus && people.find(p => `${p.account}:${p.device}` === ownerOf(focus));
+    if (!fp) return null;
+    if (fp.account === me && fp.device === inst?.deviceId) return media.local;
+    const r = media.remotes[`${fp.account}:${fp.device}`];
+    if (isScreenKey(focus)) return fp.screen && r?.screenUrl ? 'v' : null;
+    return (r?.video || r?.screenUrl) && (fp.cam || fp.screen) ? 'v' : null;
+  })();
   useEffect(() => { if (full && !focusVideo) setFullRaw(false); }, [full, focusVideo]);
   const connecting = !!route.params?.incoming && !call && !leaving;
 
@@ -622,14 +656,27 @@ export default function CallScreen({ route, navigation }) {
   }
 
   const keyOfP = (p) => `${p.account}:${p.device}`;
-  const urlOf = (p) => {
+  const urlOf = (p, asScreen = false) => {
     const isMe = p.account === me && p.device === inst?.deviceId;
     // Your own camera and your own shared screen too (round 48): you see what the others see.
-    if (isMe) return media.local;
+    if (isMe) return asScreen ? media.localScreen : media.local;
     const r = media.remotes[keyOfP(p)];
-    return r?.video && (p.cam || p.screen) ? r.url : null;
+    if (!r) return null;
+    // Round 139: a screen that comes on its own slot is shown from there — as its own tile, or as the
+    // person's one picture while their camera is off.
+    if (asScreen || (p.screen && !p.cam && r.screenUrl)) return p.screen ? r.screenUrl || (asScreen ? null : r.url) : null;
+    return r.video && (p.cam || p.screen) ? r.url : null;
   };
-  const focused = focus && people.find(p => keyOfP(p) === focus);
+  /** A tile's person: `key#screen` is their screen — the same person, shown as their screen. */
+  const tileOf = (key) => {
+    const p = people.find(x => keyOfP(x) === ownerOf(key));
+    if (!p) return null;
+    if (isScreenKey(key)) return { ...p, cam: false, screen: true, speaking: false, screenTile: true };
+    // Round 151: their screen has its own tile — this one is their camera (it carried the screen's
+    // mark too, so both tiles said "screen").
+    return tilePeople.some(x => isScreenKey(x.key) && ownerOf(x.key) === key) ? { ...p, screen: false } : p;
+  };
+  const focused = focus && tileOf(focus);
   const ringingShown = ringingList;
   const chatMax = Math.round(winH * 0.62);
   const myTile = people.find(p => p.account === me && p.device === inst?.deviceId);
@@ -671,13 +718,13 @@ export default function CallScreen({ route, navigation }) {
                   </Pressable>
                 );
               }
-              const p = people.find(x => keyOfP(x) === tl.key);
+              const p = tileOf(tl.key);
               if (!p) return null;
               const isMe = p.account === me && p.device === inst?.deviceId;
               return (
                 <View key={tl.key} style={[st.abs, { left: tl.x, top: tl.y }]}>
                   <Tile p={p} me={p.account === me} instanceId={instanceId} theme={theme} w={tl.w} h={tl.h}
-                    url={urlOf(p)} mirror={isMe && media.cam && media.front} t={t}
+                    url={urlOf(p, !!p.screenTile)} mirror={isMe && media.cam && media.front && !p.screenTile} t={t}
                     onPress={() => setFocus(focus === tl.key ? null : tl.key)} onLongPress={() => setPerson({ ...p, isMe })}
                     onFull={tl.small ? null : () => setFull(true, tl.key)} />
                 </View>
@@ -740,8 +787,8 @@ export default function CallScreen({ route, navigation }) {
         {/* Full screen (round 48 C2): their video over the middle — header and buttons stay; you in the corner. */}
         {!!fullP && (
           <View style={[StyleSheet.absoluteFill, { bottom: 8, backgroundColor: '#000', borderRadius: 18, overflow: 'hidden' }]}>
-            <Tile p={focused} me={focused.account === me} instanceId={instanceId} theme={theme} url={urlOf(focused)} t={t} full
-              mirror={focused.account === me && media.cam && media.front} onFull={() => setFull(false)} />
+            <Tile p={focused} me={focused.account === me} instanceId={instanceId} theme={theme} url={urlOf(focused, !!focused.screenTile)} t={t} full
+              mirror={focused.account === me && media.cam && media.front && !focused.screenTile} onFull={() => setFull(false)} />
             {!!media.local && myTile && keyOfP(myTile) !== focus && (() => {
               const RTCView = rtcView();
               return RTCView ? (
@@ -767,12 +814,16 @@ export default function CallScreen({ route, navigation }) {
         <View style={st.controls}>
           <CtlBtn icon={media.mic ? 'mic' : 'mic-off'} on={media.mic} halo={media.mic} theme={theme} onPress={() => toggle('mic')} onPressIn={media.mic ? undefined : prewarmMic} disabled={!inIt} label={t('call.mic', 'Microphone')} />
           <CtlBtn icon={media.cam ? 'video' : 'video-off'} on={media.cam} theme={theme} onPress={onCam} disabled={!inIt} label={t('call.camera', 'Camera')} />
-          {media.cam && <CtlBtn icon="refresh-cw" theme={theme} onPress={switchCamera} label={t('call.switchCamera', 'Switch camera')} />}
+          {media.cam && camCount !== 0 && camCount !== 1 && <CtlBtn icon="refresh-cw" theme={theme} onPress={switchCamera} label={t('call.switchCamera', 'Switch camera')} />}
           <CtlBtn icon="monitor" on={media.screen} theme={theme} onPress={() => toggle('screen')} disabled={!inIt} label={t('call.screen', 'Share screen')} />
           <Pressable onPress={inIt ? hangUp : minimize} style={[st.ctl, { backgroundColor: c.danger }]} accessibilityLabel={t('call.leave', 'Leave the call')}>
             <Feather name="phone-off" size={20} color="#fff" />
           </Pressable>
         </View>
+      )}
+      {/* Round 140: your push-to-talk key, where you look for the microphone (only once you set one). */}
+      {!typing && inIt && !media.mic && !!pttKey && (
+        <Text style={{ color: c.textGhost, fontSize: 12, textAlign: 'center', marginTop: 6 }}>{t('call.pttHint', 'Hold {{key}} to talk', { key: pttKey })}</Text>
       )}
 
       <ContextMenu visible={!!camMenu} onClose={() => setCamMenu(null)} position={camMenu ? { x: camMenu.x, y: camMenu.y } : undefined} align="center"

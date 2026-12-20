@@ -10,6 +10,7 @@ import Feather from '@expo/vector-icons/Feather';
 import BottomSheet from '../ui/BottomSheet';
 import { describe, useAgentActivity } from '../../features/agents/agentActivity';
 
+import { useReduceMotion } from '../../ui/motion';
 /** "now", "3 min ago", "2 h ago", "4 d ago". Pure — tested. */
 export function ago(at, t, now = Date.now()) {
   const s = Math.max(0, Math.round((now - Date.parse(at)) / 1000));
@@ -31,15 +32,17 @@ export default function AgentLivePill({ server, theme, t }) {
   const lastKey = last ? `${last.at}|${last.tool}|${last.target}` : '';
 
   // The dot breathes while an agent works.
+  const calm = useReduceMotion();
   useEffect(() => {
     if (!live) { pulse.stopAnimation(); pulse.setValue(0); return undefined; }
+    if (calm) { pulse.setValue(1); return undefined; }
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.out(Easing.quad), useNativeDriver: true }),
       Animated.timing(pulse, { toValue: 0, duration: 900, easing: Easing.in(Easing.quad), useNativeDriver: true }),
     ]));
     loop.start();
     return () => loop.stop();
-  }, [live, pulse]);
+  }, [live, pulse, calm]);
   // Each new step slides in.
   useEffect(() => {
     if (!lastKey) return;

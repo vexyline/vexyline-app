@@ -20,6 +20,8 @@ const RU = {
   scripts: /(рутин|воркфлоу|workflow|питон|python|javascript|песочниц|(запусти|выполни)\S*.{0,30}скрипт)/i,
   documents: /((напиши|составь|создай|сделай|подготовь).{0,40}(отч[её]т|стать|документ|план|сценари|конспект|сводк|письм))|документ|отч[её]т/i,
   team: /(спроси|передай|попроси).{0,20}ассистент/i,
+  makeAssistants: /((созда|сдела|нов|измени|поменя|настро)\S*.{0,30}ассистент)/i,
+  serverSetup: /((настро|организ|подготов|созда)\S*.{0,30}(сервер|пространств|комнат|рол))/i,
   goals: /(кажд(ый|ое|ую) (утро|день|час|вечер|недел)|ежедневн|следи|отслежива|сообщи,? когда|напоминай|цель|сам[ао]? проверя|автономн)/i,
   images: /(фото|картин|изображен|маск|размой|размыть|пиксел|нарисова|нарисуй|перерисуй|сгенерир|арт\b|аватар|(сделай|создай).{0,25}(так|похож|верси|в стиле|из это|по это))/i,
   apps: /(приложени|игр[уаы]|сайт|страниц|калькулятор|виджет)/i,
@@ -56,6 +58,18 @@ const INTL = {
 };
 
 export const GROUPS = {
+  // Round 157: arm the server this room is in (spaces, rooms, roles, assistants).
+  serverSetup: {
+    injectors: ['serverSetup'],
+    line: 'arm this server: spaces, rooms, roles',
+    re: /\b((set ?up|arm|organi[sz]e|structure|shape|prepare)\b.{0,30}\b(server|spaces?|rooms?|roles?|team)|(create|make|add)\b.{0,20}\b(spaces?|roles?|rooms? for)|(organiza|prepara|configura)\w*\b.{0,30}\b(servidor|espacios?|salas?|roles?))\b/i,
+  },
+  // Round 156: make or change the person's own assistants from a conversation.
+  makeAssistants: {
+    injectors: ['assistants'],
+    line: 'create/update/list_assistants — their own',
+    re: /\b((make|create|build|set up|new|add)\b.{0,30}\bassistants?|assistants?\b.{0,30}\b(instructions|settings|persona|rename|icon|colou?r)|(change|edit|update|rename|tweak)\b.{0,30}\bassistants?|(crea|haz|nuevo|cambia|edita)\w*\b.{0,30}\basistentes?)\b/i,
+  },
   // Round 74: something repeated or watched over time → the assistant may set itself a goal.
   goals: {
     injectors: ['goals'],
@@ -109,8 +123,9 @@ export const GROUPS = {
   // (read_file / edit_file from maps, write_file from workflows).
   apps: {
     injectors: ['apps', 'files', 'maps', 'workflows'],
-    line: 'create_app_project, list_apps, open_app (to edit one), check_app, send_to_app',
-    re: /\b(mini ?apps?|web ?apps?|apps?|application|website|web ?page|landing page|react|frontend|calculator|game|games|html|widget|tracker|dashboard|counter|timer|quiz app|to-?do)\b|\bapp'?s\b/i,
+    line: 'create_app_project, list_apps, open_app (to edit one), check_app, use_app, send_to_app',
+    // Round 157: "make a card that says…" — the card maker app is a tool (use_app).
+    re: /\b(mini ?apps?|web ?apps?|apps?|application|website|web ?page|landing page|react|frontend|calculator|game|games|html|widget|tracker|dashboard|counter|timer|quiz app|to-?do|card maker|(make|draw|create) (me )?(a |an )?(\w+ )?cards?)\b|\bapp'?s\b/i,
   },
   // Round 87: 3D is its own ability ("3D should be its own skill"): the model tools, and workspaces
   // for bigger work (scripts that generate geometry, several files, a game project).
@@ -199,8 +214,10 @@ const SYNONYMS = {
   images: ['images', 'image', 'photos', 'photo', 'pictures', 'mask', 'masks', 'blur', 'gallery', 'list_images', 'show_images', 'describe_marks', 'apply_mask_effect', 'generate_image', 'set_review', 'set_caption', 'caption', 'captions', 'dataset', 'copy_images_to_project', 'import_images_from_project', 'export_images_zip', 'dataset_manifest'],
   rooms: ['rooms', 'room', 'post', 'post_to_room', 'list_my_rooms', 'other room', 'chats'],
   goals: ['goals', 'goal', 'set_goal', 'list_goals', 'schedule', 'autonomous', 'monitor'],
+  serverSetup: ['serversetup', 'server_structure', 'create_space', 'create_room', 'create_role', 'set_room_assistants', 'add_assistant_to_server', 'spaces', 'roles', 'arm server'],
+  makeAssistants: ['makeassistants', 'create_assistant', 'update_assistant', 'list_assistants', 'new assistant', 'assistant settings', 'my assistants'],
   vision: ['vision', 'image', 'photo', 'look_again'],
-  apps: ['apps', 'app', 'list_apps', 'open_app', 'check_app', 'create_app_project', 'create_app', 'application'],
+  apps: ['apps', 'app', 'list_apps', 'open_app', 'check_app', 'create_app_project', 'create_app', 'application', 'use_app', 'app actions'],
   mcp: ['mcp', 'mcp_tools', 'mcp_call', 'mcp_servers', 'integrations', 'integration', 'connector', 'connectors'],
 };
 

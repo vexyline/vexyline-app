@@ -6,6 +6,14 @@
     "topLeft": "Arriba a la izquierda",
     "topRight": "Arriba a la derecha"
   },
+  "device": {
+    "gone": "No conectado ahora",
+    "mic": "Micrófono",
+    "speakers": "Altavoces",
+    "system": "Los del sistema"
+  },
+  "devices": "Micrófono y altavoces",
+  "devicesNote": "Para llamadas, mensajes de voz y dictado. Una llamada en curso pasa al nuevo al instante; si uno se desconecta, se usa el del sistema.",
   "keyboard": "Teclado",
   "layout": "Disposición",
   "layoutAuto": "Dos personas: la otra en grande, tú en una esquina. Unas pocas: una cuadrícula a la medida de la pantalla. Muchas: quienes hablaron último. Una pantalla compartida o alguien que tocas: en el escenario.",

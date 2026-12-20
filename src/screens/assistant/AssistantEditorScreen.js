@@ -64,6 +64,7 @@ import ServerAssistantAccess from '../../components/servers/ServerAssistantAcces
 import ServerAnswering from '../../components/servers/ServerAnswering';
 import { useLLMStatus } from '../../features/llm/useLLMStatus';
 import { assistantStyles } from '../../components/assistants/styles';
+import { t as tx } from '../../i18n';
 
 
 export default function AssistantEditorScreen({ route, navigation }) {
@@ -398,7 +399,7 @@ export default function AssistantEditorScreen({ route, navigation }) {
                           label={n.text}
                           value={trackLabel(n.track) || new Date(n.created_at).toLocaleDateString()}
                           right={(
-                            <Pressable onPress={() => dropNote(n.id)} hitSlop={10}>
+                            <Pressable accessibilityRole="button" accessibilityLabel={tx('common.remove', 'Remove')} onPress={() => dropNote(n.id)} hitSlop={10}>
                               <Feather name="x" size={16} color={c.textGhost} />
                             </Pressable>
                           )}

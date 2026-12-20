@@ -12,6 +12,10 @@ export function hideWebBoot() {
 }
 
 export function rememberBootColors(colors) {
+  // Round 162: the theme's accent as a CSS variable NOW too — the keyboard focus ring follows the theme.
+  if (typeof document !== 'undefined' && colors?.accent) {
+    try { document.documentElement.style.setProperty('--vx-accent', colors.accent); } catch { /* */ }
+  }
   if (typeof localStorage === 'undefined' || !colors?.bgBase) return;
   try { localStorage.setItem('vx.boot', JSON.stringify({ bg: colors.bgBase, mark: colors.textPrimary, accent: colors.accent })); } catch { /* full: the default colours then */ }
 }

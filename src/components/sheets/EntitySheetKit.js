@@ -218,13 +218,21 @@ export function Stats({ children }) {
   return <View style={st.stats}>{children}</View>;
 }
 
-export function Stat({ c, value, label }) {
-  return (
-    <View style={[st.stat, { backgroundColor: c.bgElevated }]}>
+export function Stat({ c, value, label, onPress = null }) {
+  const body = (
+    <>
       <Text style={[st.statValue, { color: c.textPrimary }]}>{value}</Text>
       <Text style={[st.statLabel, { color: c.textGhost }]} numberOfLines={1}>{label}</Text>
-    </View>
+    </>
   );
+  // Round 162: a count that opens what it counts (a server's members).
+  if (onPress) {
+    return (
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${value} ${label}`}
+        style={({ pressed }) => [st.stat, { backgroundColor: c.bgElevated }, pressed && { opacity: 0.7 }]}>{body}</Pressable>
+    );
+  }
+  return <View style={[st.stat, { backgroundColor: c.bgElevated }]}>{body}</View>;
 }
 
 /** A titled block of a profile (as the Rooms assistant profile has them). */

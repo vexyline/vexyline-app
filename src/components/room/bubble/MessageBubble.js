@@ -1,6 +1,6 @@
 import { t as tx } from '../../../i18n';
 import { artifactIndex } from '../../../store/selectors/artifactIndex';
-import React, { useRef, useEffect, useCallback, useMemo, memo } from 'react';
+import React, { useRef, useEffect, useCallback, useMemo, useState, memo } from 'react';
 import { View, Text, Pressable, Animated, ActivityIndicator, StyleSheet } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import { useT } from '../../../i18n/useT';
@@ -8,6 +8,8 @@ import { useMessageViews } from './useMessageViews';
 import { SelectionRowHit, useSelectedStyle } from './SelectionChrome';
 import { useSelectionActive } from '../../../features/room/selectionStore';
 import MessageContent, { canTrail } from './MessageContent';
+import InkReveal, { inkable } from './InkReveal';
+import ThinkingEdge from './ThinkingEdge';
 import SpokenText from './SpokenText';
 import { useSyncMark, retrySend } from '../../../features/room/syncMark';
 import BubbleFoot, { footTrail } from './BubbleFoot';
@@ -73,6 +75,8 @@ import { stylesFor } from './styles';
 import { hexToRgba } from '../../../utils/colors';
 import { WEB, textSelected, pressedWithMouse } from '../../../ui/webSelection';
 
+import { useReduceMotion } from '../../../ui/motion';
+import { colorOfId } from '../../../utils/idColor';
 /**
  * Layout only. Selection lives in SelectionChrome, the view list in
  * useMessageViews, formatting in MessageContent.
@@ -184,6 +188,8 @@ function MessageBubble({
           {...webMenu}
           style={llmPressable}
         >
+          {/* Round 139: a glint runs down its edge while it works. */}
+          <ThinkingEdge on={!!message.isStreaming || !!message.activity} />
           <View style={s.llmHeader}>
             {/* The name takes the room the header leaves (round 82): only allowed to shrink, it was
                 squeezed to nothing — assistants' names disappeared from their replies (as the rooms'
@@ -361,6 +367,16 @@ function PersonBubble({
   }, [s, isOwn, fresh, fade, slide, first, last]);
   const text = !message.forwarded ? active.text?.trim() : '';
   const fits = useMemo(() => !!text && canTrail(text), [text]);
+  // Round 139: a translation that just landed inks in (InkReveal) — once, short plain text, not with reduce motion.
+  const reduceMotion = useReduceMotion();
+  const was = useRef({ translating: !!message.isTranslating, text: active.text });
+  const [ink, setInk] = useState(null);
+  useEffect(() => {
+    const before = was.current;
+    was.current = { translating: !!message.isTranslating, text: active.text };
+    if (before.translating && !message.isTranslating && active.text && active.text !== before.text && !reduceMotion && !isOwn && inkable(active.text)) setInk(active.text);
+  }, [message.isTranslating, active.text, reduceMotion, isOwn]);
+  const endInk = useCallback(() => setInk(null), []);
   // No text: the time joins the LAST thing in the bubble — an audio row, or a
   // deleted document's line (round 40 B2/B3) — instead of a line of its own.
   // Round 80: a voice message whose file is still on its way is shown too (it was an EMPTY bubble).
@@ -374,9 +390,12 @@ function PersonBubble({
   const onRetry = useCallback(() => retrySend(message), [message]);
   const trail = trailOn ? footTrail({ createdAt: message.createdAt, active, editedAt: message.editedAt, viewCount: views.length, translating: !!message.isTranslating, marked: !!mark, spoken: !!message.transcript }) : null;
 
+  // Round 149: someone without a colour of their own gets the one their id gives — the same as in the
+  // room's people row and the server's members (it was a grey circle beside a coloured name up there).
+  const personColor = message.avatarColor || (!isOwn && message.userId ? colorOfId(message.userId) : null);
   const avatarStyle = useMemo(() => (
-    message.avatarColor ? [s.avatar, { backgroundColor: message.avatarColor }] : s.avatar
-  ), [s, message.avatarColor]);
+    personColor ? [s.avatar, { backgroundColor: personColor }] : s.avatar
+  ), [s, personColor]);
 
   const content = (
     <>
@@ -387,8 +406,9 @@ function PersonBubble({
       {!!audios.length && (
         <AudioFiles files={audios} onLongPress={longPressProp} roomId={message.roomId} sentAt={message.createdAt} trail={tailKind === 'audio' ? trail : null} author={isOwn ? tx('room.voiceNote.you', 'You') : message.displayName || null} messageId={message.id} />
       )}
-      {!message.forwarded && !!active.text?.trim() && (
-        <MessageContent text={active.text} role={message.role} theme={theme} style={s.text} trail={tailKind === 'text' ? trail : null} />
+      {!message.forwarded && !!active.text?.trim() && (ink && ink === active.text
+        ? <InkReveal text={active.text} style={s.text} accent={theme.colors.accent} ghost={theme.colors.textGhost} onDone={endInk} trail={tailKind === 'text' ? trail : null} />
+        : <MessageContent text={active.text} role={message.role} theme={theme} style={s.text} trail={tailKind === 'text' ? trail : null} />
       )}
     </>
   );
@@ -407,7 +427,7 @@ function PersonBubble({
       <View style={[s.column, isOwn ? s.columnOwn : s.columnOther]}>
         {!isOwn && first && !!message.displayName && (
           <Pressable onPress={onAvatar ? handleAvatar : undefined} disabled={!onAvatar} hitSlop={4}>
-            <Text style={[s.senderName, message.avatarColor && { color: message.avatarColor }]}>{message.displayName}</Text>
+            <Text style={[s.senderName, personColor && { color: personColor }]}>{message.displayName}</Text>
           </Pressable>
         )}
 

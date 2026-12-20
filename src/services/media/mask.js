@@ -6,10 +6,12 @@
 import { writeBase64 } from '../../utils/writeBase64';
 import { Skia, PaintStyle, StrokeCap, StrokeJoin, ImageFormat } from '@shopify/react-native-skia';
 import { File, Directory, Paths } from 'expo-file-system';
+import { skiaReady } from '../../ui/skiaGate';
 
 const MAX_SIDE = 2048;
 
 export function renderMask(strokes, imgW, imgH, id) {
+  if (!skiaReady()) return null; // round 143: drawn only after the editor (which waits for Skia) — never before
   const k = Math.min(1, MAX_SIDE / Math.max(imgW, imgH));
   const w = Math.max(1, Math.round(imgW * k)); const h = Math.max(1, Math.round(imgH * k));
   const surface = Skia.Surface.Make(w, h);

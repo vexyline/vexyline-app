@@ -35,7 +35,8 @@ import { parsePairLink, parseInviteLink, isInviteLink, normalizeUrl, parseJoinLi
 import { refreshServers, lookupServer, joinByHandle, requestJoin } from '../../services/server/serverSync';
 import { serverText } from '../../services/server/protocol';
 import * as api from '../../services/server/api';
-import { thisDeviceName, agentLabel, deviceIcon, flagOf } from '../../services/server/deviceName';
+import { thisDeviceName, agentLabel, deviceIcon, flagOf, devicesInOrder } from '../../services/server/deviceName';
+import { agoOf } from '../../services/server/projectHistory';
 import { notify } from '../../ui/notifyStore';
 import { useTheme } from '../../theme';
 import { useT } from '../../i18n/useT';
@@ -275,6 +276,7 @@ const devFact = (c) => ({ fontSize: 12.5, lineHeight: 17, color: c.textSecondary
 const platformName = (p) => ({ ios: 'iOS', android: 'Android', web: 'Web', windows: 'Windows', macos: 'macOS', linux: 'Linux' }[String(p || '').toLowerCase()] || p || '—');
 // A session's name: an old generic one ("Phone", "Web") gives way to what its browser says it is.
 const devName = (d) => (/^(phone|web|browser)$/i.test(String(d.name || '').trim()) && agentLabel(d.agent)) || d.name || '—';
+const DEVICES_SHOWN = 6;
 const when = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
 
 function DevicesBlock({ inst, c, t }) {
@@ -290,6 +292,7 @@ function DevicesBlock({ inst, c, t }) {
     try { setPairing(await api.devicePairing(inst.url, await accessToken(inst.id))); } catch (e) { setError(serverText(e)); }
   };
   const [openId, setOpenId] = useState(null);
+  const [all, setAll] = useState(false);
   const [signingOut, setSigningOut] = useState(null);   // 'others' | a device id — a spinner until it's done
   // Every device but this one (round 83: sessions that should not be there — one tap).
   const signOutOthers = () => ConfirmDialogService.show({
@@ -318,7 +321,9 @@ function DevicesBlock({ inst, c, t }) {
   });
   return (
     <View style={{ gap: 6 }}>
-      {devices === null ? <Skeleton.Rows rows={2} rowH={36} inset={0} /> : devices.map(d => {
+      {/* Round 162: this one first, then the most recently seen; each row says when it was last seen (a list of
+          fourteen "Chrome on Linux" told nothing apart); past six, the rest fold behind "Show N more". */}
+      {devices === null ? <Skeleton.Rows rows={2} rowH={36} inset={0} /> : devicesInOrder(devices).slice(0, all ? undefined : DEVICES_SHOWN).map(d => {
         // Tap a device for its details (round 83, asked for): what it is, when it signed in, when it
         // was last seen, its notifications — and Sign out there.
         const open = openId === d.id;
@@ -330,6 +335,7 @@ function DevicesBlock({ inst, c, t }) {
                 {d.current ? `${devName(d)} · ${Platform.OS === 'web' ? t('servers.thisBrowser', 'this browser') : t('servers.thisDevice', 'this one')}` : devName(d)}
                 {d.country ? `  ${flagOf(d.country)}` : ''}
               </Text>
+              {!d.current && !!d.lastSeenAt && signingOut !== d.id && <Text style={{ fontSize: 12, color: c.textGhost }} numberOfLines={1}>{agoOf(d.lastSeenAt, t)}</Text>}
               {signingOut === d.id && <ActivityIndicator size="small" color={c.textSecondary} />}
               <Feather name={open ? 'chevron-up' : 'chevron-down'} size={16} color={c.textGhost} />
             </Pressable>
@@ -352,6 +358,12 @@ function DevicesBlock({ inst, c, t }) {
           </View>
         );
       })}
+      {!all && (devices || []).length > DEVICES_SHOWN && (
+        <Pressable onPress={() => setAll(true)} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4 }}>
+          <Feather name="chevron-down" size={14} color={c.accent} />
+          <Text style={{ color: c.accent, fontWeight: '700', fontSize: 13.5 }}>{t('servers.devicesMore', 'Show {{n}} more', { n: devices.length - DEVICES_SHOWN })}</Text>
+        </Pressable>
+      )}
       {(devices || []).filter(d => !d.current).length > 1 && (
         <Pressable onPress={signingOut ? undefined : signOutOthers} disabled={!!signingOut} accessibilityRole="button" accessibilityState={{ busy: signingOut === 'others' }} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           {signingOut === 'others' && <ActivityIndicator size="small" color={c.danger} />}

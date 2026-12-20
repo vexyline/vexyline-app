@@ -21,6 +21,8 @@ export const ACTIONS = [
   { id: 'toggleOverlay', group: 'call', def: 'Mod+Shift+O', global: true, desktopOnly: true },
   { id: 'cycleLayout', group: 'call', def: 'Mod+Shift+G', global: false },
   { id: 'leaveCall', group: 'call', def: 'Mod+Shift+H', global: false },
+  // Round 139: held, not pressed — the microphone is on only while the key is down. No default: you pick it.
+  { id: 'pushToTalk', group: 'call', def: null, global: true, hold: true },
   { id: 'search', group: 'app', def: 'Mod+K', global: false },
   { id: 'settings', group: 'app', def: 'Mod+Comma', global: false },
   { id: 'shortcuts', group: 'app', def: 'Mod+Slash', global: false },
@@ -140,14 +142,19 @@ export function onShortcut(action, fn) {
   handlers.get(action).add(fn);
   return () => handlers.get(action)?.delete(fn);
 }
-/** Run an action's handlers (a key, or the desktop's global shortcut). → whether anything handled it. */
-export function fire(action) {
+/** Run an action's handlers (a key, or the desktop's global shortcut). `phase`: 'down' / 'up' for a held
+ * action (push to talk). → whether anything handled it. */
+export function fire(action, phase) {
   const set = handlers.get(action);
   if (!set?.size) return false;
   const list = [...set];
-  try { list[list.length - 1](); } catch { /* the handler's own problem */ }
+  try { list[list.length - 1](phase); } catch { /* the handler's own problem */ }
   return true;
 }
+
+/** The held action now (push to talk): { id, key } — released by its key going up, or the window losing focus. */
+let held = null;
+function release() { if (!held) return; const h = held; held = null; fire(h.id, 'up'); }
 
 const typing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || ''));
 /** A keydown → the action it is bound to (null: none, or typing a plain key in a field). Pure — tested. */
@@ -177,7 +184,16 @@ function onKey(e) {
   // Round 138: Esc closes what is open (a search) — also from inside its own text field.
   if (e.key === 'Escape' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && fire('escape')) { e.preventDefault(); e.stopPropagation(); return; }
   const id = actionFor(e);
+  if (id && actionOf(id)?.hold) {
+    if (held) return;
+    if (fire(id, 'down')) { held = { id, key: keyOf(e) }; e.preventDefault(); e.stopPropagation(); }
+    return;
+  }
   if (id && fire(id)) { e.preventDefault(); e.stopPropagation(); }
+}
+function onKeyUp(e) {
+  // The held key (not its modifiers: letting go of Ctrl first still holds until the key itself is up).
+  if (held && keyOf(e) === held.key) { release(); e.preventDefault?.(); }
 }
 
 let installed = false;
@@ -186,6 +202,8 @@ export function installShortcuts() {
   if (installed || typeof g.addEventListener !== 'function' || !g.document) return;
   installed = true;
   g.addEventListener('keydown', onKey, true);
+  g.addEventListener('keyup', onKeyUp, true);
+  g.addEventListener('blur', release);
 }
 
 /** A keyboard: the web and the desktop always; elsewhere once one has been used. */
@@ -194,5 +212,7 @@ export function keyboardPresent({ web = false } = {}) {
   return keyboardSeen;
 }
 export function onKeyboardSeen(fn) { keyboardSubs.add(fn); return () => keyboardSubs.delete(fn); }
-export const __reset = () => { handlers.clear(); current = bindings({}, {}); keyboardSeen = false; recording = null; };
+export const __reset = () => { handlers.clear(); current = bindings({}, {}); keyboardSeen = false; recording = null; held = null; };
 export const __key = onKey;
+export const __keyUp = onKeyUp;
+export const __blur = release;

@@ -112,12 +112,14 @@
     "seen": "Last seen: {{d}}",
     "since": "Signed in: {{d}}"
   },
+  "devicesMore": "Show {{n}} more",
   "displayName": "Your name",
   "err": {
     "closed": "The connection closed.",
     "disconnected": "Disconnected.",
     "fingerprint": "This link leads to a different server than the one that made it. Nothing was sent.",
     "hostOld": "{{name}} runs an older Vexyline (version {{v}}) without servers — update it and start it again.",
+    "mixedWeb": "This page is secure (https), so the browser blocks a server at a plain http address like {{host}}. Use the Vexyline app, or give the server an https address.",
     "noAnswer": "No answer from the server.",
     "notAddress": "That is not a server address (for example 192.168.1.20:7480).",
     "notConnected": "Not connected.",
@@ -129,7 +131,8 @@
     "protocolUpdate": "This server speaks protocol v{{v}}; update the app.",
     "revoked": "This device was signed out.",
     "timeout": "No answer from {{host}} in {{s}} s.",
-    "unreachable": "Can't reach {{host}}. Is the server running, and is this phone on the same network (or VPN)?"
+    "unreachable": "Can't reach {{host}}. Is the server running, and is this phone on the same network (or VPN)?",
+    "unreachableWeb": "Can't reach {{host}} from this browser. Is the server running and up to date? An older server accepts this web app only when VEXYLINE_WEB_ORIGINS includes {{origin}}."
   },
   "forget": {
     "body": "Its host cannot be reached, so it cannot be left or deleted there. This removes it, its rooms and its Library copies from this phone only. If the host comes back and you still belong, it appears again.",
