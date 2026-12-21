@@ -1,3 +1,5 @@
 {
-  "loadFailed": "This screen could not be downloaded. Check the connection."
+  "loadFailed": "This screen could not be downloaded. Check the connection.",
+  "loadSlow": "This screen is taking long to download.",
+  "loadUpdated": "Vexyline was updated. Reload to open this screen — nothing is lost."
 }

@@ -277,7 +277,7 @@ stuknij, a aplikacja przeniesie się do tej karty (druga ustępuje). W przegląd
 a **Shift+Enter** (lub Ctrl/⌘+Enter) wysyła wiadomość. Plany i kredyty kupowane w aplikacji webowej otwierają kasę na
 vexyline.com, już zalogowaną.
 
-Pliki działają jak w każdej przeglądarce: **Pobierz** zapisuje przez przeglądarkę, a **Udostępnij** otwiera arkusz udostępniania telefonu (na komputerze pobiera). W grafie Biblioteki kółko myszy przybliża. Zalogowany w aplikacji webowej? vexyline.com/account też cię zaloguje, bez hasła. To, co przechowuje aplikacja webowa (pokoje, ustawienia, jak daleko przeczytano każdy pokój), jest w pamięci tej przeglądarki dla witryny; jeśli przeglądarka ją wyczyści, pokoje na hoście wrócą z hosta.
+Pliki działają jak w każdej przeglądarce: **Pobierz** zapisuje przez przeglądarkę, a **Udostępnij** otwiera arkusz udostępniania telefonu (na komputerze pobiera). W grafie Biblioteki kółko myszy przybliża. Zalogowany w aplikacji webowej? vexyline.com/account też cię zaloguje, bez hasła. To, co przechowuje aplikacja webowa (pokoje, ustawienia, jak daleko przeczytano każdy pokój), jest w pamięci tej przeglądarki dla witryny; jeśli przeglądarka ją wyczyści, pokoje na hoście wrócą z hosta. Gdy pojawi się nowa wersja aplikacji webowej, powiadomienie zaproponuje **Przeładuj** — nic nie zginie.
 
 To, co wymaga samego telefonu, nie jest oferowane w przeglądarce: modele na urządzeniu, tłumaczenie
 i rozpoznawanie mowy na urządzeniu, powiadomienia przy zamkniętej przeglądarce, odblokowanie odciskiem palca i maszyny

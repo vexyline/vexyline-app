@@ -21,7 +21,8 @@ const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: '
  *    bundle — languages only when used) and whatever no longer belongs to it is let go.
  * Opening a room address with no connection gives the kept page; the app works on what it has.
  */
-const SHELL = 'vx-shell-1';
+// Round 190: a new keep — the old one could hold the app's PAGE under a script's name (below).
+const SHELL = 'vx-shell-2';
 const HASHED = /^\/(?:_expo\/static\/.+-[0-9a-f]{16,}\.\w+|assets\/.+\.[0-9a-f]{32}\.\w+|locales\/[a-z-]+\.[0-9a-f]{12}\.json)$/;
 const PLAIN = /^\/(?:canvaskit\.wasm|locales\/preload\.js|fonts\/[\w.-]+\.ttf|favicon\.ico)$/;
 const LOCALE = /^\/locales\/[a-z-]+\.[0-9a-f]{12}\.json$/;
@@ -42,6 +43,29 @@ function shellKind(request) {
 /** Only a whole, plain answer from this site is kept. */
 const keepable = (res) => !!res && res.ok && res.status === 200 && res.type === 'basic' && !res.redirected;
 
+/*
+ * Round 190 — A FILE THAT IS NOT THERE IS NOT THE PAGE. The server answers a missing file with the app's
+ * page (so /rooms/… addresses work), and the browser kept that page under the file's name for a year (its
+ * name says it never changes). A tab still open on the version before asked for a screen of that version:
+ * it got the page instead, and the call screen spun. A file (never the page itself) that comes back as a
+ * page is asked for once more past the browser's cache, and if it is still the page, it is a 404 — the
+ * screen says what happened and offers Reload.
+ */
+const isPage = (res) => /^text\/html\b/i.test(res?.headers?.get('content-type') || '');
+const notThere = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
+/** A file from the network, with an answer in time (a hung request left the screen spinning for good). */
+const FETCH_MS = 30000;
+function fetchInTime(request, init) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), FETCH_MS) : null;
+  return fetch(request, { ...(init || {}), ...(ctl ? { signal: ctl.signal } : {}) }).finally(() => clearTimeout(timer));
+}
+async function fileFromNetwork(request) {
+  let res = await fetchInTime(request);
+  if (isPage(res)) res = await fetchInTime(request, { cache: 'reload' });
+  return isPage(res) ? notThere() : res;
+}
+
 /** The bundle(s) a page starts. */
 const bundlesOf = (html) => [...html.matchAll(/<script[^>]+src="(\/_expo\/static\/js\/[^"?#]+\.js)"/g)].map((m) => m[1]).sort().join(' ');
 
@@ -56,12 +80,12 @@ async function keepVersion(cache, html) {
   // Round 163: each screen is a file of its own on the web now (~55 files) — all of them are read.
   for (let i = 0; i < scripts.length && i < 120; i++) {
     let res = await cache.match(scripts[i]);
-    if (!res) { res = await fetch(scripts[i]).catch(() => null); if (!keepable(res)) { whole = false; continue; } await cache.put(scripts[i], res.clone()); }
+    if (!res) { res = await fetch(scripts[i]).catch(() => null); if (!keepable(res) || isPage(res)) { whole = false; continue; } await cache.put(scripts[i], res.clone()); }
     for (const m of (await res.text()).matchAll(/["'](\/(?:_expo|assets|locales)\/[^"'\s?#]+)["']/g)) take(m[1]);
   }
   for (const p of want) {
     if (LOCALE.test(p) || (await cache.match(p))) continue; // a language is kept when it is used
-    try { const res = await fetch(p); if (keepable(res)) await cache.put(p, res); } catch { /* kept on its next use */ }
+    try { const res = await fetch(p); if (keepable(res) && !isPage(res)) await cache.put(p, res); } catch { /* kept on its next use */ }
   }
   if (!whole) return; // not all of it could be read: nothing is let go on a guess
   for (const old of await cache.keys()) {
@@ -85,13 +109,14 @@ async function answer(event, kind) {
   const cache = await caches.open(SHELL);
   if (kind === 'hashed') {
     const hit = await cache.match(request);
-    if (hit) return hit;
-    const res = await fetch(request);
+    if (hit && !isPage(hit)) return hit;
+    if (hit) await cache.delete(request);
+    const res = await fileFromNetwork(request);
     if (keepable(res)) event.waitUntil(cache.put(request, res.clone()).catch(() => {}));
     return res;
   }
   try {
-    const res = await fetch(request);
+    const res = kind === 'page' ? await fetch(request) : await fileFromNetwork(request);
     if (keepable(res)) event.waitUntil((kind === 'page' ? keepPage(res.clone()) : cache.put(request, res.clone())).catch(() => {}));
     return res;
   } catch (err) {
@@ -107,7 +132,7 @@ async function keepLoaded(paths) {
   const cache = await caches.open(SHELL);
   for (const p of paths.slice(0, 200)) {
     if (typeof p !== 'string' || !(HASHED.test(p) || PLAIN.test(p)) || (await cache.match(p))) continue;
-    try { const res = await fetch(p); if (keepable(res)) await cache.put(p, res); } catch { /* kept on its next use */ }
+    try { const res = await fetch(p); if (keepable(res) && !isPage(res)) await cache.put(p, res); } catch { /* kept on its next use */ }
   }
 }
 self.addEventListener('message', (e) => {

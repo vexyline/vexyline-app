@@ -6,8 +6,10 @@
   "installing": "正在下载更新……",
   "package": "用你的包管理器更新，或下载安装。",
   "ready": "Vexyline {{v}} 已发布",
+  "reload": "重新加载",
   "restart": "重启并更新",
   "restartTo": "重启以更新到 {{v}}",
   "title": "更新",
-  "upToDate": "已是最新"
+  "upToDate": "已是最新",
+  "web": "Vexyline 新版本已就绪"
 }

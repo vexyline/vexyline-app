@@ -1,6 +1,7 @@
 # Vexyline desktop (round 117): Windows, macOS (Apple silicon and Intel) and Linux, from one tag.
 #
-#   git tag desktop-v0.9.0 && git push origin desktop-v0.9.0
+#   v="desktop-v$(node -p "require('./desktop/src-tauri/tauri.conf.json').version")"   # round 192: the round's version
+#   git tag "$v" && git push origin "$v"
 #
 # Each platform builds the web app, takes llama.cpp's release for it (desktop/scripts/fetch-llama.mjs,
 # its SHA-256 checked) — with the GPU (round 118): Vulkan on Windows and Linux, Metal on Macs; Intel
@@ -48,8 +49,8 @@ jobs:
       HAS_APPLE_CERT: ${{ secrets.APPLE_CERTIFICATE != '' }}
       HAS_UPDATER_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && vars.TAURI_UPDATER_PUBKEY != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: '${{ matrix.target }}' }
@@ -118,7 +119,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.aur != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: PKGBUILD and .SRCINFO for the published .deb
         run: node desktop/aur/update.mjs --version "${{ inputs.aur }}" --repo "${{ github.repository }}"
       - name: Push to the AUR

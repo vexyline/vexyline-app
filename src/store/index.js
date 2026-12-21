@@ -1,6 +1,6 @@
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, createMigrate, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
-import { safeStorage } from './safeStorage';
+import { safeStorage, safeSerialize } from './safeStorage';
 
 import authReducer from './slices/authSlice';
 import roomsReducer from './slices/roomsSlice';
@@ -74,6 +74,8 @@ const persistConfig = {
   // AsyncStorage, guarded: an unreadable row is never replaced by an empty
   // start, an over-large save is refused, a good copy is kept (safeStorage.js).
   storage: safeStorage,
+  // Round 190: a part that JSON cannot write is written without what it cannot, never left out.
+  serialize: safeSerialize,
   // Must equal the highest key in `migrations`: redux-persist only runs
   // migrations up to this number. It was 4 while migration 5 existed, so the
   // notes → note rename never ran.

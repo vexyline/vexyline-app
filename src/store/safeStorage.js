@@ -103,3 +103,30 @@ export function makeSafeStorage(base = IN_BROWSER ? makeWebKV() : AsyncStorage, 
 }
 
 export const safeStorage = makeSafeStorage();
+
+/**
+ * How the saved state is written (round 190). redux-persist writes each part (auth, ui, rooms…) on its own,
+ * and a part that JSON could not write — a loop, a BigInt, a page element that got into the state — was
+ * left OUT of the saved state without a word: at the next start that part came back empty (signed out,
+ * settings gone). Now it is written without what cannot be written (a loop is cut where it repeats, a
+ * BigInt becomes text, functions and page elements are left out), and Diagnostics says which part it was.
+ */
+export function safeSerialize(x) {
+  try { return JSON.stringify(x); } catch (e) {
+    const ancestors = [];
+    const out = JSON.stringify(x, function keep(key, value) {
+      if (typeof value === 'bigint') return String(value);
+      if (typeof value === 'function' || typeof value === 'symbol') return undefined;
+      if (typeof value !== 'object' || value === null) return value;
+      if (typeof Node !== 'undefined' && value instanceof Node) return undefined;
+      while (ancestors.length && ancestors[ancestors.length - 1] !== this) ancestors.pop();
+      if (ancestors.includes(value)) return undefined;
+      ancestors.push(value);
+      return value;
+    });
+    if (!health.serializeFixed) health.serializeFixed = [];
+    const what = String(e?.message || e).slice(0, 160);
+    if (!health.serializeFixed.includes(what)) { health.serializeFixed.push(what); console.warn('[storage] a part of the state could not be written as it was:', what); changed(); }
+    return out;
+  }
+}

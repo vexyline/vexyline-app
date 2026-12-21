@@ -22,6 +22,11 @@
 #   - files git does not track (node_modules, a local .env, builds) are never touched nor staged.
 # --exact (publishing): the old way — every tracked file replaced by the zip's; refuses uncommitted changes.
 # Needs git and one of: unzip, bsdtar, python3.
+#
+# Round 190: the whole script is one function, read before it runs — this script is among the files an update
+# replaces, and bash reads a script as it goes: a new version copied over the running one made it read the
+# rest at the old place ("syntax error near unexpected token `)'" after every file was copied, nothing staged).
+main() {
 set -euo pipefail
 
 zip="" ; push=0 ; commit=0 ; force=0 ; exact=0
@@ -199,7 +204,7 @@ awk -F'\t' -v stamp="$stamp" '
       if (p == stamp) { if (O != T) print (T == "" ? "delete" : "take") "\t" p; continue }
       if (T == B) continue                         # the new round did not change it: yours, as it is
       if (O == B) { print (T == "" ? "delete" : "take") "\t" p; continue }   # only the new round changed it
-      if (O == T) continue                         # already the same
+      if (O == T) { if (O != "") print "stage\t" p; continue }   # already the round'"'"'s (a run cut short, or yours): staged
       if (T == "") { print "kept-deleted-upstream\t" p; continue }          # you changed it; the round removed it
       if (O == "") { print "kept-deleted-here\t" p; continue }              # you removed it; the round changed it
       print "merge\t" p
@@ -207,14 +212,19 @@ awk -F'\t' -v stamp="$stamp" '
   }' "$B" "$O" "$T" | LC_ALL=C sort -t$'\t' -k2 > "$tmp/plan"
 
 [ -z "$stamped" ] || echo "· $stamp: the stamp of your last local build — replaced by the zip's"
-taken=0 ; merged=0 ; conflicts=() ; binaries=() ; kept=()
+taken=0 ; merged=0 ; ready=0 ; conflicts=() ; binaries=() ; kept=()
 stage=()
 while IFS=$'\t' read -r act p; do
   case "$act" in
     take)
       # Round 188: touched after copying — cp -p keeps the zip's time, and a file of the same size and time as
       # git last saw it was taken as unchanged ("already up to date" though the zip changed it).
-      mkdir -p "$(dirname "$p")"; cp -p "$src/$p" "$p"; touch -- "$p"; stage+=("$p"); taken=$((taken + 1)) ;;
+      # Round 190: written beside it, then renamed over it — a program running from the old file (this script)
+      # keeps reading the old one.
+      mkdir -p "$(dirname "$p")"; cp -p "$src/$p" "$p.vx-new"; mv -f -- "$p.vx-new" "$p"; touch -- "$p"
+      stage+=("$p"); taken=$((taken + 1)) ;;
+    stage)
+      stage+=("$p"); ready=$((ready + 1)) ;;
     delete)
       if git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then git rm -q --cached -- "$p"; fi
       rm -f -- "$p"; taken=$((taken + 1)) ;;
@@ -236,7 +246,8 @@ done < "$tmp/plan"
 [ "${#stage[@]}" -eq 0 ] || git add -f -- "${stage[@]}"
 record_round
 
-echo "round ${round:-?} merged into your folder: $taken from the new round, $merged merged with your changes"
+already="" ; [ "$ready" -eq 0 ] || already=", $ready already as the round has them"
+echo "round ${round:-?} merged into your folder: $taken from the new round, $merged merged with your changes$already"
 for k in "${kept[@]+"${kept[@]}"}"; do echo "· $k"; done
 for b in "${binaries[@]+"${binaries[@]}"}"; do echo "· $b — changed by you and by the round; the round's is beside it: $b.round${round:-new}"; done
 if [ "${#conflicts[@]}" -gt 0 ]; then
@@ -248,3 +259,5 @@ if [ "${#conflicts[@]}" -gt 0 ]; then
   exit 3
 fi
 finish
+}
+main "$@"; exit $?

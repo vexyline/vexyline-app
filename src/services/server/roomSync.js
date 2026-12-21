@@ -488,6 +488,79 @@ const lastLook = new Map();
 
 /** Rooms renamed or deleted on this phone. */
 const lastAssistants = new Map();
+
+// ── a room's assistants, from its host (round 190) ──────────────────────
+// "I click on assistant entities in the entity bar and it shows 0 rooms for each assistant even though
+// there are rooms where this assistant is present": a room that came from another device (the web app,
+// a new phone) had no assistants of its own — the host kept them (room.assistants) but never said.
+// Now the host sends them with the room (absent: never set; [] taken off) and on every change.
+const idsOf = (room) => room?.assistantIds || (room?.assistantId ? [room.assistantId] : []);
+/** Rooms whose list of assistants did not reach the host yet (offline): theirs wins at the next connect. */
+const assistantsPending = new Set();
+/**
+ * What a local room becomes when its host names its assistants — as adding / removing them here does
+ * (useRoomActions). null: nothing changes (the same ones, in any order). Pure — tested.
+ */
+export function assistantChanges(room, hostIds) {
+  if (!Array.isArray(hostIds)) return null;
+  const ids = [...new Set(hostIds.filter(x => typeof x === 'string' && x))];
+  const had = idsOf(room);
+  if (had.length === ids.length && had.every(x => ids.includes(x))) return null;
+  const gone = new Set(had.filter(x => !ids.includes(x)));
+  return {
+    assistantIds: ids,
+    assistantId: room?.assistantId && ids.includes(room.assistantId) ? room.assistantId : (ids[0] || null),
+    isAssistantRoom: ids.length > 0,
+    participantIds: [...new Set([...(room?.participantIds || []).filter(x => !gone.has(x)), ...ids])],
+  };
+}
+/** The host's word on a room's assistants (a room list, room.updated, a server's rooms). */
+function hostAssistants(room, r) {
+  // Encrypted: its assistants are this device's (round 96). Someone else's room: theirs, not yours.
+  if (!room || room.e2e || room.guestOf || !r) return;
+  if (r.assistants == null) {
+    // Never told (made by an older app, or before round 190): a device that has them tells the host.
+    if (idsOf(room).length && (!room.serverId || manages(room.serverId))) syncRoomAssistants(room.id);
+    return;
+  }
+  if (assistantsPending.has(room.id)) { syncRoomAssistants(room.id); return; }
+  const changes = assistantChanges(room, r.assistants);
+  if (!changes) return;
+  lastAssistants.set(room.id, changes.assistantIds.join(','));
+  remote(() => storeRef.dispatch(updateRoomMeta({ roomId: room.id, changes })));
+}
+/** A new local room from the host: its assistants with it (nothing to send back). */
+function withHostAssistants(localId, r, { guest = false } = {}) {
+  if (guest || r?.kind === 'e2e' || !Array.isArray(r?.assistants) || !r.assistants.length) return {};
+  const changes = assistantChanges({}, r.assistants);
+  if (!changes) return {};
+  lastAssistants.set(localId, changes.assistantIds.join(','));
+  return changes;
+}
+
+// Round 190: an assistant that WRITES in a room counts as one of its own in the Rooms list's filter, on
+// every device (RoomScreen kept them only for a room opened on that device). Local only — the host's
+// list (who answers there) does not change.
+const seenSoon = new Map();   // local room → assistant ids
+let seenTimer = null;
+function noteAssistant(room, local) {
+  const aid = local?.role === 'assistant' ? local.assistantId : null;
+  if (!aid || idsOf(room).includes(aid) || (room.seenAssistantIds || []).includes(aid)) return;
+  if (!seenSoon.has(room.id)) seenSoon.set(room.id, new Set());
+  seenSoon.get(room.id).add(aid);
+  if (!seenTimer) seenTimer = setTimeout(flushSeen, 400);
+}
+function flushSeen() {
+  seenTimer = null;
+  const all = [...seenSoon]; seenSoon.clear();
+  remote(() => {
+    for (const [id, add] of all) {
+      const had = localRoom(id)?.seenAssistantIds || [];
+      const more = [...add].filter(x => !had.includes(x));
+      if (more.length) storeRef.dispatch(updateRoomMeta({ roomId: id, changes: { seenAssistantIds: [...had, ...more].slice(-20) } }));
+    }
+  });
+}
 const manages = (serverId) => {
   const sv = (storeRef?.getState().contacts?.servers || []).find(x => x.id === serverId);
   return !!sv && (sv.isOwner || (sv.perms || []).includes('ADMINISTRATOR') || (sv.perms || []).includes('MANAGE_ROOMS'));
@@ -618,7 +691,9 @@ export function onRemote(instanceId, e) {
   }
   if (e.t === 'room.created') {
     const r = e.d?.room;
-    if (!r || roomForServer(instanceId, r.id)) return;
+    if (!r) return;
+    const known = roomForServer(instanceId, r.id);
+    if (known) { hostAssistants(known, r); return; }
     // Round 96: an encrypted room comes only to a device that holds the keys (after the recovery
     // phrase it comes — see adoptLockedRooms).
     if (r.kind === 'e2e') {
@@ -652,6 +727,8 @@ export function onRemote(instanceId, e) {
       createdAt: r.createdAt || now, updatedAt: r.updatedAt || r.createdAt || now, sync: { instanceId, roomId: r.id },
       // Someone's room you were invited into (round 45 M3): theirs, you write in it.
       ...(e.d?.invitedBy ? { guestOf: e.d.invitedBy, ...lookOf(r) } : {}),
+      // Round 190: its assistants, as the host keeps them.
+      ...withHostAssistants(`sync_${r.id}`, r, { guest: !!e.d?.invitedBy }),
     }));
     lastRooms.set(`sync_${r.id}`, r.title);
     lastSync.set(`sync_${r.id}`, { instanceId, roomId: r.id });
@@ -725,6 +802,8 @@ export function onRemote(instanceId, e) {
     const look = room.serverId ? lookOf(e.d.room) : {};
     if (room.serverId) lastLook.set(room.id, lookKey(look));
     remote(() => storeRef.dispatch(updateRoomMeta({ roomId: room.id, changes: { title: e.d.room.title, ...look, listen: listenOf(e.d.room) } })));
+    // Round 190: its assistants changed on another device.
+    if (e.d.room.assistants != null) hostAssistants(localRoom(room.id) || room, e.d.room);
     return;
   }
   if (e.t === 'room.deleted') {
@@ -753,6 +832,7 @@ export function onRemote(instanceId, e) {
     m = { ...m, body: opened };
   }
   const local = fromServer(m, room.id, { accountId: instanceOf(instanceId)?.accountId });
+  if (e.t !== 'message.deleted') noteAssistant(room, local);
   if (e.t === 'message.deleted') {
     delete book.msgs[local.id];
     saveBook();
@@ -1203,10 +1283,15 @@ export async function answerOnHost(localRoomId, msgId, assistantId, { handoff = 
 /** The room's assistants, told to its host (a host assistant answers there unasked when it is the only one). */
 export function syncRoomAssistants(localRoomId) {
   const room = localRoom(localRoomId);
-  const c = room?.sync && connectionOf(room.sync.instanceId);
-  if (!c || room.e2e) return;   // round 96: an encrypted room's assistants are this device's, never the host's
-  const ids = room.assistantIds || (room.assistantId ? [room.assistantId] : []);
-  c.request('room.assistants', { room: room.sync.roomId, assistants: ids }).catch(() => {});
+  if (!room?.sync || room.e2e) return;   // round 96: an encrypted room's assistants are this device's, never the host's
+  const c = connectionOf(room.sync.instanceId);
+  const ids = idsOf(room);
+  // Round 190: not sent (offline) → sent at the next connect, and the host's older list does not win.
+  if (!c) { assistantsPending.add(localRoomId); return; }
+  assistantsPending.add(localRoomId);
+  c.request('room.assistants', { room: room.sync.roomId, assistants: ids })
+    .then(() => { if (idsOf(localRoom(localRoomId)).join(',') === ids.join(',')) assistantsPending.delete(localRoomId); })
+    .catch((e) => { if (e?.code !== 'network' && e?.code !== 'timeout') assistantsPending.delete(localRoomId); });
 }
 
 // ── server rooms (serverSync) ───────────────────────────────────────────
@@ -1224,6 +1309,8 @@ export function adoptServerRoom(instanceId, serverId, r) {
       lastLook.set(have.id, lookKey(look));
       remote(() => storeRef.dispatch(updateRoomMeta({ roomId: have.id, changes: { title: r.title, serverId, sync, spaceId, ...look, listen: listenOf(r), e2e: r.kind === 'e2e' } })));
     }
+    // Round 190: the server room's assistants (a server assistant's "rooms" counted none on the web).
+    hostAssistants(localRoom(have.id) || have, r);
   } else {
     const now = new Date().toISOString();
     const id = `sync_${r.id}`;
@@ -1232,6 +1319,7 @@ export function adoptServerRoom(instanceId, serverId, r) {
       // Round 97: a server's encrypted room (its name readable, its messages only with the keys).
       ...(r.kind === 'e2e' ? { e2e: true } : {}),
       createdAt: r.createdAt || now, updatedAt: r.updatedAt || r.createdAt || now, sync,
+      ...withHostAssistants(id, r),
     })));
     lastRooms.set(id, r.title);
     lastSync.set(id, sync);

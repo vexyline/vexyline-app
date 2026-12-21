@@ -1,3 +1,5 @@
 {
-  "loadFailed": "Dieser Bildschirm konnte nicht geladen werden. Prüfe die Verbindung."
+  "loadFailed": "Dieser Bildschirm konnte nicht geladen werden. Prüfe die Verbindung.",
+  "loadSlow": "Dieser Bildschirm lädt lange.",
+  "loadUpdated": "Vexyline wurde aktualisiert. Neu laden, um diesen Bildschirm zu öffnen – nichts geht verloren."
 }

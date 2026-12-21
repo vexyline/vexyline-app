@@ -282,7 +282,7 @@ tap it and the app moves to this tab (the other one steps aside). On the web, **
 and **Shift+Enter** (or Ctrl/⌘+Enter) sends the message. Plans and credits bought on the web app open the checkout on
 vexyline.com, already signed in.
 
-Files work as in any browser: **Download** saves through the browser, and **Share** opens the phone's share sheet (on a computer it downloads). In the Library graph, the mouse wheel zooms. Signed in to the web app? vexyline.com/account signs you in too, without the password. What the web app keeps (rooms, settings, how far each room was read) is in this browser's storage for the site; if the browser clears it, rooms on a host come back from the host.
+Files work as in any browser: **Download** saves through the browser, and **Share** opens the phone's share sheet (on a computer it downloads). In the Library graph, the mouse wheel zooms. Signed in to the web app? vexyline.com/account signs you in too, without the password. What the web app keeps (rooms, settings, how far each room was read) is in this browser's storage for the site; if the browser clears it, rooms on a host come back from the host. When a new version of the web app is out, a notice offers **Reload** — nothing is lost.
 
 What needs the phone itself is not offered on the web: models on the device, on-device translation
 and speech recognition, notifications while the browser is closed, fingerprint unlock and machines

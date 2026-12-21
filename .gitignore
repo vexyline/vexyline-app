@@ -20,6 +20,13 @@ google-services.json
 .env*.local
 .DS_Store
 npm-debug.*
+# Round 191: what a local build leaves in the folder — never part of the source (an `eas build --local`
+# writes build-<time>.apk / .aab / .ipa beside package.json; the Rust core's Android library is built).
+*.apk
+*.aab
+*.ipa
+build-*.tar.gz
+modules/vexyline-core/android/src/main/rustLibs/
 # The desktop app (rounds 117–118): llama.cpp fetched at build time, Tauri's generated files, the
 # updater config written by CI.
 desktop/src-tauri/gen/

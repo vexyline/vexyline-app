@@ -1,3 +1,5 @@
 {
-  "loadFailed": "Impossible de télécharger cet écran. Vérifiez la connexion."
+  "loadFailed": "Impossible de télécharger cet écran. Vérifiez la connexion.",
+  "loadSlow": "Cet écran met du temps à se télécharger.",
+  "loadUpdated": "Vexyline a été mis à jour. Rechargez pour ouvrir cet écran — rien n’est perdu."
 }

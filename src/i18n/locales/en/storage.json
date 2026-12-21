@@ -2,5 +2,11 @@
   "backup": "The saved app state was damaged — the last good copy was loaded.",
   "paused": "Saved app state could not be read — saving is paused so nothing is overwritten. Your messages and files are safe. See Settings → Diagnostics.",
   "private": "This browser window does not keep the app’s data (a private window?) — everything works, but it is forgotten when you reload or close it.",
-  "tooBig": "The app state got too large to save safely — the last good save is kept. See Settings → Diagnostics."
+  "tooBig": "The app state got too large to save safely — the last good save is kept. See Settings → Diagnostics.",
+  "unread": {
+    "body": "You are still signed in, and nothing was deleted — this start could not read it in time. Try again first.",
+    "bodyApp": "You are still signed in, and nothing was deleted — this start could not read it in time. Close the app and open it again.",
+    "continue": "Continue anyway",
+    "title": "Your saved data was not read"
+  }
 }

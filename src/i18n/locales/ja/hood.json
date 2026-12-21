@@ -18,6 +18,7 @@
     "paused": "保存を一時停止(読み取り不可)",
     "provider_first_words": "プロバイダー: 最初の語",
     "refused": "未保存(大きすぎる)",
+    "serializeFixed": "保存できない部分を除いて保存しました",
     "shared_names": "共有名",
     "size": "サイズ",
     "this_phone": "このスマートフォン",

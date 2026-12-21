@@ -77,7 +77,8 @@ const H = await import('../../src/services/server/projectHistory.js');
   assert.match(w, /onRetry=\{\(\) => setAttempt\(\(a\) => \(\{ n: a\.n \+ 1, Lazy: lazyOf\(\) \}\)\)\}/, 'Try again fetches again');
   assert.match(w, /return \{ default: guard\(m\[pick\], pick\) \}/, 'the screen\'s own errors stay with its error page');
   assert.match(w, /navigation\.goBack\(\)/, 'a way back from a screen that could not come');
-  assert.match(w, /setTimeout\(\(\) => setSlow\(true\), 250\)/, 'no spinner flash for a cached file');
+  // Round 190: the spinner after 250 ms, then (15 s) Back and Reload — setSlow(1) / setSlow(2).
+  assert.match(w, /setTimeout\(\(\) => setSlow\((true|1)\), 250\)/, 'no spinner flash for a cached file');
   const sw = src('public/vxfs-sw.js');
   assert.match(sw, /i < scripts\.length && i < 120;/, 'the worker reads every screen file (55 now; 40 before)');
   const fsw = src('src/platform/web/file-system.js');

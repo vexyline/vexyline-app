@@ -58,6 +58,7 @@ import LockScreen from '../components/security/LockScreen';
 import SnapshotHost from '../components/model3d/SnapshotHost';
 import ReportSheet from '../components/moderation/ReportSheet';
 import BootScreen from '../components/brand/BootScreen';
+import StateUnread from '../components/brand/StateUnread';
 import NotifyHost from '../components/ui/NotifyHost';
 import CelebrateHost from '../components/ui/Celebrate';
 import WalletEngineHost from '../components/wallet/WalletEngineHost';
@@ -164,6 +165,13 @@ const TerminalNavTheme = {
         detail: tx('update.package', 'Update it with your package manager, or download it.'),
         actions: [{ label: tx('update.download', 'Download'), run: openReleases }] }));
   }
+  // Round 190: the web app — a new version on the server is offered as Reload (it took Shift+F5).
+  if (Platform.OS === 'web' && !IS_DESKTOP && !__DEV__) {
+    const { watchForUpdates, reloadApp } = require('../platform/web/appVersion');   // eslint-disable-line global-require
+    // One button, on the pill itself (a detail would fold it away).
+    watchForUpdates(() => notify({ kind: 'info', icon: 'download', ms: 10 * 60_000, text: tx('update.web', 'A new version of Vexyline is ready'),
+      actions: [{ label: tx('update.reload', 'Reload'), run: reloadApp }] }));
+  }
   // Every workspace write re-maps its file (the map never goes stale).
   followWorkspaceWrites();
   // Entries inherit their folder's access (features/notebook/access).
@@ -228,6 +236,9 @@ export default function RootNavigator() {
   const activeSTTModel = useSelector(state => state.ui.activeSTTModel) || DEFAULT_STT_ID;
 
   const showApp = (!!token && !isGuest) || (isGuest && onboardingDone);
+  // Round 190: the saved state was not read at this start — said, instead of a first screen that looks
+  // signed out (signing in there built a second, empty app over the stored one).
+  const [stateUnread, setStateUnread] = useState(() => storageHealth().paused.includes('persist:root'));
   const dispatch = useDispatch();
   const visitor = !showApp && isSharedPath(BOOT_PATH);
   useEffect(() => {
@@ -297,7 +308,7 @@ export default function RootNavigator() {
         onStateChange={(st2) => { navState.current = st2; capRootStack(st2); flushAppPath(); }}
         onReady={onNavReady}
       >
-        {showApp ? <AppStack /> : <AuthStack />}
+        {showApp ? <AppStack /> : stateUnread ? <StateUnread onContinue={() => setStateUnread(false)} /> : <AuthStack />}
       </NavigationContainer>}
       {/* The one status bar, following the theme (dark icons on light themes). */}
       <ThemedStatusBar />

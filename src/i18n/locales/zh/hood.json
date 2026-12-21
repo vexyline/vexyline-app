@@ -18,6 +18,7 @@
     "paused": "保存已暂停（无法读取）",
     "provider_first_words": "服务商：首个词",
     "refused": "未保存（过大）",
+    "serializeFixed": "已保存（不含无法保存的部分）",
     "shared_names": "共享名称",
     "size": "大小",
     "this_phone": "这部手机",

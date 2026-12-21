@@ -75,7 +75,8 @@ const code = (p) => src(p).split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(
   assert.match(nav, /webLazy\(\(\) => import\('\.\.\/screens\/wallet\/WalletScreen'\), 'default', \{ \.\.\.FIRST, placeholder: WalletPlaceholder \}\)/);
   assert.match(nav, /import WalletPlaceholder from '\.\.\/screens\/wallet\/WalletSkeleton';/);
   const w = code('src/navigation/webLazy.js');
-  assert.match(w, /<Suspense fallback=\{placeholder \? React\.createElement\(placeholder\) : <Placeholder \/>\}>/);
+  // Round 190: the plain placeholder takes the screen's navigation (its Back after 15 s).
+  assert.match(w, /<Suspense fallback=\{placeholder \? React\.createElement\(placeholder\) : <Placeholder( navigation=\{props\.navigation\})? \/>\}>/);
   assert.match(code('src/screens/wallet/WalletScreen.js'), /pub === undefined \? <WalletSkeleton c=\{c\} \/>/, 'the same skeleton inside');
   ok('wallet: its skeleton at once, also while its code arrives');
 }

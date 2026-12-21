@@ -1,6 +1,6 @@
 {
   "name": "vexyline",
-  "version": "0.9.0-beta.1",
+  "version": "0.9.192",
   "main": "index.js",
   "dependencies": {
     "@expo/metro-runtime": "~57.0.17",
@@ -86,8 +86,9 @@
     "docs:check": "node scripts/build-vexy-docs.js --check",
     "test:node": "node scripts/build-vexy-docs.js && node tests/node/run.mjs",
     "lint": "eslint --no-inline-config -c scripts/eslint.config.mjs \"src/**/*.js\" App.js && node scripts/check-tdz.js",
-    "check": "node scripts/build-info.js && npm run i18n:check && npm run docs:check && npm run lint && npm run test:node",
+    "check": "node scripts/version.mjs --check && node scripts/build-info.js && npm run i18n:check && npm run docs:check && npm run lint && npm run test:node",
     "build-info": "node scripts/build-info.js",
+    "set-version": "node scripts/version.mjs",
     "i18n": "node scripts/i18n.js",
     "i18n:check": "node scripts/i18n.js --check",
     "i18n:new": "node scripts/i18n-tools.js new",

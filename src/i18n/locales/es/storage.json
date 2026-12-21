@@ -2,5 +2,11 @@
   "backup": "El estado guardado de la app estaba dañado: se cargó la última copia buena.",
   "paused": "No se pudo leer el estado guardado de la app: el guardado está en pausa para no sobrescribir nada. Tus mensajes y archivos están a salvo. Ver Ajustes → Diagnóstico.",
   "private": "Esta ventana del navegador no conserva los datos de la app (¿una ventana privada?): todo funciona, pero se olvida al recargar o cerrar.",
-  "tooBig": "El estado de la app creció demasiado para guardarlo con seguridad: se conserva el último guardado bueno. Ver Ajustes → Diagnóstico."
+  "tooBig": "El estado de la app creció demasiado para guardarlo con seguridad: se conserva el último guardado bueno. Ver Ajustes → Diagnóstico.",
+  "unread": {
+    "body": "Sigues con la sesión iniciada y no se borró nada: este inicio no pudo leerlos a tiempo. Vuelve a intentarlo primero.",
+    "bodyApp": "Sigues con la sesión iniciada y no se borró nada: este inicio no pudo leerlos a tiempo. Cierra la app y vuelve a abrirla.",
+    "continue": "Continuar de todos modos",
+    "title": "No se leyeron tus datos guardados"
+  }
 }

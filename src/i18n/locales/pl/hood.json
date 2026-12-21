@@ -18,6 +18,7 @@
     "paused": "zapisywanie wstrzymane (nieczytelne)",
     "provider_first_words": "dostawca: pierwsze słowa",
     "refused": "nie zapisano (za duże)",
+    "serializeFixed": "zapisano bez tego, czego nie dało się zapisać",
     "shared_names": "wspólne nazwy",
     "size": "rozmiar",
     "this_phone": "ten telefon",

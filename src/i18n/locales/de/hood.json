@@ -18,6 +18,7 @@
     "paused": "Speichern pausiert (unlesbar)",
     "provider_first_words": "Anbieter: erste Wörter",
     "refused": "nicht gespeichert (zu groß)",
+    "serializeFixed": "gespeichert ohne das, was nicht gespeichert werden konnte",
     "shared_names": "gemeinsame Namen",
     "size": "Größe",
     "this_phone": "dieses Telefon",

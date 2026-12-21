@@ -18,6 +18,7 @@
     "paused": "guardado en pausa (ilegible)",
     "provider_first_words": "proveedor: primeras palabras",
     "refused": "no guardado (demasiado grande)",
+    "serializeFixed": "guardado sin lo que no se pudo guardar",
     "shared_names": "nombres compartidos",
     "size": "tamaño",
     "this_phone": "este teléfono",

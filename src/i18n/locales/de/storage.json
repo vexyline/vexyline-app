@@ -2,5 +2,11 @@
   "backup": "Der gespeicherte App-Zustand war beschädigt — die letzte intakte Kopie wurde geladen.",
   "paused": "Der gespeicherte App-Zustand konnte nicht gelesen werden — das Speichern ist pausiert, damit nichts überschrieben wird. Deine Nachrichten und Dateien sind sicher. Siehe Einstellungen → Diagnose.",
   "private": "Dieses Browserfenster behält die Daten der App nicht (ein privates Fenster?) — alles funktioniert, wird aber beim Neuladen oder Schließen vergessen.",
-  "tooBig": "Der App-Zustand wurde zu groß, um ihn sicher zu speichern — der letzte intakte Stand bleibt erhalten. Siehe Einstellungen → Diagnose."
+  "tooBig": "Der App-Zustand wurde zu groß, um ihn sicher zu speichern — der letzte intakte Stand bleibt erhalten. Siehe Einstellungen → Diagnose.",
+  "unread": {
+    "body": "Du bist weiterhin angemeldet und nichts wurde gelöscht – dieser Start konnte sie nicht rechtzeitig lesen. Versuch es zuerst erneut.",
+    "bodyApp": "Du bist weiterhin angemeldet und nichts wurde gelöscht – dieser Start konnte sie nicht rechtzeitig lesen. Schließe die App und öffne sie erneut.",
+    "continue": "Trotzdem fortfahren",
+    "title": "Deine gespeicherten Daten wurden nicht gelesen"
+  }
 }

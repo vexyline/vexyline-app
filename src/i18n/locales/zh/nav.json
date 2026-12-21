@@ -1,3 +1,5 @@
 {
-  "loadFailed": "无法下载此页面。请检查网络连接。"
+  "loadFailed": "无法下载此页面。请检查网络连接。",
+  "loadSlow": "此页面下载时间较长。",
+  "loadUpdated": "Vexyline 已更新。重新加载以打开此页面——不会丢失任何内容。"
 }

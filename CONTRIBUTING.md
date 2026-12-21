@@ -41,3 +41,17 @@ The build stamp that every local build rewrites (`src/generated/buildInfo.js`) i
 If you downloaded the zip more than once, your browser named the newest one something like
 `"vexyline-app (2).zip"`: `ls -t ~/Downloads/vexyline-app*.zip | head -1` shows the newest; keep the
 quotes around a name with spaces.
+If an update stopped half-way (the files of the round in your folder, nothing staged), run the same command
+again: it stages what is already the round's and finishes. A script older than round 190 could stop like that
+when the round replaced the script itself ("syntax error near unexpected token" after the files were copied);
+to update from such a version once, run the zip's own script:
+`bash <(unzip -p ~/Downloads/vexyline-app.zip vexyline-app/scripts/update-from-zip.sh) ~/Downloads/vexyline-app.zip`.
+
+## Versions
+
+Since round 192 the version is the round: `MAJOR.MINOR.<round>` — round 192 is **0.9.192** (the phone app's
+version, the web app's and desktop app's About, the desktop updater, the host's `/v1/instance`). Each round's
+zip already has it. To set it yourself (a build of your own, a fork): `npm run set-version -- <round>` writes
+it everywhere it lives (package.json and its lock, app.json, the desktop app's package, Tauri config and
+Cargo files); `npm run set-version -- --check` says whether they agree. A new series once:
+`npm run set-version -- <round> --series 1.0`.

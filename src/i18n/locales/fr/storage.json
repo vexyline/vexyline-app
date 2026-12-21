@@ -2,5 +2,11 @@
   "backup": "L’état enregistré de l’app était endommagé — la dernière copie valide a été chargée.",
   "paused": "L’état enregistré de l’app n’a pas pu être lu — l’enregistrement est suspendu pour ne rien écraser. Vos messages et fichiers sont en sécurité. Voir Paramètres → Diagnostics.",
   "private": "Cette fenêtre de navigateur ne garde pas les données de l’app (fenêtre privée ?) — tout fonctionne, mais tout est oublié quand vous rechargez ou la fermez.",
-  "tooBig": "L’état de l’app est devenu trop volumineux pour être enregistré sans risque — le dernier enregistrement valide est conservé. Voir Paramètres → Diagnostics."
+  "tooBig": "L’état de l’app est devenu trop volumineux pour être enregistré sans risque — le dernier enregistrement valide est conservé. Voir Paramètres → Diagnostics.",
+  "unread": {
+    "body": "Vous êtes toujours connecté et rien n’a été supprimé — ce démarrage n’a pas pu les lire à temps. Réessayez d’abord.",
+    "bodyApp": "Vous êtes toujours connecté et rien n’a été supprimé — ce démarrage n’a pas pu les lire à temps. Fermez l’app et rouvrez-la.",
+    "continue": "Continuer quand même",
+    "title": "Vos données enregistrées n’ont pas été lues"
+  }
 }

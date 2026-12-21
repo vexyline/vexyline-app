@@ -1,3 +1,5 @@
 {
-  "loadFailed": "Nie udało się pobrać tego ekranu. Sprawdź połączenie."
+  "loadFailed": "Nie udało się pobrać tego ekranu. Sprawdź połączenie.",
+  "loadSlow": "Ten ekran długo się pobiera.",
+  "loadUpdated": "Vexyline zostało zaktualizowane. Przeładuj, aby otworzyć ten ekran — nic nie zginie."
 }

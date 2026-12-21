@@ -6,8 +6,10 @@
   "installing": "アップデートをダウンロード中…",
   "package": "パッケージマネージャーで更新するか、ダウンロードしてください。",
   "ready": "Vexyline {{v}} が公開されました",
+  "reload": "再読み込み",
   "restart": "再起動して更新",
   "restartTo": "再起動して {{v}} に更新",
   "title": "アップデート",
-  "upToDate": "最新です"
+  "upToDate": "最新です",
+  "web": "Vexyline の新しいバージョンがあります"
 }

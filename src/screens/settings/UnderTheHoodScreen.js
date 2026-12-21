@@ -127,6 +127,7 @@ export default function UnderTheHoodScreen({ navigation }) {
             {!!h.usedBackup.length && <KV theme={theme} dot={c.warning || '#E0A100'} k={t('hood.kv.backup', 'loaded from the good copy')} v={h.usedBackup.join(', ')} />}
             {!!h.paused.length && <KV theme={theme} dot={c.danger} k={t('hood.kv.paused', 'saving paused (unreadable)')} v={h.paused.join(', ')} />}
             {!!h.refused.length && <KV theme={theme} dot={c.danger} k={t('hood.kv.refused', 'not saved (too large)')} v={h.refused.map(r => `${Math.round(r.size / 1024)} KB`).join(', ')} />}
+            {!!h.serializeFixed?.length && <KV theme={theme} dot={c.warning || '#E0A100'} k={t('hood.kv.serializeFixed', 'saved without what could not be saved')} v={h.serializeFixed.slice(-1)[0]} />}
             {h.readFailed.slice(-2).map((r, i) => <KV key={i} theme={theme} dim k={r.key} v={r.error} />)}
           </>);
         })()}

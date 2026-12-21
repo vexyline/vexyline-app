@@ -278,7 +278,7 @@ Tippe darauf, und die App wechselt in diesen Tab (der andere tritt zurück). Im 
 und **Umschalt+Enter** (oder Strg/⌘+Enter) sendet die Nachricht. Tarife und Credits, die in der Web-App gekauft werden, öffnen den Checkout auf
 vexyline.com, bereits angemeldet.
 
-Dateien funktionieren wie in jedem Browser: **Herunterladen** speichert über den Browser, und **Teilen** öffnet das Teilen-Menü des Telefons (auf einem Computer wird heruntergeladen). Im Bibliotheksgraphen zoomt das Mausrad. In der Web-App angemeldet? vexyline.com/account meldet dich auch an, ohne Passwort. Was die Web-App speichert (Räume, Einstellungen, wie weit jeder Raum gelesen wurde), liegt im Speicher dieses Browsers für die Site; löscht der Browser ihn, kommen Räume auf einem Host vom Host zurück.
+Dateien funktionieren wie in jedem Browser: **Herunterladen** speichert über den Browser, und **Teilen** öffnet das Teilen-Menü des Telefons (auf einem Computer wird heruntergeladen). Im Bibliotheksgraphen zoomt das Mausrad. In der Web-App angemeldet? vexyline.com/account meldet dich auch an, ohne Passwort. Was die Web-App speichert (Räume, Einstellungen, wie weit jeder Raum gelesen wurde), liegt im Speicher dieses Browsers für die Site; löscht der Browser ihn, kommen Räume auf einem Host vom Host zurück. Wenn eine neue Version der Web-App erscheint, bietet ein Hinweis **Neu laden** an – nichts geht verloren.
 
 Was das Telefon selbst braucht, wird im Web nicht angeboten: Modelle auf dem Gerät, Übersetzung
 und Spracherkennung auf dem Gerät, Benachrichtigungen bei geschlossenem Browser, Entsperren per Fingerabdruck und Maschinen

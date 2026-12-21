@@ -6,8 +6,10 @@
   "installing": "Update wird heruntergeladen…",
   "package": "Aktualisiere es mit deinem Paketmanager oder lade es herunter.",
   "ready": "Vexyline {{v}} ist erschienen",
+  "reload": "Neu laden",
   "restart": "Neu starten und aktualisieren",
   "restartTo": "Neu starten, um auf {{v}} zu aktualisieren",
   "title": "Updates",
-  "upToDate": "Auf dem neuesten Stand"
+  "upToDate": "Auf dem neuesten Stand",
+  "web": "Eine neue Version von Vexyline ist bereit"
 }

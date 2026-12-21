@@ -6,8 +6,10 @@
   "installing": "Downloading the update…",
   "package": "Update it with your package manager, or download it.",
   "ready": "Vexyline {{v}} is out",
+  "reload": "Reload",
   "restart": "Restart and update",
   "restartTo": "Restart to update to {{v}}",
   "title": "Updates",
-  "upToDate": "Up to date"
+  "upToDate": "Up to date",
+  "web": "A new version of Vexyline is ready"
 }

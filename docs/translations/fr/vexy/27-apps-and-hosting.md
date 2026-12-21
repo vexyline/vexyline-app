@@ -279,7 +279,7 @@ touchez-le et l’app passe dans cet onglet (l’autre s’efface). Sur le web, 
 et **Maj+Entrée** (ou Ctrl/⌘+Entrée) envoie le message. Les offres et crédits achetés dans l’app web ouvrent le paiement sur
 vexyline.com, déjà connecté.
 
-Les fichiers fonctionnent comme dans n’importe quel navigateur : **Télécharger** enregistre via le navigateur, et **Partager** ouvre la feuille de partage du téléphone (sur un ordinateur, cela télécharge). Dans le graphe de la Bibliothèque, la molette de la souris zoome. Connecté à l’app web ? vexyline.com/account vous connecte aussi, sans mot de passe. Ce que l’app web garde (salons, paramètres, jusqu’où chaque salon a été lu) est dans le stockage de ce navigateur pour le site ; si le navigateur l’efface, les salons sur un hôte reviennent depuis l’hôte.
+Les fichiers fonctionnent comme dans n’importe quel navigateur : **Télécharger** enregistre via le navigateur, et **Partager** ouvre la feuille de partage du téléphone (sur un ordinateur, cela télécharge). Dans le graphe de la Bibliothèque, la molette de la souris zoome. Connecté à l’app web ? vexyline.com/account vous connecte aussi, sans mot de passe. Ce que l’app web garde (salons, paramètres, jusqu’où chaque salon a été lu) est dans le stockage de ce navigateur pour le site ; si le navigateur l’efface, les salons sur un hôte reviennent depuis l’hôte. Quand une nouvelle version de l’app web est disponible, un avis propose **Recharger** — rien n’est perdu.
 
 Ce qui a besoin du téléphone lui-même n’est pas proposé sur le web : les modèles sur l’appareil, la traduction
 et la reconnaissance vocale sur l’appareil, les notifications quand le navigateur est fermé, le déverrouillage par empreinte et les machines

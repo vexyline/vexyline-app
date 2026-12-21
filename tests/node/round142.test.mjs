@@ -32,7 +32,8 @@ function world(files) {
   };
   const handlers = {};
   const self = { location: { origin: ORIGIN }, addEventListener: (t, f) => { handlers[t] = f; }, skipWaiting() {}, clients: { claim: async () => {}, matchAll: async () => [], get: async () => null } };
-  const caches = { open: async () => cache, keys: async () => ['vx-shell-0', 'vx-shell-1'], delete: async (k) => { caches.dropped = k; } };
+  // Round 190: the keep is vx-shell-2 now — every older one goes (all of them are noted).
+  const caches = { open: async () => cache, keys: async () => ['vx-shell-0', 'vx-shell-1'], delete: async (k) => { (caches.droppedAll ||= []).push(k); caches.dropped = k; } };
   new Function('self', 'caches', 'fetch', 'Request', 'Response', 'indexedDB', src('public/vxfs-sw.js'))(self, caches, fetchFn, Request, Response, null);
   const fire = async (type, data = {}) => {
     const waits = []; let answer;
@@ -65,7 +66,7 @@ const files = {
   for (const p of ['/', '/canvaskit.wasm', '/locales/preload.js', `/_expo/static/js/web/${H1}`, `/_expo/static/js/web/${CHUNK}`, `/_expo/static/js/web/${WORKER}`, WASM, SOUND]) assert.ok(kept.includes(p), `kept on install: ${p}`);
   assert.ok(!kept.includes('/locales/ru.0123456789ab.json'), 'a language is kept only when it is used');
   await w.fire('activate');
-  assert.equal(w.caches.dropped, 'vx-shell-0', 'an older keep goes');
+  assert.ok(w.caches.droppedAll.includes('vx-shell-0'), 'an older keep goes');
   ok('installing keeps the page and everything its version uses: bundle, chunks, the database worker and its wasm, sounds (not every language)');
 
   // Online: the page and plain files come from the network (an update is never held back) …

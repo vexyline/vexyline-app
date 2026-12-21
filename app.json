@@ -2,7 +2,7 @@
   "expo": {
     "name": "Vexyline",
     "slug": "voxline",
-    "version": "0.9.0",
+    "version": "0.9.192",
     "orientation": "portrait",
     "icon": "./assets/icons/neutral.png",
     "userInterfaceStyle": "dark",

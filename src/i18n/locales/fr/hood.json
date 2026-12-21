@@ -18,6 +18,7 @@
     "paused": "enregistrement en pause (illisible)",
     "provider_first_words": "fournisseur : premiers mots",
     "refused": "non enregistré (trop volumineux)",
+    "serializeFixed": "enregistré sans ce qui ne pouvait pas l’être",
     "shared_names": "noms partagés",
     "size": "taille",
     "this_phone": "ce téléphone",

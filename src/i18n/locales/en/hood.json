@@ -18,6 +18,7 @@
     "paused": "saving paused (unreadable)",
     "provider_first_words": "provider: first words",
     "refused": "not saved (too large)",
+    "serializeFixed": "saved without what could not be saved",
     "shared_names": "shared names",
     "size": "size",
     "this_phone": "this phone",
