@@ -16,19 +16,28 @@ By contributing you agree that your contribution is licensed under the AGPL-3.0,
 
 ## Updating from the Vexyline project (maintainers)
 
-This repository is published from the Vexyline project as `vexyline-app.zip`. To apply a new one exactly —
-files added, changed **and deleted**, one commit named after the round:
+This repository is published from the Vexyline project as `vexyline-app.zip`. The script merges a new one into
+your folder, stages it, and leaves the commit to you (it suggests the name):
 
 ```bash
-cd vexyline-app                                         # this checkout, with nothing uncommitted
+cd vexyline-app
 git pull                                      # anything newer on GitHub first
-scripts/update-from-zip.sh ~/Downloads/vexyline-app.zip --push
+scripts/update-from-zip.sh ~/Downloads/vexyline-app.zip
+git diff --cached                             # what the round changes
+git commit -m "Round N: …" && git push        # the name it suggested, or yours
 ```
 
-It refuses a zip meant for the other repository or older than what is here, and it never touches or
-commits files git does not track (`node_modules`, a local `.env`, build output). `--no-commit` stages
-the change for you to review (`git diff --cached`) instead. The build stamp that every local build
-rewrites (`src/generated/buildInfo.js`) is not an uncommitted change: the zip's own stamp replaces it.
+The merge goes file by file, against the last round as it came (kept in `refs/vexyline/export`, a ref of
+this checkout only, never pushed): what only the new round changed is updated; what only you changed —
+committed or not — stays yours; a file both changed is merged line by line, and where both changed the
+same lines it gets conflict markers (`<<<<<<< yours … >>>>>>> round N`) for you to settle, then `git add`.
+A binary both changed keeps yours, with the round's beside it as `<file>.roundN`.
+
+`--commit` commits under the round's name, `--push` also pushes, and `--exact` replaces every tracked file
+with the zip's instead of merging (it needs nothing uncommitted). It refuses a zip meant for the other
+repository or older than what is here, and never touches or commits files git does not track
+(`node_modules`, a local `.env`, build output).
+The build stamp that every local build rewrites (`src/generated/buildInfo.js`) is always the zip's.
 If you downloaded the zip more than once, your browser named the newest one something like
 `"vexyline-app (2).zip"`: `ls -t ~/Downloads/vexyline-app*.zip | head -1` shows the newest; keep the
 quotes around a name with spaces.

@@ -20,6 +20,7 @@ import { notify } from '../ui/notifyStore';
 import { useTheme } from '../theme';
 import { useT } from '../i18n/useT';
 import { isRtlNow } from '../i18n/rtl';
+import { statusOf, onStatusChange } from '../services/server/instances';
 import { t as tx } from '../i18n';
 import { useReduceMotion } from '../ui/motion';
 import Feather from '@expo/vector-icons/Feather';
@@ -29,6 +30,9 @@ import GoalSheet from '../features/goals/GoalSheet';
 import { allGoals, cachedGoals, summarize, setGoalState, filterGoals, counts, kindOf, KIND_ICON, roomsForGoals } from '../features/goals/autonomy';
 import { scheduleText } from '../features/goals/goals';
 import { localRoomOf, refreshApprovals } from '../features/approvals/approvals';
+
+/** Which hosts are online now, as one string (round 173: a change means their goals are asked again). */
+const onlineHosts = (store) => (store?.getState().instances?.list || []).map(h => h.id).filter(id => statusOf(id)?.status === 'online').sort().join(',');
 
 export default function AutonomyScreen() {
   const theme = useTheme();
@@ -58,6 +62,14 @@ export default function AutonomyScreen() {
   useFocusEffect(useCallback(() => { load(); refreshApprovals(); }, [load]));
   // A device goal that runs or changes while the page is open.
   useEffect(() => (serverId ? undefined : onDeviceGoals(() => { load(); })), [serverId, load]);
+  // A host that comes online (or goes) while the page is open: its goals, asked again (round 173).
+  useEffect(() => {
+    let was = onlineHosts(store);
+    return onStatusChange(() => {
+      const now = onlineHosts(store);
+      if (now !== was) { was = now; load(); }
+    });
+  }, [load, store]);
   const sum = summarize(goals || []);
   const nameOf = (id) => contacts.find(a => a.id === id)?.name || (server?.assistants || []).find(a => a.id === id)?.name || id;
   const roomOf = (g) => (g.device ? (rooms || []).find(r => r.id === g.localRoomId) : localRoomOf(rooms, g.instanceId, g.room));

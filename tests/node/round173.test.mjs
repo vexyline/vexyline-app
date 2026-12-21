@@ -96,7 +96,8 @@ const at = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]),
 {
   const g = src('src/features/goals/autonomy.js');
   assert.match(g, /const LIST_WAIT = 6000;/);
-  assert.match(g, /if \(!online\(id\)\) throw new Error\('offline'\);/, 'an offline host is not waited for');
+  // Round 174: one still connecting is waited for (reachable), an offline one is not.
+  assert.match(g, /if \(!(?:online\(id\)|\(await reachable\(id\)\))\) throw new Error\('offline'\);/, 'an offline host is not waited for');
   assert.match(g, /for \(const g of before\) if \(g\.instanceId === id\) out\.push\(g\);/, 'its goals as last seen');
   assert.match(g, /export const cachedGoals = \(key\) => last\.get\(key\) \|\| null;/);
   const s = src('src/screens/AutonomyScreen.js');
