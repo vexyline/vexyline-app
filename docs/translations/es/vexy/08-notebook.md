@@ -38,7 +38,11 @@ Las entradas que hace un asistente también registran qué modelo las hizo y qu�
 
 ## La fila de información y el panel
 
-Bajo el título de una entrada, una fila muestra su tipo, fecha y tamaño (palabras, duración o dimensiones).
+Bajo el título de una entrada, una fila muestra su tipo, fecha y tamaño (palabras, duración o dimensiones). Está arriba en todas las entradas, también en las de un flujo de trabajo y un espacio de trabajo.
+
+### Traducir una entrada
+
+El **🌐** justo después de la fecha y el tamaño de la fila de información abre el menú **⋯** de la entrada en **Traducir**: todos los idiomas, con una búsqueda. Elige uno y la entrada se traduce por partes, con su progreso en el 🌐, y luego se muestra en ese idioma. Los idiomas ya traducidos quedan arriba, con **Original**, para cambiar entre ellos; el 🌐 dice cuál estás leyendo. Se pueden traducir documentos, notas, respuestas, documentos importados y la transcripción de una grabación (cada línea conserva su tiempo); los bloques de código quedan como están. Una traducción vuelve a abrirse al instante más tarde, incluso tras reiniciar, y una entrada editada traduce solo lo que cambió. Usa el traductor de tu teléfono o el proveedor elegido para **Traducción** en **Proveedores y máquinas**; si no hay ninguno, lo dice.
 
 En la esquina inferior, un pequeño botón redondo abre un panel que cambia una entrada de texto entre **Renderizado** (con formato) y **Texto**, el original como un bloque que puedes seleccionar libremente (deslízalo hacia abajo para recogerlo). Cuando eliges **Leer en voz alta** en el menú **⋯** de la entrada, el panel muestra **Generando audio** con su progreso y luego **Reproducir / Pausa**.
 

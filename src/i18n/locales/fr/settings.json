@@ -34,6 +34,7 @@
     "browser": "Dans ce navigateur",
     "cleanUp": "Faire du ménage",
     "clearCache": "Vider le cache",
+    "desktopHint": "Les salons, la Bibliothèque et les paramètres vivent dans le stockage propre de l’app sur cet ordinateur : aucun navigateur ne peut les effacer. Pour en garder une copie ailleurs, exportez des entrées de la Bibliothèque ou synchronisez avec un hôte.",
     "free": "{{size}} libres",
     "freeWeb": "{{size}} autorisés en plus",
     "freed": "{{size}} libérés",
@@ -47,10 +48,14 @@
     "manageModelsHint": "Supprimez ceux que vous n’utilisez pas",
     "manageNotebook": "Bibliothèque",
     "manageNotebookHint": "Supprimez-y des entrées et des espaces de travail",
+    "onComputer": "Sur cet ordinateur",
+    "openFolder": "Ouvrir le dossier",
+    "openFolderFailed": "Cet ordinateur n’a pas de gestionnaire de fichiers pour l’ouvrir",
     "saveTo": "Enregistrer les téléchargements dans",
     "saveToHint": "Créez un dossier « Vexyline » dans Téléchargements et choisissez-le : chaque téléchargement de l’app y va, comme le fait Telegram.",
     "saving": "Enregistrement des fichiers",
     "subtitle": "Ce que l’app garde sur ce téléphone, et le ménage",
+    "subtitleDesktop": "Ce que l’app garde sur cet ordinateur, et le nettoyage",
     "subtitleWeb": "Ce que l’app garde dans ce navigateur, et le ménage"
   },
   "dataTitle": "Vos données",
@@ -89,6 +94,9 @@
     "label": "Aide et assistance",
     "value": "Réponses, et formulaires pour nous joindre"
   },
+  "hostSignOut": "Se déconnecter de {{host}}",
+  "hostSignOutBody": "Cet appareil se déconnecte de @{{handle}} sur {{host}}. Les salons et les entrées de la Bibliothèque qui en viennent quittent cet appareil ; ce qui a été créé ici reste. Reconnectez-vous pour les retrouver.",
+  "hostSignOutTitle": "Se déconnecter de {{host}} ?",
   "jobs": {
     "footnote2": "Quand tous les fournisseurs d’une tâche échouent, le modèle de l’appareil s’en charge s’il y en a un, au lieu d’échouer.",
     "indexing": "Indexation de la recherche",
@@ -246,6 +254,8 @@
     "addSearch": "Ajouter un moteur de recherche",
     "ai": "Fournisseurs d’IA",
     "baseUrl": "URL de base",
+    "browserRecognition": "La reconnaissance vocale de ce navigateur",
+    "browserVoices": "Les voix de ce navigateur",
     "check": "Vérifier que ça marche",
     "cloudAddAnother": "Ajouter un autre modèle Cloud",
     "cloudAddAnotherHint": "Son propre modèle pour une tâche dans Routage, ou en secours",
@@ -286,6 +296,8 @@
     "cloudTitle": "Vexyline Cloud",
     "cloudUseGuest": "L’utiliser sans compte",
     "cloudUseGuestHint": "Le modèle gratuit et la recherche web, quelques dizaines de questions par jour",
+    "computerModel": "Un modèle GGUF sur cet ordinateur",
+    "computerVoices": "Les voix de cet ordinateur",
     "contextWindow": "Fenêtre de contexte, jetons (facultatif)",
     "copyJson": "Copier en JSON (sans la clé)",
     "deleteBody": "La clé enregistrée est supprimée de cet appareil. Les tâches qui l’utilisent reviennent au modèle de l’appareil.",
@@ -321,6 +333,7 @@
     "noImages": "Aucun",
     "noImagesHint": "Les assistants ne peuvent pas créer d’images",
     "noKey": "pas de clé",
+    "noLocalModel": "Aucun pour l’instant : choisissez un fournisseur",
     "noModel": "aucun modèle défini",
     "noModels": "Le service n’a renvoyé aucun modèle.",
     "pasteJson": "Coller du JSON",
@@ -416,6 +429,11 @@
     "serverTitle": "Compétences de {{name}}",
     "subtitle": "Savoir-faire que les assistants lisent avant un type de travail",
     "when": "Utilisée pour : {{w}}"
+  },
+  "sttPhone": {
+    "label": "Reconnaissance vocale du téléphone",
+    "off": "Désactivée : votre fournisseur Parole en texte, ou le modèle de l’app",
+    "on": "Le plus rapide : vos mots s’affichent pendant que vous parlez"
   },
   "theme": {
     "label": "Thème"

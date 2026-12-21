@@ -23,6 +23,8 @@ pub mod overlay;
 pub mod frame;
 pub mod tray;
 pub mod update;
+pub mod vxfs;
+pub mod vxdb;
 
 const BOOT: &str = include_str!("boot.js");
 
@@ -113,6 +115,8 @@ pub fn run() {
             engine::engine_status,
             llamainstall::engine_install,
             media::media_save, media::media_reveal,
+            vxfs::vxfs_put, vxfs::vxfs_get, vxfs::vxfs_del, vxfs::vxfs_list, vxfs::vxfs_free, vxfs::vxfs_reveal, vxfs::vxfs_root,
+            vxdb::vxdb_list, vxdb::vxdb_read, vxdb::vxdb_write, vxdb::vxdb_del,
             deep_links,
             update::update_check,
             update::update_install,

@@ -15,6 +15,7 @@ import { addArtifact, patchArtifact, removeArtifacts } from '../../store/slices/
 import { materialize } from './projectFiles';
 import { generateLocalId } from '../../utils/guestId';
 import { CLOUD_URL } from './cloud';
+import { t as tx } from '../../i18n';
 
 /**
  * Round 115 — "Publicly published apps should be possible to see them in search even without
@@ -39,7 +40,7 @@ export const publicBlobUrl = (appId, hash, url = CLOUD_URL) => `${url}/v1/public
 
 const conn = (id) => {
   const c = connectionOf(id);
-  if (!c) throw new Error('This host is not connected right now.');
+  if (!c) throw new Error(tx('errors.hostOffline', 'This host is not connected right now.'));
   return c;
 };
 
@@ -88,7 +89,7 @@ export function appHere(artifacts, { instanceId, id, entryId = null }) {
 export async function addPublishedApp(instanceId, id, folderId = null, { preview = false, entryId = null } = {}) {
   if (!preview) { const have = appHere(store.getState().notebook?.artifacts || [], { instanceId, id }); if (have) return have; }
   const app = isPublic(instanceId) ? await publicApp(id) : (await conn(instanceId).request('app.get', { id }))?.app;
-  if (!app?.body) throw new Error('That app is not published any more.');
+  if (!app?.body) throw new Error(tx('errors.appUnpublished', 'That app is not published any more.'));
   const b = app.body;
   const entry = {
     id: entryId || generateLocalId(), type: 'app', title: b.title || app.title || 'App', folderId: folderId || null,

@@ -31,9 +31,16 @@ const path = require('path');
 const WEB_SHIMS = require('./src/platform/web/shims.json');
 const upstream = config.resolver.resolveRequest;
 const FEATHER_DIR = path.join(__dirname, 'src/components/ui/FeatherDir.js');
+// Round 178: react-native-executorch's structured-output helpers pull in zod 4, jsonschema and jsonrepair
+// (~1 MB of JavaScript); the app never calls them, so on phones those imports, from that package only,
+// get a small stand-in that says so if it is ever reached (src/platform/native/llmStructuredStub.js).
+const LLM_STRUCTURED = new Set(['zod/v4', 'zod/v4/core', 'jsonschema', 'jsonrepair']);
+const LLM_STRUCTURED_STUB = path.join(__dirname, 'src/platform/native/llmStructuredStub.js');
+const fromExecutorch = (context) => /[\\/]node_modules[\\/]react-native-executorch[\\/]/.test(context.originModulePath || '');
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   // Round 120: Feather icons that point along the line turn around in Arabic (src/components/ui/FeatherDir.js).
   if (moduleName === '@expo/vector-icons/Feather') return { type: 'sourceFile', filePath: FEATHER_DIR };
+  if (platform !== 'web' && LLM_STRUCTURED.has(moduleName) && fromExecutorch(context)) return { type: 'sourceFile', filePath: LLM_STRUCTURED_STUB };
   if (platform === 'web') {
     const hit = WEB_SHIMS[moduleName] || Object.entries(WEB_SHIMS).find(([k]) => k.endsWith('/*') && moduleName.startsWith(k.slice(0, -1)))?.[1];
     if (hit) return { type: 'sourceFile', filePath: path.join(__dirname, 'src/platform/web', hit) };

@@ -1,0 +1,8 @@
+{
+  "saved": {
+    "again": "Guardado de nuevo en este dispositivo",
+    "failed": "No se pudo guardar en este dispositivo: lo que hagas ahora aún no se guarda",
+    "full": "Este dispositivo está lleno: lo que hagas ahora aún no se guarda",
+    "fullDetail": "Libera espacio (Ajustes → Datos y almacenamiento). Se guarda en cuanto haya sitio."
+  }
+}

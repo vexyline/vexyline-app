@@ -32,7 +32,7 @@ Zapisz, który to ekran i co zrobiłeś tuż przedtem, oraz czy nadal jest wolno
 
 ## Aplikacja zajmuje za dużo miejsca
 
-Ustawienia → **Dane i pamięć** pokazują na wykresie, co przechowuje aplikacja — pliki Biblioteki, przestrzenie robocze, wygenerowaną mowę, modele na urządzeniu, pamięć podręczną. **Wyczyść pamięć podręczną** zwalnia pliki tymczasowe; modele na urządzeniu to zwykle największa część i można je usunąć w **Modelach na urządzeniu**. Na Androidzie **Zapisuj pobrane w** ustawia folder, do którego trafia każde pobranie (utwórz folder „Vexyline” w Pobranych).
+Ustawienia → **Dane i pamięć** pokazują na wykresie, co przechowuje aplikacja — pliki Biblioteki, przestrzenie robocze, wygenerowaną mowę, modele na urządzeniu, pamięć podręczną. **Wyczyść pamięć podręczną** zwalnia pliki tymczasowe; modele na urządzeniu to zwykle największa część i można je usunąć w **Modelach na urządzeniu**. Na Androidzie **Zapisuj pobrane w** ustawia folder, do którego trafia każde pobranie (utwórz folder „Vexyline” w Pobranych). W aplikacji na komputer pliki i baza danych (pokoje, wiadomości, indeks Biblioteki) są przechowywane na dysku komputera, w folderze danych samej aplikacji: wolne miejsce to miejsce na dysku. Gdy aplikacja webowa lub na komputer nie może zapisać (dysk lub pamięć przeglądarki są pełne), mówi o tym i zapisuje, gdy tylko znów jest miejsce; do tego czasu to, co robisz, jest zachowane tylko, dopóki aplikacja jest otwarta.
 
 ## Wolno zaraz po aktualizacji
 

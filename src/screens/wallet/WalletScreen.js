@@ -41,6 +41,7 @@ import { loadAssets, shown, onAssets, removeAsset, searchAssets, offerable, netN
 import { assetForPayment } from '../../features/wallet/payFor';
 import { spotPrices, knownPrices } from '../../services/wallet/prices';
 import { ReceiveSheet, SendSheet, MoreSheet, AddSheet, EnterWordsSheet } from './WalletSheets';
+import { WalletSkeleton } from './WalletSkeleton';
 
 const EMPTY = [];
 const TINT = { sol: '#14F195', xmr: '#FF6600', wow: WOW_PINK, eth: '#627EEA', bsc: '#F3BA2F' };
@@ -323,31 +324,6 @@ export default function WalletScreen() {
   );
 }
 
-/** At once: the shape of the wallet while its public part is read (round 99). */
-function WalletSkeleton({ c }) {
-  return (
-    <View accessibilityLabel="…">
-      <View style={[s.barWrap, s.row, { flexDirection: 'row' }]}>
-        <Skel c={c} style={{ width: 38, height: 38, borderRadius: 19 }} />
-        {[92, 104, 108].map((w, i) => <Skel key={i} c={c} style={{ width: w, height: 38, borderRadius: 19 }} />)}
-      </View>
-      <View style={{ paddingHorizontal: 16, gap: 14 }}>
-        <View style={[s.skelCard, { borderColor: c.border, backgroundColor: c.bgElevated }]}>
-          <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
-            <Skel c={c} style={{ width: 36, height: 36, borderRadius: 18 }} />
-            <View style={{ gap: 6, flex: 1 }}><Skel c={c} style={{ width: '40%', height: 14 }} /><Skel c={c} style={{ width: '60%', height: 11 }} /></View>
-          </View>
-          <Skel c={c} style={{ width: '55%', height: 38, borderRadius: 10 }} />
-          <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-            {[0, 1, 2, 3].map(i => <Skel key={i} c={c} style={{ width: 46, height: 46, borderRadius: 23 }} />)}
-          </View>
-        </View>
-        <View style={[s.skelCard, { borderColor: c.border, backgroundColor: c.bgElevated, height: 230 }]} />
-      </View>
-    </View>
-  );
-}
-
 // The strip matches the Library's FolderBar (38 high, radius 19, 8 apart, 16 from the edges).
 const s = StyleSheet.create({
   barWrap: { paddingVertical: 6 },
@@ -367,5 +343,4 @@ const s = StyleSheet.create({
   actions: { flexDirection: 'row', gap: 4, marginTop: 2 },
   act: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 11 },
   actTxt: { flex: 1, fontSize: 14 },
-  skelCard: { borderRadius: 20, borderWidth: 1, padding: 18, gap: 14 },
 });

@@ -156,6 +156,8 @@ if [ "$exact" -eq 1 ]; then
   [ -z "$stamped" ] || echo "· $stamp: the stamp of your last local build — replaced by the zip's"
   git ls-files -z | xargs -0 rm -f --
   cp -a "$src"/. .
+  # Round 188: every file copied gets the time of now (see `take` below) so git looks at its contents.
+  (cd "$src" && find . -type f -print0) | xargs -0 touch -c --
   git add -u
   git add -f --pathspec-from-file="$list"
   record_round
@@ -210,7 +212,9 @@ stage=()
 while IFS=$'\t' read -r act p; do
   case "$act" in
     take)
-      mkdir -p "$(dirname "$p")"; cp -p "$src/$p" "$p"; stage+=("$p"); taken=$((taken + 1)) ;;
+      # Round 188: touched after copying — cp -p keeps the zip's time, and a file of the same size and time as
+      # git last saw it was taken as unchanged ("already up to date" though the zip changed it).
+      mkdir -p "$(dirname "$p")"; cp -p "$src/$p" "$p"; touch -- "$p"; stage+=("$p"); taken=$((taken + 1)) ;;
     delete)
       if git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then git rm -q --cached -- "$p"; fi
       rm -f -- "$p"; taken=$((taken + 1)) ;;

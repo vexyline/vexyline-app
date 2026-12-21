@@ -70,7 +70,11 @@ const asEntry = (it) => ({
 });
 
 export function ImageViewer({ images, index, onClose, onOpenEntry }) {
-  const { width, height } = useWindowDimensions();
+  const { width: winW, height } = useWindowDimensions();
+  // Round 177: a page is as wide as the list really is (WebKitGTK's list could be narrower than
+  // the window), so the page a scroll position means is the page on screen.
+  const [boxW, setBoxW] = useState(0);
+  const width = boxW || winW;
   const insets = useSafeAreaInsets();
   const [page, setPage] = useState(Math.max(0, index));
   // The viewer stays mounted between openings: each opening starts at the
@@ -111,7 +115,13 @@ export function ImageViewer({ images, index, onClose, onOpenEntry }) {
   // Round 90: while the list glides to the next one, its scroll passes back through the old page —
   // the counter on top flickered. It follows the scroll again once the glide arrives (or stops).
   const going = useRef(null);
+  // Round 177: on the desktop app the last photo opened on the one before it — the list was put at
+  // its page before it was laid out, the engine clamped the position and snapped one page back,
+  // and that scroll became the page. Opening, the list is put at the tapped photo once laid out
+  // (and again in case the engine moves it), and the scroll events of the opening are not pages.
+  const opening = useRef(0);
   const onScroll = useCallback(e => {
+    if (Date.now() < opening.current) return;
     const at = Math.round(e.nativeEvent.contentOffset.x / width);
     if (going.current) {
       if (at !== going.current.to && Date.now() < going.current.until) return;
@@ -125,11 +135,20 @@ export function ImageViewer({ images, index, onClose, onOpenEntry }) {
   const goTo = useCallback((i) => {
     const n = Math.max(0, Math.min(images.length - 1, i));
     going.current = { to: n, until: Date.now() + 700 };
+    opening.current = 0;
     setPage(n); setZoomed(false);
     try { list.current?.scrollToIndex({ index: n, animated: true }); } catch { /* not laid out yet */ }
   }, [images.length]);
   const pageRef = useRef(page);
   pageRef.current = page;
+  useEffect(() => {
+    if (Platform.OS !== 'web' || index < 0) return undefined;
+    opening.current = Date.now() + 600;
+    const put = () => { if (opening.current) { try { list.current?.scrollToOffset({ offset: index * width, animated: false }); } catch { /* not laid out yet */ } } };
+    const frame = requestAnimationFrame(put);
+    const later = [setTimeout(put, 120), setTimeout(put, 360)];
+    return () => { cancelAnimationFrame(frame); later.forEach(clearTimeout); };
+  }, [index, width]);
   useEffect(() => {
     if (Platform.OS !== 'web' || index < 0 || typeof window === 'undefined') return undefined;
     const key = (e) => {
@@ -187,7 +206,7 @@ export function ImageViewer({ images, index, onClose, onOpenEntry }) {
       <StatusBar barStyle="light-content" backgroundColor="#000" />
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#000' }}>
         <GestureDetector gesture={sideSwipe}>
-        <Animated.View style={[StyleSheet.absoluteFill, liftStyle]}>
+        <Animated.View style={[StyleSheet.absoluteFill, liftStyle]} onLayout={e => { const w = Math.round(e.nativeEvent.layout.width); if (w > 0 && w !== boxW) setBoxW(w); }}>
         <FlatList
           ref={list}
           onScrollToIndexFailed={() => {}}
@@ -299,7 +318,9 @@ const st = StyleSheet.create({
   moreTxt: { color: '#fff', fontSize: 20, fontWeight: '800' },
   playMark: { position: 'absolute', alignSelf: 'center', top: '50%', marginTop: -16, width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   bar: { position: 'absolute', left: 12, right: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  round: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center', justifyContent: 'center' },
+  // Round 180: a faint ring — over the black bars beside a photo the dark circle vanished, leaving a
+  // bare icon at the screen's edge (seen in WebKitGTK at desktop width).
+  round: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.45)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   side: { position: 'absolute', top: '50%', marginTop: -20 },
   counter: { color: '#fff', fontSize: 15, fontWeight: '700' },
   caption: { position: 'absolute', left: 20, right: 20, color: 'rgba(255,255,255,0.85)', fontSize: 13.5, textAlign: 'center' },

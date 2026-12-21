@@ -34,6 +34,7 @@
     "browser": "このブラウザー内",
     "cleanUp": "整理",
     "clearCache": "キャッシュを消去",
+    "desktopHint": "ルーム、ライブラリ、設定は、このパソコン上のアプリ専用の保存領域にあります。どのブラウザも消すことはできません。別の場所にコピーを残すには、ライブラリから項目を書き出すか、ホストと同期してください。",
     "free": "空き {{size}}",
     "freeWeb": "さらに {{size}} まで可",
     "freed": "{{size}} を解放しました",
@@ -47,10 +48,14 @@
     "manageModelsHint": "使わないものを削除",
     "manageNotebook": "ライブラリ",
     "manageNotebookHint": "そこでエントリーやワークスペースを削除",
+    "onComputer": "このパソコン",
+    "openFolder": "フォルダーを開く",
+    "openFolderFailed": "このパソコンには開くためのファイルマネージャーがありません",
     "saveTo": "ダウンロードの保存先",
     "saveToHint": "ダウンロードに「Vexyline」フォルダーを作って選ぶと、アプリからのダウンロードはすべてそこに入ります(Telegram と同様)。",
     "saving": "ファイルの保存",
     "subtitle": "アプリがこのスマートフォンに保存しているものと整理",
+    "subtitleDesktop": "アプリがこのパソコンに保存しているものと、その整理",
     "subtitleWeb": "アプリがこのブラウザーに保存しているものと整理"
   },
   "dataTitle": "あなたのデータ",
@@ -89,6 +94,9 @@
     "label": "ヘルプとサポート",
     "value": "回答と、お問い合わせフォーム"
   },
+  "hostSignOut": "{{host}} からサインアウト",
+  "hostSignOutBody": "このデバイスは {{host}} の @{{handle}} からサインアウトします。そこから来たルームとライブラリの項目はこのデバイスから消えます。ここで作ったものは残ります。もう一度サインインすると戻ります。",
+  "hostSignOutTitle": "{{host}} からサインアウトしますか？",
   "jobs": {
     "footnote2": "ある作業のプロバイダーがすべて失敗したとき、デバイスのモデルがあればそれが行い、失敗にはしません。",
     "indexing": "検索の索引作成",
@@ -246,6 +254,8 @@
     "addSearch": "検索エンジンを追加",
     "ai": "AI プロバイダー",
     "baseUrl": "ベース URL",
+    "browserRecognition": "このブラウザーの音声認識",
+    "browserVoices": "このブラウザーの音声",
     "check": "動作を確認",
     "cloudAddAnother": "別の Cloud モデルを追加",
     "cloudAddAnotherHint": "ルーティングの特定の作業用、または予備のモデル",
@@ -286,6 +296,8 @@
     "cloudTitle": "Vexyline Cloud",
     "cloudUseGuest": "アカウントなしで使う",
     "cloudUseGuestHint": "無料モデルとウェブ検索、1 日数十件の質問",
+    "computerModel": "このコンピューター上の GGUF モデル",
+    "computerVoices": "このコンピューターの音声",
     "contextWindow": "コンテキストウィンドウ、トークン数(任意)",
     "copyJson": "JSON としてコピー(キーを除く)",
     "deleteBody": "保存されたキーはこの端末から削除されます。それを使う作業は端末上のモデルに戻ります。",
@@ -321,6 +333,7 @@
     "noImages": "なし",
     "noImagesHint": "アシスタントは画像を作成できません",
     "noKey": "キーなし",
+    "noLocalModel": "まだありません：プロバイダーを選んでください",
     "noModel": "モデル未設定",
     "noModels": "サービスからモデルが返されませんでした。",
     "pasteJson": "JSON を貼り付け",
@@ -416,6 +429,11 @@
     "serverTitle": "{{name}} のスキル",
     "subtitle": "アシスタントが作業前に読むノウハウ",
     "when": "用途: {{w}}"
+  },
+  "sttPhone": {
+    "label": "スマートフォンの音声認識",
+    "off": "オフ：音声からテキストのプロバイダー、またはアプリ内のモデル",
+    "on": "最速：話しているそばから文字が表示されます"
   },
   "theme": {
     "label": "テーマ"

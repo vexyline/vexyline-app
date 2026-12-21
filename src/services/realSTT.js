@@ -12,8 +12,9 @@ import { privateNow } from './e2e/privacy';
  * is kept (persist) and, when you stop, the provider's transcript replaces
  * the live one (falling back to it if the provider fails).
  */
-export function startRealSTT(sourceLang, voiceLocale, onPartial, onFinal, onError) {
-  const hosted = !!transcriptionConnection();
+export function startRealSTT(sourceLang, voiceLocale, onPartial, onFinal, onError, { provider = true } = {}) {
+  // Round 177: the phone's recogniser alone (voice mode, phone first) — no recording kept, no provider after.
+  const hosted = provider !== false && !!transcriptionConnection();
   let audioUri = null;
   let lastText = '';
   let audioWaiters = [];
@@ -70,6 +71,8 @@ export function startRealSTT(sourceLang, voiceLocale, onPartial, onFinal, onErro
         lang: voiceLocale,
         interimResults: true,
         continuous: false,
+        // Round 177: sentences with their punctuation where the phone can (Android 13+, iOS).
+        addsPunctuation: true,
         volumeChangeEventOptions: { enabled: true, intervalMillis: 80 },
         ...(hosted ? { recordingOptions: { persist: true } } : {}),
         // Round 96: from an encrypted room the phone's recogniser works on the phone only.

@@ -7,14 +7,14 @@
  * switch three rows away.
  */
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Alert } from 'react-native';
+import { View, Text, StyleSheet, Alert, Platform, Dimensions } from 'react-native';
 import { useSelector, useDispatch } from 'react-redux';
 
 import { useTheme, themes } from '../../theme';
 import { useT } from '../../i18n/useT';
 import { useTranslation, setLocale, APP_LOCALES } from '../../i18n';
 import {
-  setAppLanguage, setTheme, setDefaultLanguages, setAutoSpeakReplies, setDefaultTranscribeVoice, setCaptionsTranslate, setCallTranscriptInChat } from '../../store/slices/uiSlice';
+  setAppLanguage, setTheme, setDefaultLanguages, setAutoSpeakReplies, setDefaultTranscribeVoice, setCaptionsTranslate, setCallTranscriptInChat, setSttPhoneFirst } from '../../store/slices/uiSlice';
 import { VOICE_INPUTS, voiceInputOf, setVoiceInput, voiceInputLabel, voiceInputHint } from '../../features/voice/voiceInput';
 import { LANGUAGES, getLanguage } from '../../constants/languages';
 import SettingsPage from '../../components/settings/SettingsPage';
@@ -40,6 +40,7 @@ export default function GeneralSettingsScreen({ route }) {
   const tr = useTranslation();
 
   const autoSpeak = useSelector(st => st.ui.autoSpeakReplies);
+  const phoneFirst = useSelector(st => st.ui.sttPhoneFirst !== false);
   const autoTranscribe = useSelector(st => !!st.ui.defaultTranscribeVoice);
   const voiceInput = useSelector(st => voiceInputOf(st.ui));
   const captionsTr = useSelector(st => st.ui.captionsTranslate !== false);
@@ -51,6 +52,9 @@ export default function GeneralSettingsScreen({ route }) {
   const autoDetectLang = useSelector(st => st.ui.autoDetectLang);
 
   const [sheet, setSheet] = useState(null);   // 'appLang'|'theme'|'source'|'target'
+  // Round 181: the theme sheet as tall as its themes (up to 0.9 of the window) — at 0.4 five of the
+  // eight showed and the rest needed a scroll (seen in the desktop app; on phones too).
+  const themeSnap = Math.min(0.9, Math.max(0.4, (72 + THEME_OPTIONS.length * 59 + 48) / Dimensions.get('window').height));
 
   // Pickers are never rendered until one has been opened once; after that they
   // stay mounted so reopening is instant.
@@ -82,8 +86,9 @@ export default function GeneralSettingsScreen({ route }) {
 
   const renderFlag = useCallback((i) => <Text style={s.flag}>{i.flag}</Text>, []);
   const renderName = useCallback((i) => i.name, []);
+  // Round 181: a ring in the border colour — Ink's near-black dot vanished on a dark sheet.
   const renderSwatch = useCallback((i) => (
-    <View style={[s.swatch, { backgroundColor: i.accent || theme.colors.accent }]} />
+    <View style={[s.swatch, { backgroundColor: i.accent || theme.colors.accent, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.colors.borderStrong || theme.colors.border }]} />
   ), [theme]);
 
   return (
@@ -116,6 +121,17 @@ export default function GeneralSettingsScreen({ route }) {
         <ChoiceLine icon="mic" label={tr('voice.input.label', 'Voice input')} options={VOICE_INPUTS} value={voiceInput}
           onChange={(m) => setVoiceInput(dispatch, m)} format={(m) => voiceInputLabel(tr, m)} />
         <Text style={{ fontSize: 12, lineHeight: 17, color: theme.colors.textGhost, paddingHorizontal: 14, paddingBottom: 10 }}>{voiceInputHint(tr, voiceInput)}</Text>
+        {/* Round 177: voice mode hears through the phone's own recogniser first — words as you speak. */}
+        {Platform.OS !== 'web' && (
+          <Row
+            icon="zap"
+            label={tr('settings.sttPhone.label', 'Phone\'s own speech recognition')}
+            value={phoneFirst
+              ? tr('settings.sttPhone.on', 'Fastest: your words appear as you speak')
+              : tr('settings.sttPhone.off', 'Off: your Speech to text provider, or the model in the app')}
+            right={<Toggle value={phoneFirst} onValueChange={(v) => dispatch(setSttPhoneFirst(v))} />}
+          />
+        )}
         {/* Off by default: speaking every reply and translation aloud was
             on with no way to turn it off. */}
         <Row
@@ -188,7 +204,7 @@ export default function GeneralSettingsScreen({ route }) {
             title={tr('settings.theme.label', "Theme")}
             data={THEME_OPTIONS}
             selectedId={activeTheme}
-            snapTo={0.4}
+            snapTo={themeSnap}
             renderLeading={renderSwatch}
             onSelect={pickTheme}
           />

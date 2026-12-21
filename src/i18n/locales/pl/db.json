@@ -1,0 +1,8 @@
+{
+  "saved": {
+    "again": "Znów zapisano na tym urządzeniu",
+    "failed": "Nie udało się zapisać na tym urządzeniu: to, co teraz robisz, nie jest jeszcze zapisane",
+    "full": "To urządzenie jest pełne: to, co teraz robisz, nie jest jeszcze zapisane",
+    "fullDetail": "Zwolnij trochę miejsca (Ustawienia → Dane i pamięć). Zapisze się, gdy tylko będzie miejsce."
+  }
+}

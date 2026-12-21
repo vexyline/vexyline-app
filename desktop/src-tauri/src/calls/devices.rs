@@ -27,12 +27,20 @@ fn device_for(host: &cpal::Host, id: Option<&str>, input: bool) -> Option<cpal::
     if input { host.default_input_device() } else { host.default_output_device() }
 }
 
+/// Round 181: ALSA's "null" device ("Discard all samples (playback) or generate zero samples (capture)")
+/// was offered as a microphone and as speakers — choosing it silences a call. `id` is cpal's
+/// `host:device` text, e.g. `alsa:null`.
+pub fn offered(id: &str) -> bool {
+    id.split_once(':').map(|(_, dev)| dev) != Some("null")
+}
+
 /// The computer's microphones and speakers: [{ id, name }] each, and which are in use. For Settings → Calls.
 pub fn list(choice: &Choice) -> serde_json::Value {
     let host = cpal::default_host();
     let of = |it: Option<Box<dyn Iterator<Item = cpal::Device>>>| -> Vec<serde_json::Value> {
         it.map(|devs| devs.filter_map(|d| {
             let id = d.id().ok()?.to_string();
+            if !offered(&id) { return None; }
             let name = d.description().map(|x| x.to_string()).unwrap_or_else(|_| d.to_string());
             Some(serde_json::json!({ "id": id, "name": name }))
         }).take(64).collect()).unwrap_or_default()
@@ -215,5 +223,15 @@ mod choice_tests {
         let want = host.default_input_device().map(|d| d.id().ok().map(|i| i.to_string()));
         let got = device_for(&host, Some("not an id at all"), true).map(|d| d.id().ok().map(|i| i.to_string()));
         assert_eq!(got, want);
+        // The list never carries ALSA's "null" device (here: often the only one there is).
+        assert!(v["inputs"].as_array().unwrap().iter().chain(v["outputs"].as_array().unwrap()).all(|d| d["id"] != "alsa:null"));
+    }
+
+    #[test]
+    fn the_null_device_is_not_offered() {
+        assert!(!offered("alsa:null"));
+        assert!(offered("alsa:default"));
+        assert!(offered("alsa:hw:0,0"));
+        assert!(offered("alsa:sysdefault:CARD=PCH"));
     }
 }

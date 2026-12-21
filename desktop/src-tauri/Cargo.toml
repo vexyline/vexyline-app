@@ -28,7 +28,8 @@ reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.10"
-sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+# Round 181: "disk" too — the free space where the app keeps its files (vxfs).
+sysinfo = { version = "0.40.5", default-features = false, features = ["system", "disk"] }
 tauri = { version = "2", features = ["devtools", "tray-icon"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-notification = "2"

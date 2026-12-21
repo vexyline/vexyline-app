@@ -161,7 +161,8 @@
   "fab": {
     "folderHere": "Nowy folder tutaj",
     "fromMine": "Dodaj z mojej Biblioteki",
-    "import": "Importuj z plików"
+    "import": "Importuj z plików",
+    "label": "Dodaj do Biblioteki"
   },
   "fallbackTitle": "Z pokoju",
   "filter": {
@@ -309,6 +310,18 @@
   },
   "today": "Dziś",
   "transcriptLabel": "Transkrypcja",
+  "translate": {
+    "action": "Przetłumacz",
+    "failed": "Nie udało się przetłumaczyć tego wpisu",
+    "noMatch": "Brak języka o tej nazwie",
+    "none": "Nic tu jeszcze nie przetłumaczy: wybierz dostawcę Tłumaczenia w Dostawcy i maszyny.",
+    "original": "Oryginał",
+    "progress": "Tłumaczenie: {{n}}%",
+    "search": "Szukaj języków",
+    "short": "Przetłumacz",
+    "shownIn": "Język: {{language}} · przetłumacz",
+    "to": "Przetłumacz na…"
+  },
   "types": {
     "app": "Aplikacja",
     "audio": "Dźwięk",

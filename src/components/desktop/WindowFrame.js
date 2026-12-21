@@ -32,6 +32,11 @@ import { useT } from '../../i18n/useT';
 export const DRAG_BAND = 56;
 /** How close to the top edge the pointer comes to show the buttons (px). */
 export const REVEAL_EDGE = 8;
+/** The strip's buttons, its padding, and its top: 24 + 2 × 3 + 2 × 1 = 32 px, centred in the 52 px header. */
+export const BUTTON_H = 24;
+export const STRIP_PAD = 3;
+export const STRIP_TOP = 10;
+
 /** Around the strip, the pointer keeps it shown (px). */
 const KEEP_MARGIN = 28;
 const HIDE_AFTER = 450;   // ms after the pointer has gone
@@ -159,22 +164,27 @@ export default function WindowFrame() {
       : { icon: 'maximize-2', label: t('window.maximize', 'Maximize') },
     close: { icon: 'x', label: t('window.close', 'Close'), danger: true },
   };
+  const ops = buttonsFor(state);
+  // Round 177: smaller than the header's own buttons and centred in the header with room around
+  // it (it was as tall as they are and its border touched the header's edges); a lone Close (a
+  // tiling window manager) is a circle.
+  const lone = ops.length === 1;
   return (
     <View pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 9999, alignItems: 'center' }}>
       <View ref={strip} pointerEvents={visible ? 'auto' : 'none'} dataSet={{ noDrag: '' }} aria-hidden={!visible}
         style={{
-          marginTop: 6, flexDirection: 'row', gap: 4, padding: 4, borderRadius: 22,
+          marginTop: STRIP_TOP, flexDirection: 'row', gap: 2, padding: STRIP_PAD, borderRadius: 16,
           backgroundColor: c.bgElevated, borderWidth: 1, borderColor: c.border,
           shadowColor: '#000', shadowOpacity: 0.28, shadowRadius: 14, shadowOffset: { width: 0, height: 4 },
           opacity: visible ? 1 : 0, transform: [{ translateY: visible ? 0 : -10 }],
           transitionDuration: '160ms', transitionProperty: 'opacity, transform',
         }}>
-        {buttonsFor(state).map((op) => {
+        {ops.map((op) => {
           const b = BUTTON[op];
           return (
             <Pressable key={op} onPress={() => press(op)} accessibilityRole="button" accessibilityLabel={b.label} focusable={visible}
-              style={({ hovered }) => ({ width: 34, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: hovered ? (b.danger ? c.danger : c.bgHover || c.border) : 'transparent' })}>
-              {({ hovered }) => <Feather name={b.icon} size={15} color={hovered && b.danger ? c.bgBase : c.textSecondary} />}
+              style={({ hovered }) => ({ width: lone ? BUTTON_H : 30, height: BUTTON_H, borderRadius: BUTTON_H / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: hovered ? (b.danger ? c.danger : c.bgHover || c.border) : 'transparent' })}>
+              {({ hovered }) => <Feather name={b.icon} size={13} color={hovered && b.danger ? c.bgBase : c.textSecondary} />}
             </Pressable>
           );
         })}

@@ -216,7 +216,8 @@ the people you **block** are kept on your account, so every device of yours has 
 Library entries and contacts that came from your account leave this device, with their messages
 (signing in brings them back), while rooms made on this device stay, no longer synced. A device you
 sign out from another device does the same as soon as it hears it was signed out. **Sign out of
-Vexyline Cloud** (Settings) and **Unlink** a host (Settings → Connections) do the same for that one
+Vexyline Cloud** or **Sign out of** your own server (the last line of Settings, when you signed in
+with **Use another server**) and **Unlink** a host (Settings → Connections) do the same for that one
 host: what came from it leaves this device, what was made here stays.
 
 **With the app closed** your host sends the notification itself (through the
@@ -660,7 +661,11 @@ Settings → Rooms → **Voice input** (and the same in a room's settings) is on
 while you speak; slide up to cancel) and **Hands-free** (tap once: each pause sends what you said and
 it keeps listening until you tap again). When speech to text is routed to a model that knows many
 languages, there is no language button — it hears the language you speak; captions in calls say
-each line's own language.
+each line's own language. On a phone, voice mode listens through the phone's own speech recognition
+first — your words appear while you speak, and are ready the moment you pause; where the phone cannot
+(no speech service, its language not installed), the provider or the model in the app takes over.
+Settings → Rooms → **Phone's own speech recognition** turns it off. A pause with nothing said
+is not an error: hands-free just keeps listening.
 
 In your own room (a 1:1, people you invited) starting a call **rings** the
 others: their circle shows ringing until they pick up or decline. In a

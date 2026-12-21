@@ -1,4 +1,20 @@
 {
+  "answersOnPhone": "Sein erstes Modell unter „Antwortet mit“ läuft auf diesem Telefon – wähle dort einen Anbieter, um auf einem Host zu antworten.",
+  "appNotLinked": "Diese App ist mit keinem Gespräch verbunden.",
+  "appUnpublished": "Diese App ist nicht mehr veröffentlicht.",
+  "cannotListModels": "Dieser Dienst kann keine Modelle auflisten. Gib die Modell-ID ein.",
+  "hostNotLinked": "Dieser Host ist auf diesem Telefon nicht verbunden.",
+  "hostOffline": "Dieser Host ist gerade nicht verbunden.",
+  "iconTooBig": "Ein SVG-Symbol darf höchstens 40 KB groß sein.",
   "invalidCode": "Gib einen gültigen Raumcode ein",
-  "roomNotFound": "Raum nicht gefunden"
+  "loadModels": "Modelle konnten nicht geladen werden",
+  "noBrowserPush": "Push an einen geschlossenen Browser ist nicht möglich.",
+  "noImage": "Der Bilddienst hat kein Bild geliefert.",
+  "notSvg": "Diese Datei ist kein SVG-Bild.",
+  "notificationsBlocked": "Benachrichtigungen sind in diesem Browser nicht erlaubt.",
+  "permissionRequired": "Berechtigung erforderlich",
+  "photoAccessAvatar": "Erlaube den Zugriff auf Fotos, um ein Profilbild hochzuladen.",
+  "providerRemoved": "Dieser Anbieter wurde entfernt.",
+  "roomNotFound": "Raum nicht gefunden",
+  "secretEmpty": "Dieses Geheimnis ist auf diesem Telefon leer."
 }

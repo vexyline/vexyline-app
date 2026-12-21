@@ -7,10 +7,11 @@
  */
 import { connectionOf, onServerEvent } from './instances';
 import { sealTo } from './sealTo';
+import { t as tx } from '../../i18n';
 
 function conn(instanceId) {
   const c = connectionOf(instanceId);
-  if (!c) throw new Error('That host is not linked on this phone.');
+  if (!c) throw new Error(tx('errors.hostNotLinked', 'That host is not linked on this phone.'));
   return c;
 }
 const scoped = (serverId) => (serverId ? { server: serverId } : {});

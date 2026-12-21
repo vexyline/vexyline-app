@@ -96,6 +96,9 @@ export default function SettingsScreen({ navigation, route }) {
   const [plansOpen, setPlansOpen] = useState(false);
   const [machinesOpen, setMachinesOpen] = useState(false);
   const cloudHost = useSelector(st => (st.instances?.list || []).find(h => h.mode === 'hosted')) || null;
+  // Round 180: signed in to your own Vexyline server (Sign in → Use another server) — Settings ended in
+  // "Leave guest mode" under a card saying "Ana · Connected to Test host" (seen in the desktop app).
+  const ownHost = useSelector(st => (st.instances?.list || []).find(h => h.mode !== 'hosted' && !!h.accountId)) || null;
   const [serverNotify, setServerNotify] = useState(false);
   const maturity = useSelector(st => st.privacy?.maturity || 0);
   const blockedCount = Object.keys(usePeoplePrefs().blocked || {}).length;
@@ -417,7 +420,28 @@ export default function SettingsScreen({ navigation, route }) {
             </Pressable>
           </View>
         )}
-        {!space && isGuest && !cloudHost && (
+        {!space && isGuest && !cloudHost && !!ownHost && (
+          <View style={s.signOutSection}>
+            <Pressable
+              style={({ pressed }) => [s.signOutBtn, { borderColor: theme.colors.danger }, pressed && { opacity: 0.7 }]}
+              accessibilityRole="button"
+              onPress={() => ConfirmDialogService.show({
+                title: tr('settings.hostSignOutTitle', 'Sign out of {{host}}?', { host: ownHost.name || '' }),
+                message: tr('settings.hostSignOutBody', 'This device signs out of @{{handle}} on {{host}}. Rooms and Library entries that came from it leave this device; what was made here stays. Sign in again to bring them back.', { handle: ownHost.handle || '', host: ownHost.name || '' }),
+                confirmLabel: tr('settings.signOut.labelUser', 'Sign out'), destructive: true,
+                onConfirm: async () => {
+                  await unlinkHost(ownHost.id).catch(() => {});
+                  // The last host gone: back to the start, as signing out of the Cloud does.
+                  if (serverCount <= 1) dispatch(setOnboardingDone(false));
+                },
+              })}
+            >
+              <Feather name="log-out" size={16} color={theme.colors.danger} />
+              <Text style={[s.signOutText, { color: theme.colors.danger }]} numberOfLines={1}>{tr('settings.hostSignOut', 'Sign out of {{host}}', { host: ownHost.name || '' })}</Text>
+            </Pressable>
+          </View>
+        )}
+        {!space && isGuest && !cloudHost && !ownHost && (
           <View style={s.signOutSection}>
             <Pressable
               style={({ pressed }) => [s.signOutBtn, { borderColor: theme.colors.border }, pressed && { opacity: 0.7 }]}

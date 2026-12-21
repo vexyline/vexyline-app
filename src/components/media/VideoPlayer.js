@@ -22,6 +22,7 @@ import FastImage from '../ui/FastImage';
 import SeekBar from '../audio/SeekBar';
 import { t as tx } from '../../i18n';
 import { setImmersive, allowRotation } from '../../services/media/immersive';
+import { liveFileUri, liveFileUriAsync } from '../../utils/localUri';
 
 let Video = null;
 try {
@@ -206,8 +207,28 @@ function useLineStyle(progress) {
   return useAnimatedStyle(() => ({ width: `${Math.max(0, Math.min(1, progress.value)) * 100}%` }));
 }
 
-export default function VideoPlayer({ uri, active = true, autoPlay = false, style, poster = null, onRatio }) {
-  if (!uri) return null;
+/**
+ * Round 183: this device's video by an address the page can play NOW. In the desktop app a kept address
+ * (blob:…#vxfs=…) from an earlier run is dead, and a big video comes into memory only when it is first
+ * used — so it played nothing after a restart. Pictures did this since round 130 (ui/LiveImage).
+ * On a phone, and for any other address: as it is.
+ */
+function useLiveUri(uri) {
+  const [live, setLive] = useState(() => liveFileUri(uri));
+  useEffect(() => {
+    let on = true;
+    const now = liveFileUri(uri);
+    setLive(now);
+    if (!now && uri) liveFileUriAsync(uri).then((u) => { if (on) setLive(u); });
+    return () => { on = false; };
+  }, [uri]);
+  return live;
+}
+
+export default function VideoPlayer({ uri: given, active = true, autoPlay = false, style, poster = null, onRatio }) {
+  const uri = useLiveUri(given);
+  if (!given) return null;
+  if (!uri) return <View style={[style, st.missing]}><ActivityIndicator color="#fff" /></View>;
   if (!Video?.useVideoPlayer) {
     return (
       <View style={[style, st.missing]}>

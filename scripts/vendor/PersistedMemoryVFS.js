@@ -103,8 +103,96 @@ class IdbStore {
   }
 }
 
+/**
+ * A commit for the desktop app (round 187, desktop/src-tauri/src/vxdb.rs): u64 size, u32 count, then per
+ * changed chunk u64 offset, u32 length, its bytes — little-endian. → an ArrayBuffer (sent, not copied).
+ */
+export function packCommit(chunks, size) {
+  const list = [...chunks.keys()].sort((a, b) => a - b).map(c => [c, chunks.get(c)]);
+  const buf = new ArrayBuffer(12 + list.reduce((n, [, b]) => n + 12 + b.byteLength, 0));
+  const view = new DataView(buf);
+  const bytes = new Uint8Array(buf);
+  view.setBigUint64(0, BigInt(size), true);
+  view.setUint32(8, list.length, true);
+  let at = 12;
+  for (const [c, b] of list) {
+    view.setBigUint64(at, BigInt(c * CHUNK), true);
+    view.setUint32(at + 8, b.byteLength, true);
+    bytes.set(b, at + 12);
+    at += 12 + b.byteLength;
+  }
+  return buf;
+}
+
+/** A whole file as chunks (a database moving to the disk in one commit). */
+export const wholeChunks = (data) => {
+  const out = new Map();
+  for (let c = 0; c * CHUNK < data.byteLength; c++) out.set(c, new Uint8Array(data, c * CHUNK, Math.min(CHUNK, data.byteLength - c * CHUNK)));
+  return out;
+};
+
+/** Round 187: kept in the webview's storage once the database is on the disk (never a database). */
+const MOVED = '/.vexy-moved-to-disk';
+
+/** A path as a file name the desktop app accepts (letters, digits, `%._-`). */
+export const nativeName = (pathname) => encodeURIComponent(pathname).replace(/[!'()*~]/g, ch => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`);
+
+/**
+ * Round 187 — the DESKTOP app keeps the database on this computer's disk, as it keeps the files since
+ * round 181: the webview's own storage holds 1 GiB for the whole app. This worker cannot call the app;
+ * the page gave it a MessagePort (scripts/vendor/nativeDbBridge.js) and passes each request on.
+ */
+export class NativeStore {
+  static port = null;   // the page's port, when it sent one (worker.ts, patched by scripts/patch-deps.js)
+  static ok() { return !!NativeStore.port; }
+  constructor(port = NativeStore.port) {
+    this.port = port;
+    this.next = 1;
+    this.waiting = new Map();
+    port.onmessage = ({ data }) => {
+      const w = this.waiting.get(data?.id);
+      if (!w) return;
+      this.waiting.delete(data.id);
+      if (data.error != null) w.reject(new Error(data.error)); else w.resolve(data.value);
+    };
+  }
+  ask(op, args = {}, transfer = []) {
+    return new Promise((resolve, reject) => {
+      const id = this.next++;
+      this.waiting.set(id, { resolve, reject });
+      this.port.postMessage({ id, op, ...args }, transfer);
+    });
+  }
+  async open() { this.names = await this.ask('list'); }
+  async *files() {
+    for (const [name] of this.names || []) {
+      let pathname = null;
+      try { pathname = decodeURIComponent(name); } catch { continue; }
+      yield [pathname, await this.ask('read', { name })];
+    }
+  }
+  write(pathname, chunks, size) {
+    const body = packCommit(chunks, size);
+    return this.ask('write', { name: nativeName(pathname), body }, [body]);
+  }
+  remove(pathname) { return this.ask('del', { name: nativeName(pathname) }); }
+}
+
 /** Where the database is kept here (round 133): the file system when the browser has one, else IndexedDB. */
 export const storeKind = () => (OpfsStore.ok() ? 'opfs' : IdbStore.ok() ? 'idb' : null);
+
+/**
+ * Round 187: the page hears when a commit could not be written (the disk or the browser's storage is
+ * full, the app's folder can't be written): what was done since stays only in memory until a write
+ * works again. Every page of the app listens on this channel (src/db/savedState.js).
+ */
+let status = null;   // made at the first thing to say (an open channel would keep a test's process alive)
+const tell = (m) => {
+  try {
+    if (!status && typeof BroadcastChannel === 'function') { status = new BroadcastChannel('vexy-db-status'); status.unref?.(); }
+    status?.postMessage(m);
+  } catch { /* no page listening */ }
+};
 
 export class PersistedMemoryVFS extends MemoryVFS {
   dir = null;
@@ -123,13 +211,76 @@ export class PersistedMemoryVFS extends MemoryVFS {
 
   async load() {
     const kind = storeKind();
+    if (NativeStore.ok()) {
+      try { return await this.loadNative(kind); } catch (e) {
+        // Once the database has moved to the disk, the webview's storage is empty: opening that would
+        // show an empty app, and what was done in it would be lost at the next start. Said instead.
+        if (await this.movedAlready(kind)) throw new Error(`The database is on this computer's disk and the app could not read it (${e?.message || e})`);
+        // Not moved yet (a desktop app older than this page, or the move failed): the webview, as before.
+        console.warn('[sqlite] the database stays in the webview this time', e);
+      }
+    }
     if (!kind) throw new Error('This browser keeps no files for sites (no file system, no IndexedDB)');
     this.store = kind === 'opfs' ? new OpfsStore() : new IdbStore();
     await this.store.open();
-    for await (const [pathname, data] of this.store.files()) {
-      this.mapNameToFile.set(pathname, { pathname, flags: VFS.SQLITE_OPEN_MAIN_DB, size: data.byteLength, data, persisted: true });
-      this.sizes.set(pathname, data.byteLength);
+    for await (const [pathname, data] of this.store.files()) if (pathname !== MOVED) this.keep(pathname, data);
+  }
+
+  async movedAlready(kind) {
+    try {
+      const old = kind === 'opfs' ? new OpfsStore() : kind === 'idb' ? new IdbStore() : null;
+      if (!old) return false;
+      await old.open();
+      for await (const [pathname] of old.files()) if (pathname === MOVED) return true;
+    } catch { /* the webview's storage does not say */ }
+    return false;
+  }
+
+  keep(pathname, data) {
+    this.mapNameToFile.set(pathname, { pathname, flags: VFS.SQLITE_OPEN_MAIN_DB, size: data.byteLength, data, persisted: true });
+    this.sizes.set(pathname, data.byteLength);
+  }
+
+  /**
+   * Round 187, the desktop app: the database from the app's own folder. On the first start after the
+   * update it is still in the webview's storage: each file is written to the disk whole (one commit,
+   * synced by the app) and only then removed from the webview, so a stop in between finds it in one
+   * place or the other. If a move fails half-way, what was written is removed again and this start
+   * reads the webview (the next one tries again). A file in both places (a removal that failed): the
+   * disk's copy counts, the webview's goes.
+   */
+  async loadNative(kind) {
+    const native = new NativeStore();
+    let timer = null;
+    await Promise.race([native.open(), new Promise((_, no) => { timer = setTimeout(() => no(new Error('the app did not answer')), 20000); })])
+      .finally(() => clearTimeout(timer));
+    const files = new Map();
+    for await (const [pathname, data] of native.files()) files.set(pathname, data);
+    let old = null;
+    if (kind) { try { old = kind === 'opfs' ? new OpfsStore() : new IdbStore(); await old.open(); } catch { old = null; } }
+    const inWebview = [];
+    const wrote = [];
+    if (old) {
+      try {
+        for await (const [pathname, data] of old.files()) {
+          if (pathname === MOVED) continue;
+          if (!files.has(pathname)) {
+            await native.write(pathname, wholeChunks(data), data.byteLength);
+            wrote.push(pathname);
+            files.set(pathname, data);
+          }
+          inWebview.push(pathname);
+        }
+      } catch (e) {
+        for (const p of wrote) await native.remove(p).catch(() => {});
+        throw e;
+      }
     }
+    this.store = native;
+    for (const [pathname, data] of files) this.keep(pathname, data);
+    for (const p of inWebview) await old.remove(p).catch(() => {});
+    // A mark in the webview's storage: from now on the database is on the disk (see load()).
+    if (old) await old.write(MOVED, new Map([[0, Uint8Array.of(1)]]), 1, true).catch(() => {});
   }
 
   jOpen(filename, fileId, flags, pOutFlags) {
@@ -206,12 +357,15 @@ export class PersistedMemoryVFS extends MemoryVFS {
     try {
       await this.store.write(pathname, q.chunks, q.size, this.sizes.get(pathname) !== q.size);
       this.sizes.set(pathname, q.size);
+      if (this.unsaved) { this.unsaved = false; tell({ saved: true }); }
     } catch (e) {
       // Not written: these chunks go with the next commit (unless a newer copy is already waiting).
       const next = this.queued.get(pathname) || { chunks: new Map(), size: q.size };
       for (const [c, b] of q.chunks) if (!next.chunks.has(c)) next.chunks.set(c, b);
       this.queued.set(pathname, next);
       console.warn('[sqlite] could not write the database back', e);
+      // Round 187: the person hears it (once, until a write works again) — before, only the console did.
+      if (!this.unsaved) { this.unsaved = true; tell({ saved: false, full: /quota|space|full|ENOSPC|os error 28/i.test(`${e?.name} ${e?.message}`), error: String(e?.message || e).slice(0, 200) }); }
     }
   }
 }

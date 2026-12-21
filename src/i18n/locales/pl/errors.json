@@ -1,4 +1,20 @@
 {
+  "answersOnPhone": "Jego pierwszy model w „Odpowiada przez” działa na tym telefonie — wybierz tam dostawcę, aby odpowiadać na hoście.",
+  "appNotLinked": "Ta aplikacja nie jest powiązana z żadną rozmową.",
+  "appUnpublished": "Ta aplikacja nie jest już opublikowana.",
+  "cannotListModels": "Ta usługa nie potrafi wyświetlić listy modeli. Wpisz identyfikator modelu.",
+  "hostNotLinked": "Ten host nie jest połączony na tym telefonie.",
+  "hostOffline": "Ten host nie jest teraz połączony.",
+  "iconTooBig": "Ikona SVG może mieć najwyżej 40 KB.",
   "invalidCode": "Wpisz poprawny kod pokoju",
-  "roomNotFound": "Nie znaleziono pokoju"
+  "loadModels": "Nie udało się wczytać modeli",
+  "noBrowserPush": "Powiadomienia push do zamkniętej przeglądarki nie są dostępne.",
+  "noImage": "Usługa obrazów nie zwróciła obrazu.",
+  "notSvg": "Ten plik nie jest obrazem SVG.",
+  "notificationsBlocked": "Powiadomienia nie są dozwolone w tej przeglądarce.",
+  "permissionRequired": "Wymagane uprawnienie",
+  "photoAccessAvatar": "Zezwól na dostęp do zdjęć, aby przesłać awatar.",
+  "providerRemoved": "Ten dostawca został usunięty.",
+  "roomNotFound": "Nie znaleziono pokoju",
+  "secretEmpty": "Ten sekret jest pusty na tym telefonie."
 }

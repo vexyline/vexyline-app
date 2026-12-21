@@ -45,6 +45,9 @@ import { artifactPlainText } from '../../features/notebook/plainText';
 import { speakText } from '../../features/audio/speakText';
 import ForwardSheet from '../../components/notebook/ForwardSheet';
 import ArtifactMetaRow from '../../components/notebook/ArtifactMetaRow';
+import TranslatePanel from '../../components/notebook/TranslatePanel';
+import { translatable, translateEntry, shownIn, madeFor, translationsOf, withLanguage, languageName, sourceOf } from '../../features/notebook/entryTranslation';
+import { translate as translateText, detectLanguage as detectText } from '../../services/translationService';
 import ArtifactDock from '../../components/notebook/ArtifactDock';
 import { WorkflowPanel, WorkspacePanel } from '../../components/notebook/WorkflowPanels';
 import { ArtifactViewContext } from '../../features/notebook/renderers/viewContext';
@@ -115,6 +118,15 @@ function ArtifactScreenBody({ route, navigation }) {
   );
 
   const [sheetOpen, setSheetOpen] = useState(false);
+  // Round 177: the ⋯ sheet can open at one action's panel (the 🌐 on the info line → Translate).
+  const [sheetAt, setSheetAt] = useState(null);
+  // Round 177: the language the entry is shown in (null = the original) and a translation under way.
+  const [viewLang, setViewLang] = useState(null);
+  const [translating, setTranslating] = useState(null);   // { lang, done, total }
+  // An imported document's whole text (read below, for copying too) is what it translates from.
+  const plainTextRef = useRef('');
+  const [plainTextSeen, setPlainTextSeen] = useState(0);
+  useEffect(() => { setViewLang(null); setTranslating(null); plainTextRef.current = ''; }, [artifactId]);
   // Its ⋯ says whether it is online — read again when it opens (round 94).
   useEffect(() => { if (sheetOpen && artifact?.online?.instanceId) refreshOnlineSoon(artifact.online.instanceId); }, [sheetOpen]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [forwardOpen, setForwardOpen] = useState(false);
@@ -136,8 +148,9 @@ function ArtifactScreenBody({ route, navigation }) {
   }, []);
   const [accessOpen, setAccessOpen] = useState(false);
   const me = useSelector(st => st.auth);
-  const openSheet = useCallback(() => setSheetOpen(true), []);
-  const closeSheet = useCallback(() => setSheetOpen(false), []);
+  const openSheet = useCallback(() => { setSheetAt(null); setSheetOpen(true); }, []);
+  const closeSheet = useCallback(() => { setSheetOpen(false); setSheetAt(null); }, []);
+  const openTranslate = useCallback(() => { setSheetAt('translate'); setSheetOpen(true); }, []);
     const [infoOpen, setInfoOpen] = useState(false);
   // An app running full screen: the header steps aside (AppView says when).
   const [appFull, setAppFull] = useState(false);
@@ -179,14 +192,49 @@ function ArtifactScreenBody({ route, navigation }) {
   // Only text is cut into pages (round 84): a 3D scene, quiz or app is DATA — cut, it did not parse
   // and its JSON was shown as text (a long scene on the web's taller window).
   const pageable = isPageable(kind?.layout);
-  const fullText = pageable && typeof artifact?.content === 'string' ? artifact.content : null;
+  // Round 177: in the language picked on the info line (its text and a recording's transcript).
+  // (plainText is declared below; read through a ref so the order of hooks stays as it was.)
+  const viewed = useMemo(() => shownIn(artifact, viewLang, sourceOf(artifact, plainTextRef.current)), [artifact, viewLang, translating, plainTextSeen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const fullText = pageable && typeof viewed?.content === 'string' ? viewed.content : null;
   const windowText = useMemo(() => (fullText == null ? null : cutAt(fullText, limit)), [fullText, limit]);
   const more = fullText != null && windowText.length < fullText.length;
   const shown = useMemo(
-    () => (artifact && windowText != null && more ? { ...artifact, content: windowText } : artifact),
+    () => (viewed && windowText != null && more ? { ...viewed, content: windowText } : viewed),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [windowText, more, artifact?.id, artifact?.title, artifact?.type, artifact?.writing, more ? null : artifact],
+    [windowText, more, viewed?.id, viewed?.title, viewed?.type, viewed?.writing, viewed?.shownLang, more ? null : viewed],
   );
+  const canTranslate = translatable(artifact, plainTextRef.current);
+  // Translates into `lang` and shows it. A language translated before comes back from the translation
+  // cache at once; nothing here can translate → says where to choose a translator.
+  const showIn = useCallback(async (lang) => {
+    if (!lang) { setViewLang(null); return; }
+    if (!artifact) return;
+    const text = sourceOf(artifact, plainTextRef.current);
+    if (madeFor(artifact, lang, text)) { setViewLang(lang); return; }
+    if (translating) return;
+    setTranslating({ lang, done: 0, total: 0 });
+    try {
+      await translateEntry(artifact, lang, {
+        text,
+        translateText: (text, from, to) => translateText(text, from, to, null, { noQueue: true }),
+        detect: detectText,
+        onProgress: (done, total) => setTranslating({ lang, done, total }),
+      });
+      if (!translationsOf(artifact).some(x => x.lang === lang)) {
+        dispatch(patchArtifact({ id: artifact.id, translatedTo: withLanguage(translationsOf(artifact), lang) }));
+      }
+      setViewLang(lang);
+    } catch (e) {
+      notice(e?.message === 'no-translator'
+        ? tr('notebook.translate.none', 'Nothing here can translate it yet: choose a provider for Translation in Providers and machines.')
+        : tr('notebook.translate.failed', 'Could not translate this entry'), { kind: 'error' });
+      setViewLang(null);
+    } finally { setTranslating(null); }
+  }, [artifact, translating, dispatch, tr]);
+  // Shown in a language whose text is not here yet (after a restart, or the entry changed): again.
+  useEffect(() => {
+    if (viewLang && artifact && !translating && !madeFor(artifact, viewLang, sourceOf(artifact, plainTextRef.current))) showIn(viewLang);
+  }, [viewLang, artifact, translating, showIn, plainTextSeen]);
   const onNearEnd = useCallback(() => setLimit(l => l + WINDOW_STEP), []);
 
   // Next / previous in the Notebook's order (only when opened from the Notebook).
@@ -227,7 +275,7 @@ function ArtifactScreenBody({ route, navigation }) {
   const [plainText, setPlainText] = useState('');
   useEffect(() => {
     let alive = true;
-    artifactPlainText(artifact, theme).then(r => alive && setPlainText(r.text));
+    artifactPlainText(artifact, theme).then(r => { if (!alive) return; setPlainText(r.text); plainTextRef.current = r.text || ''; setPlainTextSeen(n => n + 1); });
     return () => { alive = false; };
   }, [artifact, theme]);
 
@@ -283,6 +331,29 @@ function ArtifactScreenBody({ route, navigation }) {
       },
     });
   }, [artifact, plainText, tr, dispatch, navigation, deleteArtifact, closeSheet]);
+
+  // Round 177: Translate, with the language list in the same sheet.
+  const sheetActions = useMemo(() => {
+    if (!canTranslate) return actions;
+    const translateAction = {
+      id: 'translate', icon: 'globe', section: 'primary',
+      resolvedLabel: tr('notebook.translate.action', 'Translate'),
+      hint: viewLang ? languageName(viewLang) : null,
+      panel: ({ close }) => (
+        <TranslatePanel theme={theme} tr={tr} artifact={artifact} viewLang={viewLang} translating={translating}
+          onShow={(lang) => { close(); showIn(lang); }}
+          onTranslate={(lang) => showIn(lang)} />
+      ),
+    };
+    const at = actions.findIndex(a => a.id === 'copy' || a.id === 'share');
+    return at < 0 ? [...actions, translateAction] : [...actions.slice(0, at), translateAction, ...actions.slice(at)];
+  }, [actions, canTranslate, viewLang, translating, artifact, theme, tr, showIn]);
+  // A translation that finished while its sheet is open: the sheet goes, the translation is shown.
+  const wasTranslating = useRef(null);
+  useEffect(() => {
+    if (wasTranslating.current && !translating && sheetAt === 'translate') closeSheet();
+    wasTranslating.current = translating;
+  }, [translating, sheetAt, closeSheet]);
 
   // A preview (round 44 R7): kept with "Add to my Library", else gone when this screen goes.
   const [keepOpen, setKeepOpen] = useState(false);
@@ -398,16 +469,26 @@ function ArtifactScreenBody({ route, navigation }) {
             <Skeleton.Rows rows={4} rowH={30} inset={0} />
           </View>
         )}
-        {ready && artifact.type === 'workflow' && <WorkflowPanel artifact={artifact} theme={theme} autoRun={!!route.params?.runWorkflow} />}
-        {ready && artifact.type === 'workspace' && !!artifact.workspaceId && <WorkspacePanel artifact={artifact} theme={theme} />}
-        {/* The info row scrolls WITH the page (it stayed fixed on top). A photo or a video: none. */}
+        {/* The info row scrolls WITH the page (it stayed fixed on top). A photo or a video: none.
+            Round 177: on top of every entry (a workflow's or a workspace's was under its panel), with
+            the 🌐 that translates it. */}
         {!media && <ArtifactMetaRow
           artifact={artifact}
           typeLabel={typeLabel(artifact.type)}
           plainText={plainText}
           theme={theme}
           hint={null}
+          language={canTranslate ? {
+            // Round 186: what a screen reader says for the bare 🌐 (it shows no words any more).
+            label: translating ? tr('notebook.translate.progress', 'Translating: {{n}}%', { n: translating.total ? Math.round((translating.done / translating.total) * 100) : 0 })
+              : viewLang ? tr('notebook.translate.shownIn', 'In {{language}} · translate', { language: languageName(viewLang) }) : tr('notebook.translate.short', 'Translate'),
+            on: !!viewLang || !!translating,
+            busy: !!translating,
+            onPress: openTranslate,
+          } : null}
         />}
+        {ready && artifact.type === 'workflow' && <WorkflowPanel artifact={artifact} theme={theme} autoRun={!!route.params?.runWorkflow} />}
+        {ready && artifact.type === 'workspace' && !!artifact.workspaceId && <WorkspacePanel artifact={artifact} theme={theme} />}
 
         {degraded && (
           <View style={s.metaRow}>
@@ -539,8 +620,9 @@ function ArtifactScreenBody({ route, navigation }) {
         visible={sheetOpen}
         onClose={closeSheet}
         title={artifact.title}
-        actions={actions}
+        actions={sheetActions}
         sectionOrder={SECTION_ORDER}
+        startWith={sheetAt}
       />
     </View>
   );

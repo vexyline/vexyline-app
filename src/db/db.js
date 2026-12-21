@@ -15,6 +15,7 @@
  */
 import * as SQLite from 'expo-sqlite';
 import { runMigrations } from './migrations';
+import { watchSaved } from './savedState';
 
 const DB_NAME = 'vexyline.db';
 const LEGACY_NAMES = ['app.db'];
@@ -76,6 +77,7 @@ export function initDB() {
     _db = db;
     dbReady = true;
     dropLegacyFiles();   // fire and forget; never blocks startup
+    watchSaved();        // round 187: the web's database could not be written back — the person hears it
     // Keep the query planner's statistics current as tables grow (cheap; it
     // only analyses what changed a lot). After startup, off the critical path.
     setTimeout(() => { db.execAsync('PRAGMA optimize;').catch(() => {}); }, 15000);

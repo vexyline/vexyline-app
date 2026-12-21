@@ -87,7 +87,7 @@ export function AvatarPickerBody({
   const pickPhoto = async () => {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert('Permission required', 'Allow photo access to upload an avatar.');
+      Alert.alert(tx('errors.permissionRequired', 'Permission required'), tx('errors.photoAccessAvatar', 'Allow photo access to upload an avatar.'));
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({

@@ -15,7 +15,8 @@ import StoragePie from '../../components/settings/StoragePie';
 import { storageUsage, clearCache, fmtBytes, lastUsage as savedUsage } from '../../services/storage/usage';
 import { saveFolder, chooseSaveFolder } from '../../services/storage/saveFolder';
 import { notice } from '../../ui/notice';
-import { IS_WEB, can } from '../../platform/capabilities';
+import { IS_WEB, IS_DESKTOP, can } from '../../platform/capabilities';
+import { invoke } from '../../platform/desktop';
 
 const LABEL = {
   notebook: ['settings.data.notebook', 'Library files'],
@@ -59,8 +60,10 @@ export default function DataStorageScreen({ navigation }) {
   // THE WEB (round 73): a browser may clear a site's data when space runs low unless the site asks to
   // keep it ("persistent storage"). Whether it is kept, and the button that asks.
   const [kept, setKept] = useState(null);
+  const [filesDir, setFilesDir] = useState(null);
+  useEffect(() => { if (IS_DESKTOP) invoke('vxfs_root').then(setFilesDir).catch(() => {}); }, []);
   useEffect(() => {
-    if (!IS_WEB) return;
+    if (!IS_WEB || IS_DESKTOP) return;
     navigator.storage?.persisted?.().then(p => setKept(!!p)).catch(() => setKept(false));
   }, []);
   const askKeep = async () => {
@@ -90,7 +93,7 @@ export default function DataStorageScreen({ navigation }) {
   };
 
   return (
-    <SettingsPage title={t('settings.nav.data', 'Data and storage')} subtitle={IS_WEB ? t('settings.data.subtitleWeb', 'What the app keeps in this browser, and cleaning up') : t('settings.data.subtitle', 'What the app keeps on this phone, and cleaning up')} icon="hard-drive">
+    <SettingsPage title={t('settings.nav.data', 'Data and storage')} subtitle={IS_DESKTOP ? t('settings.data.subtitleDesktop', 'What the app keeps on this computer, and cleaning up') : IS_WEB ? t('settings.data.subtitleWeb', 'What the app keeps in this browser, and cleaning up') : t('settings.data.subtitle', 'What the app keeps on this phone, and cleaning up')} icon="hard-drive">
       <Card>
         <View style={{ paddingVertical: 18, gap: 16 }}>
           {!usage ? (
@@ -100,7 +103,7 @@ export default function DataStorageScreen({ navigation }) {
             </View>
           ) : (<>
             <StoragePie parts={parts} theme={theme} centerTop={fmtBytes(usage.total)}
-              centerBottom={usage.free != null ? (IS_WEB ? t('settings.data.freeWeb', '{{size}} allowed more', { size: fmtBytes(usage.free) }) : t('settings.data.free', '{{size}} free', { size: fmtBytes(usage.free) })) : null} />
+              centerBottom={usage.free != null ? (IS_WEB && !IS_DESKTOP ? t('settings.data.freeWeb', '{{size}} allowed more', { size: fmtBytes(usage.free) }) : t('settings.data.free', '{{size}} free', { size: fmtBytes(usage.free) })) : null} />
             <View style={{ paddingHorizontal: 16, gap: 8 }}>
               {parts.map(b => (
                 <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -129,7 +132,18 @@ export default function DataStorageScreen({ navigation }) {
           onPress={() => navigation.navigate('Notebook', { screen: 'NotebookMain' })} />
       </Card>
 
-      {IS_WEB && (<>
+      {/* Round 181: the desktop app said "In this browser … Ask the browser" (seen in the Linux app):
+          its storage is its own, on this computer — no browser clears it. */}
+      {IS_DESKTOP && (<>
+        <SectionHeader title={t('settings.data.onComputer', 'On this computer')} />
+        <Card>
+          {/* Round 185: where the files are — to look at them, or to back them up. */}
+          <Row icon="folder" label={t('settings.data.openFolder', 'Open the folder')} value={filesDir || '…'}
+            onPress={() => invoke('vxfs_reveal').catch(() => notice(t('settings.data.openFolderFailed', 'This computer has no file manager to open it with')))} />
+        </Card>
+        <Footnote>{t('settings.data.desktopHint', 'Rooms, the Library and settings live in the app\'s own storage on this computer: no browser can clear them. To keep a copy elsewhere, export entries from the Library or sync to a host.')}</Footnote>
+      </>)}
+      {IS_WEB && !IS_DESKTOP && (<>
         <SectionHeader title={t('settings.data.browser', 'In this browser')} />
         <Card>
           <Row icon={kept ? 'shield' : 'alert-triangle'} label={t('settings.data.keep', 'Keep my data')}

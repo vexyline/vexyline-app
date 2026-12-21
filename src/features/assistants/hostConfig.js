@@ -19,6 +19,7 @@ import { getPreset } from '../../services/llm/types';
 import { cleanKeyName, putKey, setHostConfig } from '../../services/server/hostRuns';
 import { loadKey } from '../../services/llm/secrets';
 import { systemPromptFor } from './blueprint';
+import { t as tx } from '../../i18n';
 
 // Vexyline Cloud too (round 85): "Answers with: Vexyline Cloud" said it "runs on this phone" — on the
 // Cloud itself the host uses its own key for you (no device key that a restart replaces).
@@ -80,7 +81,7 @@ export function machineSpecOf(assistant, connections = []) {
 /** → the host's saved config. Throws with a plain message when it cannot. */
 export async function pushHostConfig(instanceId, assistant, connections, { answersOn = 'host', dailyTokens = null, withKeys = false } = {}) {
   const spec = hostSpecOf(assistant, connections);
-  if ((answersOn === 'host' || withKeys) && !spec) throw new Error('Its first model in "Answers with" runs on this phone — choose a provider there to answer on a host.');
+  if ((answersOn === 'host' || withKeys) && !spec) throw new Error(tx('errors.answersOnPhone', 'Its first model in "Answers with" runs on this phone — choose a provider there to answer on a host.'));
   // withKeys: the host may answer for it now and then (a reply handed over — round 43 A7) though "Answers on" says this phone.
   if (spec?.needsKey && (answersOn === 'host' || withKeys)) {
     const key = await loadKey(spec.connectionId);

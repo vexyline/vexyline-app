@@ -161,7 +161,8 @@
   "fab": {
     "folderHere": "ここに新しいフォルダー",
     "fromMine": "マイライブラリから追加",
-    "import": "ファイルからインポート"
+    "import": "ファイルからインポート",
+    "label": "ライブラリに追加"
   },
   "fallbackTitle": "ルームから",
   "filter": {
@@ -309,6 +310,18 @@
   },
   "today": "今日",
   "transcriptLabel": "文字起こし",
+  "translate": {
+    "action": "翻訳",
+    "failed": "このエントリーを翻訳できませんでした",
+    "noMatch": "その名前の言語はありません",
+    "none": "ここではまだ翻訳できません。「プロバイダーとマシン」で翻訳のプロバイダーを選んでください。",
+    "original": "原文",
+    "progress": "翻訳中: {{n}}%",
+    "search": "言語を検索",
+    "short": "翻訳",
+    "shownIn": "{{language}} · 翻訳",
+    "to": "翻訳先…"
+  },
   "types": {
     "app": "アプリ",
     "audio": "音声",

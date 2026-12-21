@@ -112,11 +112,63 @@ import { PersistedMemoryVFS } from './wa-sqlite/PersistedMemoryVFS'; // Vexyline
     replace: `        // Vexyline round 133: or no origin-private file system at all — kept in IndexedDB then.
         if (!/NotSupported|not support/i.test(String(e?.name) + String(e?.message)) && typeof navigator.storage?.getDirectory === 'function') throw e;`,
   },
+  {
+    // Round 187 — the desktop app keeps the database on the disk (desktop/src-tauri/src/vxdb.rs): the page
+    // gives SQLite's worker a port to the app (scripts/vendor/nativeDbBridge.js), the worker keeps it for
+    // PersistedMemoryVFS (NativeStore). Only where the browser file system has no synchronous access
+    // handles (the desktop app on Linux) — elsewhere the database stays where it always was.
+    file: 'node_modules/expo-sqlite/web/worker.ts',
+    marker: 'Vexyline round 187',
+    needs: 'node_modules/expo-sqlite/web/wa-sqlite/PersistedMemoryVFS.js',
+    find: `import { PersistedMemoryVFS } from './wa-sqlite/PersistedMemoryVFS'; // Vexyline round 117`,
+    replace: `import { PersistedMemoryVFS } from './wa-sqlite/PersistedMemoryVFS'; // Vexyline round 117
+import { NativeStore } from './wa-sqlite/PersistedMemoryVFS'; // Vexyline round 187`,
+    find2: `self.onmessage = async (event: MessageEvent<SQLiteWorkerMessage>) => {
+`,
+    replace2: `self.onmessage = async (event: MessageEvent<SQLiteWorkerMessage>) => {
+  // Vexyline round 187: the desktop app's port to its disk (scripts/vendor/nativeDbBridge.js), first of all.
+  if ((event.data as any)?.vexyNative) { NativeStore.port = (event.data as any).vexyNative; return; }
+`,
+  },
+  {
+    file: 'node_modules/expo-sqlite/web/SQLiteModule.ts',
+    marker: 'Vexyline round 187',
+    needs: 'node_modules/expo-sqlite/web/nativeDbBridge.js',
+    find: `import { invokeWorkerAsync, invokeWorkerSync, workerMessageHandler } from './WorkerChannel';`,
+    replace: `import { invokeWorkerAsync, invokeWorkerSync, workerMessageHandler } from './WorkerChannel';
+import { connectNativeDb } from './nativeDbBridge'; // Vexyline round 187`,
+    find2: `    worker = new Worker(new URL('./worker', window.location.href));
+`,
+    replace2: `    worker = new Worker(new URL('./worker', window.location.href));
+    connectNativeDb(worker); // Vexyline round 187: the desktop app's disk, before the first request
+`,
+  },
+  {
+    // Round 188 — the web app printed "Animated: `useNativeDriver` is not supported because the native animated
+    // module is missing … bundle exec pod install" at every start: the app's animations ask for the native
+    // driver for phones, and a browser never has one. The fallback to JS animation stays; the advice
+    // (meant for an iOS project that forgot a pod) is not said on the web.
+    file: 'node_modules/react-native-web/dist/vendor/react-native/Animated/NativeAnimatedHelper.js',
+    marker: 'Vexyline round 188',
+    find: "console.warn('Animated: `useNativeDriver` is not supported because the native ' + 'animated module is missing. Falling back to JS-based animation. To ' + 'resolve this, add `RCTAnimation` module to this app, or remove ' + '`useNativeDriver`. ' + 'Make sure to run `bundle exec pod install` first. Read more about autolinking: https://github.com/react-native-community/cli/blob/master/docs/autolinking.md');",
+    replace: "/* Vexyline round 188: no native animated module on the web, ever — the JS fallback below is the web's way. */",
+  },
+  {
+    // Round 188 — the web app printed "Animated: `useNativeDriver` is not supported because the native animated
+    // module is missing … bundle exec pod install" at every start: the app's animations ask for the native
+    // driver for phones, and a browser never has one. The fallback to JS animation stays; the advice
+    // (meant for an iOS project that forgot a pod) is not said on the web.
+    file: 'node_modules/react-native-web/dist/cjs/vendor/react-native/Animated/NativeAnimatedHelper.js',
+    marker: 'Vexyline round 188',
+    find: "console.warn('Animated: `useNativeDriver` is not supported because the native ' + 'animated module is missing. Falling back to JS-based animation. To ' + 'resolve this, add `RCTAnimation` module to this app, or remove ' + '`useNativeDriver`. ' + 'Make sure to run `bundle exec pod install` first. Read more about autolinking: https://github.com/react-native-community/cli/blob/master/docs/autolinking.md');",
+    replace: "/* Vexyline round 188: no native animated module on the web, ever — the JS fallback below is the web's way. */",
+  },
 ];
 
 // Files added to a dependency (round 117): copied when missing or different.
 const COPIES = [
   ['scripts/vendor/PersistedMemoryVFS.js', 'node_modules/expo-sqlite/web/wa-sqlite/PersistedMemoryVFS.js'],
+  ['scripts/vendor/nativeDbBridge.js', 'node_modules/expo-sqlite/web/nativeDbBridge.js'],   // round 187
 ];
 const missing = new Set();
 for (const [from, to] of COPIES) {
@@ -135,8 +187,10 @@ for (const p of PATCHES) {
   let s = fs.readFileSync(file, 'utf8');
   if (s.includes(p.marker || 'Vexyline (scripts/patch-deps.js)')) continue;
   if (p.needs && missing.has(p.needs)) { failed++; continue; }
-  if (!s.includes(p.find) || !s.includes(p.find2)) { console.warn(`[patch-deps] ${p.file}: text not found — the dependency changed, look again`); failed++; continue; }
-  s = s.replace(p.find, p.replace).replace(p.find2, p.replace2);
+  // Round 187: a patch with one replacement only (round 133's) no longer looks for the text "undefined".
+  if (!s.includes(p.find) || (p.find2 != null && !s.includes(p.find2))) { console.warn(`[patch-deps] ${p.file}: text not found — the dependency changed, look again`); failed++; continue; }
+  s = s.replace(p.find, p.replace);
+  if (p.find2 != null) s = s.replace(p.find2, p.replace2);
   fs.writeFileSync(file, s);
   console.log(`[patch-deps] ${p.file}: patched`);
 }

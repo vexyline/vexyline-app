@@ -56,8 +56,9 @@ const H = await import('../../src/services/server/projectHistory.js');
   const entries = nav.match(/getComponent=\{[^\n]*?\)\.\w+\)\}/g) || [];
   assert.ok(entries.length >= 74, `every pushed screen (${entries.length})`);
   for (const e of entries) {
-    // (Round 173: the often-opened screens add `, FIRST` — fetched first.)
-    const m = /^getComponent=\{process\.env\.EXPO_OS === 'web' \? webLazy\(\(\) => import\('([^']+)'\), '(\w+)'(?:, FIRST)?\) : \(\) => guard\(require\('([^']+)'\)\.(\w+)\)\}$/.exec(e);
+    // (Round 173: the often-opened screens add `, FIRST` — fetched first. Round 177: or
+    // `{ ...FIRST, placeholder: X }` — their own shape while the file comes.)
+    const m = /^getComponent=\{process\.env\.EXPO_OS === 'web' \? webLazy\(\(\) => import\('([^']+)'\), '(\w+)'(?:, FIRST|, \{ \.\.\.FIRST, placeholder: \w+ \})?\) : \(\) => guard\(require\('([^']+)'\)\.(\w+)\)\}$/.exec(e);
     assert.ok(m, `the web/phone form: ${e.slice(0, 120)}`);
     assert.equal(m[1], m[3], 'the same file on the web and the phone');
     assert.equal(m[2], m[4], 'the same export');

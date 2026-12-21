@@ -38,7 +38,11 @@ Einträge, die ein Assistent erstellt, speichern auch, welches Modell sie erstel
 
 ## Die Infozeile und das Panel
 
-Unter dem Titel eines Eintrags zeigt eine Zeile seine Art, sein Datum und seine Größe (Wörter, Länge oder Abmessungen).
+Unter dem Titel eines Eintrags zeigt eine Zeile seine Art, sein Datum und seine Größe (Wörter, Länge oder Abmessungen). Sie steht oben bei jedem Eintrag, auch bei Workflows und Arbeitsbereichen.
+
+### Einen Eintrag übersetzen
+
+Das **🌐** direkt nach Datum und Größe in der Infozeile öffnet das **⋯**-Menü des Eintrags bei **Übersetzen**: alle Sprachen, mit Suche. Wähle eine, und der Eintrag wird Stück für Stück übersetzt – der Fortschritt steht am 🌐 – und dann in dieser Sprache gezeigt. Bereits übersetzte Sprachen bleiben oben, zusammen mit **Original**, zum Wechseln; das 🌐 zeigt, welche du liest. Übersetzen lassen sich Dokumente, Notizen, Antworten, importierte Dokumente und das Transkript einer Aufnahme (jede Zeile behält ihre Zeit); Codeblöcke bleiben, wie sie sind. Eine Übersetzung öffnet sich später sofort wieder, auch nach einem Neustart, und ein bearbeiteter Eintrag übersetzt nur, was sich geändert hat. Sie nutzt den Übersetzer deines Telefons oder den Anbieter, der unter **Anbieter und Maschinen** für **Übersetzung** gewählt ist; ohne beides sagt sie es.
 
 In der unteren Ecke öffnet ein kleiner runder Button ein Panel, das einen Texteintrag zwischen **Gerendert** – formatiert – und **Text** umschaltet, dem Original als ein Block, den du frei über Zeilen auswählen kannst (wisch ihn nach unten, um ihn wieder wegzuräumen). Wählst du **Vorlesen** im **⋯**-Menü des Eintrags, zeigt das Panel **Audio wird erzeugt** mit dem Fortschritt, dann **Abspielen / Pause**.
 

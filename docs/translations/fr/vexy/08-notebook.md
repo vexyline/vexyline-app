@@ -38,7 +38,11 @@ Les éléments créés par un assistant enregistrent aussi quel modèle les a fa
 
 ## La ligne d’infos et le panneau
 
-Sous le titre d’un élément, une ligne montre son type, sa date et sa taille (mots, durée ou dimensions).
+Sous le titre d’un élément, une ligne montre son type, sa date et sa taille (mots, durée ou dimensions). Elle est en haut de chaque entrée, y compris celles d’un flux de travail et d’un espace de travail.
+
+### Traduire une entrée
+
+Le **🌐** juste après la date et la taille de la ligne d’informations ouvre le menu **⋯** de l’entrée sur **Traduire** : toutes les langues, avec une recherche. Choisissez-en une : l’entrée est traduite morceau par morceau, la progression sur le 🌐, puis affichée dans cette langue. Les langues déjà traduites restent en haut, avec **Original**, pour passer de l’une à l’autre ; le 🌐 indique celle que vous lisez. Documents, notes, réponses, documents importés et transcription d’un enregistrement (chaque ligne garde son temps) peuvent être traduits ; les blocs de code restent tels quels. Une traduction se rouvre ensuite aussitôt, même après un redémarrage, et une entrée modifiée ne traduit que ce qui a changé. Elle utilise le traducteur de votre téléphone ou le fournisseur choisi pour la **Traduction** dans **Fournisseurs et machines** ; sans l’un ni l’autre, elle le dit.
 
 Dans le coin inférieur, un petit bouton rond ouvre un panneau qui fait passer un élément texte entre **Rendu** — mis en forme — et **Texte**, l’original en un seul bloc que vous pouvez sélectionner librement (faites-le glisser vers le bas pour le ranger). Quand vous choisissez **Lire à voix haute** dans le menu **⋯** de l’élément, le panneau affiche **Génération de l’audio** avec sa progression, puis **Lecture / Pause**.
 

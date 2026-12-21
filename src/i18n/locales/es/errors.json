@@ -1,7 +1,23 @@
 {
   "allFieldsRequired": "Completa todos los campos",
+  "answersOnPhone": "Su primer modelo en «Responde con» se ejecuta en este teléfono: elige ahí un proveedor para responder en un host.",
+  "appNotLinked": "Esta app no está vinculada a una conversación.",
+  "appUnpublished": "Esa app ya no está publicada.",
+  "cannotListModels": "Este servicio no puede listar modelos. Escribe el id del modelo.",
+  "hostNotLinked": "Ese host no está vinculado en este teléfono.",
+  "hostOffline": "Este host no está conectado ahora.",
+  "iconTooBig": "Un icono SVG puede ocupar hasta 40 KB.",
   "invalidCode": "Introduce un código de sala válido",
+  "loadModels": "No se pudieron cargar los modelos",
+  "noBrowserPush": "Las notificaciones push a un navegador cerrado no están disponibles.",
+  "noImage": "El servicio de imágenes no devolvió ninguna imagen.",
+  "notSvg": "Ese archivo no es una imagen SVG.",
+  "notificationsBlocked": "Las notificaciones no están permitidas en este navegador.",
   "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
+  "permissionRequired": "Se necesita permiso",
+  "photoAccessAvatar": "Permite el acceso a las fotos para subir un avatar.",
+  "providerRemoved": "Este proveedor se eliminó.",
   "roomNotFound": "Sala no encontrada",
+  "secretEmpty": "Ese secreto está vacío en este teléfono.",
   "unknown": "Algo salió mal. Inténtalo de nuevo."
 }

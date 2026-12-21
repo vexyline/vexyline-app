@@ -32,7 +32,7 @@ Notez l’écran et ce que vous avez fait juste avant, et si c’est toujours le
 
 ## L’app prend trop de place
 
-Paramètres → **Données et stockage** montre sous forme de graphique ce que l’app garde — fichiers de la Bibliothèque, espaces de travail, voix générée, modèles sur l’appareil, cache. **Vider le cache** libère les fichiers temporaires ; les modèles sur l’appareil sont généralement la plus grosse part et peuvent être supprimés dans **Modèles sur l’appareil**. Sur Android, **Enregistrer les téléchargements dans** définit le dossier où va chaque téléchargement (créez un dossier « Vexyline » dans Téléchargements).
+Paramètres → **Données et stockage** montre sous forme de graphique ce que l’app garde — fichiers de la Bibliothèque, espaces de travail, voix générée, modèles sur l’appareil, cache. **Vider le cache** libère les fichiers temporaires ; les modèles sur l’appareil sont généralement la plus grosse part et peuvent être supprimés dans **Modèles sur l’appareil**. Sur Android, **Enregistrer les téléchargements dans** définit le dossier où va chaque téléchargement (créez un dossier « Vexyline » dans Téléchargements). Dans l’app de bureau, les fichiers et la base de données (salons, messages, l’index de la Bibliothèque) sont gardés sur le disque de l’ordinateur, dans le dossier de données de l’app : l’espace restant est celui du disque. Quand l’app web ou de bureau ne peut pas enregistrer (le disque ou le stockage du navigateur est plein), elle le dit, et enregistre dès qu’il y a de nouveau de la place ; d’ici là, ce que vous faites n’est gardé que tant que l’app reste ouverte.
 
 ## Lent juste après une mise à jour
 

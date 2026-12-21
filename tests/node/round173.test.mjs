@@ -63,7 +63,8 @@ const at = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]),
   const nav = src('src/navigation/AppStack.js');
   assert.match(nav, /const id = setTimeout\(\(\) => \{ stop = preloadScreens\(\); \}, 600\);/);
   for (const s of ['notebook/NotebookScreen', 'wallet/WalletScreen', 'settings/SettingsScreen', 'room/RoomScreen', 'notebook/ArtifactScreen']) {
-    assert.ok(nav.includes(`webLazy(() => import('../screens/${s}'), 'default', FIRST)`), `${s} first`);
+    // Round 177: the wallet also brings its skeleton (`{ ...FIRST, placeholder: WalletPlaceholder }`).
+    assert.ok(nav.includes(`webLazy(() => import('../screens/${s}'), 'default', FIRST)`) || nav.includes(`webLazy(() => import('../screens/${s}'), 'default', { ...FIRST, placeholder: `), `${s} first`);
   }
   ok('web: screen files from 600 ms, the tabs, a room and an entry first, four at a time');
 }

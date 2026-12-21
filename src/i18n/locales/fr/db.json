@@ -1,0 +1,8 @@
+{
+  "saved": {
+    "again": "De nouveau enregistré sur cet appareil",
+    "failed": "Impossible d’enregistrer sur cet appareil : ce que vous faites maintenant n’est pas encore enregistré",
+    "full": "Cet appareil est plein : ce que vous faites maintenant n’est pas encore enregistré",
+    "fullDetail": "Libérez de l’espace (Paramètres → Données et stockage). C’est enregistré dès qu’il y a de la place."
+  }
+}

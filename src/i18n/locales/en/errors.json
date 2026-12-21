@@ -1,4 +1,18 @@
 {
-  "invalidCode": "Enter a valid room code",
-  "roomNotFound": "Room not found"
+  "answersOnPhone": "Its first model in \"Answers with\" runs on this phone — choose a provider there to answer on a host.",
+  "appNotLinked": "This app is not linked to a conversation.",
+  "appUnpublished": "That app is not published any more.",
+  "cannotListModels": "This service cannot list models. Type the model id.",
+  "hostNotLinked": "That host is not linked on this phone.",
+  "hostOffline": "This host is not connected right now.",
+  "iconTooBig": "An icon SVG can be up to 40 KB.",
+  "loadModels": "Could not load models",
+  "noBrowserPush": "Push to a closed browser is not available.",
+  "noImage": "The image service returned no image.",
+  "notSvg": "That file is not an SVG image.",
+  "notificationsBlocked": "Notifications are not allowed in this browser.",
+  "permissionRequired": "Permission required",
+  "photoAccessAvatar": "Allow photo access to upload an avatar.",
+  "providerRemoved": "This provider was removed.",
+  "secretEmpty": "That secret is empty on this phone."
 }

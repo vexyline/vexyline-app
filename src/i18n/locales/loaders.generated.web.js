@@ -27,6 +27,7 @@ export const LOCALE_LOADERS = {
     common: require('./en/common.json'),
     contacts: require('./en/contacts.json'),
     context: require('./en/context.json'),
+    db: require('./en/db.json'),
     desktop: require('./en/desktop.json'),
     devices: require('./en/devices.json'),
     e2e: require('./en/e2e.json'),

@@ -19,11 +19,17 @@ const ROW_H = 54;
  * An action with `children` opens them IN the sheet (with a way back), e.g.
  * Share → as text / as a .md file. Nothing closes or reopens.
  */
-export default function ActionSheet({ visible, onClose, title, actions: top, sectionOrder = [] }) {
+export default function ActionSheet({ visible, onClose, title, actions: top, sectionOrder = [], startWith = null }) {
   const theme = useTheme();
   const s = styles(theme);
-  const [sub, setSub] = useState(null);   // the action whose children are shown
-  useEffect(() => { if (!visible) setSub(null); }, [visible]);
+  const [picked, setSub] = useState(null);   // the action whose children are shown
+  // Round 177: a sheet can open straight at one action's panel (the entry's 🌐 → Translate).
+  useEffect(() => {
+    if (!visible) { setSub(null); return; }
+    if (startWith) { const a = top.find(x => x.id === startWith); if (a) setSub(a); }
+  }, [visible, startWith]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // The action as it is NOW (a panel that shows progress is rebuilt as it goes; the one picked is old).
+  const sub = picked ? (top.find(x => x.id === picked.id) || picked) : null;
   const actions = sub ? (sub.children || []) : top;
 
   const sections = useMemo(() => {
@@ -49,13 +55,17 @@ export default function ActionSheet({ visible, onClose, title, actions: top, sec
   // Round 172: a panel (Share a link: hosts, people, the link, a preview) opens at full height and
   // scrolls. At 0.7 in a plain view its lower part was under the screen's edge, out of reach.
   const panel = !!sub?.panel;
-  const snapTo = panel ? 1 : Math.min(0.9, need / Dimensions.get('window').height);
+  const winH = Dimensions.get('window').height;
+  const snapTo = panel ? 1 : Math.min(0.9, need / winH);
+  // Round 177: more rows than fit (an entry's ⋯ on a small screen or a short browser window) —
+  // the rows scroll inside the sheet; the last ones were under the screen's edge, out of reach.
+  const scrolls = panel || need > winH * 0.9;
 
   const header = useMemo(() => (
     title ? <Text style={s.sheetTitle} numberOfLines={1}>{title}</Text> : null
   ), [title, s]);
 
-  const Body = panel ? ScrollView : View;
+  const Body = scrolls ? ScrollView : View;
   const run = useCallback((a) => (a.children?.length || a.panel ? setSub(a) : a.run?.()), []);
 
   return (
@@ -68,7 +78,7 @@ export default function ActionSheet({ visible, onClose, title, actions: top, sec
       // A few rows: drawn WITH the sheet, not a moment after it has risen (round 60).
       eager
     >
-      <Body {...(panel ? { style: s.scroll, contentContainerStyle: [s.body, s.scrollBody], keyboardShouldPersistTaps: 'handled' } : { style: s.body })}>
+      <Body {...(scrolls ? { style: s.scroll, contentContainerStyle: [s.body, s.scrollBody], keyboardShouldPersistTaps: 'handled' } : { style: s.body })}>
         {!!sub && (
           <View style={s.group}>
             <Pressable onPress={() => setSub(null)} style={({ pressed }) => [s.row, pressed && s.rowPressed]} accessibilityRole="button">

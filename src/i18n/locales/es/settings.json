@@ -34,6 +34,7 @@
     "browser": "En este navegador",
     "cleanUp": "Limpiar",
     "clearCache": "Borrar caché",
+    "desktopHint": "Las salas, la Biblioteca y los ajustes viven en el almacenamiento propio de la app en este ordenador: ningún navegador puede borrarlos. Para tener una copia en otro sitio, exporta entradas de la Biblioteca o sincroniza con un host.",
     "free": "{{size}} libres",
     "freeWeb": "{{size}} permitidos más",
     "freed": "Se liberaron {{size}}",
@@ -47,10 +48,14 @@
     "manageModelsHint": "Borra los que no uses",
     "manageNotebook": "Biblioteca",
     "manageNotebookHint": "Borra entradas y espacios de trabajo ahí",
+    "onComputer": "En este ordenador",
+    "openFolder": "Abrir la carpeta",
+    "openFolderFailed": "Este ordenador no tiene un gestor de archivos con el que abrirla",
     "saveTo": "Guardar las descargas en",
     "saveToHint": "Crea una carpeta \"Vexyline\" en Descargas y elígela: todas las descargas de la app irán ahí, como hace Telegram.",
     "saving": "Guardar archivos",
     "subtitle": "Lo que la app guarda en este teléfono, y limpieza",
+    "subtitleDesktop": "Lo que la app guarda en este ordenador, y la limpieza",
     "subtitleWeb": "Lo que la app guarda en este navegador, y limpieza"
   },
   "dataTitle": "Tus datos",
@@ -94,6 +99,9 @@
     "label": "Ayuda y soporte",
     "value": "Respuestas y formularios para contactarnos"
   },
+  "hostSignOut": "Cerrar sesión en {{host}}",
+  "hostSignOutBody": "Este dispositivo cierra la sesión de @{{handle}} en {{host}}. Las salas y entradas de la Biblioteca que vinieron de allí salen de este dispositivo; lo creado aquí se queda. Inicia sesión de nuevo para recuperarlas.",
+  "hostSignOutTitle": "¿Cerrar sesión en {{host}}?",
   "jobs": {
     "footnote2": "Cuando fallan todos los proveedores de una tarea, la hace el modelo del dispositivo si lo hay, en lugar de fallar.",
     "indexing": "Indexación para la búsqueda",
@@ -260,6 +268,8 @@
     "addSearch": "Añadir un motor de búsqueda",
     "ai": "Proveedores de IA",
     "baseUrl": "URL base",
+    "browserRecognition": "El reconocimiento de voz de este navegador",
+    "browserVoices": "Las voces de este navegador",
     "check": "Comprobar que funciona",
     "cloudAddAnother": "Añadir otro modelo de Cloud",
     "cloudAddAnotherHint": "Su propio modelo para una tarea en Enrutamiento, o un respaldo",
@@ -300,6 +310,8 @@
     "cloudTitle": "Vexyline Cloud",
     "cloudUseGuest": "Usarlo sin cuenta",
     "cloudUseGuestHint": "El modelo gratuito y la búsqueda web, unas cuantas decenas de preguntas al día",
+    "computerModel": "Un modelo GGUF en esta computadora",
+    "computerVoices": "Las voces de esta computadora",
     "contextWindow": "Ventana de contexto, tokens (opcional)",
     "copyJson": "Copiar como JSON (sin la clave)",
     "deleteBody": "La clave guardada se elimina de este dispositivo. Las tareas que la usaban vuelven al modelo del dispositivo.",
@@ -336,6 +348,7 @@
     "noImages": "Ninguno",
     "noImagesHint": "Los asistentes no pueden crear imágenes",
     "noKey": "sin clave",
+    "noLocalModel": "Ninguno aún: elige un proveedor",
     "noModel": "sin modelo",
     "noModels": "El servicio no devolvió modelos.",
     "pasteJson": "Pegar JSON",
@@ -433,6 +446,11 @@
     "serverTitle": "Habilidades de {{name}}",
     "subtitle": "Conocimientos que los asistentes leen antes de un tipo de trabajo",
     "when": "Se usa para: {{w}}"
+  },
+  "sttPhone": {
+    "label": "Reconocimiento de voz del teléfono",
+    "off": "Desactivado: tu proveedor de Voz a texto, o el modelo de la app",
+    "on": "Lo más rápido: tus palabras aparecen mientras hablas"
   },
   "theme": {
     "label": "Tema"

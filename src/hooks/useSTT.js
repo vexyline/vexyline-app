@@ -10,8 +10,13 @@ import { transcriptionConnection, transcribeHosted } from '../services/llm/trans
 import { t as tx } from '../i18n';
 import { micLevel, micLevelAt } from '../services/speech/micLevel';
 import {
-  startRecognition, stopRecognition, abortRecognition, setCallbacks,
+  startRecognition, stopRecognition, abortRecognition, setCallbacks, phoneRecognizer,
 } from '../services/speechRecognitionService';
+import { engineOrder, cannotRecognize } from '../services/speech/phoneSpeech';
+import { store } from '../store';
+
+// Round 177: the phone's recogniser said it cannot work here — not tried again until the app restarts.
+let phoneCannot = false;
 
 /**
  * useSTT — transcription, on-device first.
@@ -46,6 +51,7 @@ export function useSTT({ onPartial, onFinal, onError } = {}) {
   const starting = useRef(false);
   const pending = useRef(null);                      // 'stop' | 'abort' | null
   const stopRef = useRef(() => {});
+  const startRef = useRef(async () => {});
   // Hands-free (round 86): the utterance ends by itself at a pause after speech (VAD).
   const endAtPauseRef = useRef(false);
   const abortRef = useRef(() => {});
@@ -313,15 +319,18 @@ export function useSTT({ onPartial, onFinal, onError } = {}) {
   finishRef.current = () => finishHosted();
 
   // ── Fallback ──────────────────────────────────────────────────────────────
-  const startFallback = useCallback(async (lang) => {
+  // Round 177: also the phone's own recogniser first (`provider: false`: its words are the result, at
+  // once). If it cannot work here, `onCannot` tries the other ways instead of showing an error.
+  const startFallback = useCallback(async (lang, { provider = true, onCannot = null } = {}) => {
     const myRun = ++run.current;
     const alive = () => myRun === run.current;
 
-    setEngine('native');
+    setEngine(provider ? 'native' : 'phone');
     setRecording(true);
+    let heard = false;
 
     setCallbacks({
-      onPartial: (t) => { if (alive()) cbs.current.onPartial?.(t); },
+      onPartial: (t) => { if (alive()) { if (t) heard = true; cbs.current.onPartial?.(t); } },
       onFinal: (t) => {
         if (!alive()) return;
         setRecording(false); setEngine(null);
@@ -330,12 +339,13 @@ export function useSTT({ onPartial, onFinal, onError } = {}) {
       onError: (e) => {
         if (!alive()) return;
         setRecording(false); setEngine(null);
+        if (onCannot && !heard && cannotRecognize(e)) { onCannot(e); return; }
         cbs.current.onError?.(e);
       },
     });
 
     try {
-      await startRecognition(lang === 'auto' ? undefined : lang);
+      await startRecognition(lang === 'auto' ? undefined : lang, { provider });
     } catch (e) {
       if (alive()) {
         setRecording(false); setEngine(null);
@@ -350,17 +360,33 @@ export function useSTT({ onPartial, onFinal, onError } = {}) {
     starting.current = true;
     pending.current = null;
     try {
-      // Routed to a provider (round 83: Vexyline Cloud's speech to text was set and voice mode ignored it).
-      if (transcriptionConnection()) {
-        const ran = await startHosted(lang);
-        if (ran) return;
+      // Round 177: on a phone its own recogniser first (Settings → Conversation can turn that off); then,
+      // as before, the provider routed for Speech to text (round 83), the model in the app, the fallback.
+      const order = engineOrder({
+        phone: !phoneCannot && phoneRecognizer(),
+        phoneFirst: store.getState().ui?.sttPhoneFirst !== false,
+        provider: !!transcriptionConnection(),
+        onDevice: isSTTAvailable(),
+      });
+      for (const way of order) {
+        if (way === 'phone') {
+          await startFallback(lang, {
+            provider: false,
+            onCannot: (e) => {
+              if (__DEV__) console.log('[STT] the phone cannot recognise here:', e);
+              phoneCannot = true;
+              setTimeout(() => startRef.current(lang, { endAtPause: endAtPauseRef.current }), 0);
+            },
+          });
+          return;
+        }
+        if (way === 'hosted' && await startHosted(lang)) return;
+        if (way === 'ondevice') {
+          if (await startOnDevice(lang)) return;
+          if (__DEV__) console.log('[STT] on-device declined, falling back');
+        }
+        if (way === 'native') { await startFallback(lang); return; }
       }
-      if (isSTTAvailable()) {
-        const ran = await startOnDevice(lang);
-        if (ran) return;
-        if (__DEV__) console.log('[STT] on-device declined, falling back');
-      }
-      await startFallback(lang);
     } finally {
       starting.current = false;
       const p = pending.current;
@@ -401,6 +427,7 @@ export function useSTT({ onPartial, onFinal, onError } = {}) {
 
   stopRef.current = stop;
   abortRef.current = abort;
+  startRef.current = start;
 
   return { start, stop, abort, isRecording, engine };
 }

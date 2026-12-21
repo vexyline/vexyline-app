@@ -9,6 +9,7 @@ import { connectionsForRole, eachForRole } from './registry';
 import { loadKey } from './secrets';
 import { getPreset, taskModel } from './types';
 import { postForm } from './postForm';
+import { t as tx } from '../../i18n';
 
 /** The connections that make pictures, in order (round 133: the job's fallbacks too). */
 export function imageConnections(assistant = null) {
@@ -128,5 +129,5 @@ async function generateWith(c, prompt, { size, refs, signal, fetchImpl }) {
     for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     return { b64: globalThis.btoa(bin), ext: /\.jpe?g/i.test(d.url) ? 'jpg' : 'png', model };
   }
-  throw new Error('The image service returned no image.');
+  throw new Error(tx('errors.noImage', 'The image service returned no image.'));
 }

@@ -20,10 +20,10 @@ export const normalize = (artifact) => ({
   content: typeof artifact.content === 'string' && artifact.content ? artifact.content : null,
   warning: artifact.warning || null,
   needsOcr: !!artifact.needsOcr,
+  // Round 178: the words are on the entry's info line just above — said once, not twice.
   meta: [
     artifact.format && artifact.format.toUpperCase(),
     artifact.pages && `${artifact.pages} page${artifact.pages === 1 ? '' : 's'}`,
-    artifact.words && `${artifact.words.toLocaleString()} words`,
   ].filter(Boolean).join(' · '),
   isEmpty: !artifact.preview && !artifact.textUri && !artifact.warning && !(typeof artifact.content === 'string' && artifact.content),
 });

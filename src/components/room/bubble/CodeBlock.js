@@ -95,7 +95,7 @@ function CodeBlock({ lang, text, closed, theme, expanded = false }) {
       {/* Round 122: code reads left to right in every language (in Arabic it ran right to left,
           scrolled from the wrong end, its punctuation flipped) — Help's samples too. */}
       <ScrollView horizontal nestedScrollEnabled directionalLockEnabled showsHorizontalScrollIndicator={false} contentContainerStyle={s.codeBody}
-        style={[{ direction: 'ltr' }, !expanded ? { maxHeight: Math.min(limit, total) * 18 + 24 } : null]}>
+        style={[{ direction: 'ltr' }, !expanded ? { maxHeight: Math.min(limit, total) * 18 + 32 } : null]}>
         <Text style={[s.code, mono, { writingDirection: 'ltr', textAlign: 'left' }]}>{paint(shown)}</Text>
       </ScrollView>
       {long && !expanded && (

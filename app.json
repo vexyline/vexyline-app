@@ -102,7 +102,8 @@
         "expo-speech-recognition",
         {
           "microphonePermission": "Vexyline uses the microphone for real-time voice translation.",
-          "speechRecognitionPermission": "Vexyline uses speech recognition to transcribe your voice."
+          "speechRecognitionPermission": "Vexyline uses speech recognition to transcribe your voice.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox", "com.google.android.tts", "com.google.android.as"]
         }
       ],
       "expo-sqlite",

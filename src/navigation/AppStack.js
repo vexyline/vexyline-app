@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useT from '../i18n/useT';
 import { preloadTabs, idle } from './preload';
 import { webLazy, preloadScreens, FIRST } from './webLazy';
+import WalletPlaceholder from '../screens/wallet/WalletSkeleton';
 import { useTheme } from '../theme';
 import AudioPlayerHost from '../components/audio/AudioPlayerHost';
 import ProjectSheetHost from '../components/projects/ProjectSheetHost';
@@ -127,7 +128,7 @@ function WalletStackNavigator() {
   const screenOptions = useStackScreenOptions();
   return (
     <WalletStack.Navigator screenOptions={screenOptions}>
-      <WalletStack.Screen name="WalletMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/wallet/WalletScreen'), 'default', FIRST) : () => guard(require('../screens/wallet/WalletScreen').default)} />
+      <WalletStack.Screen name="WalletMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/wallet/WalletScreen'), 'default', { ...FIRST, placeholder: WalletPlaceholder }) : () => guard(require('../screens/wallet/WalletScreen').default)} />
       {/* Round 130: opened FROM the wallet (recovery phrase, key sets, app lock) they sit on its stack —
           Back returns to the wallet; they used to open inside Settings, and Back went to Settings' home. */}
       <WalletStack.Screen name="WalletEncryption" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/EncryptionScreen'), 'default') : () => guard(require('../screens/settings/EncryptionScreen').default)} />

@@ -34,7 +34,6 @@ const LIST_WAIT = 6000;
 const last = new Map();   // 'all' | a server's id → goals
 /** The goals shown last time (null: never loaded here). */
 export const cachedGoals = (key) => last.get(key) || null;
-const online = (id) => statusOf(id)?.status === 'online';
 /**
  * Round 173, after the desktop build — "skeletons on autonomy still not present": a host still CONNECTING
  * (the app just started) was skipped like an offline one, and with nothing seen before the page went

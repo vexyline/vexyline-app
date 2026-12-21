@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated } from 'react-native';
 import { useSTT } from '../../hooks/useSTT';
+import { quietSttError } from '../../services/speech/phoneSpeech';
 import { useLivePartialTranslate } from '../../hooks/useLivePartialTranslate';
 import { translate } from '../../services/translationService';
 import { resolveSTTLanguage } from '../../constants/languages';
@@ -91,6 +92,16 @@ export function useRoomRecording({
       liveStore.hold(final);              // waits for the user; nothing is sent
     },
     onError: (e) => {
+      // Round 177: silence is not a failure — the phone's recogniser reports "no speech" after a few
+      // quiet seconds, and that ended hands-free with an error box. Hands-free listens again; otherwise
+      // the mic quietly stops.
+      if (quietSttError(e)) {
+        live.reset();
+        if (liveStore.get().phase !== 'sending') liveStore.reset();
+        if (handsRef.current && !userStopped.current) { setTimeout(() => { if (!userStopped.current) restartRef.current?.({ again: true }); }, 250); return; }
+        setSession(false);
+        return;
+      }
       console.warn('[STT] error', e);
       live.reset();
       liveStore.reset();

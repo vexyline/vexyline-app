@@ -161,7 +161,8 @@
   "fab": {
     "folderHere": "在此新建文件夹",
     "fromMine": "从我的资料库添加",
-    "import": "从文件导入"
+    "import": "从文件导入",
+    "label": "添加到资料库"
   },
   "fallbackTitle": "来自房间",
   "filter": {
@@ -309,6 +310,18 @@
   },
   "today": "今天",
   "transcriptLabel": "转写稿",
+  "translate": {
+    "action": "翻译",
+    "failed": "无法翻译此条目",
+    "noMatch": "没有这个名称的语言",
+    "none": "这里还没有可用的翻译：请在“服务商与机器”中为翻译选择一个服务商。",
+    "original": "原文",
+    "progress": "正在翻译：{{n}}%",
+    "search": "搜索语言",
+    "short": "翻译",
+    "shownIn": "{{language}} · 翻译",
+    "to": "翻译成…"
+  },
   "types": {
     "app": "应用",
     "audio": "音频",

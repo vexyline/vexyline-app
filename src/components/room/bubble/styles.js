@@ -128,7 +128,8 @@ function make(theme) {
       fontSize: theme.typography.size2xs, fontWeight: '600',
       letterSpacing: 0.5, color: theme.colors.textGhost,
     },
-    codeBody: { paddingHorizontal: 10, paddingBottom: 10 },
+    // Round 180: room above the first line too — it sat against the language bar (seen in WebKitGTK and Chrome).
+    codeBody: { paddingHorizontal: 10, paddingTop: 8, paddingBottom: 10 },
     more: { alignItems: 'center', paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth },
     code: {
       fontSize: 12, lineHeight: 18,

@@ -4,7 +4,8 @@
  */
 import { t as tx } from '../../../i18n';
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, FlatList } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, FlatList, Dimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Feather from '@expo/vector-icons/Feather';
 import { useTheme } from '../../../theme';
 import BottomSheet from '../../ui/BottomSheet';
@@ -108,11 +109,17 @@ export default function RoomActionsSheet({ visible, onClose, context }) {
     } catch (e) { notify({ kind: 'error', icon: 'alert-triangle', text: tx('room.invite.failed', 'Could not invite {{name}}', { name }), detail: e?.message }); }
   }, [context?.room?.id, people]);
 
+  // Round 178: the menu as tall as its rows (up to 0.9 of the screen) — at 0.62 its last rows (Clear
+  // messages, Leave) sat under the screen's edge on most phones, found only by scrolling.
+  const insets = useSafeAreaInsets();
+  const rowCount = grouped.reduce((n, g) => n + g.items.length, 0);
+  const mainSnap = Math.max(0.45, Math.min(0.9,
+    (19 + 62 + rowCount * 57 + Math.max(0, grouped.length - 1) * 14 + 24 + insets.bottom) / Dimensions.get('window').height));
   return (
     <BottomSheet
       visible={visible}
       onClose={onClose}
-      snapTo={page?.page === 'assistants' || page?.page === 'people' ? 0.75 : 0.62}
+      snapTo={page?.page === 'assistants' || page?.page === 'people' ? 0.75 : mainSnap}
       expandable={false}
       header={header}
     >

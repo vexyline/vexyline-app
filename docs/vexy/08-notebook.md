@@ -38,7 +38,11 @@ Entries an assistant makes also record which model made them and what the app co
 
 ## The info row and the panel
 
-Under an entry's title, one row shows its kind, date and size (words, length or dimensions).
+Under an entry's title, one row shows its kind, date and size (words, length or dimensions). It is on top of every entry, a workflow's and a workspace's too.
+
+### Translating an entry
+
+The **🌐** right after the info line's date and size opens the entry's **⋯** menu at **Translate**: every language, with a search. Pick one and the entry is translated piece by piece, its progress on the 🌐, then shown in that language. Translated languages stay listed above, with **Original**, to switch between them; the 🌐 says which one you are reading. Documents, notes, answers, imported documents and a recording's transcript (each line keeps its time) can be translated; code blocks stay as they are. A translation opens again at once later, even after a restart, and an edited entry translates only what changed. It uses the translator of your phone or the provider chosen for **Translation** in **Providers and machines**; with neither, it says so.
 
 At the bottom corner, a small round button opens a panel that switches a text entry between **Rendered** — formatted — and **Text**, the original as one block you can select across freely (swipe it down to tuck it away again). When you choose **Speak** in the entry's **⋯** menu, the panel shows **Generating audio** with its progress, then **Play / Pause**.
 

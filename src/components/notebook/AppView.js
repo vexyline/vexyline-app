@@ -55,6 +55,7 @@ import { connectionOf, onServerEvent, linkedInstance } from '../../services/serv
 import { fetchAwaitingFiles } from '../../services/server/directory';
 import { framesOtherSites } from '../../platform/frameable';
 import ActionSheet from '../ui/ActionSheet';
+import { t as tx } from '../../i18n';
 
 let WebView = null;
 try { WebView = require('react-native-webview').WebView; } catch { WebView = null; }   // eslint-disable-line global-require
@@ -142,7 +143,7 @@ function useBridge(artifact, theme, tr, engine) {
       const a = appRef.current;
       const rooms = store.getState().rooms?.rooms || [];
       const room = rooms.find(r => r.id === a.roomId) || rooms.find(r => a.assistantId && r.assistantId === a.assistantId);
-      if (!room) throw new Error('This app is not linked to a conversation.');
+      if (!room) throw new Error(tx('errors.appNotLinked', 'This app is not linked to a conversation.'));
       // In the composer, never sent by itself: the person reads it and sends.
       dispatch(setDraft({ roomId: room.id, text: prompt, editingId: null }));
       openRoomById(navigation, store, room.id);

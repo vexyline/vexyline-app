@@ -10,6 +10,7 @@
 import React, { memo, useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { sweeps } from '../../utils/ringSweeps';
 
 const rad = (d) => (d * Math.PI) / 180;
 /** A filled ring segment (outer arc out, inner arc back) — no stroke, so neighbours meet exactly. */
@@ -19,11 +20,16 @@ function sectorPath(cx, cy, ro, ri, startDeg, sweepDeg) {
     const ring = (r) => `M ${cx - r} ${cy} A ${r} ${r} 0 1 1 ${cx + r} ${cy} A ${r} ${r} 0 1 1 ${cx - r} ${cy} Z`;
     return `${ring(ro)} ${ring(ri)}`;
   }
-  const a0 = rad(startDeg); const a1 = rad(startDeg + sweepDeg);
-  const big = sweepDeg > 180 ? 1 : 0;
+  // Round 181: each arc in two halves (never over 180°). One part of nearly the whole ring made an arc
+  // whose two ends almost met — WebKitGTK (the Linux desktop app) then drew the ring with its left side
+  // cut flat.
+  const a0 = rad(startDeg); const a1 = rad(startDeg + sweepDeg); const am = (a0 + a1) / 2;
   const p = (r, a) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
-  return `M ${p(ro, a0)} A ${ro} ${ro} 0 ${big} 1 ${p(ro, a1)} L ${p(ri, a1)} A ${ri} ${ri} 0 ${big} 0 ${p(ri, a0)} Z`;
+  return `M ${p(ro, a0)} A ${ro} ${ro} 0 0 1 ${p(ro, am)} A ${ro} ${ro} 0 0 1 ${p(ro, a1)} `
+    + `L ${p(ri, a1)} A ${ri} ${ri} 0 0 0 ${p(ri, am)} A ${ri} ${ri} 0 0 0 ${p(ri, a0)} Z`;
 }
+
+
 
 function StoragePie({ parts, size = 180, stroke = 24, centerTop, centerBottom, theme }) {
   const c = theme.colors;
@@ -32,9 +38,10 @@ function StoragePie({ parts, size = 180, stroke = 24, centerTop, centerBottom, t
   const arcs = useMemo(() => {
     const shown = parts.filter(p => p.bytes > 0);
     const ro = size / 2; const ri = size / 2 - stroke;
+    const share = sweeps(shown.map(p => p.bytes));
     let start = -90;
     return shown.map((p, i) => {
-      const sweep = Math.min(360, Math.max(0.8, (p.bytes / Math.max(1, total)) * 360));
+      const sweep = share[i];
       // A hair of overlap into the next part so antialiasing leaves no seam.
       const d = sectorPath(size / 2, size / 2, ro, ri, start, i < shown.length - 1 ? Math.min(360, sweep + 0.4) : sweep);
       start += sweep;
@@ -50,7 +57,8 @@ function StoragePie({ parts, size = 180, stroke = 24, centerTop, centerBottom, t
       </Svg>
       <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]} pointerEvents="none">
         <Text style={{ fontSize: 20, fontWeight: '800', color: c.textPrimary }}>{centerTop}</Text>
-        {!!centerBottom && <Text style={{ fontSize: 12, color: c.textGhost, marginTop: 2 }}>{centerBottom}</Text>}
+        {/* Round 181: inside the hole — "973.5 MB allowed more" ran over the ring. */}
+        {!!centerBottom && <Text numberOfLines={2} style={{ fontSize: 12, color: c.textGhost, marginTop: 2, maxWidth: size - stroke * 2 - 16, textAlign: 'center' }}>{centerBottom}</Text>}
       </View>
     </View>
   );

@@ -30,6 +30,7 @@ import { ggufSubscribe, ggufSnapshot, refreshGguf, ggufIdOf, PREFIX as GGUF_PREF
 import { IS_WEB } from '../../platform/capabilities';
 import ChoiceRow from './ChoiceRow';
 import { assistantStyles } from './styles';
+import { t as tx } from '../../i18n';
 
 const EMPTY = [];
 
@@ -90,10 +91,10 @@ export function ModelChooser({ connection, model, onModel, disabled, theme, t, s
     try {
       const key = connection.hasKey ? await loadKey(connection.id) : null;
       const p = buildProvider(connection, key);
-      if (!p.listModels) throw new Error('This service cannot list models. Type the model id.');
+      if (!p.listModels) throw new Error(tx('errors.cannotListModels', 'This service cannot list models. Type the model id.'));
       setList(await p.listModels());
     } catch (e) {
-      setError(e?.status ? describeLLMError(e) : (e?.message || 'Could not load models'));
+      setError(e?.status ? describeLLMError(e) : (e?.message || tx('errors.loadModels', 'Could not load models')));
     } finally { setBusy(false); }
   }, [connection]);
 

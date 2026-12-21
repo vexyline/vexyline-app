@@ -32,7 +32,7 @@ Note the screen and what you did just before, and whether it is still slow after
 
 ## The app takes too much space
 
-Settings → **Data and storage** shows what the app keeps — Library files, workspaces, generated speech, on-device models, the cache — as a chart. **Clear cache** frees temporary files; on-device models are usually the largest part and can be deleted in **On-device models**. On Android, **Save downloads to** sets the folder every Download goes to (make a "Vexyline" folder in Downloads).
+Settings → **Data and storage** shows what the app keeps — Library files, workspaces, generated speech, on-device models, the cache — as a chart. **Clear cache** frees temporary files; on-device models are usually the largest part and can be deleted in **On-device models**. On Android, **Save downloads to** sets the folder every Download goes to (make a "Vexyline" folder in Downloads). In the desktop app the files and the database (rooms, messages, the Library's index) are kept on the computer's disk, in the app's own data folder: the space left is the disk's. When the web or desktop app cannot save (the disk or the browser's storage is full), it says so, and saves as soon as there is room again; until then, what you do is kept only while the app stays open.
 
 ## Slow right after an update
 

@@ -1,4 +1,20 @@
 {
+  "answersOnPhone": "它在“回答模型”中的第一个模型在这部手机上运行——请在那里选择一个提供商，以便在主机上回答。",
+  "appNotLinked": "此应用未关联到任何对话。",
+  "appUnpublished": "该应用已不再发布。",
+  "cannotListModels": "此服务无法列出模型。请输入模型 ID。",
+  "hostNotLinked": "这部手机上没有关联该主机。",
+  "hostOffline": "该主机现在未连接。",
+  "iconTooBig": "SVG 图标最大 40 KB。",
   "invalidCode": "请输入有效的房间码",
-  "roomNotFound": "未找到房间"
+  "loadModels": "无法加载模型",
+  "noBrowserPush": "无法向已关闭的浏览器推送通知。",
+  "noImage": "图像服务没有返回图像。",
+  "notSvg": "该文件不是 SVG 图像。",
+  "notificationsBlocked": "此浏览器不允许通知。",
+  "permissionRequired": "需要权限",
+  "photoAccessAvatar": "请允许访问照片以上传头像。",
+  "providerRemoved": "此提供商已被移除。",
+  "roomNotFound": "未找到房间",
+  "secretEmpty": "这部手机上的该密钥为空。"
 }

@@ -32,7 +32,7 @@ Notiere den Bildschirm und was du kurz davor getan hast, und ob es nach dem Schl
 
 ## Die App braucht zu viel Platz
 
-Einstellungen → **Daten und Speicher** zeigt als Diagramm, was die App aufbewahrt — Bibliotheksdateien, Arbeitsbereiche, erzeugte Sprache, Modelle auf dem Gerät, den Cache. **Cache leeren** gibt temporäre Dateien frei; Modelle auf dem Gerät sind meist der größte Teil und lassen sich unter **Modelle auf dem Gerät** löschen. Unter Android legt **Downloads speichern in** den Ordner fest, in den jeder Download geht (erstelle einen Ordner „Vexyline“ in Downloads).
+Einstellungen → **Daten und Speicher** zeigt als Diagramm, was die App aufbewahrt — Bibliotheksdateien, Arbeitsbereiche, erzeugte Sprache, Modelle auf dem Gerät, den Cache. **Cache leeren** gibt temporäre Dateien frei; Modelle auf dem Gerät sind meist der größte Teil und lassen sich unter **Modelle auf dem Gerät** löschen. Unter Android legt **Downloads speichern in** den Ordner fest, in den jeder Download geht (erstelle einen Ordner „Vexyline“ in Downloads). In der Desktop-App liegen die Dateien und die Datenbank (Räume, Nachrichten, der Index der Bibliothek) auf der Festplatte des Computers, im eigenen Datenordner der App: Der freie Platz ist der der Festplatte. Kann die Web- oder Desktop-App nicht speichern (die Festplatte oder der Speicher des Browsers ist voll), sagt sie es und speichert, sobald wieder Platz ist; bis dahin bleibt, was du tust, nur erhalten, solange die App offen bleibt.
 
 ## Langsam direkt nach einem Update
 

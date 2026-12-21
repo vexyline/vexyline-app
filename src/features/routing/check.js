@@ -5,6 +5,7 @@
  */
 import { connectionById, resolveProvider } from '../../services/llm/registry';
 import { describeLLMError } from '../../services/llm/errors';
+import { t as tx } from '../../i18n';
 
 /** A step's result: { ok, ms, text } (pure over the clock and the test — tested). */
 export async function timed(run, now = () => Date.now()) {
@@ -25,7 +26,7 @@ const LIST_ONLY = new Set(['image', 'tts', 'stt', 'embed']);
 export function checkDeviceStep(id, job = 'chat') {
   return timed(async () => {
     const c = connectionById(id);
-    if (!c) throw new Error('This provider was removed.');
+    if (!c) throw new Error(tx('errors.providerRemoved', 'This provider was removed.'));
     const provider = await resolveProvider(c);
     if (LIST_ONLY.has(job) && typeof provider.listModels === 'function') {
       const list = await provider.listModels();

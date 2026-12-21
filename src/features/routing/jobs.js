@@ -7,6 +7,7 @@
  * fails or can't be reached. Pure (tested): who can do a job is read from the connections.
  */
 import { getPreset, isSearchKind, taskModel, isTaskOnlyModel } from '../../services/llm/types';
+import { PLATFORM } from '../../platform/capabilities';
 
 /**
  * id, icon, the label key, and where the job exists:
@@ -72,15 +73,30 @@ export function detailFor(job, c) {
   return c.model || '';
 }
 
-/** What "this device" means for a job when nothing else is chosen (null: nothing — e.g. no pictures). */
-export function deviceChoice(job, t) {
+/**
+ * What "this device" means for a job when nothing else is chosen (null: nothing — e.g. no pictures).
+ * Round 178: said as it is on each platform — a browser has no on-device model and no phone (its
+ * speech recognition and voices are the browser's), and the desktop app runs GGUF models.
+ */
+export function deviceChoice(job, t, platform = PLATFORM) {
+  const browser = platform === 'web', computer = platform === 'desktop';
   switch (job) {
     case 'search': return t('settings.providers.wikipedia', 'Wikipedia (built in)');
     case 'image': return null;
-    case 'tts': return t('settings.providers.deviceVoice', 'On-device voice');
-    case 'stt': return t('settings.providers.deviceRecognition', 'The phone\'s speech recognition');
+    case 'tts':
+      if (browser) return t('settings.providers.browserVoices', 'This browser\'s voices');
+      if (computer) return t('settings.providers.computerVoices', 'This computer\'s voices');
+      return t('settings.providers.deviceVoice', 'On-device voice');
+    case 'stt':
+      if (browser) return t('settings.providers.browserRecognition', 'This browser\'s speech recognition');
+      // The desktop app's web view has no speech recognition of its own: a provider writes it down.
+      if (computer) return t('settings.providers.noLocalModel', 'None yet: choose a provider');
+      return t('settings.providers.deviceRecognition', 'The phone\'s speech recognition');
     case 'embed': return t('settings.embed.onDevice', 'On this device');
-    default: return t('settings.providers.localModel', 'Active on-device model');
+    default:
+      if (browser) return t('settings.providers.noLocalModel', 'None yet: choose a provider');
+      if (computer) return t('settings.providers.computerModel', 'A GGUF model on this computer');
+      return t('settings.providers.localModel', 'Active on-device model');
   }
 }
 

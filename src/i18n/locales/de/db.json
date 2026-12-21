@@ -1,0 +1,8 @@
+{
+  "saved": {
+    "again": "Wieder auf diesem Gerät gespeichert",
+    "failed": "Konnte nicht auf diesem Gerät speichern: Was du jetzt tust, ist noch nicht gespeichert",
+    "full": "Dieses Gerät ist voll: Was du jetzt tust, ist noch nicht gespeichert",
+    "fullDetail": "Mach etwas Platz frei (Einstellungen → Daten und Speicher). Es wird gespeichert, sobald Platz ist."
+  }
+}

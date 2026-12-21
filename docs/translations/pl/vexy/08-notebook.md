@@ -38,7 +38,11 @@ Elementy stworzone przez asystenta zapisują też, który model je stworzył i c
 
 ## Wiersz informacji i panel
 
-Pod tytułem elementu jeden wiersz pokazuje jego rodzaj, datę i rozmiar (słowa, długość lub wymiary).
+Pod tytułem elementu jeden wiersz pokazuje jego rodzaj, datę i rozmiar (słowa, długość lub wymiary). Jest na górze każdego wpisu, także przepływu pracy i obszaru roboczego.
+
+### Tłumaczenie wpisu
+
+**🌐** tuż za datą i rozmiarem w wierszu informacji otwiera menu **⋯** wpisu na **Przetłumacz**: wszystkie języki, z wyszukiwaniem. Wybierz jeden, a wpis zostanie przetłumaczony fragment po fragmencie — postęp widać na 🌐 — i pokazany w tym języku. Przetłumaczone już języki zostają na górze razem z **Oryginałem**, by się między nimi przełączać; 🌐 mówi, który czytasz. Przetłumaczyć można dokumenty, notatki, odpowiedzi, zaimportowane dokumenty i transkrypcję nagrania (każda linijka zachowuje swój czas); bloki kodu zostają bez zmian. Tłumaczenie otwiera się potem od razu, nawet po ponownym uruchomieniu, a w edytowanym wpisie tłumaczone jest tylko to, co się zmieniło. Używa tłumacza telefonu albo dostawcy wybranego do **Tłumaczenia** w **Dostawcy i maszyny**; bez żadnego z nich o tym informuje.
 
 W dolnym rogu mały okrągły przycisk otwiera panel, który przełącza element tekstowy między **Sformatowany** – z formatowaniem – a **Tekst**, czyli oryginał jako jeden blok, który możesz swobodnie zaznaczać przez wiersze (przesuń go w dół, aby znów go schować). Gdy wybierzesz **Odczytaj** w menu **⋯** elementu, panel pokazuje **Generowanie audio** z postępem, a potem **Odtwórz / Pauza**.
 

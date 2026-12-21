@@ -69,7 +69,7 @@ class LoadBoundary extends React.Component {
 
 /** The getComponent of a screen whose code comes in its own file. `pick` is the export ('default' or a name).
  *  It returns the SAME component every time (a different one would remount the screen and lose its state). */
-export function webLazy(load, pick = 'default', { first = false } = {}) {
+export function webLazy(load, pick = 'default', { first = false, placeholder = null } = {}) {
   if (first) loaders.splice(loaders.filter((l) => l.first).length, 0, Object.assign(load, { first: true }));
   else loaders.push(load);
   const lazyOf = () => React.lazy(() => load().then((m) => { loaded.set(load, m); return { default: guard(m[pick], pick) }; }));
@@ -82,7 +82,8 @@ export function webLazy(load, pick = 'default', { first = false } = {}) {
       if (!attempt.Lazy && mod) { const G = guard(mod[pick], pick); return <G {...props} />; }
       return (
         <LoadBoundary key={attempt.n} navigation={props.navigation} onRetry={() => setAttempt((a) => ({ n: a.n + 1, Lazy: lazyOf() }))}>
-          <Suspense fallback={<Placeholder />}><attempt.Lazy {...props} /></Suspense>
+          {/* Round 177: a screen can bring its own shape (the wallet's skeleton) instead of the spinner. */}
+          <Suspense fallback={placeholder ? React.createElement(placeholder) : <Placeholder />}><attempt.Lazy {...props} /></Suspense>
         </LoadBoundary>
       );
     }

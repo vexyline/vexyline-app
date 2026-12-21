@@ -743,7 +743,7 @@ export default function NotebookScreen({ navigation }) {
           tr={tr}
         />
         {mode === 'list' && canEditHere && (
-          <FabButton onPress={(e) => setFabMenu({ x: e?.nativeEvent?.pageX ?? 0, y: e?.nativeEvent?.pageY ?? 0 })} style={{ bottom: insets.bottom + 20 }} />
+          <FabButton label={tr('notebook.fab.label', 'Add to Library')} onPress={(e) => setFabMenu({ x: e?.nativeEvent?.pageX ?? 0, y: e?.nativeEvent?.pageY ?? 0 })} style={{ bottom: insets.bottom + 20 }} />
         )}
         <ActionSheet
           visible={!!projectPick}

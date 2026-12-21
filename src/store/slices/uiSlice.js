@@ -23,6 +23,9 @@ const initialState = {
   voiceHandsFree: false,
   // Live captions in calls: lines in other languages translated into yours (round 86).
   captionsTranslate: true,
+  // Round 177: on a phone, voice mode hears through the phone's own speech recognition first (words as
+  // you speak, no upload); off: the Speech to text provider / the on-device model, as before.
+  sttPhoneFirst: true,
   callTranscriptInChat: true,   // round 92: a call's spoken lines kept as messages
   // Round 137: calls — the sounds (mute / unmute / join / leave), how people are laid out
   // ('auto' | 'grid' | 'speaker'), the desktop overlay (on, which corner), your own shortcuts
@@ -139,6 +142,7 @@ const uiSlice = createSlice({
     setDefaultTranscribeVoice(state, action) { state.defaultTranscribeVoice = !!action.payload; },
     setVoiceHandsFree(state, action) { state.voiceHandsFree = !!action.payload; },
     setCaptionsTranslate(state, action) { state.captionsTranslate = !!action.payload; },
+    setSttPhoneFirst(state, action) { state.sttPhoneFirst = !!action.payload; },
     setCallTranscriptInChat(state, action) { state.callTranscriptInChat = !!action.payload; },
     setDefaultTranslationMode(state, action) { state.defaultTranslationMode = ['always', 'incoming', 'off'].includes(action.payload) ? action.payload : 'always'; },
     setTranslationTiers(state, action) { state.translationTiers = action.payload; },
@@ -180,6 +184,7 @@ export const {
   setDefaultTranscribeVoice,
   setVoiceHandsFree,
   setCaptionsTranslate,
+  setSttPhoneFirst,
   setCallTranscriptInChat,
   setTtsSpeed,
   setAutoDetectLang,

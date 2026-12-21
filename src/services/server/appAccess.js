@@ -3,8 +3,9 @@
  * app's server (secret) or a web page (widget, its sites only), and the app's own tools.
  */
 import { connectionOf } from './instances';
+import { t as tx } from '../../i18n';
 
-const conn = (id) => { const c = connectionOf(id); if (!c) throw new Error('That host is not linked on this phone.'); return c; };
+const conn = (id) => { const c = connectionOf(id); if (!c) throw new Error(tx('errors.hostNotLinked', 'That host is not linked on this phone.')); return c; };
 
 export const listAppKeys = (host, assistant) => conn(host).request('apikey.list', { assistant });
 export const createAppKey = (host, d) => conn(host).request('apikey.create', d);

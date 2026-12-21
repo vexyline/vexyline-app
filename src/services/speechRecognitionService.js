@@ -39,6 +39,23 @@ let _finalTimer = null;     // watchdog: native stop() that never reports
 
 const FINAL_TIMEOUT_MS = 1500;
 
+/**
+ * Round 177 — "voice mode faster with the phone's built-in speech recognition": on a phone the system's
+ * own recogniser is the first choice (words appear while you speak, nothing is uploaded and waited
+ * for). Only phones: the web has its own path.
+ */
+export function phoneRecognizer(os = require('react-native').Platform.OS) {
+  return os !== 'web' && nativeAvailable();
+}
+
+/** The phone's language for its recogniser when the room hears "any language": 'es-CL', 'en-US'… */
+export function phoneLocale(fallback = 'en-US') {
+  try {
+    const tag = require('expo-localization').getLocales?.()[0]?.languageTag;
+    return tag || fallback;
+  } catch { return fallback; }
+}
+
 /** Native availability, not __DEV__. A dev client HAS the module. */
 function nativeAvailable() {
   try {
@@ -89,24 +106,28 @@ function runSimulation(sourceLang) {
 }
 
 // ── Public API ────────────────────────────────────────────────────────────────
-export async function startRecognition(sourceLang = 'en') {
+// Round 178: no default language — `undefined` ("any language") used to become 'en' here, so the
+// phone's recogniser heard US English instead of the phone's own language.
+export async function startRecognition(sourceLang = null, { provider = true } = {}) {
   if (_running) return;
   _running = true;
   _built = '';
 
-  if (!nativeAvailable()) { runSimulation(sourceLang); return; }
+  if (!nativeAvailable()) { runSimulation(sourceLang || 'en'); return; }
 
   const { startRealSTT } = require('./realSTT');
   _realSTT = startRealSTT(
-    sourceLang,
-    VOICE_LOCALE[sourceLang] || 'en-US',
+    sourceLang || 'en',
+    // Round 177: "any language" → the phone's own language (it was always US English).
+    (sourceLang && VOICE_LOCALE[sourceLang]) || (sourceLang ? `${sourceLang}` : phoneLocale()),
     (text) => { _built = text || _built; _onPartial?.(text); },
     (text) => { if (_realSTT || _finalTimer) emitFinal(text); },   // once per recording
     (err) => {
-      if (err === 'native-unavailable') { _running = true; runSimulation(sourceLang); return; }
+      if (err === 'native-unavailable' && provider) { _running = true; runSimulation(sourceLang || 'en'); return; }
       _running = false; _realSTT = null;
       _onError?.(err);
     },
+    { provider },
   );
 }
 

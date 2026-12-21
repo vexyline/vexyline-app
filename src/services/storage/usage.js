@@ -6,6 +6,7 @@
  */
 import { Platform } from 'react-native';
 import { Directory, File, Paths } from 'expo-file-system';
+import { invoke, isDesktop } from '../../platform/desktop';
 
 /** The parts shown in the chart, in order. `dirs`: folders under the app's documents. */
 export const BUCKETS = [
@@ -79,10 +80,20 @@ export async function storageUsage() {
       if (est?.usage != null) {
         const other = out.find(b => b.id === 'other');
         const counted = out.reduce((n, b) => n + (b.id === 'other' ? 0 : b.bytes), 0);
-        other.bytes = Math.max(other.bytes, est.usage - counted);
+        // Round 183: the desktop app's files are on the disk (vxfs), not in the page's storage — both count.
+        other.bytes = isDesktop() ? other.bytes + est.usage : Math.max(other.bytes, est.usage - counted);
         free = est.quota != null ? Math.max(0, est.quota - est.usage) : null;
       }
     } catch { /* the browser does not say */ }
+    // Round 181: the desktop app keeps its files on the disk (vxfs) — the space left is the disk's,
+    // not the 1 GiB WebKitGTK allows the page.
+    if (isDesktop()) {
+      const disk = await invoke('vxfs_free').catch(() => null);
+      if (typeof disk === 'number') free = disk;
+      // Round 187: and the database is on the disk too (vxdb) — no longer in the page's storage.
+      const dbs = await invoke('vxdb_list').catch(() => null);
+      if (Array.isArray(dbs)) out.find(b => b.id === 'other').bytes += dbs.reduce((n, [, size]) => n + (Number(size) || 0), 0);
+    }
   }
   const result = { buckets: out, total: out.reduce((n, b) => n + b.bytes, 0), free, at: Date.now() };
   saveLastUsage(result);

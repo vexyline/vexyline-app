@@ -29,6 +29,7 @@ import ConfirmDialogService from '../../ui/ConfirmDialogService';
 import { notify } from '../../../ui/notifyStore';
 import { Toggle } from '../../settings/SettingsPrimitives';
 import EntryIcon, { cleanSvg } from '../EntryIcon';
+import { t as tx } from '../../../i18n';
 
 export const DEFAULT_APP_SETTINGS = { console: false, autoReload: true, bounds: false, fps: false, edgeToEdge: false, starter: 'default' };
 export const appSettingsOf = (a) => ({ ...DEFAULT_APP_SETTINGS, ...(a?.appSettings || {}) });
@@ -65,10 +66,10 @@ async function pickSvg() {
   const res = await DP.getDocumentAsync({ type: ['image/svg+xml', 'text/xml', 'text/plain', '*/*'], copyToCacheDirectory: true, multiple: false });
   const f = res?.assets?.[0];
   if (res?.canceled || !f) return null;
-  if ((f.size || 0) > 40000) throw new Error('An icon SVG can be up to 40 KB.');
+  if ((f.size || 0) > 40000) throw new Error(tx('errors.iconTooBig', 'An icon SVG can be up to 40 KB.'));
   const { File } = require('expo-file-system');   // eslint-disable-line global-require
   const text = await new File(f.uri).text();
-  if (!cleanSvg(text)) throw new Error('That file is not an SVG image.');
+  if (!cleanSvg(text)) throw new Error(tx('errors.notSvg', 'That file is not an SVG image.'));
   return text;
 }
 const COLORS = ['#0a84ff', '#30d158', '#ff9f0a', '#ff375f', '#bf5af2', '#64d2ff', '#ffd60a', '#8e8e93'];

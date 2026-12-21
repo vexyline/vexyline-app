@@ -34,6 +34,7 @@
     "browser": "在此浏览器中",
     "cleanUp": "清理",
     "clearCache": "清除缓存",
+    "desktopHint": "房间、资料库和设置保存在应用自己在这台电脑上的存储中：任何浏览器都无法清除它们。要在别处留一份副本，请从资料库导出条目，或同步到主机。",
     "free": "可用 {{size}}",
     "freeWeb": "还允许 {{size}}",
     "freed": "已释放 {{size}}",
@@ -47,10 +48,14 @@
     "manageModelsHint": "删除你不用的模型",
     "manageNotebook": "资料库",
     "manageNotebookHint": "在那里删除条目和工作区",
+    "onComputer": "在这台电脑上",
+    "openFolder": "打开文件夹",
+    "openFolderFailed": "这台电脑没有可以打开它的文件管理器",
     "saveTo": "下载保存到",
     "saveToHint": "在“下载”中建一个“Vexyline”文件夹并选择它：应用的每次下载都会保存到那里，就像 Telegram 那样。",
     "saving": "保存文件",
     "subtitle": "应用在这部手机上保存的内容，以及清理",
+    "subtitleDesktop": "应用在这台电脑上保存的内容，以及清理",
     "subtitleWeb": "应用在此浏览器中保存的内容，以及清理"
   },
   "dataTitle": "你的数据",
@@ -89,6 +94,9 @@
     "label": "帮助和支持",
     "value": "解答，以及联系我们的表单"
   },
+  "hostSignOut": "退出 {{host}}",
+  "hostSignOutBody": "此设备将退出 {{host}} 上的 @{{handle}}。来自那里的房间和资料库条目会离开此设备；在这里创建的内容会保留。重新登录即可找回。",
+  "hostSignOutTitle": "退出 {{host}}？",
   "jobs": {
     "footnote2": "当某项工作的所有提供方都失败时，由设备上的模型（如果有）来完成，而不是直接失败。",
     "indexing": "搜索索引",
@@ -246,6 +254,8 @@
     "addSearch": "添加搜索引擎",
     "ai": "AI 服务商",
     "baseUrl": "基础 URL",
+    "browserRecognition": "此浏览器的语音识别",
+    "browserVoices": "此浏览器的语音",
     "check": "检查是否可用",
     "cloudAddAnother": "再添加一个 Cloud 模型",
     "cloudAddAnotherHint": "用于“路由”中某项工作的专属模型，或作为备用",
@@ -286,6 +296,8 @@
     "cloudTitle": "Vexyline Cloud",
     "cloudUseGuest": "无需账户即可使用",
     "cloudUseGuestHint": "免费模型和网络搜索，每天几十个问题",
+    "computerModel": "此电脑上的 GGUF 模型",
+    "computerVoices": "此电脑的语音",
     "contextWindow": "上下文窗口，token 数（可选）",
     "copyJson": "复制为 JSON（不含密钥）",
     "deleteBody": "保存的密钥会从此设备删除。使用它的工作会回到设备端模型。",
@@ -321,6 +333,7 @@
     "noImages": "无",
     "noImagesHint": "助手无法生成图片",
     "noKey": "无密钥",
+    "noLocalModel": "暂无：请选择一个服务商",
     "noModel": "未设置模型",
     "noModels": "该服务未返回任何模型。",
     "pasteJson": "粘贴 JSON",
@@ -416,6 +429,11 @@
     "serverTitle": "{{name}} 的技能",
     "subtitle": "助手在做某类工作前阅读的专业知识",
     "when": "用于：{{w}}"
+  },
+  "sttPhone": {
+    "label": "手机自带的语音识别",
+    "off": "关闭：使用你的语音转文字服务商，或应用内的模型",
+    "on": "最快：边说边出现文字"
   },
   "theme": {
     "label": "主题"

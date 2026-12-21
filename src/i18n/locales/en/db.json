@@ -1,0 +1,8 @@
+{
+  "saved": {
+    "again": "Saved again on this device",
+    "failed": "Could not save on this device: what you do now is not saved yet",
+    "full": "This device is full: what you do now is not saved yet",
+    "fullDetail": "Free some space (Settings → Data and storage). It is saved as soon as there is room."
+  }
+}

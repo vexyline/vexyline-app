@@ -34,6 +34,7 @@
     "browser": "W tej przeglądarce",
     "cleanUp": "Posprzątaj",
     "clearCache": "Wyczyść pamięć podręczną",
+    "desktopHint": "Pokoje, Biblioteka i ustawienia są w pamięci samej aplikacji na tym komputerze: żadna przeglądarka ich nie wyczyści. Aby mieć kopię gdzie indziej, eksportuj wpisy z Biblioteki albo synchronizuj z hostem.",
     "free": "Wolne: {{size}}",
     "freeWeb": "Dozwolone jeszcze: {{size}}",
     "freed": "Zwolniono {{size}}",
@@ -47,10 +48,14 @@
     "manageModelsHint": "Usuń te, których nie używasz",
     "manageNotebook": "Biblioteka",
     "manageNotebookHint": "Usuwaj tam wpisy i przestrzenie robocze",
+    "onComputer": "Na tym komputerze",
+    "openFolder": "Otwórz folder",
+    "openFolderFailed": "Ten komputer nie ma menedżera plików, by go otworzyć",
     "saveTo": "Zapisuj pobrane w",
     "saveToHint": "Utwórz folder „Vexyline” w Pobranych i wybierz go: każde pobranie z aplikacji trafi tam, tak jak w Telegramie.",
     "saving": "Zapisywanie plików",
     "subtitle": "Co aplikacja przechowuje na tym telefonie i sprzątanie",
+    "subtitleDesktop": "Co aplikacja przechowuje na tym komputerze, i sprzątanie",
     "subtitleWeb": "Co aplikacja przechowuje w tej przeglądarce i sprzątanie"
   },
   "dataTitle": "Twoje dane",
@@ -89,6 +94,9 @@
     "label": "Pomoc i wsparcie",
     "value": "Odpowiedzi i formularze kontaktowe"
   },
+  "hostSignOut": "Wyloguj się z {{host}}",
+  "hostSignOutBody": "To urządzenie wyloguje się z @{{handle}} na {{host}}. Pokoje i wpisy Biblioteki, które stamtąd przyszły, znikną z tego urządzenia; to, co powstało tutaj, zostanie. Zaloguj się ponownie, aby je odzyskać.",
+  "hostSignOutTitle": "Wylogować się z {{host}}?",
   "jobs": {
     "footnote2": "Gdy zawiodą wszyscy dostawcy zadania, wykonuje je model na urządzeniu, jeśli jest — zamiast błędu.",
     "indexing": "Indeksowanie wyszukiwania",
@@ -246,6 +254,8 @@
     "addSearch": "Dodaj wyszukiwarkę",
     "ai": "Dostawcy AI",
     "baseUrl": "Bazowy URL",
+    "browserRecognition": "Rozpoznawanie mowy tej przeglądarki",
+    "browserVoices": "Głosy tej przeglądarki",
     "check": "Sprawdź, czy działa",
     "cloudAddAnother": "Dodaj kolejny model Cloud",
     "cloudAddAnotherHint": "Własny model do zadania w Routingu lub jako zapasowy",
@@ -286,6 +296,8 @@
     "cloudTitle": "Vexyline Cloud",
     "cloudUseGuest": "Używaj bez konta",
     "cloudUseGuestHint": "Darmowy model i wyszukiwanie w sieci, kilkadziesiąt pytań dziennie",
+    "computerModel": "Model GGUF na tym komputerze",
+    "computerVoices": "Głosy tego komputera",
     "contextWindow": "Okno kontekstu, tokeny (opcjonalnie)",
     "copyJson": "Kopiuj jako JSON (bez klucza)",
     "deleteBody": "Zapisany klucz zostanie usunięty z tego urządzenia. Zadania, które go używają, wrócą do modelu na urządzeniu.",
@@ -321,6 +333,7 @@
     "noImages": "Brak",
     "noImagesHint": "Asystenci nie mogą tworzyć obrazów",
     "noKey": "brak klucza",
+    "noLocalModel": "Jeszcze brak: wybierz dostawcę",
     "noModel": "nie ustawiono modelu",
     "noModels": "Usługa nie zwróciła żadnych modeli.",
     "pasteJson": "Wklej JSON",
@@ -416,6 +429,11 @@
     "serverTitle": "Umiejętności {{name}}",
     "subtitle": "Wiedza, którą asystenci czytają przed danym rodzajem pracy",
     "when": "Używana do: {{w}}"
+  },
+  "sttPhone": {
+    "label": "Rozpoznawanie mowy telefonu",
+    "off": "Wyłączone: twój dostawca Mowa na tekst albo model w aplikacji",
+    "on": "Najszybciej: słowa pojawiają się, gdy mówisz"
   },
   "theme": {
     "label": "Motyw"

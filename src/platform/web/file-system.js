@@ -44,11 +44,12 @@ function blobUri(path) {
   if (!f) return null;
   const had = objUrls.get(path);
   // Round 132: the same bytes, not only the same time — two writes in one millisecond kept the old picture.
-  if (had && had.mtime === f.mtime && had.data === f.data) return had.url;
+  // Round 184: a big file read back from the disk after it left memory is the same file — its address stays.
+  if (had && had.mtime === f.mtime && (had.data === f.data || (f.reread && had.size === f.data.length))) return had.url;
   if (had) { try { URL.revokeObjectURL(had.url.split('#')[0]); } catch { /* gone */ } }
   const ext = (path.split('.').pop() || '').toLowerCase();
   const url = `${URL.createObjectURL(new Blob([f.data], { type: MIME[ext] || 'application/octet-stream' }))}${TAG}${encodeURIComponent(path)}`;
-  objUrls.set(path, { url, mtime: f.mtime, data: f.data });
+  objUrls.set(path, { url, mtime: f.mtime, data: f.data, size: f.data.length });
   return url;
 }
 /** The path a uri of this store names (a kept object URL included). Pure on the string. */
@@ -84,6 +85,54 @@ const idb = (() => {
     keys: () => tx('readonly', s => s.getAllKeys()).catch(() => []),
   };
 })();
+// ── Round 181: the DESKTOP app keeps the files on this computer's disk (desktop/src-tauri/src/vxfs.rs) —
+// not in IndexedDB, which WebKitGTK gives 1 GiB: past it a write failed unheard, and the file was gone
+// after a restart. Same four calls as `idb`; a write that fails there still goes to IndexedDB, and files
+// an earlier version kept in IndexedDB move to the disk as they are read back (`hydrated`).
+const tauriCore = (() => { try { return globalThis.__TAURI__?.core?.invoke ? globalThis.__TAURI__.core : null; } catch { return null; } })();
+let lastSeq = 0;
+/** The page's order of changes, rising even across reloads (the native side drops a late older one). */
+const nextSeq = () => (lastSeq = Math.max(lastSeq + 1, Date.now() * 1024));
+export const nativeFiles = tauriCore ? {
+  put: (path, f) => {
+    writing.set(path, (writing.get(path) || 0) + 1);
+    return tauriCore.invoke('vxfs_put', f.data, { headers: { 'vxfs-path': encodeURIComponent(path), 'vxfs-mtime': String(Math.round(f.mtime || 0)), 'vxfs-seq': String(nextSeq()) } })
+      .catch(() => idb?.put(path, f))
+      .finally(() => { const n = (writing.get(path) || 1) - 1; if (n > 0) writing.set(path, n); else writing.delete(path); });
+  },
+  del: (path) => tauriCore.invoke('vxfs_del', { path, seq: nextSeq() }).catch(() => {}),
+  get: async (path) => {
+    const buf = await tauriCore.invoke('vxfs_get', { path }).catch(() => null);
+    return buf ? { data: new Uint8Array(buf), mtime: index[path]?.[1] || 0 } : null;
+  },
+  list: () => tauriCore.invoke('vxfs_list').catch(() => []),
+} : null;
+const store = nativeFiles || idb;
+// Round 183: in the desktop app a file this big stays on the disk at start and comes into memory when it
+// is first used (loaded(): pictures, recordings, videos do) — with no 1 GiB ceiling any more, a Library of
+// videos was otherwise all read into memory at every start.
+export const LAZY_MIN = 4 * 1024 * 1024;
+// Round 184: and once read, at most this much of them stays in memory — the least recently used leave
+// again (they are on the disk; one being written only after its write is done).
+export const LAZY_KEEP = 256 * 1024 * 1024;
+const lazyUse = new Map();     // path → in memory, big, on the disk: least recently used first
+const writing = new Map();     // path → writes to the disk not finished yet
+/** A big file used now: it moves to the end of the queue; the oldest leave memory past `keep` bytes. */
+export function useLazy(path, keep = LAZY_KEEP) {
+  if (!nativeFiles) return;
+  const f = files.get(path);
+  if (f && f.data.length >= LAZY_MIN) { lazyUse.delete(path); lazyUse.set(path, true); }
+  let total = 0;
+  for (const p of lazyUse.keys()) total += files.get(p)?.data.length || 0;
+  for (const p of [...lazyUse.keys()]) {
+    if (total <= keep) break;
+    if (p === path || writing.get(p)) continue;
+    total -= files.get(p)?.data.length || 0;
+    lazyUse.delete(p);
+    if (index[p]) files.delete(p);        // listed: read back from the disk when used again
+  }
+}
+
 let index = {};
 try { index = JSON.parse(ls?.getItem(INDEX_KEY) || '{}'); } catch { index = {}; }
 let indexTimer = null;
@@ -111,9 +160,11 @@ if (ls) {
 const saveDirs = () => { try { ls?.setItem(DIRS_KEY, JSON.stringify([...dirs])); } catch { /* full */ } };
 function persist(path) {
   const f = files.get(path);
-  if (idb) { if (f) idb.put(path, f); else idb.del(path); }
+  if (!f) lazyUse.delete(path);
+  if (store) { if (f) store.put(path, f); else { store.del(path); if (nativeFiles) idb?.del(path); } }
+  if (f && nativeFiles && f.data.length >= LAZY_MIN) useLazy(path);   // a big file written here joins the queue
   if (f && f.data.length > PERSIST_MAX) index[path] = [f.data.length, f.mtime]; else delete index[path];
-  if (idb) saveIndex();
+  if (store) saveIndex();
   if (!ls) return;
   try {
     if (!f || f.data.length > PERSIST_MAX) ls.removeItem(PREFIX + path);
@@ -122,7 +173,7 @@ function persist(path) {
     // localStorage is full (round 77): the copy there is now OLD — remove it and read this file from
     // IndexedDB at the next start (before, the old copy came back after a reload).
     try { ls.removeItem(PREFIX + path); } catch { /* */ }
-    if (f && idb) { index[path] = [f.data.length, f.mtime]; saveIndex(); }
+    if (f && store) { index[path] = [f.data.length, f.mtime]; saveIndex(); }
   }
 }
 
@@ -133,7 +184,7 @@ function persist(path) {
  * the device out everywhere.
  */
 export function freeLocalStorage() {
-  if (!ls || !idb) return 0;
+  if (!ls || !store) return 0;
   let n = 0;
   for (let i = ls.length - 1; i >= 0; i--) {
     const k = ls.key(i);
@@ -141,7 +192,7 @@ export function freeLocalStorage() {
     const path = k.slice(PREFIX.length);
     const f = files.get(path);
     index[path] = [f?.data.length || 0, f?.mtime || 0];
-    if (f) idb.put(path, f);
+    if (f) store.put(path, f);
     try { ls.removeItem(k); n += 1; } catch { /* */ }
   }
   try { ls.setItem(INDEX_KEY, JSON.stringify(index)); } catch { /* */ }
@@ -151,15 +202,32 @@ try { globalThis.__vxFreeLocalStorage = freeLocalStorage; } catch { /* */ }
 
 /** The larger files back from IndexedDB into memory (in the background at start; await it to be sure). */
 export const hydrated = (async () => {
-  if (!idb) return;
-  for (const path of Object.keys(index)) {
-    if (files.has(path)) continue;
-    const v = await idb.get(path);
-    if (v?.data) files.set(path, { data: v.data instanceof Uint8Array ? v.data : new Uint8Array(v.data), mtime: v.mtime }); else delete index[path];
-  }
-  // A file IndexedDB has that neither list knows (the index could not be saved — round 77).
-  let added = false;
-  for (const path of await idb.keys()) {
+  if (!store) return;
+  // The desktop app: what the disk has (path, size, time) — its own list, so a file the index lost is found.
+  const onDisk = nativeFiles ? new Map((await nativeFiles.list()).map(([p, size, ms]) => [p, [size, ms]])) : null;
+  let dropped = false;   // an entry neither store has: the saved index forgets it too
+  // Round 182: the Library's long texts first (the saved state waits for them — store/notebookFiles.js),
+  // then the rest six at a time instead of one after another.
+  const order = Object.keys(index).sort((x, y) => (y.startsWith('/document/notebook/') ? 1 : 0) - (x.startsWith('/document/notebook/') ? 1 : 0));
+  const one = async (path) => {
+    if (files.has(path)) return;
+    if (onDisk?.has(path) && onDisk.get(path)[0] >= LAZY_MIN) { index[path] = [onDisk.get(path)[0], index[path]?.[1] || onDisk.get(path)[1]]; return; }
+    let v = onDisk?.has(path) ? await nativeFiles.get(path) : null;
+    if (v && onDisk.get(path)[1]) v.mtime = index[path]?.[1] || onDisk.get(path)[1];
+    if (!v?.data && idb) {
+      v = await idb.get(path);
+      // Kept in IndexedDB by an earlier version: onto the disk, then out of IndexedDB's 1 GiB.
+      if (v?.data && nativeFiles && !files.has(path)) { const f = { data: v.data instanceof Uint8Array ? v.data : new Uint8Array(v.data), mtime: v.mtime }; await nativeFiles.put(path, f); idb.del(path); }
+    }
+    if (files.has(path)) return;          // written meanwhile: the newer copy stays
+    if (v?.data && nativeFiles && v.data.byteLength >= LAZY_MIN) return;   // moved to the disk: read when used
+    if (v?.data) files.set(path, { data: v.data instanceof Uint8Array ? v.data : new Uint8Array(v.data), mtime: v.mtime }); else { delete index[path]; dropped = true; }
+  };
+  for (let i = 0; i < order.length; i += 6) await Promise.all(order.slice(i, i + 6).map(one));
+  // A file the store has that neither list knows (the index could not be saved — round 77).
+  let added = dropped;
+  const known = onDisk ? [...onDisk.keys(), ...(idb ? await idb.keys() : [])] : await idb.keys();
+  for (const path of known) {
     if (typeof path !== 'string' || files.has(path) || index[path]) continue;
     index[path] = [0, 0]; added = true;
   }
@@ -251,7 +319,7 @@ export class File {
   get modificationTime() { return files.get(this.path)?.mtime ?? null; }
   get parentDirectory() { return new Directory(parentOf(this.path)); }
   get type() { return ''; }
-  info() { const f = files.get(this.path); return { exists: !!f, uri: this.uri, size: f?.data.length ?? 0, modificationTime: f?.mtime ?? null }; }
+  info() { const f = files.get(this.path); return { exists: this.exists, uri: this.uri, size: this.size, modificationTime: f?.mtime ?? index[this.path]?.[1] ?? null }; }
   create(opts = {}) {
     if (files.has(this.path) && !opts.overwrite) { if (opts.idempotent) return; throw new Error(`File already exists: ${this.uri}`); }
     ensureDirs(parentOf(this.path));
@@ -268,7 +336,13 @@ export class File {
   textSync() { const f = files.get(this.path); if (!f) throw new Error(`File does not exist: ${this.uri}`); return dec.decode(f.data); }
   async text() { await this.loaded(); return this.textSync(); }
   /** A file kept only in IndexedDB comes back into memory. */
-  async loaded() { if (!files.has(this.path) && index[this.path] && idb) { const v = await idb.get(this.path); if (v?.data) files.set(this.path, { data: new Uint8Array(v.data), mtime: v.mtime }); } }
+  async loaded() {
+    if (!files.has(this.path) && index[this.path] && store) {
+      const v = (await store.get(this.path)) || (nativeFiles && idb ? await idb.get(this.path) : null);
+      if (v?.data && !files.has(this.path)) files.set(this.path, { data: new Uint8Array(v.data), mtime: v.mtime || index[this.path]?.[1] || 0, reread: true });
+    }
+    useLazy(this.path);
+  }
   bytesSync() {
     if (this.src?.startsWith('data:')) return dataUrlBytes(this.src) || new Uint8Array();
     const f = files.get(this.path); if (!f) throw new Error(`File does not exist: ${this.uri}`); return f.data.slice();
@@ -306,7 +380,8 @@ export class Directory {
   get name() { return this.path.split('/').pop(); }
   get exists() { return dirs.has(this.path); }
   get parentDirectory() { return new Directory(parentOf(this.path)); }
-  get size() { let n = 0; for (const [p, f] of files) if (p.startsWith(`${this.path}/`)) n += f.data.length; return n; }
+  // Round 183: files kept only on the disk or in IndexedDB count too (their size is in the index).
+  get size() { let n = 0; for (const [p, f] of files) if (p.startsWith(`${this.path}/`)) n += f.data.length; for (const [p, v] of Object.entries(index)) if (!files.has(p) && p.startsWith(`${this.path}/`)) n += v?.[0] || 0; return n; }
   info() { return { exists: this.exists, uri: this.uri, size: this.size }; }
   create(opts = {}) { if (dirs.has(this.path) && !opts.idempotent && !opts.intermediates) return; ensureDirs(this.path); }
   delete() {

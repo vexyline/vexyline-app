@@ -161,7 +161,8 @@
   "fab": {
     "folderHere": "Nueva carpeta aquí",
     "fromMine": "Añadir desde mi Biblioteca",
-    "import": "Importar desde archivos"
+    "import": "Importar desde archivos",
+    "label": "Añadir a la Biblioteca"
   },
   "fallbackTitle": "De una sala",
   "filter": {
@@ -313,6 +314,18 @@
   },
   "today": "Hoy",
   "transcriptLabel": "Transcripción",
+  "translate": {
+    "action": "Traducir",
+    "failed": "No se pudo traducir esta entrada",
+    "noMatch": "Ningún idioma con ese nombre",
+    "none": "Aquí nada puede traducirla todavía: elige un proveedor para Traducción en Proveedores y máquinas.",
+    "original": "Original",
+    "progress": "Traduciendo: {{n}} %",
+    "search": "Buscar idiomas",
+    "short": "Traducir",
+    "shownIn": "En {{language}} · traducir",
+    "to": "Traducir a…"
+  },
   "types": {
     "app": "App",
     "audio": "Audio",

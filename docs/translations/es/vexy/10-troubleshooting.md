@@ -32,7 +32,7 @@ Anota la pantalla y lo que hiciste justo antes, y si sigue lenta después de cer
 
 ## La app ocupa demasiado espacio
 
-Ajustes → **Datos y almacenamiento** muestra en un gráfico lo que guarda la app — archivos de la Biblioteca, espacios de trabajo, voz generada, modelos en el dispositivo, la caché. **Vaciar caché** libera archivos temporales; los modelos en el dispositivo suelen ser lo más grande y se pueden borrar en **Modelos en el dispositivo**. En Android, **Guardar descargas en** elige la carpeta de todas las descargas (crea una carpeta «Vexyline» en Descargas).
+Ajustes → **Datos y almacenamiento** muestra en un gráfico lo que guarda la app — archivos de la Biblioteca, espacios de trabajo, voz generada, modelos en el dispositivo, la caché. **Vaciar caché** libera archivos temporales; los modelos en el dispositivo suelen ser lo más grande y se pueden borrar en **Modelos en el dispositivo**. En Android, **Guardar descargas en** elige la carpeta de todas las descargas (crea una carpeta «Vexyline» en Descargas). En la app de escritorio los archivos y la base de datos (salas, mensajes, el índice de la Biblioteca) se guardan en el disco del ordenador, en la carpeta de datos de la propia app: el espacio libre es el del disco. Cuando la app web o de escritorio no puede guardar (el disco o el almacenamiento del navegador está lleno), lo dice y guarda en cuanto vuelve a haber espacio; hasta entonces, lo que hagas se conserva solo mientras la app siga abierta.
 
 ## Lenta justo después de actualizar
 

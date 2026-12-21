@@ -19,6 +19,16 @@ export function typesFirst(os = Platform.OS, w = typeof window !== 'undefined' ?
 }
 
 /**
+ * Round 177: a computer with room for the chat (the desktop app, a wide browser window) opens a room
+ * with the cursor already in the message field. Not a phone, nor a narrow window: a keyboard would
+ * pop up, or the field would cover what you came to read. Pure but for `window`.
+ */
+export function focusesOnOpen(os = Platform.OS, w = typeof window !== 'undefined' ? window : null) {
+  if (!typesFirst(os, w)) return false;
+  return (Number(w?.innerWidth) || 0) >= 640;
+}
+
+/**
  * The input bar's state machine: text vs voice, editing, and "improve" mode
  * where typed text rewrites the pending utterance instead of becoming a
  * message.

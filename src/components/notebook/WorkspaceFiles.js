@@ -21,6 +21,7 @@ import { listMaps, symbolsOfFile } from '../../db/maps';
 import { diffLines } from '../../utils/lineDiff';
 import { downloadWorkspaceFile, shareWorkspaceFile } from '../../services/media/save';
 import { notice } from '../../ui/notice';
+import { unzipSync } from 'fflate';
 import MessageContent from '../room/bubble/MessageContent';
 
 const MAX_LINES = 400;
@@ -183,8 +184,8 @@ export function FileSheet({ file, workspaceId, onClose, theme, diff = null, rang
             // eslint-disable-next-line global-require
             try { setText(require('../../services/documents/extract/docx').extractDocx(bytes).text || ''); } catch { setText('\u0000'); }
           } else {
-            // eslint-disable-next-line global-require
-            const { unzipSync } = require('fflate');
+            // Round 178: through the import at the top — a require() here took fflate's CommonJS build, so
+            // phones carried fflate twice (its ESM build for every other import).
             const names = [];
             try { unzipSync(bytes, { filter: (f) => { names.push(`${f.name}  (${fmtSize(f.originalSize || 0)})`); return false; } }); } catch { /* not a zip */ }
             setText(names.length ? names.join('\n') : '\u0000');

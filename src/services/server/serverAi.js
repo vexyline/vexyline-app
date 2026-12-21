@@ -20,10 +20,11 @@ import { putKey, cleanKeyName, defaultBase } from './hostRuns';
 import { loadKey } from '../llm/secrets';
 import { readSecret } from '../secrets/envSecrets';
 import { getPreset } from '../llm/types';
+import { t as tx } from '../../i18n';
 
 function conn(instanceId) {
   const c = connectionOf(instanceId);
-  if (!c) throw new Error('That host is not linked on this phone.');
+  if (!c) throw new Error(tx('errors.hostNotLinked', 'That host is not linked on this phone.'));
   return c;
 }
 const call = (server, t, d = {}) => conn(server.instanceId).request(t, { server: server.id, ...d });
@@ -131,7 +132,7 @@ export async function bringMcp(server, m) {
 /** One of your secrets (Settings → Passwords and secrets) into the server, sealed, for these addresses. */
 export async function bringSecret(server, name, forUrls) {
   const v = await readSecret(name);
-  if (!v) throw new Error('That secret is empty on this phone.');
+  if (!v) throw new Error(tx('errors.secretEmpty', 'That secret is empty on this phone.'));
   return putKey(server.instanceId, name, v, server.id, forUrls);
 }
 

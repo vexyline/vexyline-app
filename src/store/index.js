@@ -8,7 +8,8 @@ import wsReducer from './slices/wsSlice';
 import uiReducer from './slices/uiSlice';
 import translationCacheReducer from './slices/translationCacheSlice';
 import contextProfileReducer from './slices/contextProfileSlice';
-import notebookReducer from './slices/notebookSlice';
+import notebookReducer, { patchArtifact } from './slices/notebookSlice';
+import { fillPending } from './notebookFiles';
 import { notebookTransform } from './notebookTransform';
 import contactsReducer from './slices/contactsSlice';
 import playerReducer from './slices/playerSlice';
@@ -122,7 +123,11 @@ export const store = configureStore({
     }).prepend(ragListener.middleware),
 });
 
-export const persistor = persistStore(store);
+export const persistor = persistStore(store, null, () => {
+  // Round 182: long Library texts that were still coming back from the web's / desktop app's file store
+  // when the saved state was read (store/notebookFiles.js).
+  fillPending(store.getState, store.dispatch, patchArtifact).catch(() => {});
+});
 
 // THE WEB (round 73): saving is throttled, so a reload right after a change (just after "Try without
 // account") lost it. When the page goes away, what is pending is written now — localStorage writes

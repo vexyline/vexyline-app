@@ -1,4 +1,20 @@
 {
+  "answersOnPhone": "「応答に使うモデル」の最初のモデルはこのスマートフォンで動きます。ホストで回答するには、そこでプロバイダーを選んでください。",
+  "appNotLinked": "このアプリは会話に結び付いていません。",
+  "appUnpublished": "そのアプリはもう公開されていません。",
+  "cannotListModels": "このサービスはモデルの一覧を出せません。モデル ID を入力してください。",
+  "hostNotLinked": "そのホストはこのスマートフォンにリンクされていません。",
+  "hostOffline": "このホストは今つながっていません。",
+  "iconTooBig": "SVG アイコンは 40 KB までです。",
   "invalidCode": "有効なルームコードを入力してください",
-  "roomNotFound": "ルームが見つかりません"
+  "loadModels": "モデルを読み込めませんでした",
+  "noBrowserPush": "閉じたブラウザーへのプッシュ通知は使えません。",
+  "noImage": "画像サービスが画像を返しませんでした。",
+  "notSvg": "そのファイルは SVG 画像ではありません。",
+  "notificationsBlocked": "このブラウザーでは通知が許可されていません。",
+  "permissionRequired": "許可が必要です",
+  "photoAccessAvatar": "アバターをアップロードするには写真へのアクセスを許可してください。",
+  "providerRemoved": "このプロバイダーは削除されました。",
+  "roomNotFound": "ルームが見つかりません",
+  "secretEmpty": "そのシークレットはこのスマートフォンでは空です。"
 }

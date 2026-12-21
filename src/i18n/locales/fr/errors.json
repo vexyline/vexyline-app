@@ -1,4 +1,20 @@
 {
+  "answersOnPhone": "Son premier modèle dans « Répond avec » tourne sur ce téléphone — choisissez-y un fournisseur pour répondre sur un hôte.",
+  "appNotLinked": "Cette app n’est liée à aucune conversation.",
+  "appUnpublished": "Cette app n’est plus publiée.",
+  "cannotListModels": "Ce service ne peut pas lister les modèles. Saisissez l’identifiant du modèle.",
+  "hostNotLinked": "Cet hôte n’est pas lié sur ce téléphone.",
+  "hostOffline": "Cet hôte n’est pas connecté pour le moment.",
+  "iconTooBig": "Une icône SVG peut faire jusqu’à 40 Ko.",
   "invalidCode": "Saisissez un code de salon valide",
-  "roomNotFound": "Salon introuvable"
+  "loadModels": "Impossible de charger les modèles",
+  "noBrowserPush": "Les notifications push vers un navigateur fermé ne sont pas disponibles.",
+  "noImage": "Le service d’images n’a renvoyé aucune image.",
+  "notSvg": "Ce fichier n’est pas une image SVG.",
+  "notificationsBlocked": "Les notifications ne sont pas autorisées dans ce navigateur.",
+  "permissionRequired": "Autorisation requise",
+  "photoAccessAvatar": "Autorisez l’accès aux photos pour envoyer un avatar.",
+  "providerRemoved": "Ce fournisseur a été supprimé.",
+  "roomNotFound": "Salon introuvable",
+  "secretEmpty": "Ce secret est vide sur ce téléphone."
 }

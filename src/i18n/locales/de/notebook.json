@@ -161,7 +161,8 @@
   "fab": {
     "folderHere": "Neuer Ordner hier",
     "fromMine": "Aus meiner Bibliothek hinzufügen",
-    "import": "Aus Dateien importieren"
+    "import": "Aus Dateien importieren",
+    "label": "Zur Bibliothek hinzufügen"
   },
   "fallbackTitle": "Aus einem Raum",
   "filter": {
@@ -309,6 +310,18 @@
   },
   "today": "Heute",
   "transcriptLabel": "Transkript",
+  "translate": {
+    "action": "Übersetzen",
+    "failed": "Dieser Eintrag konnte nicht übersetzt werden",
+    "noMatch": "Keine Sprache mit diesem Namen",
+    "none": "Hier kann noch nichts übersetzen: Wähle unter Anbieter und Maschinen einen Anbieter für Übersetzung.",
+    "original": "Original",
+    "progress": "Wird übersetzt: {{n}} %",
+    "search": "Sprachen suchen",
+    "short": "Übersetzen",
+    "shownIn": "Auf {{language}} · übersetzen",
+    "to": "Übersetzen in…"
+  },
   "types": {
     "app": "App",
     "audio": "Audio",

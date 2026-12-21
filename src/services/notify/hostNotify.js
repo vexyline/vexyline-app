@@ -100,7 +100,7 @@ export async function pushDiagnostics() {
 /** A test notification from a host to this phone, and what its push service said. */
 export async function testPush(instanceId, { title, body } = {}) {
   const c = connectionOf(instanceId);
-  if (!c) throw new Error('This host is not connected right now.');
+  if (!c) throw new Error(tx('errors.hostOffline', 'This host is not connected right now.'));
   const token = await pushToken();
   if (token) await c.request('push.register', { token, kind: 'expo' });
   return c.request('push.test', { title, body });

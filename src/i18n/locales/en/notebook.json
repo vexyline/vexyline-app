@@ -161,7 +161,8 @@
   "fab": {
     "folderHere": "New folder here",
     "fromMine": "Add from my Library",
-    "import": "Import from files"
+    "import": "Import from files",
+    "label": "Add to Library"
   },
   "fallbackTitle": "From a room",
   "filter": {
@@ -309,6 +310,18 @@
   },
   "today": "Today",
   "transcriptLabel": "Transcript",
+  "translate": {
+    "action": "Translate",
+    "failed": "Could not translate this entry",
+    "noMatch": "No language by that name",
+    "none": "Nothing here can translate it yet: choose a provider for Translation in Providers and machines.",
+    "original": "Original",
+    "progress": "Translating: {{n}}%",
+    "search": "Search languages",
+    "short": "Translate",
+    "shownIn": "In {{language}} · translate",
+    "to": "Translate to…"
+  },
   "types": {
     "app": "App",
     "audio": "Audio",

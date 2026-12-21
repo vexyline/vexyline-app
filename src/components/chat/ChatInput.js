@@ -306,6 +306,7 @@ export default function ChatInput({
   editing = null, onCancelEdit,
   spirit,
   voiceNote = null,          // hold the mic for a voice message (round 38 V1)
+  focusKey = null,           // round 177: a new value (the room opened) puts the cursor in the field
 }) {
   const notePhase = React.useSyncExternalStore(
     voiceNote ? voiceNote.store.subscribe : NO_SUB,
@@ -473,6 +474,19 @@ export default function ChatInput({
     });
     return () => sub.remove();
   }, [collapse]);
+
+  // Round 177: opening a room on a computer, the cursor is in the field — unless another field
+  // (a search, a sheet) already has it.
+  useEffect(() => {
+    if (!focusKey || Platform.OS !== 'web') return undefined;
+    const at = setTimeout(() => {
+      const busy = typeof document !== 'undefined' && document.activeElement
+        && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName || '')
+        && document.activeElement !== inputRef.current;
+      if (!busy) inputRef.current?.focus?.();
+    }, 220);
+    return () => clearTimeout(at);
+  }, [focusKey]);
 
   const switchToText = useCallback(() => {
     onModeChange?.('text');

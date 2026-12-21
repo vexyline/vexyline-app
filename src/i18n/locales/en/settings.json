@@ -34,6 +34,7 @@
     "browser": "In this browser",
     "cleanUp": "Clean up",
     "clearCache": "Clear cache",
+    "desktopHint": "Rooms, the Library and settings live in the app's own storage on this computer: no browser can clear them. To keep a copy elsewhere, export entries from the Library or sync to a host.",
     "free": "{{size}} free",
     "freeWeb": "{{size}} allowed more",
     "freed": "Freed {{size}}",
@@ -47,10 +48,14 @@
     "manageModelsHint": "Delete the ones you don't use",
     "manageNotebook": "Library",
     "manageNotebookHint": "Delete entries and workspaces there",
+    "onComputer": "On this computer",
+    "openFolder": "Open the folder",
+    "openFolderFailed": "This computer has no file manager to open it with",
     "saveTo": "Save downloads to",
     "saveToHint": "Make a \"Vexyline\" folder in Downloads and choose it: every Download from the app goes there, like Telegram does.",
     "saving": "Saving files",
     "subtitle": "What the app keeps on this phone, and cleaning up",
+    "subtitleDesktop": "What the app keeps on this computer, and cleaning up",
     "subtitleWeb": "What the app keeps in this browser, and cleaning up"
   },
   "dataTitle": "Your data",
@@ -88,6 +93,9 @@
     "label": "Help and support",
     "value": "Answers, and forms to reach us"
   },
+  "hostSignOut": "Sign out of {{host}}",
+  "hostSignOutBody": "This device signs out of @{{handle}} on {{host}}. Rooms and Library entries that came from it leave this device; what was made here stays. Sign in again to bring them back.",
+  "hostSignOutTitle": "Sign out of {{host}}?",
   "jobs": {
     "footnote2": "When every provider of a job fails, the on-device model does it where there is one, rather than failing the turn.",
     "indexing": "Search indexing",
@@ -245,6 +253,8 @@
     "addSearch": "Add a search engine",
     "ai": "AI providers",
     "baseUrl": "Base URL",
+    "browserRecognition": "This browser's speech recognition",
+    "browserVoices": "This browser's voices",
     "check": "Check it works",
     "cloudAddAnother": "Add another Cloud model",
     "cloudAddAnotherHint": "Its own model for a job in Routing, or a fallback",
@@ -285,6 +295,8 @@
     "cloudTitle": "Vexyline Cloud",
     "cloudUseGuest": "Use it without an account",
     "cloudUseGuestHint": "The free model and web search, a few dozen questions a day",
+    "computerModel": "A GGUF model on this computer",
+    "computerVoices": "This computer's voices",
     "contextWindow": "Context window, tokens (optional)",
     "copyJson": "Copy as JSON (without the key)",
     "deleteBody": "The stored key is deleted from this device. Jobs using it go back to the on-device model.",
@@ -315,6 +327,7 @@
     "localModel": "Active on-device model",
     "model": "Model id",
     "noKey": "no key",
+    "noLocalModel": "None yet: choose a provider",
     "noModel": "no model set",
     "noModels": "The service returned no models.",
     "pasteJson": "Paste JSON",
@@ -409,6 +422,11 @@
     "serverTitle": "{{name}} skills",
     "subtitle": "Know-how assistants read before a kind of work",
     "when": "Used for: {{w}}"
+  },
+  "sttPhone": {
+    "label": "Phone's own speech recognition",
+    "off": "Off: your Speech to text provider, or the model in the app",
+    "on": "Fastest: your words appear as you speak"
   },
   "theme": {
     "label": "Theme"

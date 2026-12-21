@@ -62,7 +62,7 @@ import { setOpenRoom } from '../../services/e2e/privacy';
 import { useRoomRecording } from '../../features/room/useRoomRecording';
 import { useRoomTranslation } from '../../features/room/useRoomTranslation';
 import { useVoiceNote } from '../../features/room/useVoiceNote';
-import { useRoomComposer } from '../../features/room/useRoomComposer';
+import { useRoomComposer, focusesOnOpen } from '../../features/room/useRoomComposer';
 import { useRoomSelection } from '../../features/room/useRoomSelection';
 import { useMessageActions } from '../../features/room/useMessageActions';
 import { useRoomActions } from '../../features/room/useRoomActions';
@@ -991,6 +991,7 @@ export default function RoomScreen({ route, navigation }) {
                 onStop={assistantChat.stop}
                 editing={composer.editing}
                 onCancelEdit={composer.cancelEdit}
+                focusKey={composer.inputMode === 'text' && focusesOnOpen() ? roomId : null}
               />
             </KeyboardShell>
 

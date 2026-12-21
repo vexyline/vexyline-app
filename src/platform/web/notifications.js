@@ -3,6 +3,7 @@
  * is open (in the background or another tab). Push to a CLOSED browser is not offered
  * (capabilities `pushNotifications` is false on the web), so there is no push token.
  */
+import { t as tx } from '../../i18n';
 const responseListeners = new Set();
 const shown = new Map();   // identifier → Notification (the newest per room replaces the last)
 let last = null;
@@ -20,7 +21,7 @@ export async function setNotificationChannelAsync() { return null; }
 
 /** Shows it now (a delayed trigger waits in this tab). → its identifier. */
 export async function scheduleNotificationAsync({ identifier, content = {}, trigger } = {}) {
-  if (!has() || Notification.permission !== 'granted') throw new Error('Notifications are not allowed in this browser.');
+  if (!has() || Notification.permission !== 'granted') throw new Error(tx('errors.notificationsBlocked', 'Notifications are not allowed in this browser.'));
   const id = identifier || `n-${Date.now()}`;
   const show = () => {
     shown.get(id)?.close();
@@ -44,8 +45,8 @@ export function addNotificationResponseReceivedListener(f) { responseListeners.a
 export function addNotificationReceivedListener() { return { remove() {} }; }
 export function addPushTokenListener() { return { remove() {} }; }
 export async function getLastNotificationResponseAsync() { return last; }
-export async function getExpoPushTokenAsync() { throw new Error('Push to a closed browser is not available.'); }
-export async function getDevicePushTokenAsync() { throw new Error('Push to a closed browser is not available.'); }
+export async function getExpoPushTokenAsync() { throw new Error(tx('errors.noBrowserPush', 'Push to a closed browser is not available.')); }
+export async function getDevicePushTokenAsync() { throw new Error(tx('errors.noBrowserPush', 'Push to a closed browser is not available.')); }
 export const AndroidImportance = { MAX: 5, HIGH: 4, DEFAULT: 3 };
 export const AndroidNotificationVisibility = { PUBLIC: 1 };
 export const AndroidAudioUsage = { NOTIFICATION_RINGTONE: 6 };
