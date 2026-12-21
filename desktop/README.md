@@ -40,6 +40,13 @@ npm run llama              # llama.cpp's release for this computer → src-tauri
 npm run build              # builds the web app, then the installers in src-tauri/target/release/bundle/
 ```
 
+**Run what you built.** `./src-tauri/target/release/vexyline` starts it as it is. An installed copy (the
+AUR's `vexyline-desktop-bin`, or any other package that owns `/usr/bin/vexyline`) is what the launcher and
+the `vexyline` command open, not your build: Settings → About shows the commit and build date of the one
+running. On Arch, `scripts/install-arch.sh` installs your build in its place (as `vexyline-desktop-local`,
+from the `.deb` just made; pacman asks to remove the copy it replaces). Elsewhere, install the `.deb`,
+`.rpm` or AppImage from `src-tauri/target/release/bundle/`.
+
 `npm run dev` opens the app against `npx expo start --web` (port 8081) for working on it.
 `npm run llama` takes the GPU build (Vulkan / Metal); `-- --variant cpu` the CPU-only one;
 `-- --build` builds llama.cpp from source like its releases (Intel Macs: llama.cpp has no release for
