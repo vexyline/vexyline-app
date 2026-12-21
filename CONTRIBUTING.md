@@ -27,4 +27,8 @@ scripts/update-from-zip.sh ~/Downloads/vexyline-app.zip --push
 
 It refuses a zip meant for the other repository or older than what is here, and it never touches or
 commits files git does not track (`node_modules`, a local `.env`, build output). `--no-commit` stages
-the change for you to review (`git diff --cached`) instead.
+the change for you to review (`git diff --cached`) instead. The build stamp that every local build
+rewrites (`src/generated/buildInfo.js`) is not an uncommitted change: the zip's own stamp replaces it.
+If you downloaded the zip more than once, your browser named the newest one something like
+`"vexyline-app (2).zip"`: `ls -t ~/Downloads/vexyline-app*.zip | head -1` shows the newest; keep the
+quotes around a name with spaces.

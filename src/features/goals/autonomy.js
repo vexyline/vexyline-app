@@ -3,7 +3,7 @@
  * runs, what waits, what it used today — and Pause all. The goals stay where they are (each room's
  * Goals); this is the one place to see them together.
  */
-import { connectionOf } from '../../services/server/instances';
+import { connectionOf, statusOf } from '../../services/server/instances';
 import { listDeviceGoals, saveDeviceGoal } from '../../services/goals/deviceGoals';
 import { tzOffsetMin } from './goals';
 
@@ -27,20 +27,41 @@ export function fromDevice(g, now = Date.now()) {
  * `server` (round 122 — a server's autonomy): that server's goals only, from its host (all of them
  * for who manages it).
  */
+// Round 173 — "The autonomy page always shows loading spinner... Not cached?": what was seen last, shown at
+// once while it is asked again; a host that is not connected is not waited for, and one that is gets
+// LIST_WAIT at most (a request waited 15 s for an answer that would not come).
+const LIST_WAIT = 6000;
+const last = new Map();   // 'all' | a server's id → goals
+/** The goals shown last time (null: never loaded here). */
+export const cachedGoals = (key) => last.get(key) || null;
+const online = (id) => statusOf(id)?.status === 'online';
+
 export async function allGoals(store, { server = null } = {}) {
   if (server) {
-    const r = await connectionOf(server.instanceId)?.request('goal.list', { server: server.id }).catch(() => null);
-    return (r?.goals || []).map(g => ({ ...g, instanceId: server.instanceId }));
+    const r = online(server.instanceId)
+      ? await connectionOf(server.instanceId)?.request('goal.list', { server: server.id }, { timeoutMs: LIST_WAIT }).catch(() => null)
+      : null;
+    // Not reached: what was known stays (an empty list would say "no goals").
+    if (!r && last.has(server.id)) return last.get(server.id);
+    const goals = (r?.goals || []).map(g => ({ ...g, instanceId: server.instanceId }));
+    last.set(server.id, goals);
+    return goals;
   }
   const hosts = (store?.getState().instances?.list || []).map(h => h.id);
+  const before = last.get('all') || [];
   const out = [];
   await Promise.all(hosts.map(async (id) => {
     try {
-      const r = await connectionOf(id)?.request('goal.list', {});
+      if (!online(id)) throw new Error('offline');
+      const r = await connectionOf(id)?.request('goal.list', {}, { timeoutMs: LIST_WAIT });
       for (const g of r?.goals || []) out.push({ ...g, instanceId: id });
-    } catch { /* an older host, or offline */ }
+    } catch {
+      // An older host, or offline: its goals as last seen.
+      for (const g of before) if (g.instanceId === id) out.push(g);
+    }
   }));
   try { for (const g of await listDeviceGoals()) out.push(fromDevice(g)); } catch { /* none */ }
+  last.set('all', out);
   return out;
 }
 

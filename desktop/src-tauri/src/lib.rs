@@ -146,7 +146,6 @@ pub fn run() {
             #[cfg(target_os = "linux")] calls::audio_state,
             overlay::overlay_show,
             frame::window_ctl,
-            frame::window_frame,
             overlay::overlay_state,
             overlay::shortcuts_global,
         ])
@@ -176,7 +175,7 @@ pub fn run() {
                 .inner_size(1200.0, 820.0)
                 .min_inner_size(380.0, 560.0)
                 // Round 138: no system frame on Linux and Windows — the app's own (frame.rs).
-                .decorations(!frame::own_frame(app.handle()))
+                .decorations(!frame::own_frame())
                 // Round 127: the page is dark from its first paint, but the webview showed its own white
                 // before it loaded (WebKitGTK, WebView2) — "first flashed with white". The page's colour.
                 .background_color(tauri::window::Color(12, 12, 15, 255))

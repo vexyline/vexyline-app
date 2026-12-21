@@ -9,9 +9,13 @@
  *   navigate('ProjectHistory', { serverId, entryId, title? })
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, RefreshControl, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, RefreshControl, ActivityIndicator, Platform } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withRepeat, withTiming, cancelAnimation, Easing } from 'react-native-reanimated';
+// Round 173 — "When I entered to history page in android app the back button and expanding or minimizing
+// … wasn't possible and also app navigation stopped working": Reanimated's entering animations (one per
+// change, up to 60, while the screen slid in) are a known way to hang Android. The web keeps them.
+const enter = (anim) => (Platform.OS === 'web' ? anim : undefined);
 import { useSelector } from 'react-redux';
 
 import { instantBack } from '../../features/navigation/instantBack';
@@ -49,11 +53,15 @@ export default function ProjectHistoryScreen({ route, navigation }) {
   const [clashes, setClashes] = useState(null);   // a merge stopped: [{ path, kind, line }]
   const [older, setOlder] = useState(false);       // round 165: a page further back is coming
   const seq = useRef(0);
+  // Round 173: the server as it is now, read when loading — `load` used to depend on the server's object,
+  // which changes with every live update of it, and each change cleared and reloaded the whole page.
+  const serverNow = useRef(server);
+  serverNow.current = server;
 
   const load = useCallback(async (on = branch) => {
     const mine = ++seq.current;
     try {
-      const r = await loadHistory(server, entryId, on === 'main' ? null : on);
+      const r = await loadHistory(serverNow.current, entryId, on === 'main' ? null : on);
       if (mine === seq.current) { setData(r); setError(null); }
     } catch (e) {
       if (mine !== seq.current) return;
@@ -61,7 +69,7 @@ export default function ProjectHistoryScreen({ route, navigation }) {
       if (on !== 'main' && e?.key === 'server.history.noBranch') { setBranch('main'); return; }
       setError(historyError(e, t));
     }
-  }, [server, entryId, branch, t]);
+  }, [serverId, entryId, branch, t]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { setData(null); setClashes(null); load(branch); }, [branch, load]);
 
@@ -72,12 +80,12 @@ export default function ProjectHistoryScreen({ route, navigation }) {
     const mine = seq.current;
     setOlder(true);
     try {
-      const r = await loadHistory(server, entryId, branch === 'main' ? null : branch, last.id);
+      const r = await loadHistory(serverNow.current, entryId, branch === 'main' ? null : branch, last.id);
       if (mine === seq.current) setData(d => (d ? { ...d, commits: [...d.commits, ...(r?.commits || []).filter(x => !d.commits.some(y => y.id === x.id))], more: !!r?.more } : d));
     } catch (e) {
       notify({ kind: 'error', icon: 'alert-triangle', text: historyError(e, t) });
     } finally { setOlder(false); }
-  }, [data, older, server, entryId, branch, t]);
+  }, [data, older, entryId, branch, t]);
 
   // Live: a change made anywhere (a phone, an assistant) shows here as it lands.
   useEffect(() => {
@@ -152,7 +160,7 @@ export default function ProjectHistoryScreen({ route, navigation }) {
         )}
 
         {branch !== 'main' && !!current && (
-          <Animated.View entering={FadeInDown.duration(220)} style={s.branchCard}>
+          <Animated.View entering={enter(FadeInDown.duration(220))} style={s.branchCard}>
             <View style={s.branchHead}>
               <Feather name="git-branch" size={16} color={c.accent} />
               <Text style={s.branchTitle} numberOfLines={1}>{current.name}</Text>
@@ -243,7 +251,7 @@ function Step({ theme, t, commit, newest, last, index, undone = false, of = null
   // An undo names what it took back when that change is on the page.
   const title = kind === 'undo' && of ? t('history.title.undidOf', 'Took back “{{what}}”', { what: titleOf(of, t) }) : titleOf(commit, t);
   return (
-    <Animated.View entering={FadeInDown.delay(Math.min(index, 12) * 35).duration(260)}>
+    <Animated.View entering={enter(FadeInDown.delay(Math.min(index, 12) * 35).duration(260))}>
       <Pressable onPress={onPress} style={({ pressed }) => [s.step, pressed && { opacity: 0.75 }]}
         accessibilityRole="button" accessibilityLabel={`${title}${undone ? `, ${t('history.undone.tag', 'taken back')}` : ''}, ${whoOf(commit, t)}, ${agoOf(commit.updatedAt, t)}`}>
         <View style={s.rail}>

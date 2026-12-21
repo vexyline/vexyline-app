@@ -9,8 +9,7 @@ import * as Application from 'expo-application';
 import { View, Text, Platform, StyleSheet, Linking } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import SettingsPage from '../../components/settings/SettingsPage';
-import { SectionHeader, Card, Row, Toggle } from '../../components/settings/SettingsPrimitives';
-import { FrameSetting } from '../../components/desktop/WindowFrame';
+import { SectionHeader, Card, Row } from '../../components/settings/SettingsPrimitives';
 import Logo from '../../components/brand/Logo';
 import MatrixField from '../../components/brand/MatrixField';
 import { useTheme } from '../../theme';
@@ -81,7 +80,6 @@ export default function AboutScreen() {
       </View>
 
       {IS_DESKTOP ? <DesktopUpdates /> : null}
-      {IS_DESKTOP ? <FrameSetting Card={Card} Row={Row} Toggle={Toggle} /> : null}
 
       <SectionHeader title={t('about.build', 'This build')} />
       <Card>

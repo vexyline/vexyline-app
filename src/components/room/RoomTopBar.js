@@ -55,7 +55,8 @@ function RoomTopBar({
         <Feather name="chevron-left" size={18} color={theme.colors.textSecondary} />
       </Pressable>
 
-      <Pressable style={s.titleChip} onPress={onOpenInfo}>
+      {/* Round 172: a wide title — on the desktop a press that moves drags the window (WindowFrame). */}
+      <Pressable style={s.titleChip} onPress={onOpenInfo} dataSet={{ windowDrag: '' }}>
         {/* The ROOM's own icon when you set one (it only ever showed the
             assistant's, so changing the room icon changed nothing here). */}
         {!!(roomAvatar?.icon || roomAvatar?.color || (isAssistantRoom && assistant)) && (

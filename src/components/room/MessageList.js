@@ -22,7 +22,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { t as tx } from '../../i18n';
 import { View, ActivityIndicator, Platform, StyleSheet } from 'react-native';
-import Animated, { useSharedValue, useAnimatedScrollHandler, useComposedEventHandler, useAnimatedStyle } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedScrollHandler, useComposedEventHandler, useAnimatedStyle, withSequence, withTiming, withDelay } from 'react-native-reanimated';
 import { KeyboardPinned, useKeyboardSettledSV } from '../chat/KeyboardShell';
 import { flashMessage } from '../../features/room/highlight';
 import { GrowContext } from '../../features/room/growAnchor';
@@ -49,6 +49,8 @@ export function colorFor(m, assistantId, assistantColor, colors) {
 import { groupsOf } from '../../features/room/messageRuns';
 
 const ANDROID = Platform.OS === 'android';
+/** The day badge fades this long after the last scroll (round 173). */
+export const DAY_IDLE = 1600;
 // Anchor on the message ABOVE the newest one (see "Reading position" below).
 const MVCP = { minIndexForVisible: 1, autoscrollToTopThreshold: 80 };
 
@@ -145,8 +147,15 @@ function MessageList({
   // and the expected offset is kept here so two quick changes add up.
   const offset = useSharedValue(0);
   const dragging = useSharedValue(false);
+  // Round 173 — "the date indicator … should … [be] invisible as default and appears once we start to scroll
+  // the chat and then disappears when idle for 1.6sec": every scroll wakes the day badge; it fades out
+  // DAY_IDLE ms after the last one (the days in the list itself stay where they are).
+  const awake = useSharedValue(0);
   const ownScroll = useAnimatedScrollHandler({
-    onScroll: (e) => { offset.value = e.contentOffset.y; },
+    onScroll: (e) => {
+      offset.value = e.contentOffset.y;
+      awake.value = withSequence(withTiming(1, { duration: 120 }), withDelay(DAY_IDLE, withTiming(0, { duration: 260 })));
+    },
     onBeginDrag: () => { dragging.value = true; },
     onEndDrag: () => { dragging.value = false; },
     onMomentumBegin: () => { dragging.value = true; },
@@ -156,7 +165,7 @@ function MessageList({
   const lowestVisible = useRef(0);
   // The day badge at the top (round 80; round 116: ONE badge — StickyDay.js). Here: the day of the
   // oldest message on screen, for when no day separator has passed the badge yet.
-  const board = useDayBoard(offset);
+  const board = useDayBoard(offset, awake);
   const [topDay, setTopDay] = useState(null);
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
     let min = Infinity;

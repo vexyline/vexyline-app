@@ -23,18 +23,23 @@ export default function PinPad({ value, onChange, error, disabled = false, theme
   const c = theme.colors;
   const live = useRef({ value, onChange, disabled });
   useEffect(() => { live.current = { value, onChange, disabled }; });
+  // Round 173 — "lock screen … doesn't even let us put pin code almost": what is typed so far, ahead of
+  // the next render. On a busy phone (the app waking up behind the lock) taps came faster than the
+  // screen redrew, each built on the same old value, and digits were lost.
+  const typed = useRef(value);
+  useEffect(() => { typed.current = value; }, [value]);
+  const put = (next) => { if (next === typed.current) return; typed.current = next; live.current.onChange(next); };
   useEffect(() => {
     if (!keys || Platform.OS !== 'web' || typeof document === 'undefined') return undefined;
     const on = (e) => {
       const el = e.target;
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const { value: v, onChange: ch, disabled: d } = live.current;
-      if (d) return;
-      const next = keyToPin(v, e.key);
+      if (live.current.disabled) return;
+      const next = keyToPin(typed.current, e.key);
       if (next == null) return;
       e.preventDefault();
-      if (next !== v) ch(next);
+      put(next);
     };
     document.addEventListener('keydown', on);
     return () => document.removeEventListener('keydown', on);
@@ -56,8 +61,8 @@ export default function PinPad({ value, onChange, error, disabled = false, theme
   const press = (k) => {
     if (disabled) return;
     Haptics.selectionAsync().catch(() => {});
-    if (k === 'del') onChange(value.slice(0, -1));
-    else if (value.length < PIN_LENGTH) onChange(value + k);
+    const was = typed.current;
+    put(k === 'del' ? was.slice(0, -1) : was.length < PIN_LENGTH ? was + k : was);
   };
 
   return (
@@ -78,7 +83,8 @@ export default function PinPad({ value, onChange, error, disabled = false, theme
             <Ionicons name="finger-print" size={28} color={c.textSecondary} />
           </Pressable>
         ) : <View key={i} style={st.key} />) : (
-          <Pressable key={i} onPress={() => press(k)} disabled={disabled}
+          // On touch-down (round 173): a digit counts the moment it is touched, not after the release.
+          <Pressable key={i} onPressIn={() => press(k)} disabled={disabled}
             style={({ pressed }) => [st.key, k !== 'del' && { backgroundColor: pressed ? c.accentMuted : c.bgElevated }, disabled && { opacity: 0.4 }]}
             accessibilityRole="button" accessibilityLabel={k === 'del' ? tx('settings.ui.pinPad.delete', 'Delete') : k}>
             {k === 'del'

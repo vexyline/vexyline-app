@@ -235,6 +235,9 @@
     }
   },
   "unchangedNotice": "No se pudo aplicar ese cambio. Prueba a expresarlo de otra forma o edita los campos directamente.",
+  "voice": {
+    "noSpeech": "{{name}} no puede escuchar mensajes de voz: añade un proveedor con voz a texto (Ajustes → Enrutamiento)."
+  },
   "webSearch": "Puede buscar en la web",
   "webSearchHint": "Busca cuando una pregunta necesita datos actuales o específicos, y cita las fuentes. Necesita un proveedor compatible con herramientas."
 }

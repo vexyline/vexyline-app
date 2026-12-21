@@ -7,7 +7,7 @@
  * leaves slack above the handle, while measuring would cost a frame.
  */
 import React, { useMemo, useCallback, useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { useSafeAreaInsets, initialWindowMetrics } from 'react-native-safe-area-context';
 import Feather from '@expo/vector-icons/Feather';
 import BottomSheet from './BottomSheet';
@@ -46,12 +46,16 @@ export default function ActionSheet({ visible, onClose, title, actions: top, sec
   const groups = new Set(actions.map(a => a.section || 'primary')).size;
   const need = Math.max(heightOf(top), sub?.children ? heightOf(sub.children) + ROW_H : 0)
     + (groups - 1) * 10 + (title ? 28 : 0) + 19 + Math.max(insets.bottom, initialWindowMetrics?.insets?.bottom || 0) + 10;   // handle 19, 10 under the last row (round 60: it was 46 of slack)
-  const snapTo = sub?.panel ? 0.7 : Math.min(0.9, need / Dimensions.get('window').height);
+  // Round 172: a panel (Share a link: hosts, people, the link, a preview) opens at full height and
+  // scrolls. At 0.7 in a plain view its lower part was under the screen's edge, out of reach.
+  const panel = !!sub?.panel;
+  const snapTo = panel ? 1 : Math.min(0.9, need / Dimensions.get('window').height);
 
   const header = useMemo(() => (
     title ? <Text style={s.sheetTitle} numberOfLines={1}>{title}</Text> : null
   ), [title, s]);
 
+  const Body = panel ? ScrollView : View;
   const run = useCallback((a) => (a.children?.length || a.panel ? setSub(a) : a.run?.()), []);
 
   return (
@@ -60,11 +64,11 @@ export default function ActionSheet({ visible, onClose, title, actions: top, sec
       onClose={onClose}
       header={header}
       snapTo={snapTo}
-      expandable={!!sub?.panel}
+      expandable={panel}
       // A few rows: drawn WITH the sheet, not a moment after it has risen (round 60).
       eager
     >
-      <View style={s.body}>
+      <Body {...(panel ? { style: s.scroll, contentContainerStyle: [s.body, s.scrollBody], keyboardShouldPersistTaps: 'handled' } : { style: s.body })}>
         {!!sub && (
           <View style={s.group}>
             <Pressable onPress={() => setSub(null)} style={({ pressed }) => [s.row, pressed && s.rowPressed]} accessibilityRole="button">
@@ -100,7 +104,7 @@ export default function ActionSheet({ visible, onClose, title, actions: top, sec
             ))}
           </View>
         ))}
-      </View>
+      </Body>
     </BottomSheet>
   );
 }
@@ -113,6 +117,8 @@ function styles(theme) {
       textAlign: 'center', paddingBottom: 10, paddingHorizontal: 20,
     },
     body: { paddingHorizontal: 12, gap: 10 },
+    scroll: { flex: 1 },
+    scrollBody: { paddingBottom: 16 },
     group: { borderRadius: 14, backgroundColor: c.bgBase, overflow: 'hidden' },
     row: { height: ROW_H, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16 },
     rowPressed: { backgroundColor: c.bgElevated },

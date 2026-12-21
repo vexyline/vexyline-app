@@ -225,6 +225,9 @@
     }
   },
   "unchangedNotice": "That change couldn't be applied. Try wording it differently, or edit the fields directly.",
+  "voice": {
+    "noSpeech": "{{name}} cannot hear voice messages: add a provider with speech to text (Settings → Routing)."
+  },
   "webSearch": "Can search the web",
   "webSearchHint": "Searches when a question needs current or specific facts, and cites sources. Needs a provider that supports tools."
 }

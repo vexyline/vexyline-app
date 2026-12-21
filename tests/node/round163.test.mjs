@@ -56,14 +56,16 @@ const H = await import('../../src/services/server/projectHistory.js');
   const entries = nav.match(/getComponent=\{[^\n]*?\)\.\w+\)\}/g) || [];
   assert.ok(entries.length >= 74, `every pushed screen (${entries.length})`);
   for (const e of entries) {
-    const m = /^getComponent=\{process\.env\.EXPO_OS === 'web' \? webLazy\(\(\) => import\('([^']+)'\), '(\w+)'\) : \(\) => guard\(require\('([^']+)'\)\.(\w+)\)\}$/.exec(e);
+    // (Round 173: the often-opened screens add `, FIRST` — fetched first.)
+    const m = /^getComponent=\{process\.env\.EXPO_OS === 'web' \? webLazy\(\(\) => import\('([^']+)'\), '(\w+)'(?:, FIRST)?\) : \(\) => guard\(require\('([^']+)'\)\.(\w+)\)\}$/.exec(e);
     assert.ok(m, `the web/phone form: ${e.slice(0, 120)}`);
     assert.equal(m[1], m[3], 'the same file on the web and the phone');
     assert.equal(m[2], m[4], 'the same export');
   }
   // The warm-up of the phones' screens must not run (or be bundled) on the web.
   assert.match(nav, /React\.useEffect\(\(\) => \(process\.env\.EXPO_OS === 'web' \? undefined : idle\(\(\) => \{\s*try \{\s*\/\* eslint-disable global-require \*\/\s*require\('\.\.\/screens\/room\/RoomScreen'\);/);
-  assert.match(nav, /const id = setTimeout\(\(\) => \{ stop = preloadScreens\(\); \}, 3000\);/);
+  // Round 173: from 600 ms (it was 3 s, one at a time — screens spun until their turn).
+  assert.match(nav, /const id = setTimeout\(\(\) => \{ stop = preloadScreens\(\); \}, (?:3000|600)\);/);
   ok(`${entries.length} screens: a file of their own on the web, the same require on phones`);
 }
 

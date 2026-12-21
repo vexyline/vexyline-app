@@ -101,11 +101,43 @@ export async function addPublishedApp(instanceId, id, folderId = null, { preview
   if (Array.isArray(b.files) && b.files.length) {
     const ws = `ws_${generateLocalId()}`;
     // A public app's files: from its public address (`public:<app>` tells the download which).
-    await materialize(isPublic(instanceId) ? `${PUBLIC}:${id}` : instanceId, ws, b.files);
+    const source = isPublic(instanceId) ? `${PUBLIC}:${id}` : instanceId;
     entry.workspaceId = ws;
+    // Round 173 — "from search … I clicked on bevy app and it shown spinner … for too long before actually
+    // hitting the page … it should open the page of artifact app right away and start downloading anything
+    // if needed only after we hit play … show progress": a preview opens at once; its files (a game's
+    // WebAssembly can be tens of MB) come when Play is pressed, behind the app's own loading screen.
+    if (preview) entry.filesAwaiting = { source, files: b.files };
+    else await materialize(source, ws, b.files);
   }
   store.dispatch(addArtifact(entry));
   return entry.id;
+}
+
+/**
+ * Play on an app whose files have not come yet (round 173): they come now, how far shown on the app's
+ * loading screen (filesPending), and the app starts when they are all here. A failure keeps what came;
+ * the next Play fetches the rest. → true when all are here.
+ */
+const fetching = new Map();
+export function fetchAwaitingFiles(entryId) {
+  if (fetching.has(entryId)) return fetching.get(entryId);
+  const a = (store.getState().notebook?.artifacts || []).find(x => x.id === entryId);
+  const want = a?.filesAwaiting;
+  if (!want || !a.workspaceId) return Promise.resolve(true);
+  const of = want.files.length;
+  store.dispatch(patchArtifact({ id: entryId, filesPending: { done: 0, of } }));
+  const p = materialize(want.source, a.workspaceId, want.files, {
+    onProgress: (done, n, path) => store.dispatch(patchArtifact({ id: entryId, filesPending: { done: of - n + done, of, path } })),
+  }).then(() => {
+    store.dispatch(patchArtifact({ id: entryId, filesPending: null, filesAwaiting: null }));
+    return true;
+  }, () => {
+    store.dispatch(patchArtifact({ id: entryId, filesPending: { error: true } }));
+    return false;
+  }).finally(() => fetching.delete(entryId));
+  fetching.set(entryId, p);
+  return p;
 }
 
 /** Where an entry lives for the host: yours (synced) or a server's. */

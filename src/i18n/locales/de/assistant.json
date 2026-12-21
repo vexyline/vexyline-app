@@ -225,6 +225,9 @@
     }
   },
   "unchangedNotice": "Diese Änderung ließ sich nicht übernehmen. Formuliere sie anders oder bearbeite die Felder direkt.",
+  "voice": {
+    "noSpeech": "{{name}} kann keine Sprachnachrichten hören: Füge einen Anbieter mit Spracherkennung hinzu (Einstellungen → Routing)."
+  },
   "webSearch": "Darf im Web suchen",
   "webSearchHint": "Sucht, wenn eine Frage aktuelle oder konkrete Fakten braucht, und nennt Quellen. Braucht einen Anbieter, der Werkzeuge unterstützt."
 }

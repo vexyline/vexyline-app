@@ -8,7 +8,19 @@ import { Platform, StatusBar } from 'react-native';
 let NavBar = null;
 try { NavBar = require('expo-navigation-bar'); } catch { NavBar = null; }   // eslint-disable-line global-require
 
+// Round 172: who else hides in full screen (the desktop window's buttons) listens here.
+let immersive = false;
+const listeners = new Set();
+/** Is something shown full screen now (a video, an app)? */
+export const isImmersive = () => immersive;
+/** Told when full screen starts or ends. → unsubscribe */
+export function onImmersive(fn) { listeners.add(fn); return () => { listeners.delete(fn); }; }
+
 export async function setImmersive(on) {
+  if (immersive !== !!on) {
+    immersive = !!on;
+    for (const fn of [...listeners]) { try { fn(immersive); } catch { /* a listener's fault stays its own */ } }
+  }
   try { StatusBar.setHidden(!!on, 'fade'); } catch { /* */ }
   if (Platform.OS !== 'android' || !NavBar?.setVisibilityAsync) return;
   try {

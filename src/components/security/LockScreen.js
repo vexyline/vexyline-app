@@ -4,14 +4,15 @@
  *
  * Resuming used to lag: the whole screen (and 28 looping glyphs) mounted in
  * the same frames the app was waking up. Now it stays mounted (hidden) while
- * a PIN is set, so locking is one style change, and the glyphs start a moment
- * after it shows.
+ * a PIN is set, so locking is one style change.
+ * Round 173 — "lock screen on app android has a lot of freezing … if letters rain really it up
+ * optimization there so much remove it": no letter rain behind the pad any more (28 endless
+ * animations while the app wakes up); the pad takes each digit on touch-down.
  */
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Logo from '../brand/Logo';
-import MatrixField from '../brand/MatrixField';
 import PinPad from './PinPad';
 import { unlock, PIN_LENGTH, biometricsAvailable, unlockWithBiometrics } from '../../services/security/appLock';
 import { useAppLock } from './useAppLock';
@@ -44,13 +45,6 @@ export default function LockScreen() {
   }, [lock.locked]);
   // A fresh lock starts clean: no red, no old message.
   useEffect(() => { if (lock.locked) { setPin(''); setMsg(''); } }, [lock.locked]);
-  // The decoration waits until the lock is on screen.
-  const [field, setField] = useState(false);
-  useEffect(() => {
-    if (!lock.locked) { setField(false); return undefined; }
-    const id = setTimeout(() => setField(true), 400);
-    return () => clearTimeout(id);
-  }, [lock.locked]);
 
   // Fingerprint / face: offered when the phone has one; asked once by itself when it locks.
   const [bio, setBio] = useState(false);
@@ -80,8 +74,6 @@ export default function LockScreen() {
   return (
     <View pointerEvents={lock.locked ? 'auto' : 'none'}
       style={[StyleSheet.absoluteFill, st.wrap, { backgroundColor: c.bgBase, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }, !lock.locked && st.hidden]}>
-      {/* The landing page's floating characters, faint, behind everything. */}
-      {field && <MatrixField theme={theme} />}
       <View style={st.head}>
         <Logo size={56} theme={theme} />
         <Text style={[st.title, { color: c.textPrimary }]}>{t('lock.title', 'Enter your PIN')}</Text>

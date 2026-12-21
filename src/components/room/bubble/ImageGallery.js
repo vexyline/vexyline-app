@@ -26,6 +26,7 @@ import { t as tx } from '../../../i18n';
 import VideoPlayer from '../../media/VideoPlayer';
 import { useOpenMedia } from '../../../features/room/roomMedia';
 import FastImage from '../../ui/FastImage';
+import { shapeOf, galleryMaxWidth } from './gallerySize';
 
 const GAP = 4;
 
@@ -38,11 +39,11 @@ function ImageGallery({ images, theme, onOpenEntry }) {
   const more = images.length - shown.length;
   const cols = images.length === 1 ? 1 : images.length === 2 ? 2 : 3;
   return (
-    <View style={st.grid}>
+    <View style={[st.grid, { maxWidth: galleryMaxWidth(images) }]}>
       {shown.map((im, i) => (
         <Pressable key={im.id} onPress={() => (openMedia ? openMedia(im.id) : setAt(i))} accessibilityRole="imagebutton"
           accessibilityLabel={tx('room.gallery.open', 'Open image {{n}} of {{total}}', { n: i + 1, total: images.length })}
-          style={[st.cell, { width: `${100 / cols}%`, aspectRatio: cols === 1 ? (im.width && im.height ? Math.max(0.6, Math.min(1.8, im.width / im.height)) : 1.4) : 1 }]}>
+          style={[st.cell, { width: `${100 / cols}%`, aspectRatio: cols === 1 ? shapeOf(im) : 1 }]}>
           {/* Decoded at the tile's size (round 53): eight 1536 px pictures decoded whole in one bubble added up. */}
           <FastImage source={{ uri: im.type === 'video' ? (im.thumbUri || undefined) : im.uri }} style={[st.thumb, { backgroundColor: c.bgBase }]} resizeMode="cover" />
           {im.type === 'video' && <View style={st.playMark} pointerEvents="none"><Feather name="play" size={18} color="#fff" /></View>}

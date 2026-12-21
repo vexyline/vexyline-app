@@ -225,6 +225,9 @@
     }
   },
   "unchangedNotice": "Nie udało się zastosować tej zmiany. Sformułuj ją inaczej lub edytuj pola bezpośrednio.",
+  "voice": {
+    "noSpeech": "{{name}} nie słyszy wiadomości głosowych: dodaj dostawcę z rozpoznawaniem mowy (Ustawienia → Routing)."
+  },
   "webSearch": "Może szukać w sieci",
   "webSearchHint": "Szuka, gdy pytanie wymaga aktualnych lub konkretnych faktów, i podaje źródła. Wymaga dostawcy obsługującego narzędzia."
 }

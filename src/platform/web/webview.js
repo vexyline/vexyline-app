@@ -43,12 +43,9 @@ export const WebView = forwardRef(function WebView({ source, style, onMessage, o
   // it the shop could not remember its age check, sign-in or cart (no cookies, no storage). It is another
   // origin than this app's, so it still cannot reach the app's data. Pages given as html (blob:) stay
   // without one — theirs would be this app's. Its popups (a payment page) open as normal windows.
-  const own = isOtherSite(src);
   return React.createElement('iframe', {
     ref: frame, src, title: 'app',
-    sandbox: own
-      ? 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock allow-same-origin allow-popups-to-escape-sandbox'
-      : 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock',
+    ...frameAttrs(src),
     allow: 'autoplay; fullscreen; clipboard-write',
     style: { border: 0, width: '100%', height: '100%', flex: 1, ...flatStyle(style) },
     tabIndex: autoFocus ? 0 : undefined,
@@ -60,6 +57,21 @@ export const WebView = forwardRef(function WebView({ source, style, onMessage, o
   });
 });
 export default WebView;
+
+/**
+ * The frame's sandbox for a page (round 156: a site keeps its own origin, a page given as html none).
+ * Round 172: the app is cross-origin isolated, so another site's page shows only in a credentialless
+ * frame — its own cookies and storage, kept while the app stays open. Pure — tested.
+ */
+export function frameAttrs(src, { here, isolated = !!globalThis.crossOriginIsolated } = {}) {
+  const own = here === undefined ? isOtherSite(src) : isOtherSite(src, here);
+  return {
+    sandbox: own
+      ? 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock allow-same-origin allow-popups-to-escape-sandbox'
+      : 'allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock',
+    ...(own && isolated ? { credentialless: '' } : null),
+  };
+}
 
 /** An https page of ANOTHER origin than this app's. Pure — tested. */
 export function isOtherSite(src, here = (typeof window !== 'undefined' ? window.location?.origin : null)) {

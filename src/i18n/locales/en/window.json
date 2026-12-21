@@ -2,7 +2,5 @@
   "close": "Close",
   "maximize": "Maximize",
   "minimize": "Minimize",
-  "ownFrame": "The app's own window frame",
-  "ownFrameHint": "No title bar: drag the window by its top, double-click to maximize, its edges resize it, and the buttons appear in the top-right corner",
   "restore": "Restore"
 }

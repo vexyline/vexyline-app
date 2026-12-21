@@ -78,7 +78,7 @@ async function readState(wsId) {
 }
 
 /** Make the workspace here match `files`. → { fetched, dropped } */
-export async function materialize(inst, wsId, files = []) {
+export async function materialize(inst, wsId, files = [], { onProgress = null } = {}) {
   const had = await readState(wsId);
   const exists = (p) => (fileUri(wsId, p) ? 'here' : 'missing');
   const { fetch, drop } = diffManifest(had, files, exists);
@@ -97,6 +97,7 @@ export async function materialize(inst, wsId, files = []) {
     try { if (target.exists) target.delete(); } catch { /* */ }
     tmp.move(target);
     next[f.path] = f.hash;
+    onProgress?.(fetch.indexOf(f) + 1, fetch.length, f.path);   // round 173: how far, for the app's loading screen
   }
   for (const p of drop) { try { deleteFile(wsId, p); } catch { /* */ } delete next[p]; }
   writeFile(wsId, STATE, JSON.stringify(next));

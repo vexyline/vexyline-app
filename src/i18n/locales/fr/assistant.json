@@ -225,6 +225,9 @@
     }
   },
   "unchangedNotice": "Cette modification n’a pas pu être appliquée. Formulez-la autrement ou modifiez directement les champs.",
+  "voice": {
+    "noSpeech": "{{name}} ne peut pas écouter les messages vocaux : ajoutez un fournisseur avec la reconnaissance vocale (Réglages → Routage)."
+  },
   "webSearch": "Peut chercher sur le web",
   "webSearchHint": "Cherche quand une question demande des faits actuels ou précis, et cite ses sources. Nécessite un fournisseur qui prend en charge les outils."
 }

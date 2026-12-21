@@ -2,7 +2,5 @@
   "close": "Cerrar",
   "maximize": "Maximizar",
   "minimize": "Minimizar",
-  "ownFrame": "El marco propio de la ventana de la app",
-  "ownFrameHint": "Sin barra de título: arrastra la ventana por arriba, doble clic para maximizar, sus bordes la redimensionan y los botones aparecen en la esquina superior derecha",
   "restore": "Restaurar"
 }

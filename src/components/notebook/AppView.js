@@ -52,6 +52,8 @@ import { strToU8 } from 'fflate';
 import { appNavigation, openExternal } from '../../utils/safeLink';
 import { createAppNet } from '../../services/apps/appNet';
 import { connectionOf, onServerEvent, linkedInstance } from '../../services/server/instances';
+import { fetchAwaitingFiles } from '../../services/server/directory';
+import { framesOtherSites } from '../../platform/frameable';
 import ActionSheet from '../ui/ActionSheet';
 
 let WebView = null;
@@ -257,6 +259,27 @@ const AppWeb = memo(function AppWeb({ html, uri = null, remote = false, style, b
   );
 });
 
+/** A site this browser cannot show inside the app (round 172): what happened, and its own tab. */
+function ElsewhereCard({ url, theme, tr }) {
+  const c = theme.colors;
+  let host = url;
+  try { host = new URL(url).host; } catch { /* the address as it is */ }
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14, backgroundColor: c.bgBase }}>
+      <Feather name="globe" size={34} color={c.textGhost} />
+      <Text style={{ color: c.textPrimary, fontSize: 16, fontWeight: '600', textAlign: 'center' }}>{host}</Text>
+      <Text style={{ color: c.textSecondary, fontSize: 14, textAlign: 'center', maxWidth: 380, lineHeight: 20 }}>
+        {tr('notebook.app.elsewhere', 'This browser does not show other sites inside the app. Open it in its own tab, or use Chrome, Edge or the Vexyline app.')}
+      </Text>
+      <Pressable onPress={() => openExternal(url)} accessibilityRole="button"
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 18, height: 42, borderRadius: 21, backgroundColor: c.accent, opacity: pressed ? 0.85 : 1 })}>
+        <Feather name="external-link" size={16} color={c.bgBase} />
+        <Text style={{ color: c.bgBase, fontSize: 15, fontWeight: '600' }}>{tr('notebook.app.openBrowser', 'Open in the browser')}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 function FilesTab({ artifact, theme, tr, bottomInset }) {
   const c = theme.colors;
   const [busy, setBusy] = useState(false);
@@ -350,7 +373,18 @@ export default function AppView({ artifact, theme, tr, bottomInset = 0, prev = n
 
   // Usage, for the app itself (vexy.app.stats): a launch, and the time it ran.
   const startedAt = useRef(0);
-  const start = useCallback(() => { setLogs([]); setRunning(true); startedAt.current = Date.now(); recordAppUse(artifact.id, 'start'); }, [artifact.id]);
+  // Round 173: an app opened from search has its files fetched on Play, not before the page could open.
+  const awaiting = !!artifact.filesAwaiting;
+  const start = useCallback(() => {
+    if (awaiting) {
+      fetchAwaitingFiles(artifact.id).then((ok) => {
+        if (ok) return;
+        setRunning(false);
+        notify({ kind: 'error', icon: 'wifi-off', text: tr('notebook.app.filesFailed', 'Its files could not be downloaded. Press Start to try again.') });
+      });
+    }
+    setLogs([]); setRunning(true); startedAt.current = Date.now(); recordAppUse(artifact.id, 'start');
+  }, [artifact.id, awaiting, tr]);
   const autoStarted = useRef(false);
   useEffect(() => { if (pending && !running && !autoStarted.current) { autoStarted.current = true; start(); } }, [pending, running, start]);
   const stopTimer = useCallback(() => {
@@ -444,7 +478,10 @@ export default function AppView({ artifact, theme, tr, bottomInset = 0, prev = n
 
   const page = !running ? null : built ? (
     <ScreenErrorBoundary name="App">
-      {engine === 'canvas'
+      {built.remote && !framesOtherSites()
+        // Round 172: this browser cannot show another site inside the app — offer its own tab.
+        ? <ElsewhereCard url={built.uri} theme={theme} tr={tr} />
+        : engine === 'canvas'
         // A canvas app: Skia draws, its logic runs isolated (src/engine/CanvasApp).
         ? <CanvasApp html={built.html} bridge={bridge} themeObj={themeObj} theme={theme} style={pageStyle} onLog={onLog} debug={{ bounds: settings.bounds, fps: settings.fps }} errorBottom={errorBottom} key={reloadKey} />
         : <AppWeb html={built.html} uri={built.remote || (engine === 'bevy' && Platform.OS !== 'web') ? built.uri : null} remote={!!built.remote} style={pageStyle} bridge={bridge} themeObj={themeObj} onLog={onLog} screen={screen} gameFiles={built.gameFiles || null} key={reloadKey}
@@ -453,7 +490,8 @@ export default function AppView({ artifact, theme, tr, bottomInset = 0, prev = n
   ) : (
     // While it is put together: the app's own loading screen (round 40 A1) — and what it is doing.
     <AppLoading artifact={artifact} theme={theme} tr={tr} color={color}
-      status={pending ? tr('notebook.app.gettingFiles', 'Getting its files… {{n}} of {{of}}', { n: pending.done || 0, of: pending.of || 0 })
+      // What it is doing (round 173): the file coming now, under the count.
+      status={pending ? `${tr('notebook.app.gettingFiles', 'Getting its files… {{n}} of {{of}}', { n: pending.done || 0, of: pending.of || 0 })}${pending.path ? `\n${String(pending.path).split('/').pop()}` : ''}`
         : running ? tr('notebook.app.puttingTogether', 'Putting it together…') : null}
       progress={pending && pending.of ? (pending.done || 0) / pending.of : null} />
   );

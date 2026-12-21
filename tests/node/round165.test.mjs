@@ -35,7 +35,8 @@ const host = (f) => src(`server/crates/vexyline-server/src/${f}`);
   const s = src('src/services/server/projectHistory.js');
   assert.match(s, /export const loadHistory = \(server, id, branch = null, before = null\) => conn\(server\)\.request\('snb\.history', pick\(\{ server: server\.id, id, branch, before \}\)\);/);
   const h = src('src/screens/notebook/ProjectHistoryScreen.js');
-  assert.match(h, /loadHistory\(server, entryId, branch === 'main' \? null : branch, last\.id\)/);
+  // Round 173: the server as it is now (serverNow.current).
+  assert.match(h, /loadHistory\((?:server|serverNow\.current), entryId, branch === 'main' \? null : branch, last\.id\)/);
   assert.match(h, /commits: \[\.\.\.d\.commits, \.\.\.\(r\?\.commits \|\| \[\]\)\.filter\(x => !d\.commits\.some\(y => y\.id === x\.id\)\)\], more: !!r\?\.more/, 'appended once each');
   assert.match(h, /if \(mine === seq\.current\) setData/, 'a page for a branch left meanwhile is dropped');
   assert.match(h, /\{!!data\?\.more && \(/);

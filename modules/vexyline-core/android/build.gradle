@@ -16,11 +16,16 @@ def safeExtGet(prop, fallback) {
 }
 
 def rustLibs = file('src/main/rustLibs')
-def hasRust = rustLibs.exists() && rustLibs.listFiles()?.any { new File(it, 'libvexyline_core.a').exists() }
+// Round 173: only the app's own architectures (gradle.properties reactNativeArchitectures — app.json's
+// buildArchs): a library for another ABI made a lib/<abi>/ folder holding only it in the app.
+def wantedAbis = (findProperty('reactNativeArchitectures') ?: '').toString().split(',')*.trim().findAll { it }
+def rustAbis = (rustLibs.listFiles() ?: []).findAll { new File(it, 'libvexyline_core.a').exists() }*.name
+  .findAll { wantedAbis.isEmpty() || wantedAbis.contains(it) }
+def hasRust = !rustAbis.isEmpty()
 // Say it in the build log: a stub build used to be silent (the app then
 // reported "native module present but its Rust library was not built").
 if (hasRust) {
-  logger.lifecycle("vexyline-core: linking the Rust core for ${rustLibs.listFiles().findAll { new File(it, 'libvexyline_core.a').exists() }*.name}")
+  logger.lifecycle("vexyline-core: linking the Rust core for ${rustAbis}")
 } else {
   logger.warn("vexyline-core: NO Rust libraries in ${rustLibs} — building the stub (the app uses the JS port). Run npm run rust:android; with EAS, check .easignore does not exclude rustLibs/.")
 }
@@ -33,7 +38,7 @@ android {
     versionCode 1
     versionName "0.2.0"
     if (hasRust) {
-      ndk { abiFilters(*rustLibs.listFiles().findAll { new File(it, 'libvexyline_core.a').exists() }.collect { it.name }) }
+      ndk { abiFilters(*rustAbis) }
       externalNativeBuild { cmake { arguments "-DRUST_LIBS=${rustLibs.absolutePath}" } }
     }
   }

@@ -63,6 +63,7 @@ import { answerOnHost, roomHostOnline, setMentionResponder } from '../server/roo
 import { tagOf } from '../../features/people/mentions';
 import { namesHandle, assistantHandle } from '../../features/people/handles';
 import { notify } from '../../ui/notifyStore';
+import { transcribeAudio } from '../speech/transcribeAudio';
 import { t as tx, originOf } from '../../i18n';
 
 const FLUSH_MS = 60;
@@ -392,6 +393,26 @@ export function sendAssistantMessage({
   const sentImages = sentMedia
     .map(a => (a.type === 'video' ? (a.thumbUri ? { ...a, type: 'image', uri: a.thumbUri, mime: 'image/jpeg', videoFrame: true } : null) : a))
     .filter(Boolean);
+  // Round 173 — "when I create 1v1 room with assistant … I can't send voice message it just shows uploaded …
+  // in room nothing ever appears": a voice message counted as nothing here (only photos, videos and texts
+  // did) and was dropped after it had been saved. Now it shows at once; what it says is transcribed, and
+  // the assistant answers those words (they show under the recording, as any transcript does).
+  const sentAudio = (attachments || []).filter(a => a.type === 'audio' && a.uri);
+  if (roomId && assistant && !existingMessageId && !text?.trim() && sentAudio.length && !sentMedia.length && !sentEntries.length) {
+    const id = generateLocalId();
+    messageStore.add(roomId, { id, clientMessageId: id, avatarColor, userId, displayName, originalText: '', role: 'user', isOwn: true, createdAt: now(), ephemeral, attachments: sentAudio });
+    transcribeAudio(sentAudio[0]).then(
+      (heard) => sendAssistantMessage({ roomId, assistant, text: heard, userId, displayName, avatarColor, multiparty, onFinished, ephemeral, from, existingMessageId: id }),
+      (e) => {
+        notify({ kind: 'error', icon: 'mic-off', text: e?.code === 'noProvider'
+          ? tx('assistant.voice.noSpeech', '{{name}} cannot hear voice messages: add a provider with speech to text (Settings → Routing).', { name: assistant.name })
+          : e?.code === 'empty' ? tx('room.transcribe.empty', 'No words were heard in it')
+            : tx('room.transcribe.failed', 'Could not transcribe it — try again') });
+        onFinished?.(null);
+      },
+    );
+    return { jobId: null, replyId: null, userMessageId: id, listening: true };
+  }
   if (!roomId || !assistant || (!text?.trim() && !sentMedia.length && !sentEntries.length)) return null;
   // Photos sent alone: the bubble shows just the photos; the model is asked about them.
   const shownText = text || '';

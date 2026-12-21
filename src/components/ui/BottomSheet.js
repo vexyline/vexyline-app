@@ -168,7 +168,20 @@ export default function BottomSheet({
 
   // Box is always FULL_H. Only the padding changes on snap, so the list's
   // viewport height is constant and it never blanks out mid-drag.
-  const hiddenTail = expanded ? 0 : FULL_H - COLLAPSED_H;
+  // Round 172: "when we slide it up to see more the bottom part is not rendered completely unless we
+  // release". The padding that keeps a collapsed sheet's last rows scrollable is empty space, so
+  // a drag up showed that space until the release. Now the padding goes as soon as a drag starts
+  // upward: one re-layout, with the finger still near the old stop. It comes back when the sheet
+  // settles collapsed again.
+  const [tailOpen, setTailOpen] = useState(false);
+  const tailOpenRef = useRef(false);
+  const openTail = useRef(null);
+  openTail.current = (on) => {
+    if (tailOpenRef.current === on) return;
+    tailOpenRef.current = on;
+    setTailOpen(on);
+  };
+  const hiddenTail = expanded || tailOpen ? 0 : FULL_H - COLLAPSED_H;
 
   // ── Animation helpers ───────────────────────────────────────────────────
   const springTo = useCallback((y, vy = 0) => {
@@ -179,6 +192,23 @@ export default function BottomSheet({
       ...SPRING,
     }).start();
   }, [translateY]);
+
+  // Round 172: a sheet whose content changes its size while open (an action sheet showing "Share a
+  // link") goes to its new stop. It stayed where it was: the panel's lower half was under the screen's
+  // edge, with nothing to scroll it into view.
+  const lastSnap = useRef(snapTo);
+  useEffect(() => {
+    if (lastSnap.current === snapTo) return;
+    lastSnap.current = snapTo;
+    if (!visible || !mountedRef.current || closingRef.current || expandedRef.current) return;
+    springTo(Y_COLLAPSED);
+  }, [snapTo, Y_COLLAPSED, visible, springTo]);
+
+  // Settled collapsed after a drag (or a drag that changed nothing): the padding comes back once the
+  // spring has stopped (the same 300 ms as a stage change), so the last rows stay reachable.
+  const closeTailSoon = useCallback(() => {
+    setTimeout(() => { if (!expandedRef.current) openTail.current(false); }, 300);
+  }, []);
 
   const setStage = useCallback((isExpanded) => {
     if (expandedRef.current === isExpanded) return;
@@ -209,6 +239,7 @@ export default function BottomSheet({
     if (closeCounted.current) { closeCounted.current = false; sheetWindows.closeEnded(); }
     setMounted(false);
     setExpanded(false);
+    openTail.current(false);
     done?.();
     onClosedRef.current?.();
   }, []);
@@ -371,10 +402,11 @@ useEffect(() => {
       },
 
       onPanResponderMove: (_, g) => {
-        const { Y_EXPANDED: minY } = geo.current;
+        const { Y_EXPANDED: minY, canExpand: exp } = geo.current;
         let y = dragStart.current + g.dy;
         if (y < minY) y = minY - (minY - y) * RUBBER; // resist above full screen
         translateY.setValue(y);
+        if (exp && g.dy < -4 && !expandedRef.current) openTail.current(true);   // round 172
       },
 
       onPanResponderRelease: (_, g) => {
@@ -385,7 +417,7 @@ useEffect(() => {
         // Stage 1 → stage 0: from full screen, always land on the default stop.
         if (expandedRef.current) {
           const goingDown = y > minY + (midY - minY) * 0.30 || vy > COLLAPSE_VEL;
-          if (goingDown) { setStage(false); springTo(midY, vy); }
+          if (goingDown) { setStage(false); springTo(midY, vy); closeTailSoon(); }
           else springTo(minY, vy);
           return;
         }
@@ -402,10 +434,12 @@ useEffect(() => {
           return;
         }
         springTo(midY, vy);
+        closeTailSoon();
       },
 
       onPanResponderTerminate: () => {
         springTo(restY.current);
+        if (!expandedRef.current) closeTailSoon();
       },
     })
   ).current;

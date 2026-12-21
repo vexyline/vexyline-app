@@ -7,7 +7,8 @@
 #   scripts/update-from-zip.sh ~/Downloads/vexyline-app.zip --no-commit   # stage only, review with git diff --cached
 #
 # Safe by design:
-#   - stops if the checkout has changes of yours that are not committed (nothing of yours is overwritten);
+#   - stops if the checkout has changes of yours that are not committed (nothing of yours is overwritten;
+#     the build stamp a local build rewrites, src/generated/buildInfo.js, is not one);
 #   - stops if the zip is for the OTHER repository (the app zip in the tools checkout, or the reverse);
 #   - stops if the zip is OLDER than what is already here (--force to apply it anyway);
 #   - replaces only files git tracks: node_modules, a local .env, build output and other ignored files stay,
@@ -21,7 +22,7 @@ for a in "$@"; do
     --push) push=1 ;;
     --no-commit) commit=0 ;;
     --force) force=1 ;;
-    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) zip="$a" ;;
   esac
 done
@@ -31,10 +32,15 @@ zip="$(cd "$(dirname "$zip")" && pwd)/$(basename "$zip")"
 
 top="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "✗ run this inside a git checkout of vexyline-app or vexyline-tools" >&2; exit 2; }
 cd "$top"
+# The build stamp is rewritten by every local build (npm run web:build, npm run check): the time of that
+# build, not a change of yours. It never stops an update; the zip's own stamp replaces it below, and a zip
+# that is refused leaves it as it was.
+stamp=src/generated/buildInfo.js
+stamped="$(git status --porcelain --untracked-files=no -- "$stamp")"
 # Only tracked files are replaced, so only their changes stop it (untracked files of yours are never touched).
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+if [ -n "$(git status --porcelain --untracked-files=no -- . ":(exclude)$stamp")" ]; then
   echo "✗ this checkout has changes that are not committed — commit or stash them first:" >&2
-  git status --short --untracked-files=no | head -20 >&2
+  git status --short --untracked-files=no -- . ":(exclude)$stamp" | head -20 >&2
   exit 1
 fi
 
@@ -108,6 +114,7 @@ fi
 list="$(mktemp)"
 trap 'rm -rf -- "$tmp" "$list"' EXIT
 (cd "$src" && find . -type f ! -path './.git/*' | sed 's|^\./||') > "$list"
+[ -z "$stamped" ] || echo "· $stamp: the stamp of your last local build — replaced by the zip's"
 git ls-files -z | xargs -0 rm -f --
 cp -a "$src"/. .
 git add -u

@@ -11,7 +11,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { withAndroidManifest, withDangerousMod } = require('expo/config-plugins');
+const { withAndroidManifest, withDangerousMod, withGradleProperties } = require('expo/config-plugins');
 
 /**
  * Round 53: a large Java heap for the app. Pictures (generated ones, references, the viewer)
@@ -52,9 +52,22 @@ const withOrgCertificates = (config) => withAndroidManifest(withDangerousMod(con
   return c;
 });
 
+/**
+ * Round 173: Gradle's memory for packaging. `npm run rust:android` then an EAS local build failed in
+ * :app:packageRelease (PackageAndroidArtifact$IncrementalSplitterRunnable) — the step that writes every
+ * native library (llama.cpp's are large) into the app, where the template's 2 GB is the usual limit hit.
+ */
+const GRADLE_JVM = '-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8';
+const withGradleMemory = (config) => withGradleProperties(config, (c) => {
+  const items = c.modResults.filter((x) => !(x.type === 'property' && x.key === 'org.gradle.jvmargs'));
+  items.push({ type: 'property', key: 'org.gradle.jvmargs', value: GRADLE_JVM });
+  c.modResults = items;
+  return c;
+});
+
 module.exports = ({ config }) => {
   const file = process.env.GOOGLE_SERVICES_JSON || path.join(__dirname, 'google-services.json');
   const has = (() => { try { return fs.statSync(file).isFile(); } catch { return false; } })();
   const out = has ? { ...config, android: { ...config.android, googleServicesFile: file } } : config;
-  return withOrgCertificates(withLargeHeap(out));
+  return withGradleMemory(withOrgCertificates(withLargeHeap(out)));
 };

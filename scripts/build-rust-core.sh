@@ -27,8 +27,28 @@ check_eas_ignore() {
 
 case "${1:-}" in
   android)
-    ABIS=(arm64-v8a armeabi-v7a x86_64)
-    TARGETS=(aarch64-linux-android armv7-linux-androideabi x86_64-linux-android)
+    # Round 173: the app is built for arm64-v8a only (app.json → expo-build-properties buildArchs). Other
+    # ABIs here added lib/<abi>/ folders holding only this library — a 32-bit phone would pick that folder
+    # and miss every other library — and more for packaging to carry. VEXY_ABIS="arm64-v8a x86_64" for more.
+    read -r -a ABIS <<< "${VEXY_ABIS:-arm64-v8a}"
+    TARGETS=()
+    for a in "${ABIS[@]}"; do
+      case "$a" in
+        arm64-v8a) TARGETS+=(aarch64-linux-android) ;;
+        armeabi-v7a) TARGETS+=(armv7-linux-androideabi) ;;
+        x86_64) TARGETS+=(x86_64-linux-android) ;;
+        x86) TARGETS+=(i686-linux-android) ;;
+        *) echo "unknown ABI: $a" >&2; exit 1 ;;
+      esac
+    done
+    # Libraries of ABIs not built now would still be packed: gone.
+    if [ -d "$MODULE/android/src/main/rustLibs" ]; then
+      for d in "$MODULE/android/src/main/rustLibs"/*/; do
+        [ -d "$d" ] || continue
+        keep=0; for a in "${ABIS[@]}"; do [ "$(basename "$d")" = "$a" ] && keep=1; done
+        [ "$keep" = 1 ] || { echo "removing $(basename "$d") (not built now)"; rm -rf -- "$d"; }
+      done
+    fi
     rustup target add "${TARGETS[@]}"
     for i in "${!ABIS[@]}"; do
       # Run inside the crate: cargo-ndk does not pass --manifest-path through to cargo.

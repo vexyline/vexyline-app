@@ -7,7 +7,7 @@
  * that SERVER's autonomy: the goals in its rooms (all of them for who manages it) and its approvals.
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, Pressable, StyleSheet, ActivityIndicator, Animated } from 'react-native';
 import { useSelector, useStore } from 'react-redux';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import SettingsPage from '../components/settings/SettingsPage';
@@ -20,11 +20,13 @@ import { notify } from '../ui/notifyStore';
 import { useTheme } from '../theme';
 import { useT } from '../i18n/useT';
 import { isRtlNow } from '../i18n/rtl';
+import { t as tx } from '../i18n';
+import { useReduceMotion } from '../ui/motion';
 import Feather from '@expo/vector-icons/Feather';
 import BottomSheet from '../components/ui/BottomSheet';
 import { SheetScroll } from '../components/sheets/EntitySheetKit';
 import GoalSheet from '../features/goals/GoalSheet';
-import { allGoals, summarize, setGoalState, filterGoals, counts, kindOf, KIND_ICON, roomsForGoals } from '../features/goals/autonomy';
+import { allGoals, cachedGoals, summarize, setGoalState, filterGoals, counts, kindOf, KIND_ICON, roomsForGoals } from '../features/goals/autonomy';
 import { scheduleText } from '../features/goals/goals';
 import { localRoomOf, refreshApprovals } from '../features/approvals/approvals';
 
@@ -41,14 +43,18 @@ export default function AutonomyScreen() {
   const serverId = route.params?.serverId || null;
   const server = serverId ? (servers || []).find(x => x.id === serverId) || null : null;
   const waiting = usePendingApprovals(serverId);
-  const [goals, setGoals] = useState(null);
+  // Round 173: what was seen last, at once (null only the very first time: skeletons, not a spinner).
+  const [goals, setGoals] = useState(() => cachedGoals(serverId || 'all'));
   const [busy, setBusy] = useState(false);
   // Round 122: filters, a page at a time, the goal open in its sheet, the room picker for a new one.
   const [filter, setFilter] = useState('all');
   const [shown, setShown] = useState(PAGE);
   const [openKey, setOpenKey] = useState(null);
   const [picking, setPicking] = useState(false);
-  const load = useCallback(async () => { setGoals(await allGoals(store, { server })); }, [store, server]);
+  // The server as it is now: `load` depended on its object, which changes with every live update of it.
+  const serverNow = React.useRef(server);
+  serverNow.current = server;
+  const load = useCallback(async () => { setGoals(await allGoals(store, { server: serverNow.current })); }, [store, serverId]);   // eslint-disable-line react-hooks/exhaustive-deps
   useFocusEffect(useCallback(() => { load(); refreshApprovals(); }, [load]));
   // A device goal that runs or changes while the page is open.
   useEffect(() => (serverId ? undefined : onDeviceGoals(() => { load(); })), [serverId, load]);
@@ -89,7 +95,7 @@ export default function AutonomyScreen() {
     <SettingsPage title={server ? t('autonomy.ofServer', 'Autonomy of {{name}}', { name: server.name }) : t('autonomy.title', 'Autonomy')} icon="activity"
       subtitle={server ? t('autonomy.serverRow', 'Goals in its rooms, and what waits for your OK') : t('autonomy.rowHint', 'All goals, missions and watches — what runs and what it used')}
       right={<PillButton theme={theme} icon="check-square" badge={waiting} label={t('approvals.title', 'Approvals')} onPress={openApprovals} />}>
-      {goals === null ? <ActivityIndicator style={{ marginTop: 24 }} color={c.accent} /> : (<>
+      {goals === null ? <AutonomySkeleton c={c} /> : (<>
         <View style={st.tiles}>
           {[
             [sum.active, t('autonomy.active', 'running')],
@@ -196,6 +202,39 @@ export default function AutonomyScreen() {
 }
 
 const PAGE = 10;
+
+/** The first visit, while the goals come (round 173): the page's own shape, softly breathing — not a spinner. */
+function AutonomySkeleton({ c }) {
+  const calm = useReduceMotion();
+  const breath = React.useRef(new Animated.Value(0.55)).current;
+  useEffect(() => {
+    if (calm) return undefined;
+    const loop = Animated.loop(Animated.sequence([
+      Animated.timing(breath, { toValue: 1, duration: 700, useNativeDriver: true, isInteraction: false }),
+      Animated.timing(breath, { toValue: 0.55, duration: 700, useNativeDriver: true, isInteraction: false }),
+    ]));
+    loop.start();
+    return () => loop.stop();
+  }, [calm, breath]);
+  const bar = (w, h = 10) => <View style={{ width: w, height: h, borderRadius: h / 2, backgroundColor: c.border }} />;
+  return (
+    <Animated.View style={{ opacity: breath }} accessibilityLabel={tx('common.loading', 'Loading…')}>
+      <View style={st.tiles}>
+        {[0, 1, 2, 3].map(i => (
+          <View key={i} style={[st.tile, { backgroundColor: c.bgElevated, borderColor: c.border, gap: 8 }]}>{bar(28, 18)}{bar('60%')}</View>
+        ))}
+      </View>
+      <View style={{ paddingHorizontal: 16, marginTop: 18, gap: 10 }}>
+        {[0, 1, 2].map(i => (
+          <View key={i} style={[st.card, { backgroundColor: c.bgElevated, borderColor: c.border }]}>
+            <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c.border }} />
+            <View style={{ flex: 1, gap: 8 }}>{bar('70%')}{bar('45%', 8)}</View>
+          </View>
+        ))}
+      </View>
+    </Animated.View>
+  );
+}
 
 const st = StyleSheet.create({
   newBtn: { marginHorizontal: 16, marginTop: 14, height: 48, borderRadius: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },

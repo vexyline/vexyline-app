@@ -22,7 +22,7 @@ export { pinState, CHIP_H };
 const Ctx = createContext(null);
 
 /** The shared values of one list's days. */
-export function useDayBoard(offset) {
+export function useDayBoard(offset, awake = null) {
   const ys = useSharedValue({});
   const tick = useSharedValue(0);
   const shown = useSharedValue(null);       // whose chip the badge is showing (UI)
@@ -35,13 +35,13 @@ export function useDayBoard(offset) {
     frame.current = requestAnimationFrame(() => { frame.current = 0; tick.value += 1; });
   }, [tick]);
   useEffect(() => () => { if (frame.current) cancelAnimationFrame(frame.current); }, []);
-  return useMemo(() => ({ ys, tick, shown, confirmed, offset, bump, bumpSoon }), [ys, tick, shown, confirmed, offset, bump, bumpSoon]);
+  return useMemo(() => ({ ys, tick, shown, confirmed, offset, awake, bump, bumpSoon }), [ys, tick, shown, confirmed, offset, awake, bump, bumpSoon]);
 }
 export const DayBoard = Ctx.Provider;
 
 /** A separator in the list: its chip, measured; hidden while the badge shows it. */
 export function DaySeparator({ id, label, theme }) {
-  const { ys, tick, offset, shown, confirmed, bump } = useContext(Ctx);
+  const { ys, tick, offset, shown, confirmed, awake, bump } = useContext(Ctx);
   const ref = useAnimatedRef();
   useAnimatedReaction(() => [offset.value, tick.value], () => {
     const m = measure(ref);
@@ -51,7 +51,9 @@ export function DaySeparator({ id, label, theme }) {
   useEffect(() => () => {
     const next = { ...ys.value }; delete next[id]; ys.value = next;
   }, [id, ys]);
-  const chip = useAnimatedStyle(() => ({ opacity: shown.value === id && confirmed.value === id ? 0 : 1 }));
+  // Under the badge it hides — only as much as the badge shows (round 173: the badge sleeps when idle,
+  // and then the day is here, in the list).
+  const chip = useAnimatedStyle(() => ({ opacity: shown.value === id && confirmed.value === id ? 1 - (awake ? awake.value : 1) : 1 }));
   return (
     <View style={st.row} onLayout={bump}>
       <Animated.View ref={ref} style={[st.chip, { backgroundColor: theme.colors.bgElevated, borderColor: theme.colors.border }, chip]}>
@@ -75,7 +77,7 @@ export function StickyDay({ board, theme, top, fallback, rideId = null, labelOf,
   const ride = useSharedValue(rideId);
   const line = useSharedValue(top);
   useEffect(() => { ride.value = rideId; line.value = top; board.bump(); }, [rideId, top, ride, line, board]);
-  const { ys, tick, offset, shown, confirmed } = board;
+  const { ys, tick, offset, shown, confirmed, awake } = board;
   useAnimatedReaction(() => [offset.value, tick.value, ys.value, line.value, ride.value, barOffset ? barOffset.value : 0], () => {
     const m = measure(box);
     if (!m) return;
@@ -89,7 +91,7 @@ export function StickyDay({ board, theme, top, fallback, rideId = null, labelOf,
   const label = pinId ? labelOf(pinId) : fallback;
   const style = useAnimatedStyle(() => ({
     transform: [{ translateY: y.value }],
-    opacity: shown.value === confirmed.value ? 1 : 0,
+    opacity: shown.value === confirmed.value ? (awake ? awake.value : 1) : 0,
   }));
   return (
     <Animated.View ref={box} pointerEvents="none" style={StyleSheet.absoluteFill}>

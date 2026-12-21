@@ -74,6 +74,7 @@ export function TitleChip({ theme, children, onPress, accessibilityLabel }) {
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [st.titleChip, pressed && { opacity: 0.7 }]}
+      dataSet={{ windowDrag: '' }}   // round 172: a wide title — on the desktop a press that moves drags the window
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
     >
@@ -146,6 +147,8 @@ export function SpaceMark({ theme, space, onPress }) {
   // "Rooms" / "Notebook" / "Settings" start (round 33 S5); tap → server info.
   return (
     <Pressable onPress={onPress} disabled={!onPress} hitSlop={6} style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center' }}
+      // Round 172: it spans the bar — on the desktop a press that moves drags the window (WindowFrame).
+      dataSet={{ windowDrag: '' }}
       accessibilityRole="button" accessibilityLabel={tx('servers.info.open', 'About {{name}}', { name: space.name })}>
       {/* A round avatar looks smaller than the logo at the same size (round 41
           M3): 4pt larger, its margins taking it back so the name stays put. */}

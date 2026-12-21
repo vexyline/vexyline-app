@@ -11,8 +11,9 @@
  *    arrives — after 250 ms a spinner, never a flash for a file already cached.
  *  - A file that cannot be fetched (no connection, an update removed it) shows the error page; its Try
  *    again fetches it again (a failed lazy component is never reused).
- *  - preloadScreens() fetches every screen's file one by one at idle, so the next taps are instant and
- *    the service worker keeps them for offline use.
+ *  - preloadScreens() fetches every screen's file right after the first screen has drawn, the often-opened
+ *    ones first (FIRST), four at a time, so the next taps are instant; the service worker keeps them for
+ *    offline use.
  */
 import React, { Suspense, useEffect, useState } from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
@@ -23,6 +24,8 @@ import { useT } from '../i18n/useT';
 
 const loaders = [];
 const loaded = new Map();     // the loader → its module, once fetched
+/** A screen opened often (a tab, a room, an entry): fetched before the others (round 173). */
+export const FIRST = { first: true };
 
 function Placeholder() {
   const { colors: c } = useTheme();
@@ -66,8 +69,9 @@ class LoadBoundary extends React.Component {
 
 /** The getComponent of a screen whose code comes in its own file. `pick` is the export ('default' or a name).
  *  It returns the SAME component every time (a different one would remount the screen and lose its state). */
-export function webLazy(load, pick = 'default') {
-  loaders.push(load);
+export function webLazy(load, pick = 'default', { first = false } = {}) {
+  if (first) loaders.splice(loaders.filter((l) => l.first).length, 0, Object.assign(load, { first: true }));
+  else loaders.push(load);
   const lazyOf = () => React.lazy(() => load().then((m) => { loaded.set(load, m); return { default: guard(m[pick], pick) }; }));
   let made = null;
   return () => {
@@ -88,18 +92,25 @@ export function webLazy(load, pick = 'default') {
   };
 }
 
-/** Every screen's file, one after another, when the browser is idle (after the first screen has drawn). */
-export function preloadScreens({ gap = 120 } = {}) {
+/**
+ * Every screen's file, after the first screen has drawn: the often-opened ones first, then the rest, `at` at a
+ * time (round 173: one by one at idle took a minute or more, and a screen opened before its turn spun).
+ * A file fetched is kept by the service worker, so later visits take them from there.
+ */
+export function preloadScreens({ at = 4 } = {}) {
   let stop = false;
-  const idle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, gap));
-  const next = (i) => {
+  let i = 0;
+  const lane = () => {
+    while (!stop && i < loaders.length && loaded.has(loaders[i])) i += 1;
     if (stop || i >= loaders.length) return;
-    const load = loaders[i];
-    if (loaded.has(load)) { next(i + 1); return; }
-    idle(() => { load().then((m) => loaded.set(load, m), () => {}).finally(() => setTimeout(() => next(i + 1), gap)); });
+    const load = loaders[i++];
+    load().then((m) => loaded.set(load, m), () => {}).finally(lane);
   };
-  next(0);
+  for (let n = 0; n < at; n++) lane();
   return () => { stop = true; };
 }
+
+/** The order screens are fetched in (tested). */
+export const preloadOrder = () => loaders.slice();
 
 export const screenFileCount = () => loaders.length;

@@ -7,9 +7,13 @@
  *   navigate('ProjectChange', { serverId, entryId, commit, canEdit, branch? })
  */
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Platform } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 import Animated, { FadeIn } from 'react-native-reanimated';
+// Round 173 — "When I entered to history page in android app the back button and expanding or minimizing
+// … wasn't possible and also app navigation stopped working": Reanimated's entering animations (one per
+// change, up to 60, while the screen slid in) are a known way to hang Android. The web keeps them.
+const enter = (anim) => (Platform.OS === 'web' ? anim : undefined);
 import { useSelector } from 'react-redux';
 
 import { instantBack } from '../../features/navigation/instantBack';
@@ -57,14 +61,19 @@ export default function ProjectChangeScreen({ route, navigation }) {
   const [open, setOpen] = useState(() => new Set());
   const [busy, setBusy] = useState(false);
 
+  // Round 173: the server as it is now, read when loading. `load` depended on the server's object, which
+  // changes with every live update of it: each one loaded the change again and reset which files were
+  // open — a file opened or closed went back at once ("expanding or minimizing … wasn't possible").
+  const serverNow = React.useRef(server);
+  serverNow.current = server;
   const load = useCallback(async () => {
     try {
-      const r = await loadChange(server, entryId, preview ? { to: preview } : since ? { from: since.id } : { to: commit?.id });
+      const r = await loadChange(serverNow.current, entryId, preview ? { to: preview } : since ? { from: since.id } : { to: commit?.id });
       setData(r);
       setOpen(new Set((r?.files || []).slice(0, OPEN_AT_FIRST).map(f => f.path)));
       setError(null);
     } catch (e) { setError(historyError(e, t)); }
-  }, [server, entryId, commit, preview, since, t]);
+  }, [serverId, entryId, commit?.id, preview, since?.id, t]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, [load]);
 
   // Round 166: `deleted` — a file this change deleted comes back from the version just before it.
@@ -164,7 +173,7 @@ export default function ProjectChangeScreen({ route, navigation }) {
           const icon = f.kind === 'added' ? 'file-plus' : f.kind === 'removed' ? 'file-minus' : 'file-text';
           const tint = f.kind === 'added' ? c.online : f.kind === 'removed' ? c.danger : c.accent;
           return (
-            <Animated.View key={f.path} entering={FadeIn.delay(Math.min(i, 8) * 40).duration(200)} style={s.file}>
+            <Animated.View key={f.path} entering={enter(FadeIn.delay(Math.min(i, 8) * 40).duration(200))} style={s.file}>
               <Pressable onPress={() => toggle(f.path)} style={s.fileHead} accessibilityRole="button" accessibilityState={{ expanded: isOpen }}>
                 <Feather name={icon} size={15} color={tint} />
                 <Text style={s.path} numberOfLines={2}>{f.path}</Text>

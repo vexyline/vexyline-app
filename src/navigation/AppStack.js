@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import useT from '../i18n/useT';
 import { preloadTabs, idle } from './preload';
-import { webLazy, preloadScreens } from './webLazy';
+import { webLazy, preloadScreens, FIRST } from './webLazy';
 import { useTheme } from '../theme';
 import AudioPlayerHost from '../components/audio/AudioPlayerHost';
 import ProjectSheetHost from '../components/projects/ProjectSheetHost';
@@ -91,7 +91,7 @@ function HomeStackNavigator() {
   return (
     <HomeStack.Navigator screenOptions={screenOptions}>
       <HomeStack.Screen name="HomeMain" component={guard(RoomsScreen)} />
-      <HomeStack.Screen name="NewRoom" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/home/NewRoomScreen'), 'default') : () => guard(require('../screens/home/NewRoomScreen').default)} />
+      <HomeStack.Screen name="NewRoom" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/home/NewRoomScreen'), 'default', FIRST) : () => guard(require('../screens/home/NewRoomScreen').default)} />
       <HomeStack.Screen name="JoinRoom" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/home/JoinRoomScreen'), 'default') : () => guard(require('../screens/home/JoinRoomScreen').default)} />
       {/* Round 64: a guest signs in to / signs up for Vexyline Cloud from inside the app. */}
       <HomeStack.Screen name="CloudLogin" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/auth/LoginScreen'), 'default') : () => guard(require('../screens/auth/LoginScreen').default)} />
@@ -101,8 +101,8 @@ function HomeStackNavigator() {
       <HomeStack.Screen name="SpaceSettings" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/servers/SpaceSettingsScreen'), 'default') : () => guard(require('../screens/servers/SpaceSettingsScreen').default)} />
       {/* Round 122 (asked): Autonomy and Approvals are pages of a tab — the tab bar stays. From the
           rooms header here; from Settings in the Settings tab (SettingsAutonomy / SettingsApprovals). */}
-      <HomeStack.Screen name="Autonomy" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/AutonomyScreen'), 'default') : () => guard(require('../screens/AutonomyScreen').default)} />
-      <HomeStack.Screen name="Approvals" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/ApprovalsScreen'), 'default') : () => guard(require('../screens/ApprovalsScreen').default)} />
+      <HomeStack.Screen name="Autonomy" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/AutonomyScreen'), 'default', FIRST) : () => guard(require('../screens/AutonomyScreen').default)} />
+      <HomeStack.Screen name="Approvals" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/ApprovalsScreen'), 'default', FIRST) : () => guard(require('../screens/ApprovalsScreen').default)} />
     </HomeStack.Navigator>
   );
 }
@@ -111,8 +111,8 @@ function NotebookStackNavigator() {
   const screenOptions = useStackScreenOptions();
   return (
     <NotebookStack.Navigator screenOptions={screenOptions}>
-      <NotebookStack.Screen name="NotebookMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/NotebookScreen'), 'default') : () => guard(require('../screens/notebook/NotebookScreen').default)} />
-      <NotebookStack.Screen name="Artifact" getId={artifactId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/ArtifactScreen'), 'default') : () => guard(require('../screens/notebook/ArtifactScreen').default)} />
+      <NotebookStack.Screen name="NotebookMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/NotebookScreen'), 'default', FIRST) : () => guard(require('../screens/notebook/NotebookScreen').default)} />
+      <NotebookStack.Screen name="Artifact" getId={artifactId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/ArtifactScreen'), 'default', FIRST) : () => guard(require('../screens/notebook/ArtifactScreen').default)} />
       <NotebookStack.Screen name="Jobs" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/JobsScreen'), 'default') : () => guard(require('../screens/notebook/JobsScreen').default)} />
       <NotebookStack.Screen name="AssistantNotes" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/AssistantNotesScreen'), 'default') : () => guard(require('../screens/notebook/AssistantNotesScreen').default)} />
       {/* Round 161: a project's history — its timeline, then one change line by line. */}
@@ -127,7 +127,7 @@ function WalletStackNavigator() {
   const screenOptions = useStackScreenOptions();
   return (
     <WalletStack.Navigator screenOptions={screenOptions}>
-      <WalletStack.Screen name="WalletMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/wallet/WalletScreen'), 'default') : () => guard(require('../screens/wallet/WalletScreen').default)} />
+      <WalletStack.Screen name="WalletMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/wallet/WalletScreen'), 'default', FIRST) : () => guard(require('../screens/wallet/WalletScreen').default)} />
       {/* Round 130: opened FROM the wallet (recovery phrase, key sets, app lock) they sit on its stack —
           Back returns to the wallet; they used to open inside Settings, and Back went to Settings' home. */}
       <WalletStack.Screen name="WalletEncryption" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/EncryptionScreen'), 'default') : () => guard(require('../screens/settings/EncryptionScreen').default)} />
@@ -140,8 +140,8 @@ function SettingsStackNavigator() {
   const screenOptions = useStackScreenOptions();
   return (
     <SettingsStack.Navigator screenOptions={screenOptions}>
-      <SettingsStack.Screen name="SettingsMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/SettingsScreen'), 'default') : () => guard(require('../screens/settings/SettingsScreen').default)} />
-      <SettingsStack.Screen name="SettingsGeneral" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/GeneralSettingsScreen'), 'default') : () => guard(require('../screens/settings/GeneralSettingsScreen').default)} />
+      <SettingsStack.Screen name="SettingsMain" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/SettingsScreen'), 'default', FIRST) : () => guard(require('../screens/settings/SettingsScreen').default)} />
+      <SettingsStack.Screen name="SettingsGeneral" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/GeneralSettingsScreen'), 'default', FIRST) : () => guard(require('../screens/settings/GeneralSettingsScreen').default)} />
       <SettingsStack.Screen name="SettingsModels" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/ModelsScreen'), 'default') : () => guard(require('../screens/settings/ModelsScreen').default)} />
       <SettingsStack.Screen name="SettingsModelsKind" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/ModelsScreen'), 'default') : () => guard(require('../screens/settings/ModelsScreen').default)} />
       <SettingsStack.Screen name="SettingsGguf" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/GgufModelsScreen'), 'default') : () => guard(require('../screens/settings/GgufModelsScreen').default)} />
@@ -184,8 +184,8 @@ function SettingsStackNavigator() {
       <SettingsStack.Screen name="HostKeys" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/settings/HostKeysScreen'), 'default') : () => guard(require('../screens/settings/HostKeysScreen').default)} />
       <SettingsStack.Screen name="ServerAssistants" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/servers/ServerAssistantsScreen'), 'default') : () => guard(require('../screens/servers/ServerAssistantsScreen').default)} />
       <SettingsStack.Screen name="ServerBans" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/servers/ServerBansScreen'), 'default') : () => guard(require('../screens/servers/ServerBansScreen').default)} />
-      <SettingsStack.Screen name="SettingsAutonomy" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/AutonomyScreen'), 'default') : () => guard(require('../screens/AutonomyScreen').default)} />
-      <SettingsStack.Screen name="SettingsApprovals" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/ApprovalsScreen'), 'default') : () => guard(require('../screens/ApprovalsScreen').default)} />
+      <SettingsStack.Screen name="SettingsAutonomy" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/AutonomyScreen'), 'default', FIRST) : () => guard(require('../screens/AutonomyScreen').default)} />
+      <SettingsStack.Screen name="SettingsApprovals" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/ApprovalsScreen'), 'default', FIRST) : () => guard(require('../screens/ApprovalsScreen').default)} />
     </SettingsStack.Navigator>
   );
 }
@@ -249,7 +249,10 @@ function usePreloadTabs() {
   React.useEffect(() => {
     if (process.env.EXPO_OS !== 'web') return undefined;
     let stop = null;
-    const id = setTimeout(() => { stop = preloadScreens(); }, 3000);
+    // Round 173 — "on entering any page … it shows circle loader spinning … before it was instant": they were
+    // fetched one by one, each at idle, 3 s after start (74 screens — a minute or more). Now the ones opened
+    // most (the tabs, a room, an entry) first, four at a time, as soon as the first screen has drawn.
+    const id = setTimeout(() => { stop = preloadScreens(); }, 600);
     return () => { clearTimeout(id); stop?.(); };
   }, []);
   React.useEffect(() => (process.env.EXPO_OS === 'web' ? undefined : idle(() => {
@@ -385,14 +388,14 @@ export default function AppStack() {
         {/* getId: opening a room / an entry that is already in the stack goes BACK
             to it (with navigateTo's pop) instead of stacking another copy — every
             copy stayed mounted, and a long session slowed the whole app down. */}
-        <RootStack.Screen name="Room" getId={roomId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/room/RoomScreen'), 'default') : () => guard(require('../screens/room/RoomScreen').default)} options={INSTANT_OPEN} />
+        <RootStack.Screen name="Room" getId={roomId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/room/RoomScreen'), 'default', FIRST) : () => guard(require('../screens/room/RoomScreen').default)} options={INSTANT_OPEN} />
         {/* A room's call (round 45 V1): over the room, from the bottom. */}
         <RootStack.Screen name="Call" getId={roomId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/room/CallScreen'), 'default') : () => guard(require('../screens/room/CallScreen').default)} options={{ ...TransitionPresets.ModalSlideFromBottomIOS, gestureEnabled: true, gestureDirection: 'vertical', gestureResponseDistance: 200 }} />
         <RootStack.Screen name="AssistantEditor" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/assistant/AssistantEditorScreen'), 'default') : () => guard(require('../screens/assistant/AssistantEditorScreen').default)} />
         {/* The same screens as in the Notebook tab, pushed OVER the current
             screen: opened from a conversation, Back returns to it. */}
         <RootStack.Screen name="NotesAbout" getId={assistantId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/AssistantNotesScreen'), 'default') : () => guard(require('../screens/notebook/AssistantNotesScreen').default)} />
-        <RootStack.Screen name="ArtifactView" getId={artifactId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/ArtifactScreen'), 'default') : () => guard(require('../screens/notebook/ArtifactScreen').default)} />
+        <RootStack.Screen name="ArtifactView" getId={artifactId} getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/ArtifactScreen'), 'default', FIRST) : () => guard(require('../screens/notebook/ArtifactScreen').default)} />
         {/* Round 64: projects of a server's Library hosted on the web. */}
         <RootStack.Screen name="Shared" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/notebook/SharedScreen'), 'default') : () => guard(require('../screens/notebook/SharedScreen').default)} />
         <RootStack.Screen name="Projects" getComponent={process.env.EXPO_OS === 'web' ? webLazy(() => import('../screens/servers/ProjectsScreen'), 'default') : () => guard(require('../screens/servers/ProjectsScreen').default)} />

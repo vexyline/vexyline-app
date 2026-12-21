@@ -50,7 +50,8 @@ const host = (f) => src(`server/crates/vexyline-server/src/${f}`);
   assert.match(h, /\{!!current\.ahead && \(/, 'only when the branch has changes');
   const c = src('src/screens/notebook/ProjectChangeScreen.js');
   // Round 165: a `since` comparison sits between the two.
-  assert.match(c, /loadChange\(server, entryId, preview \? \{ to: preview \} : (?:since \? \{ from: since\.id \} : )?\{ to: commit\?\.id \}\)/, 'the host diffs a branch from where it split');
+  // Round 173: the server as it is now (serverNow.current) — a live update of it no longer reloads the change.
+  assert.match(c, /loadChange\((?:server|serverNow\.current), entryId, preview \? \{ to: preview \} : (?:since \? \{ from: since\.id \} : )?\{ to: commit\?\.id \}\)/, 'the host diffs a branch from where it split');
   // Round 165: nor when comparing a version with now (`!since`).
   assert.match(c, /const may = !!canEdit && !branch && !preview(?: && !since)?;/, 'nothing to bring back or undo in a preview');
   assert.match(c, /t\('history\.preview\.title', 'What “\{\{branch\}\}” changes'/);

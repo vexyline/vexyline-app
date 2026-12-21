@@ -101,9 +101,8 @@ function ParticipantAvatar({ participant, isCurrentUser, theme, onPress }) {
             : participant.isAssistant && participant.avatarIcon
               ? <Feather name={participant.avatarIcon} size={18} color="#fff" />
               : <Text style={s(theme).initials}>{initials}</Text>}
-          {isCurrentUser && (
-            <View style={[s(theme).youDot, { backgroundColor: theme.colors.accent }]} />
-          )}
+          {/* Round 173: no dot on your own circle — "it looks cut … more looks like online status"; it was
+              clipped by the circle, and the name under it already says "You". */}
         </View>
       </Animated.View>
 
@@ -143,16 +142,6 @@ function s(theme) {
       fontSize: 14,
       fontWeight: '600',
       color: theme.colors.textPrimary,
-    },
-    youDot: {
-      position: 'absolute',
-      bottom: 1,
-      right: 1,
-      width: 10,
-      height: 10,
-      borderRadius: 5,
-      borderWidth: 1.5,
-      borderColor: theme.colors.bgBase,
     },
     name: {
       fontSize: theme.typography.sizeXs,

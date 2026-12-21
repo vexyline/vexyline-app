@@ -2,7 +2,5 @@
   "close": "Zamknij",
   "maximize": "Maksymalizuj",
   "minimize": "Minimalizuj",
-  "ownFrame": "Własna ramka okna aplikacji",
-  "ownFrameHint": "Bez paska tytułu: przeciągaj okno za górę, dwuklik maksymalizuje, krawędzie zmieniają rozmiar, a przyciski pojawiają się w prawym górnym rogu",
   "restore": "Przywróć"
 }
