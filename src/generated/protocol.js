@@ -390,6 +390,7 @@ export const SERVER_MESSAGES = {
   "server.message.stale": "The message changed since you read it (version {{current}}). Read it again.",
   "server.message.notYours": "Only its author can change this message.",
   "server.blob.tooLarge": "That file is {{size}} MB; this server takes files up to {{max}} MB.",
+  "server.disk.full": "This host's disk is nearly full, so it takes no files for now. Its owner has been told.",
   "server.blob.quota": "Your space on this server is full ({{used}} of {{quota}} MB).",
   "server.blob.notFound": "No such file (or it is not yours).",
   "server.blob.unknown": "The message refers to a file that was not uploaded: {{hash}}.",

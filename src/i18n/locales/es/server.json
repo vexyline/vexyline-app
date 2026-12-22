@@ -143,6 +143,9 @@
     "confirm": "Escribe el nombre del servidor para eliminarlo.",
     "ownerOnly": "Solo el dueño del servidor puede eliminarlo."
   },
+  "disk": {
+    "full": "El disco de este servidor está casi lleno, así que por ahora no acepta archivos. Ya se avisó a su responsable."
+  },
   "e2e": {
     "backup": "Ese paquete de recuperación no es válido.",
     "body": "Un mensaje en una sala cifrada solo lleva texto cifrado.",

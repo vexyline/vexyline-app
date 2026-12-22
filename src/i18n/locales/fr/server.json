@@ -143,6 +143,9 @@
     "confirm": "Saisissez le nom du serveur pour le supprimer.",
     "ownerOnly": "Seul le propriétaire du serveur peut le supprimer."
   },
+  "disk": {
+    "full": "Le disque de ce serveur est presque plein : il n’accepte plus de fichiers pour le moment. Son responsable a été prévenu."
+  },
   "e2e": {
     "backup": "Ce paquet de récupération n’est pas valide.",
     "body": "Un message dans un salon chiffré ne contient que du texte chiffré.",

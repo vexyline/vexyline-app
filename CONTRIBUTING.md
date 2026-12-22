@@ -55,3 +55,10 @@ zip already has it. To set it yourself (a build of your own, a fork): `npm run s
 it everywhere it lives (package.json and its lock, app.json, the desktop app's package, Tauri config and
 Cargo files); `npm run set-version -- --check` says whether they agree. A new series once:
 `npm run set-version -- <round> --series 1.0`.
+
+## Tests
+
+`npm run test:node` runs every spec, several side by side (`VEXY_JOBS=1` for one at a time). While you
+work, `npm run test:changed` runs only the specs your uncommitted changes reach — the files a spec is built
+from and the paths it names; `node tests/node/run.mjs --list --changed` shows which, and why. A change to the
+test runner, its stubs or the packages runs them all.

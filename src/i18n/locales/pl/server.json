@@ -143,6 +143,9 @@
     "confirm": "Wpisz nazwę serwera, aby go usunąć.",
     "ownerOnly": "Tylko właściciel serwera może go usunąć."
   },
+  "disk": {
+    "full": "Dysk tego serwera jest prawie pełny, więc na razie nie przyjmuje plików. Jego właściciel został powiadomiony."
+  },
   "e2e": {
     "backup": "Ten pakiet odzyskiwania jest nieprawidłowy.",
     "body": "Wiadomość w szyfrowanym pokoju zawiera tylko szyfrogram.",

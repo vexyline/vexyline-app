@@ -52,6 +52,18 @@
     <!-- Round 140/141: the language file starts downloading now, beside the app's bundle. -->
     <script src="/locales/preload.js"></script>
     <script>
+      // Round 194: a hard reload (Shift+F5) loads the page PAST the service worker, and for that page it
+      // answers nothing — the files the app keeps (/__vxfs/: pictures, sounds, avatars) came out black or
+      // silent until a normal reload. A page that should have the worker and has not: loaded once more,
+      // normally (once per tab: no loop if the worker is gone).
+      try {
+        var sw = navigator.serviceWorker;
+        if (sw && sw.controller) sessionStorage.removeItem('vx.swReload');
+        else if (sw && localStorage.getItem('vx.sw') === '1' && !sessionStorage.getItem('vx.swReload')) {
+          sessionStorage.setItem('vx.swReload', '1');
+          location.reload();
+        }
+      } catch (e) {}
       try {
         var b = JSON.parse(localStorage.getItem('vx.boot') || 'null');
         if (b && b.bg) {

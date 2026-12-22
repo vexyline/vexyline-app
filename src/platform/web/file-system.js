@@ -238,6 +238,15 @@ export const hydrated = (async () => {
 if (HAS_SW) {
   try {
     navigator.serviceWorker.register('/vxfs-sw.js').catch(() => {});
+    // Round 194: this site has a worker — a page that loads without it (a hard reload) is loaded once more
+    // by index.html. Until then (a first visit, a reload that did not get it) the worker is asked to take
+    // this page now, so the files asked for from then on are answered.
+    const mark = () => { try { if (navigator.serviceWorker.controller) localStorage.setItem('vx.sw', '1'); } catch { /* */ } };
+    mark();
+    navigator.serviceWorker.addEventListener('controllerchange', mark);
+    if (!navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then((reg) => reg.active?.postMessage({ type: 'vx-claim' })).catch(() => {});
+    }
     // Round 142: the worker also keeps the app's own files so it opens without a connection — once the
     // app has drawn, it is told what this first visit loaded before it was there.
     navigator.serviceWorker.ready.then((reg) => setTimeout(() => {

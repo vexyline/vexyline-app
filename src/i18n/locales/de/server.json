@@ -143,6 +143,9 @@
     "confirm": "Gib den Namen des Servers ein, um ihn zu löschen.",
     "ownerOnly": "Nur der Eigentümer des Servers kann ihn löschen."
   },
+  "disk": {
+    "full": "Die Festplatte dieses Servers ist fast voll, daher nimmt er im Moment keine Dateien an. Sein Betreiber wurde informiert."
+  },
   "e2e": {
     "backup": "Dieses Wiederherstellungspaket ist ungültig.",
     "body": "Eine Nachricht in einem verschlüsselten Raum enthält nur Chiffretext.",

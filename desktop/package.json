@@ -1,7 +1,7 @@
 {
   "name": "vexyline-desktop",
   "private": true,
-  "version": "0.9.192",
+  "version": "0.9.194",
   "description": "Vexyline for Windows, macOS and Linux — the web app in Tauri, with llama.cpp models on the computer.",
   "scripts": {
     "web": "node scripts/build-web.mjs",

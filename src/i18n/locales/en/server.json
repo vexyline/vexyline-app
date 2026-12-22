@@ -143,6 +143,9 @@
     "confirm": "Type the server's name to delete it.",
     "ownerOnly": "Only the server's owner can delete it."
   },
+  "disk": {
+    "full": "This host's disk is nearly full, so it takes no files for now. Its owner has been told."
+  },
   "e2e": {
     "backup": "That recovery bundle is not valid.",
     "body": "A message in an encrypted room carries only ciphertext.",

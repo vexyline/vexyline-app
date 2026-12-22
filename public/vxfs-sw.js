@@ -137,6 +137,8 @@ async function keepLoaded(paths) {
 }
 self.addEventListener('message', (e) => {
   if (e.data?.type === 'vx-keep' && Array.isArray(e.data.paths)) e.waitUntil(keepLoaded(e.data.paths).catch(() => {}));
+  // Round 194: a page that loaded without this worker (a hard reload) asks to be taken now.
+  if (e.data?.type === 'vx-claim') e.waitUntil(self.clients.claim().catch(() => {}));
 });
 
 // On install the page and its version are kept at once (mostly from the browser's cache: the page that
